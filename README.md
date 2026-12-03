@@ -91,11 +91,11 @@ which now produces this code when all the pins belong to the same PORT, providin
 Toolchain baseline
 ==================
 
-ETL now targets a single **C++23** baseline across the repository:
+ETL targets a single **C++23** baseline across the repository, and is validated in **C++26** as well:
 
-- public headers require a C++23-capable compiler
-- host tests build with **GCC 13+** and are validated in CI with GCC 13, 14, 15, 16 and Clang 18
-- AVR smoke builds target **avr-gcc 14.2+** and are validated in CI with GCC 14.2 (modern-avr), 15.2 and 16.1 (ZakKemble)
+- public headers require a C++23-capable compiler; `-DETL_CXX_STANDARD=26` builds ETL's own tests and AVR targets in C++26
+- host tests build with **GCC 13+** or **Clang 18+** and are validated in CI with GCC 13, 14, 15, 16 and Clang 18, 23 in C++23, and with GCC 16 and Clang 23 in C++26
+- AVR smoke builds target **avr-gcc 14.2+** and are validated in CI, in C++23 and C++26, with GCC 14.2 (modern-avr), 15.2 and 16.1 (ZakKemble)
 - the AVR smoke targets build without libstdc++, relying only on avr-libc and the bundled `libstd`; the 15.2 and 16.1 CI jobs check this, as their toolchains ship no libstdc++
 - the default build system baseline is **CMake 3.25+**
 
@@ -113,6 +113,38 @@ The repository is header-only, but it ships a host-side Catch test runner for va
 cmake -S . -B build
 cmake --build build
 ctest --test-dir build --output-on-failure
+```
+
+The same flows are available as CMake presets (`CMakePresets.json`, Ninja generator):
+
+```sh
+cmake --workflow --preset host            # C++23
+cmake --workflow --preset host-cxx26      # C++26
+cmake --workflow --preset host-sanitize   # C++26, ASan + UBSan, hardened standard library
+cmake --workflow --preset host-coverage   # gcov instrumentation, see below
+```
+
+Instrumentation and verification
+--------------------------------
+
+| Option | Effect on the host test executables |
+|---|---|
+| `-DETL_CXX_STANDARD=23\|26` | language standard of the tests and AVR targets (default 23) |
+| `-DETL_SANITIZERS=address,undefined` | `-fsanitize=` list, findings abort the test |
+| `-DETL_ENABLE_HARDENING=ON` | checked standard-library preconditions and pattern-initialized automatic variables |
+| `-DETL_ENABLE_COVERAGE=ON` | gcov instrumentation |
+
+A coverage report of the library headers, after running the `host-coverage` workflow (use the `gcov` of the compiler that built the tests):
+
+```sh
+gcovr -r . build-host-coverage --filter 'include/etl/' --filter 'libstd/include/' --txt
+```
+
+Static analysis uses `clang-tidy` with the checks listed in `.clang-tidy`; CI gates on them with clang-tidy 23, in C++23 and C++26:
+
+```sh
+cmake --preset host -DCMAKE_CXX_COMPILER=clang++
+run-clang-tidy -quiet -p build-host 'test/'
 ```
 
 Useful test runner commands:
@@ -203,7 +235,9 @@ multilib are replaced on installation. Build and install a different multilib in
 prefix**, then point consumers at that prefix. Installing it over an existing prefix changes its
 package selection, even if older archive files remain. The install prefix can be moved after installation.
 
-Both targets select C++23, freestanding compilation and the canonical headers, and exclude the
+Both targets select the C++ standard the package was built with (C++23 by default, C++26 with
+`-DETL_CXX_STANDARD=26`; the package exposes the option as `ETLStd_CXX_STANDARD_OPTION`),
+freestanding compilation and the canonical headers, and exclude the
 compiler's C++ headers and libstdc++. Minimal disables exceptions and RTTI; full enables their
 compiler options, applied only to C++ sources in mixed C/C++ targets.
 **`StdFull` selects the compiler/profile configuration; it does not supply an exception or RTTI
@@ -292,7 +326,7 @@ and CTest. Artifact checking and matrix-output options are mutually exclusive.
 Using ETL in your own AVR project
 =================================
 
-1. Configure your project to compile with C++23.
+1. Configure your project to compile with C++23 or later (C++26 is validated in CI).
 2. Add the include path `.../ETL/include`.
 3. On AVR, add the bundled standard library as a *system* include directory, so that it is searched before the compiler's own C++ directories: `-isystem .../ETL/libstd/include/c++/v1`. ETL headers include standard headers by their standard names (`<memory>`, `<array>`, ...). On a host build, do not add it: ETL then uses the compiler's standard library.
 

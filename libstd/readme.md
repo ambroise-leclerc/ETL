@@ -73,7 +73,7 @@ The following are intentionally **not** part of the promised surface today:
 Isolated test executables
 =========================
 
-Suites that exercise the canonical headers are built as standalone executables with `-std=c++23 -ffreestanding -nostdinc++`, the canonical include root `libstd/include/c++/v1` and no Catch, Threads or host C++ headers. They are named `libstd-isolated-<name>` in CTest (`ctest -R libstd-isolated`).
+Suites that exercise the canonical headers are built as standalone executables with `-std=c++23` (or `-std=c++26` with `-DETL_CXX_STANDARD=26`) `-ffreestanding -nostdinc++`, the canonical include root `libstd/include/c++/v1` and no Catch, Threads or host C++ headers. They are named `libstd-isolated-<name>` in CTest (`ctest -R libstd-isolated`).
 
 To add a suite:
 
