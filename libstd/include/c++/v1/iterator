@@ -33,6 +33,7 @@
 
 #pragma once
 #include "initializer_list"
+#include "__etl/iterator_access.h"
 #include "__etl/iterator_traits.h"
 #include "__etl/iterator.h"
 #include "__etl/iterator_reverse.h"
