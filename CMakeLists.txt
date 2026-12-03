@@ -98,9 +98,10 @@ endif()
 if (ETL_ENABLE_HARDENING)
     # Library preconditions become checked (the C++26 hardened library, P3471) and reads of
     # uninitialized automatic variables get a fixed pattern (C++26 erroneous behavior, P2795)
+    # Both definitions, whatever the compiler: Clang uses libstdc++ or libc++, and each library
+    # ignores the other one's macro
     target_compile_definitions(etl_host_instrumentation INTERFACE
-        $<$<CXX_COMPILER_ID:GNU>:_GLIBCXX_ASSERTIONS>
-        $<$<CXX_COMPILER_ID:Clang,AppleClang>:_LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_EXTENSIVE>)
+        _GLIBCXX_ASSERTIONS _LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_EXTENSIVE)
     target_compile_options(etl_host_instrumentation INTERFACE -ftrivial-auto-var-init=pattern)
 endif()
 
