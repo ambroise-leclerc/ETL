@@ -9,7 +9,20 @@
 //   CHECK_THROWS_AS(e, T)   expects the evaluation of e to throw an exception of type T
 //
 // main() lives in main.cpp and returns non-zero if any check failed.
+//
+// With ETL_HARNESS_COMPILE_ONLY (AVR builds) test bodies are only compiled: static assertions are checked,
+// no check is executed.
 #pragma once
+
+#ifdef ETL_HARNESS_COMPILE_ONLY
+
+#define ETL_HARNESS_CONCAT_(a, b) a##b
+#define ETL_HARNESS_CONCAT(a, b) ETL_HARNESS_CONCAT_(a, b)
+#define TEST_CASE(title, ...) [[maybe_unused]] static void ETL_HARNESS_CONCAT(etl_test_, __LINE__)()
+#define CHECK(expression) static_cast<void>(expression)
+#define CHECK_EQ(left, right) static_cast<void>((left) == (right))
+
+#else
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -108,3 +121,5 @@ inline int run() {
         if (!etlThrown)                                                                                         \
             etl_harness::fail(__FILE__, __LINE__, "CHECK_THROWS_AS", #expression ", " #exceptionType);          \
     } while (false)
+
+#endif // ETL_HARNESS_COMPILE_ONLY

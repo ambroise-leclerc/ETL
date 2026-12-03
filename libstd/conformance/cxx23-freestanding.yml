@@ -11899,7 +11899,7 @@
       "id": "fs.utility.integer-sequence",
       "header": "<utility>",
       "entity": "integer_sequence",
-      "status": "partial",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_integer_sequence",
@@ -11908,8 +11908,11 @@
       "source_paths": [
         "libstd/include/c++/v1/utility"
       ],
-      "test_paths": [],
-      "notes": "A declaration exists but is not audited against the complete normative contract; no verification claimed.",
+      "test_paths": [
+        "test/libstd/integer_sequence.cpp",
+        "test/libstd_headers/integer_sequence_non_integral.cpp"
+      ],
+      "notes": "Checked against [intseq]: value_type, size, aliases and rejection of non-integral types.",
       "normative_reference": {
         "document": "N4950",
         "section": "utility.syn",
@@ -11920,7 +11923,7 @@
       "id": "fs.utility.index-sequence",
       "header": "<utility>",
       "entity": "index_sequence",
-      "status": "partial",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_integer_sequence",
@@ -11929,8 +11932,11 @@
       "source_paths": [
         "libstd/include/c++/v1/utility"
       ],
-      "test_paths": [],
-      "notes": "A declaration exists but is not audited against the complete normative contract; no verification claimed.",
+      "test_paths": [
+        "test/libstd/integer_sequence.cpp",
+        "test/libstd_headers/integer_sequence_non_integral.cpp"
+      ],
+      "notes": "Checked against [intseq]: value_type, size, aliases and rejection of non-integral types.",
       "normative_reference": {
         "document": "N4950",
         "section": "utility.syn",
@@ -11941,7 +11947,7 @@
       "id": "fs.utility.make-integer-sequence",
       "header": "<utility>",
       "entity": "make_integer_sequence",
-      "status": "partial",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_integer_sequence",
@@ -11950,8 +11956,11 @@
       "source_paths": [
         "libstd/include/c++/v1/utility"
       ],
-      "test_paths": [],
-      "notes": "A declaration exists but is not audited against the complete normative contract; no verification claimed.",
+      "test_paths": [
+        "test/libstd/integer_sequence.cpp",
+        "test/libstd_headers/integer_sequence_non_integral.cpp"
+      ],
+      "notes": "Checked against [intseq]: value_type, size, aliases and rejection of non-integral types.",
       "normative_reference": {
         "document": "N4950",
         "section": "utility.syn",
@@ -11962,7 +11971,7 @@
       "id": "fs.utility.make-index-sequence",
       "header": "<utility>",
       "entity": "make_index_sequence",
-      "status": "partial",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_integer_sequence",
@@ -11971,8 +11980,11 @@
       "source_paths": [
         "libstd/include/c++/v1/utility"
       ],
-      "test_paths": [],
-      "notes": "A declaration exists but is not audited against the complete normative contract; no verification claimed.",
+      "test_paths": [
+        "test/libstd/integer_sequence.cpp",
+        "test/libstd_headers/integer_sequence_non_integral.cpp"
+      ],
+      "notes": "Checked against [intseq]: value_type, size, aliases and rejection of non-integral types.",
       "normative_reference": {
         "document": "N4950",
         "section": "utility.syn",

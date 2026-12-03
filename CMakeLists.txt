@@ -176,9 +176,14 @@ if (ETL_BUILD_HOST_TESTS)
 
     # Isolated libstd suites: canonical ETLStd headers only, no host C++ headers, no Catch, no Threads.
     # To add a suite: write test/libstd/<name>.cpp with test/libstd_harness/harness.h and register it below.
+    # TEST_NAME overrides the CTest name, libstd-isolated-<name> by default.
     function(etl_add_libstd_isolated_test name)
+        cmake_parse_arguments(PARSE_ARGV 1 ARG "" "TEST_NAME" "")
         set(target libstd-isolated-${name})
-        add_executable(${target} ${ARGN} test/libstd_harness/main.cpp)
+        if (NOT ARG_TEST_NAME)
+            set(ARG_TEST_NAME ${target})
+        endif ()
+        add_executable(${target} ${ARG_UNPARSED_ARGUMENTS} test/libstd_harness/main.cpp)
         target_compile_options(${target} PRIVATE -ffreestanding -nostdinc++ ${ETL_LIBSTD_WARNING_OPTIONS})
         target_link_libraries(${target} PRIVATE etl_host_instrumentation)
         # stubs/etl/ioports.h replaces the Mock device, which needs the host C++ library
@@ -186,13 +191,22 @@ if (ETL_BUILD_HOST_TESTS)
             ${CMAKE_CURRENT_SOURCE_DIR}/libstd/include/c++/v1
             ${CMAKE_CURRENT_SOURCE_DIR}/test/libstd_harness/stubs)
         if (BUILD_TESTING)
-            add_test(NAME ${target} COMMAND ${target})
+            add_test(NAME ${ARG_TEST_NAME} COMMAND ${target})
         endif ()
     endfunction()
 
     etl_add_libstd_isolated_test(array test/libstd/array.cpp)
     etl_add_libstd_isolated_test(type_traits test/libstd/type_traits.cpp)
     etl_add_libstd_isolated_test(string_view test/libstd/string_view.cpp)
+    etl_add_libstd_isolated_test(integer-sequence test/libstd/integer_sequence.cpp TEST_NAME libstd-integer-sequence)
+    if (BUILD_TESTING)
+        # Must not compile: integer_sequence of a non-integral type
+        add_test(NAME libstd-integer-sequence-non-integral
+                 COMMAND ${CMAKE_CXX_COMPILER} ${CMAKE_CXX${ETL_CXX_STANDARD}_STANDARD_COMPILE_OPTION} -ffreestanding -nostdinc++
+                         ${ETL_LIBSTD_ISOLATED_OPTIONS} -I${CMAKE_CURRENT_SOURCE_DIR}/libstd/include/c++/v1 -fsyntax-only
+                         ${CMAKE_CURRENT_SOURCE_DIR}/test/libstd_headers/integer_sequence_non_integral.cpp)
+        set_tests_properties(libstd-integer-sequence-non-integral PROPERTIES PASS_REGULAR_EXPRESSION "not an integral type")
+    endif ()
 
     # Intentional failures: the harness must turn them into a non-zero exit status
     etl_add_libstd_isolated_test(failing-fixture test/libstd_harness/failing_fixture.cpp)
