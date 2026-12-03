@@ -35,3 +35,8 @@ int use(std::uint8_t value) {
     errno = 0;
     return value + CHAR_BIT + FLT_RADIX + static_cast<int>(offsetof(Pair, second));
 }
+
+// Rejected by the compiler if an earlier declaration did not have C linkage
+#ifdef __AVR__
+extern "C" char *setlocale(int category, const char *locale);
+#endif

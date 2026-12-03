@@ -33,14 +33,7 @@
 #pragma once
 #include <stddef.h> // NULL, which avr-libc <locale.h> does not provide
 
-// avr-libc <locale.h> lacks extern "C" and leaves struct lconv incomplete: only the former can be fixed here.
-#ifdef __AVR__
-extern "C" {
-#include <locale.h>
-}
-#else
-#include <locale.h>
-#endif
+#include <locale.h>  // The locale.h next to this header, which gives avr-libc declarations C linkage
 
 namespace std {
 using ::lconv;

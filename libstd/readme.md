@@ -106,7 +106,7 @@ C compatibility headers
 
 `<cassert>`, `<cctype>`, `<cerrno>`, `<cfenv>`, `<cfloat>`, `<climits>`, `<clocale>`, `<cstddef>` and `<cstdint>` include the C header once, at global scope, and import the names C++ requires in `std`. `libstd-c-header-*` compile each of them alone and in both C / C++ inclusion orders; AVR builds compile the same files for both profiles.
 
-What avr-libc does not provide stays absent: there is no floating-point environment (`<cfenv>` then declares nothing), `struct lconv` is incomplete, and the `<locale.h>` form included by itself has no C linkage (`<clocale>` adds it). The headers add the `errno` and `long long` limit macros that C++ requires and the AVR toolchain lacks.
+What avr-libc does not provide stays absent: there is no floating-point environment (`<cfenv>` then declares nothing), `struct lconv` is incomplete, and its `<locale.h>` lacks `extern "C"` (a `locale.h` wrapper next to the canonical headers adds it). The headers add the `errno` and `long long` limit macros that C++ requires and the AVR toolchain lacks.
 
 Isolated test executables
 =========================
