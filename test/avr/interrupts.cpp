@@ -2,7 +2,9 @@
 #include "../libstd_harness/harness.h"
 
 #include <etl.h>
-#include <util/delay.h>
+
+// Delays are counted in timer periods, so that the test holds for any F_CPU. Timer0 runs unprescaled.
+static constexpr unsigned long TimerPeriod = 256;
 
 static volatile uint16_t overflows;
 static volatile uint16_t matches;
@@ -19,17 +21,17 @@ TEST_CASE("Timer0 interrupts") {
 
     // Flag cleared: pending interrupts are not served
     cli();
-    _delay_ms(1);
+    __builtin_avr_delay_cycles(4 * TimerPeriod);
     CHECK_EQ(overflows, 0);
     CHECK_EQ(matches, 0);
 
     sei();
-    _delay_ms(2);
+    __builtin_avr_delay_cycles(20 * TimerPeriod);
     cli();
     CHECK(overflows > 10);
     CHECK(matches > 10);
 
     const uint16_t stopped = overflows;
-    _delay_ms(1);
+    __builtin_avr_delay_cycles(4 * TimerPeriod);
     CHECK_EQ(overflows, stopped);
 }
