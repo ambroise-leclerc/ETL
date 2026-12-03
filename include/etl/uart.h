@@ -33,7 +33,7 @@
 #pragma once
 
 
-if defined (__Mock_Mock__)
+#if defined(__Mock_Mock__)
 #include "architecture/uart_Mock.h"
 #endif
 
