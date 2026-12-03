@@ -31,4 +31,6 @@
 //  ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
 //  POSSIBILITY OF SUCH DAMAGE.
 // <assert.h> redefines assert according to NDEBUG on every inclusion: no include guard here.
+// The modern-avr toolchain ships an <assert.h> rewritten by GCC's fixincludes, which adds such a guard.
+#undef FIXINC_WRAP_ASSERT_H_BROKEN_ASSERT_STDIO
 #include <assert.h>
