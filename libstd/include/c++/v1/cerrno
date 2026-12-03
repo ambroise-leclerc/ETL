@@ -31,5 +31,9 @@
 //  ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
 //  POSSIBILITY OF SUCH DAMAGE.
 #pragma once
-
 #include <errno.h>
+
+// avr-libc declares errno as a plain object: C and C++ require a macro.
+#ifndef errno
+#define errno errno
+#endif

@@ -34,16 +34,14 @@
 #include <stddef.h>
 
 namespace std {
+using ::ptrdiff_t;
+using ::size_t;
+using nullptr_t = decltype(nullptr);
 #ifdef _MSC_VER
-    using nullptr_t = decltype(__nullptr);
-    using max_align_t = double;
+using max_align_t = double;
 #else
-    using nullptr_t = decltype(nullptr);
-    using max_align_t = ::max_align_t;
+using ::max_align_t;
 #endif
-
-    using size_t = ::size_t;
-    using ptrdiff_t = ::ptrdiff_t;
 } // namespace std
 
 using std::nullptr_t;

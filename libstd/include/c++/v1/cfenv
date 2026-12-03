@@ -31,5 +31,23 @@
 //  ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
 //  POSSIBILITY OF SUCH DAMAGE.
 #pragma once
-
+// avr-libc provides no floating-point environment: the header then declares nothing.
+#if __has_include(<fenv.h>)
 #include <fenv.h>
+
+namespace std {
+using ::fenv_t;
+using ::fexcept_t;
+using ::feclearexcept;
+using ::fegetenv;
+using ::fegetexceptflag;
+using ::fegetround;
+using ::feholdexcept;
+using ::feraiseexcept;
+using ::fesetenv;
+using ::fesetexceptflag;
+using ::fesetround;
+using ::fetestexcept;
+using ::feupdateenv;
+} // namespace std
+#endif

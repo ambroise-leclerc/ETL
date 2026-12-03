@@ -101,6 +101,13 @@ CI runs the first two: incomplete records are allowed, a `verified` record witho
 
 The checker validates declared evidence, not C++ semantics: set `verified` only after checking the whole contract of the entry. Changing the mandatory inventory (identifiers, entities, profiles or macros) also requires updating the guards in `tools/test_libstd_conformance.py`.
 
+C compatibility headers
+=======================
+
+`<cassert>`, `<cctype>`, `<cerrno>`, `<cfenv>`, `<cfloat>`, `<climits>`, `<clocale>`, `<cstddef>` and `<cstdint>` include the C header once, at global scope, and import the names C++ requires in `std`. `libstd-c-header-*` compile each of them alone and in both C / C++ inclusion orders; AVR builds compile the same files for both profiles.
+
+What avr-libc does not provide stays absent: there is no floating-point environment (`<cfenv>` then declares nothing), `struct lconv` is incomplete, and the `<locale.h>` form included by itself has no C linkage (`<clocale>` adds it). The headers add the `errno` and `long long` limit macros that C++ requires and the AVR toolchain lacks.
+
 Isolated test executables
 =========================
 

@@ -1461,14 +1461,18 @@
       "id": "fs.cstddef.ptrdiff-t",
       "header": "<cstddef>",
       "entity": "ptrdiff_t",
-      "status": "partial",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
       "source_paths": [
         "libstd/include/c++/v1/cstddef"
       ],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract. Existing subset requires full contract and feature-macro audit.",
+      "test_paths": [
+        "test/libstd_headers/c/cstddef.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [cstddef.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstddef.syn",
@@ -1479,14 +1483,18 @@
       "id": "fs.cstddef.size-t",
       "header": "<cstddef>",
       "entity": "size_t",
-      "status": "partial",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
       "source_paths": [
         "libstd/include/c++/v1/cstddef"
       ],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract. Existing subset requires full contract and feature-macro audit.",
+      "test_paths": [
+        "test/libstd_headers/c/cstddef.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [cstddef.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstddef.syn",
@@ -1497,14 +1505,18 @@
       "id": "fs.cstddef.max-align-t",
       "header": "<cstddef>",
       "entity": "max_align_t",
-      "status": "partial",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
       "source_paths": [
         "libstd/include/c++/v1/cstddef"
       ],
-      "test_paths": [],
-      "notes": "A declaration exists but is not audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "test_paths": [
+        "test/libstd_headers/c/cstddef.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [cstddef.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstddef.syn",
@@ -1515,14 +1527,18 @@
       "id": "fs.cstddef.nullptr-t",
       "header": "<cstddef>",
       "entity": "nullptr_t",
-      "status": "partial",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
       "source_paths": [
         "libstd/include/c++/v1/cstddef"
       ],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract. Existing subset requires full contract and feature-macro audit.",
+      "test_paths": [
+        "test/libstd_headers/c/cstddef.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [cstddef.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstddef.syn",
@@ -1552,14 +1568,18 @@
       "id": "fs.cstddef.null",
       "header": "<cstddef>",
       "entity": "NULL",
-      "status": "partial",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
       "source_paths": [
         "libstd/include/c++/v1/cstddef"
       ],
-      "test_paths": [],
-      "notes": "Provided by <stddef.h> but not audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "test_paths": [
+        "test/libstd_headers/c/cstddef.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [cstddef.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstddef.syn",
@@ -1570,14 +1590,18 @@
       "id": "fs.cstddef.offsetof",
       "header": "<cstddef>",
       "entity": "offsetof",
-      "status": "partial",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
       "source_paths": [
         "libstd/include/c++/v1/cstddef"
       ],
-      "test_paths": [],
-      "notes": "Provided by <stddef.h> but not audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "test_paths": [
+        "test/libstd_headers/c/cstddef.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [cstddef.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstddef.syn",
@@ -1908,14 +1932,18 @@
       "id": "fs.climits.char-bit",
       "header": "<climits>",
       "entity": "CHAR_BIT",
-      "status": "partial",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
       "source_paths": [
         "libstd/include/c++/v1/climits"
       ],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract. Existing subset requires full contract and feature-macro audit.",
+      "test_paths": [
+        "test/libstd_headers/c/climits.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [climits.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "climits.syn",
@@ -1926,12 +1954,18 @@
       "id": "fs.climits.schar-min",
       "header": "<climits>",
       "entity": "SCHAR_MIN",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/climits"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/climits.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [climits.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "climits.syn",
@@ -1942,12 +1976,18 @@
       "id": "fs.climits.schar-max",
       "header": "<climits>",
       "entity": "SCHAR_MAX",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/climits"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/climits.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [climits.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "climits.syn",
@@ -1958,12 +1998,18 @@
       "id": "fs.climits.uchar-max",
       "header": "<climits>",
       "entity": "UCHAR_MAX",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/climits"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/climits.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [climits.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "climits.syn",
@@ -1974,12 +2020,18 @@
       "id": "fs.climits.char-min",
       "header": "<climits>",
       "entity": "CHAR_MIN",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/climits"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/climits.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [climits.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "climits.syn",
@@ -1990,12 +2042,18 @@
       "id": "fs.climits.char-max",
       "header": "<climits>",
       "entity": "CHAR_MAX",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/climits"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/climits.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [climits.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "climits.syn",
@@ -2006,12 +2064,18 @@
       "id": "fs.climits.mb-len-max",
       "header": "<climits>",
       "entity": "MB_LEN_MAX",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/climits"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/climits.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [climits.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "climits.syn",
@@ -2022,12 +2086,18 @@
       "id": "fs.climits.shrt-min",
       "header": "<climits>",
       "entity": "SHRT_MIN",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/climits"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/climits.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [climits.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "climits.syn",
@@ -2038,12 +2108,18 @@
       "id": "fs.climits.shrt-max",
       "header": "<climits>",
       "entity": "SHRT_MAX",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/climits"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/climits.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [climits.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "climits.syn",
@@ -2054,12 +2130,18 @@
       "id": "fs.climits.ushrt-max",
       "header": "<climits>",
       "entity": "USHRT_MAX",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/climits"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/climits.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [climits.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "climits.syn",
@@ -2070,14 +2152,18 @@
       "id": "fs.climits.int-min",
       "header": "<climits>",
       "entity": "INT_MIN",
-      "status": "partial",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
       "source_paths": [
         "libstd/include/c++/v1/climits"
       ],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract. Existing subset requires full contract and feature-macro audit.",
+      "test_paths": [
+        "test/libstd_headers/c/climits.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [climits.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "climits.syn",
@@ -2088,14 +2174,18 @@
       "id": "fs.climits.int-max",
       "header": "<climits>",
       "entity": "INT_MAX",
-      "status": "partial",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
       "source_paths": [
         "libstd/include/c++/v1/climits"
       ],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract. Existing subset requires full contract and feature-macro audit.",
+      "test_paths": [
+        "test/libstd_headers/c/climits.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [climits.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "climits.syn",
@@ -2106,14 +2196,18 @@
       "id": "fs.climits.uint-max",
       "header": "<climits>",
       "entity": "UINT_MAX",
-      "status": "partial",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
       "source_paths": [
         "libstd/include/c++/v1/climits"
       ],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract. Existing subset requires full contract and feature-macro audit.",
+      "test_paths": [
+        "test/libstd_headers/c/climits.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [climits.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "climits.syn",
@@ -2124,12 +2218,18 @@
       "id": "fs.climits.long-min",
       "header": "<climits>",
       "entity": "LONG_MIN",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/climits"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/climits.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [climits.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "climits.syn",
@@ -2140,12 +2240,18 @@
       "id": "fs.climits.long-max",
       "header": "<climits>",
       "entity": "LONG_MAX",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/climits"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/climits.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [climits.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "climits.syn",
@@ -2156,12 +2262,18 @@
       "id": "fs.climits.ulong-max",
       "header": "<climits>",
       "entity": "ULONG_MAX",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/climits"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/climits.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [climits.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "climits.syn",
@@ -2172,12 +2284,18 @@
       "id": "fs.climits.llong-min",
       "header": "<climits>",
       "entity": "LLONG_MIN",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/climits"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/climits.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [climits.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "climits.syn",
@@ -2188,12 +2306,18 @@
       "id": "fs.climits.llong-max",
       "header": "<climits>",
       "entity": "LLONG_MAX",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/climits"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/climits.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [climits.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "climits.syn",
@@ -2204,12 +2328,18 @@
       "id": "fs.climits.ullong-max",
       "header": "<climits>",
       "entity": "ULLONG_MAX",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/climits"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/climits.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [climits.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "climits.syn",
@@ -2220,12 +2350,18 @@
       "id": "fs.cfloat.flt-rounds",
       "header": "<cfloat>",
       "entity": "FLT_ROUNDS",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cfloat"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/cfloat.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [cfloat.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "cfloat.syn",
@@ -2236,12 +2372,18 @@
       "id": "fs.cfloat.flt-eval-method",
       "header": "<cfloat>",
       "entity": "FLT_EVAL_METHOD",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cfloat"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/cfloat.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [cfloat.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "cfloat.syn",
@@ -2252,14 +2394,18 @@
       "id": "fs.cfloat.flt-radix",
       "header": "<cfloat>",
       "entity": "FLT_RADIX",
-      "status": "partial",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
       "source_paths": [
         "libstd/include/c++/v1/cfloat"
       ],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract. Existing subset requires full contract and feature-macro audit.",
+      "test_paths": [
+        "test/libstd_headers/c/cfloat.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [cfloat.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "cfloat.syn",
@@ -2270,12 +2416,18 @@
       "id": "fs.cfloat.decimal-dig",
       "header": "<cfloat>",
       "entity": "DECIMAL_DIG",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cfloat"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/cfloat.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [cfloat.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "cfloat.syn",
@@ -2286,12 +2438,18 @@
       "id": "fs.cfloat.flt-has-subnorm",
       "header": "<cfloat>",
       "entity": "FLT_HAS_SUBNORM",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cfloat"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/cfloat.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [cfloat.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "cfloat.syn",
@@ -2302,12 +2460,18 @@
       "id": "fs.cfloat.flt-mant-dig",
       "header": "<cfloat>",
       "entity": "FLT_MANT_DIG",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cfloat"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/cfloat.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [cfloat.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "cfloat.syn",
@@ -2318,12 +2482,18 @@
       "id": "fs.cfloat.flt-decimal-dig",
       "header": "<cfloat>",
       "entity": "FLT_DECIMAL_DIG",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cfloat"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/cfloat.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [cfloat.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "cfloat.syn",
@@ -2334,12 +2504,18 @@
       "id": "fs.cfloat.flt-dig",
       "header": "<cfloat>",
       "entity": "FLT_DIG",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cfloat"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/cfloat.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [cfloat.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "cfloat.syn",
@@ -2350,12 +2526,18 @@
       "id": "fs.cfloat.flt-min-exp",
       "header": "<cfloat>",
       "entity": "FLT_MIN_EXP",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cfloat"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/cfloat.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [cfloat.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "cfloat.syn",
@@ -2366,12 +2548,18 @@
       "id": "fs.cfloat.flt-min-10-exp",
       "header": "<cfloat>",
       "entity": "FLT_MIN_10_EXP",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cfloat"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/cfloat.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [cfloat.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "cfloat.syn",
@@ -2382,12 +2570,18 @@
       "id": "fs.cfloat.flt-max-exp",
       "header": "<cfloat>",
       "entity": "FLT_MAX_EXP",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cfloat"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/cfloat.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [cfloat.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "cfloat.syn",
@@ -2398,12 +2592,18 @@
       "id": "fs.cfloat.flt-max-10-exp",
       "header": "<cfloat>",
       "entity": "FLT_MAX_10_EXP",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cfloat"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/cfloat.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [cfloat.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "cfloat.syn",
@@ -2414,12 +2614,18 @@
       "id": "fs.cfloat.flt-max",
       "header": "<cfloat>",
       "entity": "FLT_MAX",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cfloat"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/cfloat.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [cfloat.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "cfloat.syn",
@@ -2430,12 +2636,18 @@
       "id": "fs.cfloat.flt-epsilon",
       "header": "<cfloat>",
       "entity": "FLT_EPSILON",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cfloat"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/cfloat.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [cfloat.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "cfloat.syn",
@@ -2446,12 +2658,18 @@
       "id": "fs.cfloat.flt-min",
       "header": "<cfloat>",
       "entity": "FLT_MIN",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cfloat"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/cfloat.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [cfloat.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "cfloat.syn",
@@ -2462,12 +2680,18 @@
       "id": "fs.cfloat.flt-true-min",
       "header": "<cfloat>",
       "entity": "FLT_TRUE_MIN",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cfloat"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/cfloat.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [cfloat.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "cfloat.syn",
@@ -2478,12 +2702,18 @@
       "id": "fs.cfloat.dbl-has-subnorm",
       "header": "<cfloat>",
       "entity": "DBL_HAS_SUBNORM",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cfloat"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/cfloat.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [cfloat.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "cfloat.syn",
@@ -2494,12 +2724,18 @@
       "id": "fs.cfloat.dbl-mant-dig",
       "header": "<cfloat>",
       "entity": "DBL_MANT_DIG",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cfloat"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/cfloat.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [cfloat.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "cfloat.syn",
@@ -2510,12 +2746,18 @@
       "id": "fs.cfloat.dbl-decimal-dig",
       "header": "<cfloat>",
       "entity": "DBL_DECIMAL_DIG",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cfloat"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/cfloat.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [cfloat.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "cfloat.syn",
@@ -2526,12 +2768,18 @@
       "id": "fs.cfloat.dbl-dig",
       "header": "<cfloat>",
       "entity": "DBL_DIG",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cfloat"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/cfloat.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [cfloat.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "cfloat.syn",
@@ -2542,12 +2790,18 @@
       "id": "fs.cfloat.dbl-min-exp",
       "header": "<cfloat>",
       "entity": "DBL_MIN_EXP",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cfloat"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/cfloat.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [cfloat.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "cfloat.syn",
@@ -2558,12 +2812,18 @@
       "id": "fs.cfloat.dbl-min-10-exp",
       "header": "<cfloat>",
       "entity": "DBL_MIN_10_EXP",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cfloat"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/cfloat.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [cfloat.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "cfloat.syn",
@@ -2574,12 +2834,18 @@
       "id": "fs.cfloat.dbl-max-exp",
       "header": "<cfloat>",
       "entity": "DBL_MAX_EXP",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cfloat"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/cfloat.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [cfloat.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "cfloat.syn",
@@ -2590,12 +2856,18 @@
       "id": "fs.cfloat.dbl-max-10-exp",
       "header": "<cfloat>",
       "entity": "DBL_MAX_10_EXP",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cfloat"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/cfloat.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [cfloat.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "cfloat.syn",
@@ -2606,12 +2878,18 @@
       "id": "fs.cfloat.dbl-max",
       "header": "<cfloat>",
       "entity": "DBL_MAX",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cfloat"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/cfloat.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [cfloat.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "cfloat.syn",
@@ -2622,12 +2900,18 @@
       "id": "fs.cfloat.dbl-epsilon",
       "header": "<cfloat>",
       "entity": "DBL_EPSILON",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cfloat"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/cfloat.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [cfloat.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "cfloat.syn",
@@ -2638,12 +2922,18 @@
       "id": "fs.cfloat.dbl-min",
       "header": "<cfloat>",
       "entity": "DBL_MIN",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cfloat"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/cfloat.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [cfloat.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "cfloat.syn",
@@ -2654,12 +2944,18 @@
       "id": "fs.cfloat.dbl-true-min",
       "header": "<cfloat>",
       "entity": "DBL_TRUE_MIN",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cfloat"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/cfloat.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [cfloat.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "cfloat.syn",
@@ -2670,12 +2966,18 @@
       "id": "fs.cfloat.ldbl-has-subnorm",
       "header": "<cfloat>",
       "entity": "LDBL_HAS_SUBNORM",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cfloat"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/cfloat.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [cfloat.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "cfloat.syn",
@@ -2686,12 +2988,18 @@
       "id": "fs.cfloat.ldbl-mant-dig",
       "header": "<cfloat>",
       "entity": "LDBL_MANT_DIG",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cfloat"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/cfloat.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [cfloat.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "cfloat.syn",
@@ -2702,12 +3010,18 @@
       "id": "fs.cfloat.ldbl-decimal-dig",
       "header": "<cfloat>",
       "entity": "LDBL_DECIMAL_DIG",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cfloat"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/cfloat.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [cfloat.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "cfloat.syn",
@@ -2718,12 +3032,18 @@
       "id": "fs.cfloat.ldbl-dig",
       "header": "<cfloat>",
       "entity": "LDBL_DIG",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cfloat"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/cfloat.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [cfloat.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "cfloat.syn",
@@ -2734,12 +3054,18 @@
       "id": "fs.cfloat.ldbl-min-exp",
       "header": "<cfloat>",
       "entity": "LDBL_MIN_EXP",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cfloat"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/cfloat.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [cfloat.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "cfloat.syn",
@@ -2750,12 +3076,18 @@
       "id": "fs.cfloat.ldbl-min-10-exp",
       "header": "<cfloat>",
       "entity": "LDBL_MIN_10_EXP",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cfloat"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/cfloat.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [cfloat.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "cfloat.syn",
@@ -2766,12 +3098,18 @@
       "id": "fs.cfloat.ldbl-max-exp",
       "header": "<cfloat>",
       "entity": "LDBL_MAX_EXP",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cfloat"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/cfloat.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [cfloat.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "cfloat.syn",
@@ -2782,12 +3120,18 @@
       "id": "fs.cfloat.ldbl-max-10-exp",
       "header": "<cfloat>",
       "entity": "LDBL_MAX_10_EXP",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cfloat"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/cfloat.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [cfloat.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "cfloat.syn",
@@ -2798,12 +3142,18 @@
       "id": "fs.cfloat.ldbl-max",
       "header": "<cfloat>",
       "entity": "LDBL_MAX",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cfloat"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/cfloat.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [cfloat.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "cfloat.syn",
@@ -2814,12 +3164,18 @@
       "id": "fs.cfloat.ldbl-epsilon",
       "header": "<cfloat>",
       "entity": "LDBL_EPSILON",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cfloat"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/cfloat.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [cfloat.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "cfloat.syn",
@@ -2830,12 +3186,18 @@
       "id": "fs.cfloat.ldbl-min",
       "header": "<cfloat>",
       "entity": "LDBL_MIN",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cfloat"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/cfloat.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [cfloat.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "cfloat.syn",
@@ -2846,12 +3208,18 @@
       "id": "fs.cfloat.ldbl-true-min",
       "header": "<cfloat>",
       "entity": "LDBL_TRUE_MIN",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cfloat"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/cfloat.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [cfloat.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "cfloat.syn",
@@ -3284,12 +3652,18 @@
       "id": "fs.cstdint.int8-t",
       "header": "<cstdint>",
       "entity": "int8_t",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Conditional requirement: provide the exact-width alias iff the implementation supplies a corresponding no-padding integer type; verification must document target applicability, not silently drop this entry. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cstdint"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/cstdint.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [cstdint.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstdint.syn",
@@ -3300,12 +3674,18 @@
       "id": "fs.cstdint.int-fast8-t",
       "header": "<cstdint>",
       "entity": "int_fast8_t",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cstdint"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/cstdint.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [cstdint.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstdint.syn",
@@ -3316,12 +3696,18 @@
       "id": "fs.cstdint.int-least8-t",
       "header": "<cstdint>",
       "entity": "int_least8_t",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cstdint"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/cstdint.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [cstdint.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstdint.syn",
@@ -3332,12 +3718,18 @@
       "id": "fs.cstdint.int16-t",
       "header": "<cstdint>",
       "entity": "int16_t",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Conditional requirement: provide the exact-width alias iff the implementation supplies a corresponding no-padding integer type; verification must document target applicability, not silently drop this entry. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cstdint"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/cstdint.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [cstdint.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstdint.syn",
@@ -3348,12 +3740,18 @@
       "id": "fs.cstdint.int-fast16-t",
       "header": "<cstdint>",
       "entity": "int_fast16_t",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cstdint"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/cstdint.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [cstdint.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstdint.syn",
@@ -3364,12 +3762,18 @@
       "id": "fs.cstdint.int-least16-t",
       "header": "<cstdint>",
       "entity": "int_least16_t",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cstdint"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/cstdint.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [cstdint.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstdint.syn",
@@ -3380,12 +3784,18 @@
       "id": "fs.cstdint.int32-t",
       "header": "<cstdint>",
       "entity": "int32_t",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Conditional requirement: provide the exact-width alias iff the implementation supplies a corresponding no-padding integer type; verification must document target applicability, not silently drop this entry. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cstdint"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/cstdint.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [cstdint.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstdint.syn",
@@ -3396,12 +3806,18 @@
       "id": "fs.cstdint.int-fast32-t",
       "header": "<cstdint>",
       "entity": "int_fast32_t",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cstdint"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/cstdint.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [cstdint.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstdint.syn",
@@ -3412,12 +3828,18 @@
       "id": "fs.cstdint.int-least32-t",
       "header": "<cstdint>",
       "entity": "int_least32_t",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cstdint"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/cstdint.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [cstdint.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstdint.syn",
@@ -3428,12 +3850,18 @@
       "id": "fs.cstdint.int64-t",
       "header": "<cstdint>",
       "entity": "int64_t",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Conditional requirement: provide the exact-width alias iff the implementation supplies a corresponding no-padding integer type; verification must document target applicability, not silently drop this entry. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cstdint"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/cstdint.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [cstdint.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstdint.syn",
@@ -3444,12 +3872,18 @@
       "id": "fs.cstdint.int-fast64-t",
       "header": "<cstdint>",
       "entity": "int_fast64_t",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cstdint"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/cstdint.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [cstdint.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstdint.syn",
@@ -3460,12 +3894,18 @@
       "id": "fs.cstdint.int-least64-t",
       "header": "<cstdint>",
       "entity": "int_least64_t",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cstdint"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/cstdint.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [cstdint.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstdint.syn",
@@ -3476,12 +3916,18 @@
       "id": "fs.cstdint.intmax-t",
       "header": "<cstdint>",
       "entity": "intmax_t",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "intptr_t/uintptr_t are conditional on an integer type capable of holding a pointer; verify the conditional contract on each target. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cstdint"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/cstdint.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [cstdint.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstdint.syn",
@@ -3492,12 +3938,18 @@
       "id": "fs.cstdint.intptr-t",
       "header": "<cstdint>",
       "entity": "intptr_t",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "intptr_t/uintptr_t are conditional on an integer type capable of holding a pointer; verify the conditional contract on each target. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cstdint"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/cstdint.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [cstdint.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstdint.syn",
@@ -3508,12 +3960,18 @@
       "id": "fs.cstdint.int8-min",
       "header": "<cstdint>",
       "entity": "INT8_MIN",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Macro is required iff the corresponding typedef is provided, per [cstdint.syn]. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cstdint"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/cstdint.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [cstdint.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstdint.syn",
@@ -3524,12 +3982,18 @@
       "id": "fs.cstdint.int8-max",
       "header": "<cstdint>",
       "entity": "INT8_MAX",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Macro is required iff the corresponding typedef is provided, per [cstdint.syn]. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cstdint"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/cstdint.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [cstdint.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstdint.syn",
@@ -3540,12 +4004,18 @@
       "id": "fs.cstdint.int-fast8-min",
       "header": "<cstdint>",
       "entity": "INT_FAST8_MIN",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Macro is required iff the corresponding typedef is provided, per [cstdint.syn]. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cstdint"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/cstdint.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [cstdint.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstdint.syn",
@@ -3556,12 +4026,18 @@
       "id": "fs.cstdint.int-fast8-max",
       "header": "<cstdint>",
       "entity": "INT_FAST8_MAX",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Macro is required iff the corresponding typedef is provided, per [cstdint.syn]. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cstdint"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/cstdint.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [cstdint.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstdint.syn",
@@ -3572,12 +4048,18 @@
       "id": "fs.cstdint.int-least8-min",
       "header": "<cstdint>",
       "entity": "INT_LEAST8_MIN",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Macro is required iff the corresponding typedef is provided, per [cstdint.syn]. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cstdint"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/cstdint.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [cstdint.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstdint.syn",
@@ -3588,12 +4070,18 @@
       "id": "fs.cstdint.int-least8-max",
       "header": "<cstdint>",
       "entity": "INT_LEAST8_MAX",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Macro is required iff the corresponding typedef is provided, per [cstdint.syn]. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cstdint"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/cstdint.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [cstdint.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstdint.syn",
@@ -3604,12 +4092,18 @@
       "id": "fs.cstdint.int8-c",
       "header": "<cstdint>",
       "entity": "INT8_C",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Constant macro corresponds to the least-width type, not the optional exact-width type. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cstdint"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/cstdint.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [cstdint.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstdint.syn",
@@ -3620,12 +4114,18 @@
       "id": "fs.cstdint.int16-min",
       "header": "<cstdint>",
       "entity": "INT16_MIN",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Macro is required iff the corresponding typedef is provided, per [cstdint.syn]. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cstdint"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/cstdint.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [cstdint.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstdint.syn",
@@ -3636,12 +4136,18 @@
       "id": "fs.cstdint.int16-max",
       "header": "<cstdint>",
       "entity": "INT16_MAX",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Macro is required iff the corresponding typedef is provided, per [cstdint.syn]. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cstdint"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/cstdint.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [cstdint.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstdint.syn",
@@ -3652,12 +4158,18 @@
       "id": "fs.cstdint.int-fast16-min",
       "header": "<cstdint>",
       "entity": "INT_FAST16_MIN",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Macro is required iff the corresponding typedef is provided, per [cstdint.syn]. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cstdint"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/cstdint.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [cstdint.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstdint.syn",
@@ -3668,12 +4180,18 @@
       "id": "fs.cstdint.int-fast16-max",
       "header": "<cstdint>",
       "entity": "INT_FAST16_MAX",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Macro is required iff the corresponding typedef is provided, per [cstdint.syn]. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cstdint"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/cstdint.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [cstdint.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstdint.syn",
@@ -3684,12 +4202,18 @@
       "id": "fs.cstdint.int-least16-min",
       "header": "<cstdint>",
       "entity": "INT_LEAST16_MIN",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Macro is required iff the corresponding typedef is provided, per [cstdint.syn]. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cstdint"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/cstdint.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [cstdint.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstdint.syn",
@@ -3700,12 +4224,18 @@
       "id": "fs.cstdint.int-least16-max",
       "header": "<cstdint>",
       "entity": "INT_LEAST16_MAX",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Macro is required iff the corresponding typedef is provided, per [cstdint.syn]. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cstdint"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/cstdint.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [cstdint.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstdint.syn",
@@ -3716,12 +4246,18 @@
       "id": "fs.cstdint.int16-c",
       "header": "<cstdint>",
       "entity": "INT16_C",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Constant macro corresponds to the least-width type, not the optional exact-width type. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cstdint"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/cstdint.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [cstdint.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstdint.syn",
@@ -3732,12 +4268,18 @@
       "id": "fs.cstdint.int32-min",
       "header": "<cstdint>",
       "entity": "INT32_MIN",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Macro is required iff the corresponding typedef is provided, per [cstdint.syn]. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cstdint"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/cstdint.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [cstdint.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstdint.syn",
@@ -3748,12 +4290,18 @@
       "id": "fs.cstdint.int32-max",
       "header": "<cstdint>",
       "entity": "INT32_MAX",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Macro is required iff the corresponding typedef is provided, per [cstdint.syn]. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cstdint"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/cstdint.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [cstdint.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstdint.syn",
@@ -3764,12 +4312,18 @@
       "id": "fs.cstdint.int-fast32-min",
       "header": "<cstdint>",
       "entity": "INT_FAST32_MIN",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Macro is required iff the corresponding typedef is provided, per [cstdint.syn]. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cstdint"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/cstdint.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [cstdint.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstdint.syn",
@@ -3780,12 +4334,18 @@
       "id": "fs.cstdint.int-fast32-max",
       "header": "<cstdint>",
       "entity": "INT_FAST32_MAX",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Macro is required iff the corresponding typedef is provided, per [cstdint.syn]. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cstdint"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/cstdint.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [cstdint.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstdint.syn",
@@ -3796,12 +4356,18 @@
       "id": "fs.cstdint.int-least32-min",
       "header": "<cstdint>",
       "entity": "INT_LEAST32_MIN",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Macro is required iff the corresponding typedef is provided, per [cstdint.syn]. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cstdint"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/cstdint.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [cstdint.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstdint.syn",
@@ -3812,12 +4378,18 @@
       "id": "fs.cstdint.int-least32-max",
       "header": "<cstdint>",
       "entity": "INT_LEAST32_MAX",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Macro is required iff the corresponding typedef is provided, per [cstdint.syn]. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cstdint"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/cstdint.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [cstdint.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstdint.syn",
@@ -3828,12 +4400,18 @@
       "id": "fs.cstdint.int32-c",
       "header": "<cstdint>",
       "entity": "INT32_C",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Constant macro corresponds to the least-width type, not the optional exact-width type. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cstdint"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/cstdint.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [cstdint.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstdint.syn",
@@ -3844,12 +4422,18 @@
       "id": "fs.cstdint.int64-min",
       "header": "<cstdint>",
       "entity": "INT64_MIN",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Macro is required iff the corresponding typedef is provided, per [cstdint.syn]. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cstdint"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/cstdint.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [cstdint.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstdint.syn",
@@ -3860,12 +4444,18 @@
       "id": "fs.cstdint.int64-max",
       "header": "<cstdint>",
       "entity": "INT64_MAX",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Macro is required iff the corresponding typedef is provided, per [cstdint.syn]. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cstdint"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/cstdint.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [cstdint.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstdint.syn",
@@ -3876,12 +4466,18 @@
       "id": "fs.cstdint.int-fast64-min",
       "header": "<cstdint>",
       "entity": "INT_FAST64_MIN",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Macro is required iff the corresponding typedef is provided, per [cstdint.syn]. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cstdint"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/cstdint.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [cstdint.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstdint.syn",
@@ -3892,12 +4488,18 @@
       "id": "fs.cstdint.int-fast64-max",
       "header": "<cstdint>",
       "entity": "INT_FAST64_MAX",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Macro is required iff the corresponding typedef is provided, per [cstdint.syn]. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cstdint"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/cstdint.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [cstdint.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstdint.syn",
@@ -3908,12 +4510,18 @@
       "id": "fs.cstdint.int-least64-min",
       "header": "<cstdint>",
       "entity": "INT_LEAST64_MIN",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Macro is required iff the corresponding typedef is provided, per [cstdint.syn]. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cstdint"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/cstdint.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [cstdint.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstdint.syn",
@@ -3924,12 +4532,18 @@
       "id": "fs.cstdint.int-least64-max",
       "header": "<cstdint>",
       "entity": "INT_LEAST64_MAX",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Macro is required iff the corresponding typedef is provided, per [cstdint.syn]. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cstdint"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/cstdint.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [cstdint.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstdint.syn",
@@ -3940,12 +4554,18 @@
       "id": "fs.cstdint.int64-c",
       "header": "<cstdint>",
       "entity": "INT64_C",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Constant macro corresponds to the least-width type, not the optional exact-width type. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cstdint"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/cstdint.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [cstdint.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstdint.syn",
@@ -3956,12 +4576,18 @@
       "id": "fs.cstdint.uint8-t",
       "header": "<cstdint>",
       "entity": "uint8_t",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Conditional requirement: provide the exact-width alias iff the implementation supplies a corresponding no-padding integer type; verification must document target applicability, not silently drop this entry. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cstdint"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/cstdint.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [cstdint.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstdint.syn",
@@ -3972,12 +4598,18 @@
       "id": "fs.cstdint.uint-fast8-t",
       "header": "<cstdint>",
       "entity": "uint_fast8_t",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cstdint"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/cstdint.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [cstdint.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstdint.syn",
@@ -3988,12 +4620,18 @@
       "id": "fs.cstdint.uint-least8-t",
       "header": "<cstdint>",
       "entity": "uint_least8_t",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cstdint"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/cstdint.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [cstdint.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstdint.syn",
@@ -4004,12 +4642,18 @@
       "id": "fs.cstdint.uint16-t",
       "header": "<cstdint>",
       "entity": "uint16_t",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Conditional requirement: provide the exact-width alias iff the implementation supplies a corresponding no-padding integer type; verification must document target applicability, not silently drop this entry. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cstdint"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/cstdint.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [cstdint.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstdint.syn",
@@ -4020,12 +4664,18 @@
       "id": "fs.cstdint.uint-fast16-t",
       "header": "<cstdint>",
       "entity": "uint_fast16_t",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cstdint"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/cstdint.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [cstdint.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstdint.syn",
@@ -4036,12 +4686,18 @@
       "id": "fs.cstdint.uint-least16-t",
       "header": "<cstdint>",
       "entity": "uint_least16_t",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cstdint"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/cstdint.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [cstdint.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstdint.syn",
@@ -4052,12 +4708,18 @@
       "id": "fs.cstdint.uint32-t",
       "header": "<cstdint>",
       "entity": "uint32_t",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Conditional requirement: provide the exact-width alias iff the implementation supplies a corresponding no-padding integer type; verification must document target applicability, not silently drop this entry. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cstdint"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/cstdint.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [cstdint.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstdint.syn",
@@ -4068,12 +4730,18 @@
       "id": "fs.cstdint.uint-fast32-t",
       "header": "<cstdint>",
       "entity": "uint_fast32_t",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cstdint"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/cstdint.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [cstdint.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstdint.syn",
@@ -4084,12 +4752,18 @@
       "id": "fs.cstdint.uint-least32-t",
       "header": "<cstdint>",
       "entity": "uint_least32_t",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cstdint"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/cstdint.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [cstdint.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstdint.syn",
@@ -4100,12 +4774,18 @@
       "id": "fs.cstdint.uint64-t",
       "header": "<cstdint>",
       "entity": "uint64_t",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Conditional requirement: provide the exact-width alias iff the implementation supplies a corresponding no-padding integer type; verification must document target applicability, not silently drop this entry. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cstdint"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/cstdint.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [cstdint.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstdint.syn",
@@ -4116,12 +4796,18 @@
       "id": "fs.cstdint.uint-fast64-t",
       "header": "<cstdint>",
       "entity": "uint_fast64_t",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cstdint"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/cstdint.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [cstdint.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstdint.syn",
@@ -4132,12 +4818,18 @@
       "id": "fs.cstdint.uint-least64-t",
       "header": "<cstdint>",
       "entity": "uint_least64_t",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cstdint"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/cstdint.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [cstdint.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstdint.syn",
@@ -4148,12 +4840,18 @@
       "id": "fs.cstdint.uintmax-t",
       "header": "<cstdint>",
       "entity": "uintmax_t",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "intptr_t/uintptr_t are conditional on an integer type capable of holding a pointer; verify the conditional contract on each target. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cstdint"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/cstdint.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [cstdint.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstdint.syn",
@@ -4164,12 +4862,18 @@
       "id": "fs.cstdint.uintptr-t",
       "header": "<cstdint>",
       "entity": "uintptr_t",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "intptr_t/uintptr_t are conditional on an integer type capable of holding a pointer; verify the conditional contract on each target. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cstdint"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/cstdint.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [cstdint.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstdint.syn",
@@ -4180,12 +4884,18 @@
       "id": "fs.cstdint.uint8-max",
       "header": "<cstdint>",
       "entity": "UINT8_MAX",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Macro is required iff the corresponding typedef is provided, per [cstdint.syn]. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cstdint"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/cstdint.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [cstdint.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstdint.syn",
@@ -4196,12 +4906,18 @@
       "id": "fs.cstdint.uint-fast8-max",
       "header": "<cstdint>",
       "entity": "UINT_FAST8_MAX",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Macro is required iff the corresponding typedef is provided, per [cstdint.syn]. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cstdint"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/cstdint.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [cstdint.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstdint.syn",
@@ -4212,12 +4928,18 @@
       "id": "fs.cstdint.uint-least8-max",
       "header": "<cstdint>",
       "entity": "UINT_LEAST8_MAX",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Macro is required iff the corresponding typedef is provided, per [cstdint.syn]. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cstdint"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/cstdint.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [cstdint.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstdint.syn",
@@ -4228,12 +4950,18 @@
       "id": "fs.cstdint.uint8-c",
       "header": "<cstdint>",
       "entity": "UINT8_C",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Constant macro corresponds to the least-width type, not the optional exact-width type. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cstdint"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/cstdint.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [cstdint.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstdint.syn",
@@ -4244,12 +4972,18 @@
       "id": "fs.cstdint.uint16-max",
       "header": "<cstdint>",
       "entity": "UINT16_MAX",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Macro is required iff the corresponding typedef is provided, per [cstdint.syn]. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cstdint"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/cstdint.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [cstdint.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstdint.syn",
@@ -4260,12 +4994,18 @@
       "id": "fs.cstdint.uint-fast16-max",
       "header": "<cstdint>",
       "entity": "UINT_FAST16_MAX",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Macro is required iff the corresponding typedef is provided, per [cstdint.syn]. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cstdint"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/cstdint.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [cstdint.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstdint.syn",
@@ -4276,12 +5016,18 @@
       "id": "fs.cstdint.uint-least16-max",
       "header": "<cstdint>",
       "entity": "UINT_LEAST16_MAX",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Macro is required iff the corresponding typedef is provided, per [cstdint.syn]. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cstdint"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/cstdint.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [cstdint.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstdint.syn",
@@ -4292,12 +5038,18 @@
       "id": "fs.cstdint.uint16-c",
       "header": "<cstdint>",
       "entity": "UINT16_C",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Constant macro corresponds to the least-width type, not the optional exact-width type. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cstdint"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/cstdint.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [cstdint.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstdint.syn",
@@ -4308,12 +5060,18 @@
       "id": "fs.cstdint.uint32-max",
       "header": "<cstdint>",
       "entity": "UINT32_MAX",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Macro is required iff the corresponding typedef is provided, per [cstdint.syn]. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cstdint"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/cstdint.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [cstdint.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstdint.syn",
@@ -4324,12 +5082,18 @@
       "id": "fs.cstdint.uint-fast32-max",
       "header": "<cstdint>",
       "entity": "UINT_FAST32_MAX",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Macro is required iff the corresponding typedef is provided, per [cstdint.syn]. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cstdint"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/cstdint.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [cstdint.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstdint.syn",
@@ -4340,12 +5104,18 @@
       "id": "fs.cstdint.uint-least32-max",
       "header": "<cstdint>",
       "entity": "UINT_LEAST32_MAX",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Macro is required iff the corresponding typedef is provided, per [cstdint.syn]. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cstdint"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/cstdint.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [cstdint.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstdint.syn",
@@ -4356,12 +5126,18 @@
       "id": "fs.cstdint.uint32-c",
       "header": "<cstdint>",
       "entity": "UINT32_C",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Constant macro corresponds to the least-width type, not the optional exact-width type. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cstdint"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/cstdint.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [cstdint.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstdint.syn",
@@ -4372,12 +5148,18 @@
       "id": "fs.cstdint.uint64-max",
       "header": "<cstdint>",
       "entity": "UINT64_MAX",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Macro is required iff the corresponding typedef is provided, per [cstdint.syn]. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cstdint"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/cstdint.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [cstdint.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstdint.syn",
@@ -4388,12 +5170,18 @@
       "id": "fs.cstdint.uint-fast64-max",
       "header": "<cstdint>",
       "entity": "UINT_FAST64_MAX",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Macro is required iff the corresponding typedef is provided, per [cstdint.syn]. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cstdint"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/cstdint.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [cstdint.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstdint.syn",
@@ -4404,12 +5192,18 @@
       "id": "fs.cstdint.uint-least64-max",
       "header": "<cstdint>",
       "entity": "UINT_LEAST64_MAX",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Macro is required iff the corresponding typedef is provided, per [cstdint.syn]. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cstdint"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/cstdint.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [cstdint.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstdint.syn",
@@ -4420,12 +5214,18 @@
       "id": "fs.cstdint.uint64-c",
       "header": "<cstdint>",
       "entity": "UINT64_C",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Constant macro corresponds to the least-width type, not the optional exact-width type. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cstdint"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/cstdint.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [cstdint.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstdint.syn",
@@ -4436,12 +5236,18 @@
       "id": "fs.cstdint.intmax-min",
       "header": "<cstdint>",
       "entity": "INTMAX_MIN",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Conditional where the corresponding type is optional; verify target-specific applicability. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cstdint"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/cstdint.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [cstdint.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstdint.syn",
@@ -4452,12 +5258,18 @@
       "id": "fs.cstdint.intmax-max",
       "header": "<cstdint>",
       "entity": "INTMAX_MAX",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Conditional where the corresponding type is optional; verify target-specific applicability. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cstdint"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/cstdint.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [cstdint.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstdint.syn",
@@ -4468,12 +5280,18 @@
       "id": "fs.cstdint.intptr-min",
       "header": "<cstdint>",
       "entity": "INTPTR_MIN",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Conditional where the corresponding type is optional; verify target-specific applicability. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cstdint"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/cstdint.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [cstdint.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstdint.syn",
@@ -4484,12 +5302,18 @@
       "id": "fs.cstdint.intptr-max",
       "header": "<cstdint>",
       "entity": "INTPTR_MAX",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Conditional where the corresponding type is optional; verify target-specific applicability. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cstdint"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/cstdint.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [cstdint.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstdint.syn",
@@ -4500,12 +5324,18 @@
       "id": "fs.cstdint.ptrdiff-min",
       "header": "<cstdint>",
       "entity": "PTRDIFF_MIN",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Conditional where the corresponding type is optional; verify target-specific applicability. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cstdint"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/cstdint.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [cstdint.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstdint.syn",
@@ -4516,12 +5346,18 @@
       "id": "fs.cstdint.ptrdiff-max",
       "header": "<cstdint>",
       "entity": "PTRDIFF_MAX",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Conditional where the corresponding type is optional; verify target-specific applicability. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cstdint"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/cstdint.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [cstdint.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstdint.syn",
@@ -4532,12 +5368,18 @@
       "id": "fs.cstdint.sig-atomic-min",
       "header": "<cstdint>",
       "entity": "SIG_ATOMIC_MIN",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Conditional where the corresponding type is optional; verify target-specific applicability. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cstdint"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/cstdint.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [cstdint.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstdint.syn",
@@ -4548,12 +5390,18 @@
       "id": "fs.cstdint.sig-atomic-max",
       "header": "<cstdint>",
       "entity": "SIG_ATOMIC_MAX",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Conditional where the corresponding type is optional; verify target-specific applicability. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cstdint"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/cstdint.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [cstdint.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstdint.syn",
@@ -4564,12 +5412,18 @@
       "id": "fs.cstdint.wchar-min",
       "header": "<cstdint>",
       "entity": "WCHAR_MIN",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Conditional where the corresponding type is optional; verify target-specific applicability. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cstdint"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/cstdint.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [cstdint.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstdint.syn",
@@ -4580,12 +5434,18 @@
       "id": "fs.cstdint.wchar-max",
       "header": "<cstdint>",
       "entity": "WCHAR_MAX",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Conditional where the corresponding type is optional; verify target-specific applicability. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cstdint"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/cstdint.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [cstdint.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstdint.syn",
@@ -4596,12 +5456,18 @@
       "id": "fs.cstdint.wint-min",
       "header": "<cstdint>",
       "entity": "WINT_MIN",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Conditional where the corresponding type is optional; verify target-specific applicability. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cstdint"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/cstdint.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [cstdint.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstdint.syn",
@@ -4612,12 +5478,18 @@
       "id": "fs.cstdint.wint-max",
       "header": "<cstdint>",
       "entity": "WINT_MAX",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Conditional where the corresponding type is optional; verify target-specific applicability. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cstdint"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/cstdint.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [cstdint.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstdint.syn",
@@ -4628,12 +5500,18 @@
       "id": "fs.cstdint.uintmax-max",
       "header": "<cstdint>",
       "entity": "UINTMAX_MAX",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cstdint"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/cstdint.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [cstdint.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstdint.syn",
@@ -4644,12 +5522,18 @@
       "id": "fs.cstdint.uintptr-max",
       "header": "<cstdint>",
       "entity": "UINTPTR_MAX",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cstdint"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/cstdint.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [cstdint.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstdint.syn",
@@ -4660,12 +5544,18 @@
       "id": "fs.cstdint.size-max",
       "header": "<cstdint>",
       "entity": "SIZE_MAX",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cstdint"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/cstdint.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [cstdint.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstdint.syn",
@@ -4676,12 +5566,18 @@
       "id": "fs.cstdint.intmax-c",
       "header": "<cstdint>",
       "entity": "INTMAX_C",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cstdint"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/cstdint.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [cstdint.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstdint.syn",
@@ -4692,12 +5588,18 @@
       "id": "fs.cstdint.uintmax-c",
       "header": "<cstdint>",
       "entity": "UINTMAX_C",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cstdint"
+      ],
+      "test_paths": [
+        "test/libstd_headers/c/cstdint.cpp",
+        "test/libstd_headers/c/order_c_first.cpp",
+        "test/libstd_headers/c/order_cpp_first.cpp"
+      ],
+      "notes": "Checked against [cstdint.syn] on the host and with avr-g++ for both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstdint.syn",
