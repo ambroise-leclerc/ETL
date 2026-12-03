@@ -279,6 +279,68 @@ options probe; package installation/relocation tests are not repeated for each d
 [Matrix checks](tools/check_avr_matrix.py) validate documentation and modeled devices and emit
 the matrix consumed by [CI](.github/workflows/ci.yml).
 
+Using ETLStd without CMake
+--------------------------
+
+After `cmake --install build-std --prefix /tmp/etlstd --component ETLStd`, `avr-g++` can use a profile
+directly. Use the MCU the package was built for (or one of the same GCC multilib) and the same C++ standard:
+
+```sh
+P=/tmp/etlstd
+MCU=atmega328p
+PROFILE=minimal   # or full
+PROFILE_FLAGS="-fno-exceptions -fno-rtti"   # full: -fexceptions -frtti
+
+avr-g++ -std=c++23 -mmcu=$MCU -Os $PROFILE_FLAGS \
+  -ffreestanding -nostdinc++ \
+  -isystem $P/include/ETLStd/$PROFILE \
+  -isystem $P/include/ETLStd/c++/v1 \
+  -include __etl/config \
+  main.cpp \
+  -nostdlib++ -Wl,-T,$P/lib/ETLStd/profile.ld \
+  -L$P/lib/ETLStd/$(avr-g++ -mmcu=$MCU -print-multi-directory) -letlstd_$PROFILE \
+  -o app.elf
+```
+
+Add `-isystem $P/include/ETLStd/vendor` to use ETL's own headers (`<etl.h>`). The runtime archive must
+come after the objects. `libgcc` and avr-libc are linked by the `avr-gcc` driver; `-nostdlib++` only
+removes libstdc++. These commands are exercised by the `etlstd-profile-package` test.
+
+**Host builds do not use ETLStd.** A host application built with ETL (tests, mock architecture) uses the
+compiler's standard library: it must not add the ETLStd include directories nor link its archives.
+
+Migrating from 0.1 to 0.2 and 0.3
+---------------------------------
+
+The standard headers now declare their facilities directly in `std`, under their standard names.
+
+| Before | After |
+| --- | --- |
+| `#include <libstd/include/array>` | `#include <array>` |
+| `ETLSTD::array<int, 2>` | `std::array<int, 2>` |
+| `-I<repository>` for `libstd/include/...` | the `ETL::StdMinimal` / `ETL::StdFull` target, or the options above |
+
+- **0.2** still accepts `<libstd/include/X>`, with two warnings: `<libstd/include/X> is deprecated, use the
+  canonical libstd/include/c++/v1/X instead` and `ETLSTD is deprecated`. `ETLSTD` is then always `std`:
+  defining it to another namespace has no effect any more.
+- **0.3** removes the `<libstd/include/X>` wrappers and the `ETLSTD` macro. Code that still uses them stops
+  compiling: build with `-Werror=cpp` on 0.2 to find every remaining use.
+
+Troubleshooting
+---------------
+
+| Symptom | Cause and fix |
+| --- | --- |
+| `fatal error: array: No such file or directory` | The canonical headers are not on the include path. Link a profile target, or pass the `-isystem` options above. |
+| A standard header comes from the compiler (paths containing `include/c++/<gcc version>` in `avr-g++ -H` output) | `-nostdinc++` is missing: toolchains that ship libstdc++, such as modern-avr, then supply their own headers. Add it. |
+| Unexpected declarations or macros, wrong header picked | Wrong include order: the profile directory and `c++/v1` must be `-isystem` directories, so that they precede the toolchain headers, and no `-I` may expose another standard library. |
+| `ETLStd profile conflicts with the compiler exception flags` (or `RTTI flags`) | The flags do not match the profile directory: minimal needs `-fno-exceptions -fno-rtti`, full needs `-fexceptions -frtti`. |
+| `__etl_profile_mismatch_guard` defined twice at link time | Objects or archives of both profiles are linked together. Rebuild everything with one profile. |
+| `undefined reference to __etl_profile_minimal` (or `_full`) | The runtime archive of the profile is missing from the link line, or is placed before the objects. |
+| `__etl/config: No such file or directory` | The profile directory `include/ETLStd/<profile>` is missing. |
+| `ETLStd has no runtime for MCU` | The package was built for another GCC multilib: build and install one for this MCU, in its own prefix. |
+| `libstdc++` or `GLIBCXX` in the link map (`-Wl,-Map,app.map`) | The link pulls libstdc++ in. Keep `-nostdlib++`, remove any explicit `-lstdc++` and objects built against libstdc++ headers. |
+
 Supported AVR devices
 ---------------------
 
