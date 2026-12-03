@@ -1,0 +1,3 @@
+[ok] Timer0 interrupts
+1 test cases, 5 checks, 0 failed
+PASS

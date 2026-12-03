@@ -1726,7 +1726,10 @@ template<> struct is_uart_rxd_capable<PinD0> : std::true_type {};
 template<> struct is_uart_txd_capable<PinD1> : std::true_type {};
 
 class Uart0Driver {
-    static const uint8_t BufferSize = 32;
+protected:
+    static const uint8_t BufferSize = 32; // Read by write() of the derived class
+
+private:
     inline static uint8_t readIndex = 0, writeIndex = 0;
 protected:
     static void start(uint32_t BAUD_RATE, FrameFormat FRAME_FORMAT) {
@@ -1828,7 +1831,10 @@ template<> struct is_uart_rxd_capable<PinD2> : std::true_type {};
 template<> struct is_uart_txd_capable<PinD3> : std::true_type {};
 
 class Uart1Driver {
-    static const uint8_t BufferSize = 32;
+protected:
+    static const uint8_t BufferSize = 32; // Read by write() of the derived class
+
+private:
     inline static uint8_t readIndex = 0, writeIndex = 0;
 protected:
     static void start(uint32_t BAUD_RATE, FrameFormat FRAME_FORMAT) {

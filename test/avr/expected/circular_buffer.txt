@@ -1,0 +1,4 @@
+[ok] CircularBuffer order and wrap
+[ok] CircularBuffer overwrite
+2 test cases, 14 checks, 0 failed
+PASS

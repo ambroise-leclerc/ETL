@@ -338,6 +338,45 @@ jobs:
             echo '```'
           } >> "${GITHUB_STEP_SUMMARY}"
 
+  # Runs the target programs of test/avr on simulated MCUs
+  avr-sim:
+    needs: avr-matrix
+    name: avr sim (${{ matrix.toolchain.name }}, ${{ matrix.mcu }})
+    runs-on: ubuntu-26.04
+    strategy:
+      fail-fast: false
+      matrix:
+        toolchain: ${{ fromJSON(needs.avr-matrix.outputs.toolchains) }}
+        mcu: [atmega328p, attiny84]
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install simavr
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y simavr libsimavr-dev
+
+      - name: Set up AVR toolchain
+        uses: ./.github/actions/setup-avr
+        with:
+          url: ${{ matrix.toolchain.url }}
+          sha256: ${{ matrix.toolchain.sha256 }}
+
+      - name: Configure target tests
+        run: >
+          cmake -S . -B build-sim
+          -DCMAKE_TOOLCHAIN_FILE=cmake/avr-gcc-toolchain.cmake
+          -DETL_BUILD_HOST_TESTS=OFF
+          -DETL_BUILD_AVR_SIM=ON
+          -DETL_AVR_MCU=${{ matrix.mcu }}
+
+      - name: Build target tests
+        run: cmake --build build-sim
+
+      # Includes the sbi / cbi code generation check and the flash budgets
+      - name: Run target tests
+        run: ctest --test-dir build-sim --output-on-failure --timeout 60
+
   avr-matrix:
     name: AVR profile matrix
     runs-on: ubuntu-26.04
@@ -402,7 +441,7 @@ jobs:
   ci-ok:
     name: ci-ok
     if: always()
-    needs: [source-policy, host-tests, sanitizers, static-analysis, coverage, avr-smoke, avr-matrix, avr-profiles]
+    needs: [source-policy, host-tests, sanitizers, static-analysis, coverage, avr-smoke, avr-sim, avr-matrix, avr-profiles]
     runs-on: ubuntu-26.04
     steps:
       - name: Check that all CI jobs succeeded
@@ -413,6 +452,7 @@ jobs:
           echo "static-analysis: ${{ needs.static-analysis.result }}"
           echo "coverage: ${{ needs.coverage.result }}"
           echo "avr-smoke: ${{ needs.avr-smoke.result }}"
+          echo "avr-sim: ${{ needs.avr-sim.result }}"
           echo "avr-matrix: ${{ needs.avr-matrix.result }}"
           echo "avr-profiles: ${{ needs.avr-profiles.result }}"
           test "${{ needs.avr-matrix.result }}" = success
@@ -423,3 +463,4 @@ jobs:
           test "${{ needs.static-analysis.result }}" = success
           test "${{ needs.coverage.result }}" = success
           test "${{ needs.avr-smoke.result }}" = success
+          test "${{ needs.avr-sim.result }}" = success

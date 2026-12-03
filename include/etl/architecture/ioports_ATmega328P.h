@@ -1531,10 +1531,11 @@ template <> struct is_uart_rxd_capable<PinD0> : std::true_type {};
 template <> struct is_uart_txd_capable<PinD1> : std::true_type {};
 
 class Uart0Driver {
-    static const uint8_t BufferSize = 32;
     inline static uint8_t readIndex = 0, writeIndex = 0;
 
 protected:
+    static const uint8_t BufferSize = 32; // Read by Uart0::write
+
     static void start(uint32_t BAUD_RATE, FrameFormat FRAME_FORMAT) {
         readIndex = 0;
         writeIndex = 0;

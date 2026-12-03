@@ -1,0 +1,3 @@
+[ok] std::integer_sequence
+1 test cases, 2 checks, 0 failed
+PASS

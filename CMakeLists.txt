@@ -34,7 +34,11 @@ endif()
 
 set(ETL_AVR_MCU "atmega328p" CACHE STRING "Target MCU for AVR smoke builds")
 # AVR profile smoke declarations resolve the default frequency from tools/avr_matrix.json.
-if (ETL_BUILD_AVR_SMOKE)
+option(ETL_BUILD_AVR_SIM "Build the target tests and run them with simavr through CTest" OFF)
+if (ETL_BUILD_AVR_SIM AND NOT CMAKE_SYSTEM_PROCESSOR STREQUAL "avr")
+    message(FATAL_ERROR "ETL_BUILD_AVR_SIM requires an AVR toolchain. Configure with -DCMAKE_TOOLCHAIN_FILE=cmake/avr-gcc-toolchain.cmake.")
+endif()
+if (ETL_BUILD_AVR_SMOKE OR ETL_BUILD_AVR_SIM)
     include(cmake/AVRMatrixDefaults.cmake)
 endif()
 
@@ -276,4 +280,8 @@ if (ETL_BUILD_AVR_SMOKE)
         etl_add_avr_smoke_target(etl_avr_uart0_isr_conflict examples/avr/uart0_isr_conflict.cpp)
         set_target_properties(etl_avr_uart0_isr_conflict PROPERTIES EXCLUDE_FROM_ALL ON)
     endif()
+endif()
+
+if (ETL_BUILD_AVR_SIM)
+    include(cmake/AVRSim.cmake)
 endif()
