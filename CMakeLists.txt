@@ -1,10 +1,19 @@
-cmake_minimum_required(VERSION 3.25...4.2)
+cmake_minimum_required(VERSION 3.25...4.5)
 
 project(ETL VERSION 0.2.0 LANGUAGES CXX)
 
-set(CMAKE_CXX_STANDARD 23)
+# C++23 is the baseline. C++26 is validated as well, so that consumers can move forward.
+set(ETL_CXX_STANDARD 23 CACHE STRING "C++ standard used to build ETL's own tests and AVR targets (23 or 26)")
+set_property(CACHE ETL_CXX_STANDARD PROPERTY STRINGS 23 26)
+if (NOT ETL_CXX_STANDARD MATCHES "^(23|26)$")
+    message(FATAL_ERROR "ETL_CXX_STANDARD must be 23 or 26 (got '${ETL_CXX_STANDARD}').")
+endif()
+set(CMAKE_CXX_STANDARD ${ETL_CXX_STANDARD})
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
+# ETL has no module units. Dependency scanning would also make GCC 15+ translate the standard
+# #includes of the isolated libstd suites into its own <bits/stdc++.h>, which -nostdinc++ hides.
+set(CMAKE_CXX_SCAN_FOR_MODULES OFF)
 
 option(ETL_BUILD_HOST_TESTS "Build the host-side Catch test suite" ON)
 # The libstd headers now declare their facilities in std, so they cannot be compiled next to the host
@@ -72,6 +81,29 @@ set(ETL_LIBSTD_WARNING_OPTIONS
     $<$<CXX_COMPILER_ID:GNU>:-Wno-literal-suffix>
     $<$<CXX_COMPILER_ID:Clang,AppleClang>:-Wno-user-defined-literals>)
 
+# Host-side instrumentation, carried by every host test executable
+set(ETL_SANITIZERS "" CACHE STRING "Sanitizers for the host tests, as a -fsanitize= list (e.g. address,undefined)")
+option(ETL_ENABLE_COVERAGE "Build the host tests with coverage instrumentation (GCC or Clang, gcov format)" OFF)
+option(ETL_ENABLE_HARDENING "Build the host tests with the hardened C++ library and initialized automatic variables" OFF)
+add_library(etl_host_instrumentation INTERFACE)
+if (ETL_SANITIZERS)
+    set(ETL_SANITIZER_OPTIONS -fsanitize=${ETL_SANITIZERS} -fno-sanitize-recover=all -fno-omit-frame-pointer -g)
+    target_compile_options(etl_host_instrumentation INTERFACE ${ETL_SANITIZER_OPTIONS})
+    target_link_options(etl_host_instrumentation INTERFACE ${ETL_SANITIZER_OPTIONS})
+endif()
+if (ETL_ENABLE_COVERAGE)
+    target_compile_options(etl_host_instrumentation INTERFACE --coverage -O0 -g)
+    target_link_options(etl_host_instrumentation INTERFACE --coverage)
+endif()
+if (ETL_ENABLE_HARDENING)
+    # Library preconditions become checked (the C++26 hardened library, P3471) and reads of
+    # uninitialized automatic variables get a fixed pattern (C++26 erroneous behavior, P2795)
+    target_compile_definitions(etl_host_instrumentation INTERFACE
+        $<$<CXX_COMPILER_ID:GNU>:_GLIBCXX_ASSERTIONS>
+        $<$<CXX_COMPILER_ID:Clang,AppleClang>:_LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_EXTENSIVE>)
+    target_compile_options(etl_host_instrumentation INTERFACE -ftrivial-auto-var-init=pattern)
+endif()
+
 if (ETL_BUILD_HOST_TESTS)
     add_executable(TestsETL
         ${ETL_TESTS}
@@ -79,10 +111,9 @@ if (ETL_BUILD_HOST_TESTS)
         ${HEADERS}
     )
 
-    target_link_libraries(TestsETL PRIVATE etl)
+    target_link_libraries(TestsETL PRIVATE etl etl_host_instrumentation)
     target_include_directories(TestsETL PRIVATE 3rdParty test)
-    target_compile_features(TestsETL PRIVATE cxx_std_23)
-
+    
     set(THREADS_PREFER_PTHREAD_FLAG ON)
     find_package(Threads REQUIRED)
     target_link_libraries(TestsETL PRIVATE Threads::Threads)
@@ -123,7 +154,7 @@ if (ETL_BUILD_HOST_TESTS)
         endif ()
         foreach (header array memory tuple)
             add_test(NAME libstd-header-${header}
-                     COMMAND ${CMAKE_CXX_COMPILER} -std=c++23 -nostdinc++ ${ETL_LIBSTD_ISOLATED_OPTIONS}
+                     COMMAND ${CMAKE_CXX_COMPILER} ${CMAKE_CXX${ETL_CXX_STANDARD}_STANDARD_COMPILE_OPTION} -nostdinc++ ${ETL_LIBSTD_ISOLATED_OPTIONS}
                              -I${CMAKE_CURRENT_SOURCE_DIR}/libstd/include/c++/v1 -fsyntax-only
                              ${CMAKE_CURRENT_SOURCE_DIR}/test/libstd_headers/${header}.cpp)
         endforeach ()
@@ -134,8 +165,8 @@ if (ETL_BUILD_HOST_TESTS)
     function(etl_add_libstd_isolated_test name)
         set(target libstd-isolated-${name})
         add_executable(${target} ${ARGN} test/libstd_harness/main.cpp)
-        target_compile_features(${target} PRIVATE cxx_std_23)
         target_compile_options(${target} PRIVATE -ffreestanding -nostdinc++ ${ETL_LIBSTD_WARNING_OPTIONS})
+        target_link_libraries(${target} PRIVATE etl_host_instrumentation)
         # stubs/etl/ioports.h replaces the Mock device, which needs the host C++ library
         target_include_directories(${target} SYSTEM BEFORE PRIVATE
             ${CMAKE_CURRENT_SOURCE_DIR}/libstd/include/c++/v1
@@ -170,7 +201,6 @@ if (ETL_BUILD_AVR_SMOKE)
         target_link_libraries(${target_name} PRIVATE etl)
         # ETLStd headers come first, before the compiler's own C++ directories
         target_include_directories(${target_name} SYSTEM BEFORE PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/libstd/include/c++/v1)
-        target_compile_features(${target_name} PRIVATE cxx_std_23)
         target_compile_definitions(${target_name} PRIVATE F_CPU=${ETL_AVR_F_CPU})
         target_compile_options(${target_name} PRIVATE -Os -ffunction-sections -fdata-sections ${ETL_LIBSTD_WARNING_OPTIONS})
         target_link_options(${target_name} PRIVATE -Wl,--gc-sections)

@@ -24,6 +24,11 @@ foreach(flag -ffreestanding -fno-exceptions -fno-rtti -fexceptions -frtti -nostd
     endif()
 endforeach()
 
+set(ETLSTD_CXX_STANDARD_OPTION "${CMAKE_CXX${ETL_CXX_STANDARD}_STANDARD_COMPILE_OPTION}")
+if (ETLSTD_CXX_STANDARD_OPTION STREQUAL "")
+    message(FATAL_ERROR "This AVR GCC has no C++${ETL_CXX_STANDARD} mode.")
+endif()
+
 add_library(etlstd_headers INTERFACE)
 set_target_properties(etlstd_headers PROPERTIES EXPORT_NAME StdHeaders)
 target_include_directories(etlstd_headers SYSTEM INTERFACE
@@ -56,7 +61,7 @@ foreach(ETL_PROFILE minimal full)
         $<BUILD_INTERFACE:${config_dir}>
         $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}/ETLStd/${ETL_PROFILE}>)
     target_compile_options(etlstd_${ETL_PROFILE} PUBLIC
-        "$<$<COMPILE_LANGUAGE:CXX>:-std=c++23;-ffreestanding;${profile_flags};-nostdinc++>"
+        "$<$<COMPILE_LANGUAGE:CXX>:${ETLSTD_CXX_STANDARD_OPTION};-ffreestanding;${profile_flags};-nostdinc++>"
         "$<$<COMPILE_LANGUAGE:CXX>:SHELL:-include __etl/config>")
     target_link_options(etlstd_${ETL_PROFILE} INTERFACE -nostdlib++
         "$<BUILD_INTERFACE:LINKER:-T,${CMAKE_CURRENT_LIST_DIR}/etlstd/profile.ld>"

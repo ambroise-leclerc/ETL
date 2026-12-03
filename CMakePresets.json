@@ -1,0 +1,122 @@
+{
+  "version": 6,
+  "cmakeMinimumRequired": { "major": 3, "minor": 25, "patch": 0 },
+  "configurePresets": [
+    {
+      "name": "host",
+      "displayName": "Host tests (C++23)",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build-${presetName}",
+      "cacheVariables": {
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+        "ETL_CXX_STANDARD": "23"
+      }
+    },
+    {
+      "name": "host-cxx26",
+      "displayName": "Host tests (C++26)",
+      "inherits": "host",
+      "cacheVariables": { "ETL_CXX_STANDARD": "26" }
+    },
+    {
+      "name": "host-sanitize",
+      "displayName": "Host tests (C++26, ASan + UBSan, hardened library)",
+      "inherits": "host-cxx26",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "ETL_SANITIZERS": "address,undefined",
+        "ETL_ENABLE_HARDENING": "ON"
+      }
+    },
+    {
+      "name": "host-coverage",
+      "displayName": "Host tests (coverage)",
+      "inherits": "host",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "ETL_ENABLE_COVERAGE": "ON"
+      }
+    },
+    {
+      "name": "avr",
+      "displayName": "AVR smoke build (C++23, atmega328p)",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build-${presetName}",
+      "toolchainFile": "${sourceDir}/cmake/avr-gcc-toolchain.cmake",
+      "cacheVariables": {
+        "ETL_BUILD_HOST_TESTS": "OFF",
+        "ETL_BUILD_AVR_SMOKE": "ON",
+        "ETL_AVR_MCU": "atmega328p",
+        "ETL_CXX_STANDARD": "23"
+      }
+    },
+    {
+      "name": "avr-cxx26",
+      "displayName": "AVR smoke build (C++26, atmega328p)",
+      "inherits": "avr",
+      "cacheVariables": { "ETL_CXX_STANDARD": "26" }
+    }
+  ],
+  "buildPresets": [
+    { "name": "host", "configurePreset": "host" },
+    { "name": "host-cxx26", "configurePreset": "host-cxx26" },
+    { "name": "host-sanitize", "configurePreset": "host-sanitize" },
+    { "name": "host-coverage", "configurePreset": "host-coverage" },
+    { "name": "avr", "configurePreset": "avr" },
+    { "name": "avr-cxx26", "configurePreset": "avr-cxx26" }
+  ],
+  "testPresets": [
+    { "name": "host", "configurePreset": "host", "output": { "outputOnFailure": true } },
+    { "name": "host-cxx26", "configurePreset": "host-cxx26", "output": { "outputOnFailure": true } },
+    {
+      "name": "host-sanitize",
+      "configurePreset": "host-sanitize",
+      "output": { "outputOnFailure": true },
+      "environment": {
+        "ASAN_OPTIONS": "detect_leaks=1:strict_string_checks=1:detect_stack_use_after_return=1",
+        "UBSAN_OPTIONS": "print_stacktrace=1"
+      }
+    },
+    { "name": "host-coverage", "configurePreset": "host-coverage", "output": { "outputOnFailure": true } },
+    {
+      "name": "avr",
+      "configurePreset": "avr",
+      "output": { "outputOnFailure": true },
+      "filter": { "include": { "name": "etlstd-profile" } }
+    }
+  ],
+  "workflowPresets": [
+    {
+      "name": "host",
+      "steps": [
+        { "type": "configure", "name": "host" },
+        { "type": "build", "name": "host" },
+        { "type": "test", "name": "host" }
+      ]
+    },
+    {
+      "name": "host-cxx26",
+      "steps": [
+        { "type": "configure", "name": "host-cxx26" },
+        { "type": "build", "name": "host-cxx26" },
+        { "type": "test", "name": "host-cxx26" }
+      ]
+    },
+    {
+      "name": "host-sanitize",
+      "steps": [
+        { "type": "configure", "name": "host-sanitize" },
+        { "type": "build", "name": "host-sanitize" },
+        { "type": "test", "name": "host-sanitize" }
+      ]
+    },
+    {
+      "name": "host-coverage",
+      "steps": [
+        { "type": "configure", "name": "host-coverage" },
+        { "type": "build", "name": "host-coverage" },
+        { "type": "test", "name": "host-coverage" }
+      ]
+    }
+  ]
+}
