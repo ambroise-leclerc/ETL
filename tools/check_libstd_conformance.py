@@ -153,7 +153,7 @@ def validate(data, root):
                         continue
                     try:
                         resolved = (root / path).resolve()
-                        inside = resolved.is_relative_to(root.resolve())
+                        inside = root.resolve() in resolved.parents  # Path.is_relative_to needs Python 3.9
                         check(inside and resolved.is_file(), label, f'{field}: missing file or outside repository: {path}')
                     except (OSError, RuntimeError, ValueError) as exc:
                         errors.append(f'{label}: {field}: invalid path {path}: {exc}')
