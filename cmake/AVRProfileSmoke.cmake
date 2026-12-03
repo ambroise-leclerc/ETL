@@ -21,6 +21,8 @@ function(etl_add_libstd_avr_compile_test name source)
         target_link_libraries(${target} PRIVATE ${library})
         target_compile_definitions(${target} PRIVATE ETL_HARNESS_COMPILE_ONLY F_CPU=${ETL_AVR_F_CPU})
         target_compile_options(${target} PRIVATE -Os ${ETL_LIBSTD_WARNING_OPTIONS})
+        # The smoke check of the profile depends on these targets
+        set_property(DIRECTORY APPEND PROPERTY ETL_AVR_COMPILE_TESTS_${profile} ${target})
     endforeach()
 endfunction()
 etl_add_libstd_avr_compile_test(integer_sequence test/libstd/integer_sequence.cpp)
@@ -46,5 +48,7 @@ foreach(profile minimal full)
         COMMAND ${Python3_EXECUTABLE} ${PROJECT_SOURCE_DIR}/tools/check_avr_matrix.py
             --artifacts ${PROJECT_BINARY_DIR} --profile ${profile}
         DEPENDS ${target} VERBATIM)
+    get_property(compile_tests DIRECTORY PROPERTY ETL_AVR_COMPILE_TESTS_${profile})
+    add_dependencies(${target}_check ${compile_tests})
 endforeach()
 add_dependencies(etl_avr_std_full_smoke_check etl_avr_std_full_options_smoke)

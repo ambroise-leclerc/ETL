@@ -11995,15 +11995,19 @@
       "id": "fs.utility.index-sequence-for",
       "header": "<utility>",
       "entity": "index_sequence_for",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_integer_sequence",
         "value": 201304
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/utility"
+      ],
+      "test_paths": [
+        "test/libstd/integer_sequence.cpp"
+      ],
+      "notes": "Checked against [intseq].",
       "normative_reference": {
         "document": "N4950",
         "section": "utility.syn",

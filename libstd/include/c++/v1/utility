@@ -90,6 +90,7 @@ template<typename T, T N> using make_integer_sequence = typename __etl::make_int
 
 template<size_t... Ints> using index_sequence = integer_sequence<size_t, Ints...>;
 template<size_t N> using make_index_sequence = make_integer_sequence<size_t, N>;
+template<typename... T> using index_sequence_for = make_index_sequence<sizeof...(T)>;
 
 
 template<typename T> void swap(T& a, T& b) {

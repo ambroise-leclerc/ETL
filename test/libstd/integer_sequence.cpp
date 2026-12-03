@@ -55,6 +55,8 @@ static_assert(is_same_v<index_sequence<3, 1>, integer_sequence<size_t, 3, 1>>);
 static_assert(is_same_v<make_index_sequence<0>, index_sequence<>>);
 static_assert(is_same_v<make_index_sequence<5>, index_sequence<0, 1, 2, 3, 4>>);
 static_assert(make_index_sequence<140>::size() == 140);
+static_assert(is_same_v<index_sequence_for<>, index_sequence<>>);
+static_assert(is_same_v<index_sequence_for<int, void, char &>, index_sequence<0, 1, 2>>);
 static_assert(make_integer_sequence<unsigned char, 255>::size() == 255);
 
 // Consumes a sequence the way std::tuple does: the values are the indices 0..N-1
