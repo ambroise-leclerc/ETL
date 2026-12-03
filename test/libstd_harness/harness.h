@@ -166,11 +166,15 @@ inline int run() {
     int tests = 0;
     for (TestCase *test = firstTest; test; test = test->next) {
         const int failuresBefore = failures;
+#if defined(__cpp_exceptions)
         try {
             test->function();
         } catch (...) {
             fail(test->file, test->line, "unexpected exception in TEST_CASE", test->title);
         }
+#else
+        test->function();
+#endif
         ++tests;
         fprintf(stderr, "[%s] %s\n", failures == failuresBefore ? "ok" : "FAILED", test->title);
     }

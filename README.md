@@ -303,6 +303,20 @@ options probe; package installation/relocation tests are not repeated for each d
 [Matrix checks](tools/check_avr_matrix.py) validate documentation and modeled devices and emit
 the matrix consumed by [CI](.github/workflows/ci.yml).
 
+ETLStd runtime
+--------------
+
+The profile archives define every non-inline entity of the library once, each replaceable function in its
+own object: the global allocation and deallocation functions, the new-handler, `std::terminate` and its
+handler, and the exception classes. A program links only what it references.
+
+- Memory comes from the C library heap (`malloc` / `free`).
+- Minimal: a failing `operator new` calls the new-handler, then `std::terminate`; the `std::nothrow` forms
+  return `nullptr` and use the heap directly, not a replaced `operator new`.
+- Full: a failing `operator new` throws `std::bad_alloc` when the toolchain ships `libsupc++` (it is then
+  linked by `ETL::StdFull`); otherwise it calls `std::terminate`. A program using the exception support
+  does not fit in 4 KiB of flash.
+
 Using ETLStd without CMake
 --------------------------
 
@@ -326,6 +340,7 @@ avr-g++ -std=c++23 -mmcu=$MCU -Os $PROFILE_FLAGS \
   -o app.elf
 ```
 
+With a toolchain shipping `libsupc++`, add `-lsupc++` after `-letlstd_full` for a full-profile program.
 Add `-isystem $P/include/ETLStd/vendor` to use ETL's own headers (`<etl.h>`). The runtime archive must
 come after the objects. `libgcc` and avr-libc are linked by the `avr-gcc` driver; `-nostdlib++` only
 removes libstdc++. These commands are exercised by the `etlstd-profile-package` test.
@@ -452,7 +467,9 @@ The hardware UART drivers (`Uart0`, and `Uart1` on the ATmega644) use the same m
 
 ETL is header-only and can be included from any number of translation units.
 
-`etl.h` provides the global `operator new` / `operator delete` (including the sized and array forms) on top of `etl::FreeStore`. They are weak definitions: to use your own allocator, define these functions in a source file that does not include `etl.h`, and they take precedence. The free store is set up on its first use, so a program that never allocates pays nothing for it.
+`<new>` only declares the global `operator new` / `operator delete`: they are defined by the ETL runtime, `libstd/src/runtime`. For the header-only `etl` CMake target on AVR, they allocate from `etl::FreeStore`, and an allocation failure calls `std::terminate` (`new (std::nothrow)` returns `nullptr`). They are weak definitions: to use your own allocator, define these functions in one of your source files, and they take precedence. The free store is set up on its first use, so a program that never allocates pays nothing for it.
+
+Without CMake, add to your sources the `.cpp` files of `libstd/src/runtime` except `allocation_malloc.cpp`.
 
 If your project uses the freestore helpers, ETL provides:
 

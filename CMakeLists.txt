@@ -86,6 +86,18 @@ target_include_directories(etl
 )
 target_compile_features(etl INTERFACE cxx_std_23)
 
+# On AVR, the header-only library allocates from etl::FreeStore through the ETLStd runtime
+if (CMAKE_SYSTEM_PROCESSOR STREQUAL "avr")
+    include(cmake/ETLStdRuntimeSources.cmake)
+    add_library(etl_runtime STATIC ${ETLSTD_RUNTIME_SOURCES} libstd/src/runtime/allocation_freestore.cpp)
+    target_include_directories(etl_runtime SYSTEM PRIVATE libstd/include/c++/v1)
+    target_include_directories(etl_runtime PRIVATE include ${CMAKE_CURRENT_SOURCE_DIR})
+    target_compile_features(etl_runtime PRIVATE cxx_std_23)
+    # An allocation failure of the header-only library calls std::terminate
+    target_compile_options(etl_runtime PRIVATE -fno-exceptions -Os -ffunction-sections -fdata-sections -Wno-literal-suffix)
+    target_link_libraries(etl INTERFACE etl_runtime)
+endif()
+
 # libstd defines standard literal suffixes (sv, ms, ...) that compilers reserve for the hosted library
 set(ETL_LIBSTD_WARNING_OPTIONS
     $<$<CXX_COMPILER_ID:GNU>:-Wno-literal-suffix>
@@ -190,6 +202,19 @@ if (ETL_BUILD_HOST_TESTS)
     # Isolated libstd suites: canonical ETLStd headers only, no host C++ headers, no Catch, no Threads.
     # To add a suite: write test/libstd/<name>.cpp with test/libstd_harness/harness.h and register it below.
     # TEST_NAME overrides the CTest name, libstd-isolated-<name> by default.
+    # The ETLStd runtime on the host, for the isolated suites: without and with exceptions
+    include(cmake/ETLStdRuntimeSources.cmake)
+    foreach(variant minimal full)
+        set(target etl_libstd_host_runtime_${variant})
+        add_library(${target} STATIC ${ETLSTD_RUNTIME_SOURCES} libstd/src/runtime/allocation_malloc.cpp)
+        target_compile_options(${target} PRIVATE -ffreestanding -nostdinc++ ${ETL_LIBSTD_WARNING_OPTIONS})
+        if (variant STREQUAL "minimal")
+            target_compile_options(${target} PRIVATE -fno-exceptions)
+        endif ()
+        target_link_libraries(${target} PUBLIC etl_host_instrumentation)
+        target_include_directories(${target} SYSTEM BEFORE PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/libstd/include/c++/v1)
+    endforeach ()
+
     function(etl_add_libstd_isolated_test name)
         cmake_parse_arguments(PARSE_ARGV 1 ARG "" "TEST_NAME" "")
         set(target libstd-isolated-${name})
@@ -198,7 +223,7 @@ if (ETL_BUILD_HOST_TESTS)
         endif ()
         add_executable(${target} ${ARG_UNPARSED_ARGUMENTS} test/libstd_harness/main.cpp)
         target_compile_options(${target} PRIVATE -ffreestanding -nostdinc++ ${ETL_LIBSTD_WARNING_OPTIONS})
-        target_link_libraries(${target} PRIVATE etl_host_instrumentation)
+        target_link_libraries(${target} PRIVATE etl_libstd_host_runtime_minimal etl_host_instrumentation)
         # stubs/etl/ioports.h replaces the Mock device, which needs the host C++ library
         target_include_directories(${target} SYSTEM BEFORE PRIVATE
             ${CMAKE_CURRENT_SOURCE_DIR}/libstd/include/c++/v1
@@ -224,6 +249,23 @@ if (ETL_BUILD_HOST_TESTS)
     etl_add_libstd_isolated_test(logical-traits test/libstd/logical_traits.cpp TEST_NAME libstd-logical-traits)
 
     etl_add_libstd_isolated_test(size-data test/libstd/size_data.cpp TEST_NAME libstd-size-data)
+
+    # The runtime from three translation units, for both failure policies
+    foreach(variant minimal full)
+        set(target etlstd-runtime-${variant})
+        add_executable(${target} test/libstd_runtime/runtime.cpp test/libstd_runtime/second.cpp
+                       test/libstd_runtime/third.cpp test/libstd_harness/main.cpp)
+        target_compile_options(${target} PRIVATE -ffreestanding -nostdinc++ ${ETL_LIBSTD_WARNING_OPTIONS})
+        if (variant STREQUAL "minimal")
+            target_compile_options(${target} PRIVATE -fno-exceptions)
+        endif ()
+        target_link_libraries(${target} PRIVATE etl_libstd_host_runtime_${variant} etl_host_instrumentation)
+        target_include_directories(${target} SYSTEM BEFORE PRIVATE
+            ${CMAKE_CURRENT_SOURCE_DIR}/libstd/include/c++/v1 ${CMAKE_CURRENT_SOURCE_DIR}/libstd/src/runtime)
+        if (BUILD_TESTING)
+            add_test(NAME ${target} COMMAND ${target})
+        endif ()
+    endforeach ()
 
     # Intentional failures: the harness must turn them into a non-zero exit status
     etl_add_libstd_isolated_test(failing-fixture test/libstd_harness/failing_fixture.cpp)

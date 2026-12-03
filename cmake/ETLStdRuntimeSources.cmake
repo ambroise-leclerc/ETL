@@ -1,0 +1,29 @@
+# Sources of the ETLStd runtime, one object per replaceable function. The allocation backend
+# (allocation_*.cpp) is added by each user of this list.
+set(ETLSTD_RUNTIME_SOURCES
+    ${CMAKE_CURRENT_LIST_DIR}/../libstd/src/runtime/bad_alloc.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/../libstd/src/runtime/delete_aligned.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/../libstd/src/runtime/delete_array.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/../libstd/src/runtime/delete_array_aligned.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/../libstd/src/runtime/delete_array_nothrow.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/../libstd/src/runtime/delete_array_nothrow_aligned.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/../libstd/src/runtime/delete_array_sized.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/../libstd/src/runtime/delete_array_sized_aligned.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/../libstd/src/runtime/delete_nothrow.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/../libstd/src/runtime/delete_nothrow_aligned.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/../libstd/src/runtime/delete_scalar.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/../libstd/src/runtime/delete_sized.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/../libstd/src/runtime/delete_sized_aligned.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/../libstd/src/runtime/exception.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/../libstd/src/runtime/new_aligned.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/../libstd/src/runtime/new_array.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/../libstd/src/runtime/new_array_aligned.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/../libstd/src/runtime/new_array_nothrow.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/../libstd/src/runtime/new_array_nothrow_aligned.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/../libstd/src/runtime/new_handler.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/../libstd/src/runtime/new_nothrow.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/../libstd/src/runtime/new_nothrow_aligned.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/../libstd/src/runtime/new_scalar.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/../libstd/src/runtime/stdexcept.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/../libstd/src/runtime/terminate.cpp
+)

@@ -40,8 +40,8 @@ public:
     explicit exception(const char *what_arg) noexcept : what_arg_(what_arg ? what_arg : "") {}
     exception(const exception &) noexcept = default;
     exception &operator=(const exception &) noexcept = default;
-    virtual ~exception() noexcept = default;
-    virtual const char *what() const noexcept { return what_arg_; }
+    virtual ~exception() noexcept;
+    virtual const char *what() const noexcept;
 
 protected:
     /// Non-owning pointer to a caller-provided, long-lived string (typically a string literal).
@@ -53,10 +53,14 @@ protected:
 class bad_exception : public exception {
 public:
     bad_exception() noexcept : exception("bad_exception") {}
-    virtual ~bad_exception() noexcept = default;
+    virtual ~bad_exception() noexcept;
 };
 
 using terminate_handler = void (*)();
 using unexpected_handler = void (*)();
+
+[[noreturn]] void terminate() noexcept;
+terminate_handler set_terminate(terminate_handler handler) noexcept;
+terminate_handler get_terminate() noexcept;
 
 } // namespace std

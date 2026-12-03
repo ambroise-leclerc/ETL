@@ -25,6 +25,11 @@ foreach(flag -ffreestanding -fno-exceptions -fno-rtti -fexceptions -frtti -nostd
 endforeach()
 
 set(ETLSTD_CXX_STANDARD_OPTION "${CMAKE_CXX${ETL_CXX_STANDARD}_STANDARD_COMPILE_OPTION}")
+include(${CMAKE_CURRENT_LIST_DIR}/ETLStdRuntimeSources.cmake)
+# Throwing std::bad_alloc needs the C++ ABI of libsupc++, which only some toolchains ship. Without it,
+# an allocation failure of the full profile calls std::terminate.
+execute_process(COMMAND "${CMAKE_CXX_COMPILER}" "-mmcu=${ETL_AVR_MCU}" -print-file-name=libsupc++.a
+                OUTPUT_VARIABLE ETLSTD_LIBSUPCXX OUTPUT_STRIP_TRAILING_WHITESPACE)
 
 add_library(etlstd_headers INTERFACE)
 set_target_properties(etlstd_headers PROPERTIES EXPORT_NAME StdHeaders)
@@ -49,7 +54,16 @@ foreach(ETL_PROFILE minimal full)
     set(config_dir "${PROJECT_BINARY_DIR}/etlstd/${ETL_PROFILE}")
     configure_file(${CMAKE_CURRENT_LIST_DIR}/etlstd/config.in ${config_dir}/__etl/config @ONLY)
     configure_file(${PROJECT_SOURCE_DIR}/libstd/runtime/profile.cpp.in ${config_dir}/profile.cpp @ONLY)
-    add_library(etlstd_${ETL_PROFILE} STATIC ${config_dir}/profile.cpp)
+    add_library(etlstd_${ETL_PROFILE} STATIC ${config_dir}/profile.cpp ${ETLSTD_RUNTIME_SOURCES}
+        ${PROJECT_SOURCE_DIR}/libstd/src/runtime/allocation_malloc.cpp)
+    target_compile_options(etlstd_${ETL_PROFILE} PRIVATE -Os -ffunction-sections -fdata-sections -Wno-literal-suffix)
+    if (ETL_PROFILE STREQUAL "full")
+        if (IS_ABSOLUTE "${ETLSTD_LIBSUPCXX}")
+            target_link_libraries(etlstd_full INTERFACE supc++)
+        else()
+            target_compile_definitions(etlstd_full PRIVATE ETLSTD_NO_THROWING_NEW)
+        endif()
+    endif()
     add_library(ETL::${export_name} ALIAS etlstd_${ETL_PROFILE})
     set_target_properties(etlstd_${ETL_PROFILE} PROPERTIES
         EXPORT_NAME ${export_name} OUTPUT_NAME etlstd_${ETL_PROFILE})
@@ -107,4 +121,8 @@ if (PROJECT_IS_TOP_LEVEL AND BUILD_TESTING)
     add_test(NAME etlstd-profile-package
         COMMAND ${Python3_EXECUTABLE} ${PROJECT_SOURCE_DIR}/tools/test_etlstd_profiles.py
             --build ${PROJECT_BINARY_DIR} --compiler ${CMAKE_CXX_COMPILER} --mcu ${ETL_AVR_MCU})
+    add_test(NAME etlstd-runtime-symbols
+        COMMAND ${Python3_EXECUTABLE} ${PROJECT_SOURCE_DIR}/tools/test_etlstd_runtime.py
+            --build ${PROJECT_BINARY_DIR} --compiler ${CMAKE_CXX_COMPILER} --nm ${CMAKE_NM}
+            --mcu ${ETL_AVR_MCU} --standard=${ETLSTD_CXX_STANDARD_OPTION})
 endif()

@@ -38,3 +38,4 @@
 #include <etl/ioports.h>
 #include <memory>
 #include <new>
+#include <etl/freestore.h>
