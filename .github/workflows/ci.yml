@@ -27,6 +27,12 @@ jobs:
           python3 tools/test_avr_matrix.py
           python3 tools/check_avr_matrix.py
 
+      # Development mode: incomplete records are allowed, false "verified" claims are not
+      - name: Check the C++23 freestanding conformance ledger
+        run: |
+          python3 tools/check_libstd_conformance.py --self-test
+          python3 tools/check_libstd_conformance.py
+
       - name: Check ETLSTD and repository-qualified standard includes
         run: python3 tools/check_libstd_namespace.py
 

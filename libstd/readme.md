@@ -70,6 +70,37 @@ The following are intentionally **not** part of the promised surface today:
 `<thread>` is part of the evolving embedded subset: `this_thread::sleep_for` is supported as a timing helper when the target `Device` exposes `delayTicks`, and mock validation should treat it as a cycle-accounted delay rather than as a high-precision wall-clock guarantee.
 
 
+C++23 freestanding conformance ledger
+=====================================
+
+`libstd/conformance/cxx23-freestanding.yml` is the source of truth for conformance claims. The support table above only describes what ETL maintains: **it is not a conformance claim**. The file uses the JSON subset of YAML, so the checker needs no third-party module.
+
+The baseline is WG21 N4950 and P1642R11, with the C++23 defect reports accepted by 2026-07-22 (`metadata` records the references and the freeze date). `mandatory` lists every freestanding obligation of that baseline; `extensions` lists what ETL provides beyond it and never counts toward mandatory coverage.
+
+| Field | Content |
+| --- | --- |
+| `id` | Stable identifier, `fs.<header>.<entity>` (`ext.` for extensions). |
+| `header` | Standard header, such as `<type_traits>`. |
+| `entity` | Entity or overload group. A class entry covers its whole public contract; a function entry covers all its freestanding overloads. |
+| `status` | `missing` (nothing provided), `partial` (provided, incomplete or not audited), `implemented` (complete, evidence incomplete), `verified` (complete and tested). |
+| `profile` | `minimal`, `full` or `both`. |
+| `feature_test_macro` | `{name, value}` with the N4950 value, or `null` with a `No feature-test macro:` justification in `notes`. |
+| `source_paths`, `test_paths` | Repository-relative files. Both must be non-empty for `verified`. |
+| `notes` | Free text, never empty. |
+| `normative_reference` | Document, section and URL. |
+
+```sh
+python3 tools/check_libstd_conformance.py               # schema, duplicates, paths, verification evidence
+python3 tools/check_libstd_conformance.py --self-test   # checker fixtures and inventory guards
+python3 tools/check_libstd_conformance.py --release-1.0 # release gate
+cmake --build build --target check-libstd-conformance
+ctest --test-dir build -R libstd-conformance
+```
+
+CI runs the first two: incomplete records are allowed, a `verified` record without its source or test files is not. **1.0 release rule:** no 1.0 release until `--release-1.0` succeeds, that is every mandatory record, in every profile, is `verified`. It fails today and lists the blockers.
+
+The checker validates declared evidence, not C++ semantics: set `verified` only after checking the whole contract of the entry. Changing the mandatory inventory (identifiers, entities, profiles or macros) also requires updating the guards in `tools/test_libstd_conformance.py`.
+
 Isolated test executables
 =========================
 
