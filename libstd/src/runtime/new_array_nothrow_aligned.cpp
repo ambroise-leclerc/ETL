@@ -32,9 +32,10 @@
 // when the full profile pulls in one of its objects defining the same symbol.
 
 #include "allocate.h"
+#include "defaults.h"
 
-// With exceptions, this calls the throwing form, so that a replaced one is honoured. Without them, the
-// throwing form cannot report a failure: the heap is used directly.
+// With exceptions, this calls the throwing form. Without them, the default throwing form cannot report a
+// failure, so the heap is used directly; a replaced throwing form is still called, and handles its failures.
 [[gnu::weak]] void* operator new[](std::size_t size, std::align_val_t alignment, const std::nothrow_t&) noexcept {
 #if defined(__EXCEPTIONS) && !defined(ETLSTD_NO_THROWING_NEW)
     try {
@@ -43,6 +44,11 @@
         return nullptr;
     }
 #else
-    return allocateOrNull(size, static_cast<std::size_t>(alignment));
+    using Scalar = void* (*)(std::size_t, std::align_val_t);
+    if (static_cast<Scalar>(&::operator new[]) == &__etl_default_new_array_aligned &&
+        static_cast<Scalar>(&::operator new) == &__etl_default_new_aligned) {
+        return allocateOrNull(size, static_cast<std::size_t>(alignment));
+    }
+    return ::operator new[](size, alignment);  // replaced: keep allocation and deallocation paired
 #endif
 }

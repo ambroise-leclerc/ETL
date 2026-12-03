@@ -267,6 +267,21 @@ if (ETL_BUILD_HOST_TESTS)
         endif ()
     endforeach ()
 
+    # A program replacing the scalar allocation functions
+    foreach(variant minimal full)
+        set(target etlstd-runtime-replaced-${variant})
+        add_executable(${target} test/libstd_runtime/replaced.cpp test/libstd_harness/main.cpp)
+        target_compile_options(${target} PRIVATE -ffreestanding -nostdinc++ ${ETL_LIBSTD_WARNING_OPTIONS})
+        if (variant STREQUAL "minimal")
+            target_compile_options(${target} PRIVATE -fno-exceptions)
+        endif ()
+        target_link_libraries(${target} PRIVATE etl_libstd_host_runtime_${variant} etl_host_instrumentation)
+        target_include_directories(${target} SYSTEM BEFORE PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/libstd/include/c++/v1)
+        if (BUILD_TESTING)
+            add_test(NAME ${target} COMMAND ${target})
+        endif ()
+    endforeach ()
+
     # Intentional failures: the harness must turn them into a non-zero exit status
     etl_add_libstd_isolated_test(failing-fixture test/libstd_harness/failing_fixture.cpp)
     if (BUILD_TESTING)

@@ -33,6 +33,9 @@
 
 #include "allocate.h"
 
-[[gnu::weak]] void* operator new(std::size_t size, std::align_val_t alignment) {
+// The default is an alias: the nothrow forms can tell whether the program replaced this function
+extern "C" void* __etl_default_new_aligned(std::size_t size, std::align_val_t alignment) {
     return allocateOrFail(size, static_cast<std::size_t>(alignment));
 }
+
+[[gnu::weak, gnu::alias("__etl_default_new_aligned")]] void* operator new(std::size_t size, std::align_val_t alignment);

@@ -33,4 +33,9 @@
 
 #include <new>
 
-[[gnu::weak]] void* operator new[](std::size_t size, std::align_val_t alignment) { return ::operator new(size, alignment); }
+// The default is an alias: the nothrow forms can tell whether the program replaced this function
+extern "C" void* __etl_default_new_array_aligned(std::size_t size, std::align_val_t alignment) {
+    return ::operator new(size, alignment);
+}
+
+[[gnu::weak, gnu::alias("__etl_default_new_array_aligned")]] void* operator new[](std::size_t size, std::align_val_t alignment);

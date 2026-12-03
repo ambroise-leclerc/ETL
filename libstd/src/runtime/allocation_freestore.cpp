@@ -42,7 +42,13 @@
 
 extern "C" [[gnu::weak]] void* __etl_platform_allocate(size_t size, size_t alignment) noexcept {
     // The free store does not over-align
-    return alignment <= alignof(max_align_t) ? etl::FreeStore::Allocate(size) : nullptr;
+    if (alignment > alignof(max_align_t)) {
+        return nullptr;
+    }
+    // Same bound as avr-libc malloc(): __malloc_heap_end, else __malloc_margin bytes below the stack
+    char top;
+    const char* const limit = __malloc_heap_end != nullptr ? __malloc_heap_end : &top - __malloc_margin;
+    return etl::FreeStore::CanAllocate(size, limit) ? etl::FreeStore::Allocate(size) : nullptr;
 }
 
 extern "C" [[gnu::weak]] void __etl_platform_deallocate(void* ptr, size_t) noexcept {
