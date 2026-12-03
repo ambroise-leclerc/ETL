@@ -45,8 +45,8 @@
     }
 #else
     using Scalar = void* (*)(std::size_t);
-    if (static_cast<Scalar>(&::operator new[]) == &__etl_default_new_array &&
-        static_cast<Scalar>(&::operator new) == &__etl_default_new) {
+    if (isDefault(static_cast<Scalar>(&::operator new[]), static_cast<Scalar>(&__etl_default_new_array)) &&
+        isDefault(static_cast<Scalar>(&::operator new), static_cast<Scalar>(&__etl_default_new))) {
         return allocateOrNull(size, alignof(max_align_t));
     }
     return ::operator new[](size);  // replaced: keep allocation and deallocation paired
