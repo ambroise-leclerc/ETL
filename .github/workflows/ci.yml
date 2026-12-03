@@ -5,12 +5,19 @@ on:
     branches: [master]
   pull_request:
 
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   source-policy:
     name: source policy
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Self-test the source policy checker
         run: python3 tools/check_libstd_namespace.py --self-test
@@ -25,34 +32,55 @@ jobs:
 
   host-tests:
     name: host (${{ matrix.name }})
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     container: ${{ matrix.container }}
     strategy:
       fail-fast: false
       matrix:
         include:
-          # Minimum supported host compiler
+          # Minimum supported host compilers
           - name: gcc-13
             cxx: g++-13
-            packages: g++-13 cmake make
+            std: 23
+            packages: g++-13 cmake ninja-build
+          - name: clang-18
+            cxx: clang++-18
+            std: 23
+            packages: clang-18 cmake ninja-build
           - name: gcc-14
             container: gcc:14
             cxx: g++
-            packages: cmake
+            std: 23
+            packages: cmake ninja-build
           - name: gcc-15
             container: gcc:15
             cxx: g++
-            packages: cmake
+            std: 23
+            packages: cmake ninja-build
           - name: gcc-16
             container: gcc:16
             cxx: g++
-            packages: cmake
-          - name: clang-18
-            cxx: clang++-18
-            packages: clang-18 cmake make
+            std: 23
+            packages: cmake ninja-build
+          - name: clang-23
+            cxx: clang++-23
+            std: 23
+            llvm: 23
+            packages: cmake ninja-build
+          # C++26 with the latest compilers
+          - name: gcc-16, C++26
+            container: gcc:16
+            cxx: g++
+            std: 26
+            packages: cmake ninja-build
+          - name: clang-23, C++26
+            cxx: clang++-23
+            std: 26
+            llvm: 23
+            packages: cmake ninja-build
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Install build tools
         run: |
@@ -60,11 +88,17 @@ jobs:
           $SUDO apt-get update
           $SUDO apt-get install -y ${{ matrix.packages }}
 
+      - name: Install LLVM ${{ matrix.llvm }}
+        if: matrix.llvm
+        uses: ./.github/actions/setup-llvm
+        with:
+          version: ${{ matrix.llvm }}
+
       - name: Show host compiler
         run: ${{ matrix.cxx }} --version | head -n 1
 
       - name: Configure host build
-        run: cmake -S . -B build -DCMAKE_CXX_COMPILER=${{ matrix.cxx }}
+        run: cmake -S . -B build -G Ninja -DCMAKE_CXX_COMPILER=${{ matrix.cxx }} -DETL_CXX_STANDARD=${{ matrix.std }}
 
       - name: Build host tests
         run: cmake --build build
@@ -72,18 +106,135 @@ jobs:
       - name: Run host tests
         run: ctest --test-dir build --output-on-failure
 
+  sanitizers:
+    name: sanitizers (${{ matrix.name }})
+    runs-on: ubuntu-26.04
+    container: ${{ matrix.container }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: gcc-16
+            container: gcc:16
+            cxx: g++
+          - name: clang-23
+            cxx: clang++-23
+            llvm: 23
+    env:
+      ASAN_OPTIONS: detect_leaks=1:strict_string_checks=1:detect_stack_use_after_return=1
+      UBSAN_OPTIONS: print_stacktrace=1
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install build tools
+        run: |
+          SUDO=$(command -v sudo || true)
+          $SUDO apt-get update
+          $SUDO apt-get install -y cmake ninja-build
+
+      - name: Install LLVM ${{ matrix.llvm }}
+        if: matrix.llvm
+        uses: ./.github/actions/setup-llvm
+        with:
+          version: ${{ matrix.llvm }}
+
+      # Only recommended by the clang package: do not depend on the apt configuration
+      - name: Install Clang sanitizer runtimes
+        if: matrix.llvm
+        run: sudo apt-get install -y libclang-rt-${{ matrix.llvm }}-dev
+
+      # C++26, ASan + UBSan, hardened standard library, pattern-initialized automatic variables
+      - name: Configure instrumented host build
+        run: >
+          cmake -S . -B build -G Ninja
+          -DCMAKE_BUILD_TYPE=Debug
+          -DCMAKE_CXX_COMPILER=${{ matrix.cxx }}
+          -DETL_CXX_STANDARD=26
+          -DETL_SANITIZERS=address,undefined
+          -DETL_ENABLE_HARDENING=ON
+
+      - name: Build host tests
+        run: cmake --build build
+
+      - name: Run host tests
+        run: ctest --test-dir build --output-on-failure
+
+  static-analysis:
+    name: static analysis (clang-tidy 23)
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cmake ninja-build
+
+      - name: Install LLVM 23
+        uses: ./.github/actions/setup-llvm
+        with:
+          version: 23
+          packages: clang clang-tidy
+
+      # The checks come from .clang-tidy; headers are analysed through the tests that include them
+      - name: Run clang-tidy in C++23 and C++26
+        run: |
+          for std in 23 26; do
+            cmake -S . -B build-tidy-${std} -G Ninja -DCMAKE_CXX_COMPILER=clang++-23 \
+              -DETL_CXX_STANDARD=${std} -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
+            run-clang-tidy-23 -quiet -p build-tidy-${std} 'test/'
+          done
+
+  coverage:
+    name: coverage
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y g++-15 cmake ninja-build gcovr
+
+      - name: Build and run the instrumented host tests
+        run: |
+          cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Debug -DCMAKE_CXX_COMPILER=g++-15 -DETL_ENABLE_COVERAGE=ON
+          cmake --build build
+          ctest --test-dir build --output-on-failure
+
+      - name: Report line coverage of the library headers
+        run: |
+          mkdir coverage
+          gcovr -r . build --gcov-executable gcov-15 --filter 'include/etl/' --filter 'libstd/include/' \
+            --txt coverage/summary.txt --html-details coverage/index.html --cobertura coverage/cobertura.xml
+          {
+            echo '### Host test coverage'
+            echo '```'
+            cat coverage/summary.txt
+            echo '```'
+          } >> "${GITHUB_STEP_SUMMARY}"
+
+      - name: Upload coverage report
+        uses: actions/upload-artifact@v7
+        with:
+          name: coverage
+          path: coverage
+          if-no-files-found: error
+          retention-days: 14
+
   avr-smoke:
     needs: avr-matrix
-    name: avr (${{ matrix.toolchain.name }}, ${{ matrix.target.mcu }})
-    runs-on: ubuntu-24.04
+    name: avr (${{ matrix.toolchain.name }}, ${{ matrix.target.mcu }}, C++${{ matrix.std }})
+    runs-on: ubuntu-26.04
     strategy:
       fail-fast: false
       matrix:
         toolchain: ${{ fromJSON(needs.avr-matrix.outputs.toolchains) }}
         target: ${{ fromJSON(needs.avr-matrix.outputs.regression) }}
+        std: [23, 26]
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Set up AVR toolchain
         uses: ./.github/actions/setup-avr
@@ -102,6 +253,7 @@ jobs:
           -DETL_BUILD_AVR_SMOKE=ON
           -DETL_AVR_MCU=${{ matrix.target.mcu }}
           -DETL_AVR_F_CPU=${{ matrix.target.f_cpu }}
+          -DETL_CXX_STANDARD=${{ matrix.std }}
 
       - name: Build AVR smoke target
         run: cmake --build build-avr
@@ -136,7 +288,7 @@ jobs:
           python3 tools/check_avr_matrix.py --devices > "$RUNNER_TEMP/avr-devices"
           while read -r mcu f_cpu; do
             echo "::group::${mcu}"
-            avr-g++ -std=c++23 -mmcu=${mcu} -DF_CPU=${f_cpu} -Os -Wall -Werror -Wno-literal-suffix \
+            avr-g++ -std=c++${{ matrix.std }} -mmcu=${mcu} -DF_CPU=${f_cpu} -Os -Wall -Werror -Wno-literal-suffix \
               -isystem libstd/include/c++/v1 -I. -Iinclude examples/avr/device_smoke.cpp -o device_smoke_${mcu}.elf
             echo "::endgroup::"
           done < "$RUNNER_TEMP/avr-devices"
@@ -174,7 +326,7 @@ jobs:
       - name: Report binary sizes
         run: |
           {
-            echo "### ${{ matrix.toolchain.name }} / ${{ matrix.target.mcu }}"
+            echo "### ${{ matrix.toolchain.name }} / ${{ matrix.target.mcu }} / C++${{ matrix.std }}"
             echo '```'
             avr-size build-avr/*.elf
             echo '```'
@@ -182,13 +334,13 @@ jobs:
 
   avr-matrix:
     name: AVR profile matrix
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     outputs:
       matrix: ${{ steps.matrix.outputs.matrix }}
       regression: ${{ steps.matrix.outputs.regression }}
       toolchains: ${{ steps.matrix.outputs.toolchains }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - id: matrix
         run: |
           toolchains=$(python3 -c 'import json; print(json.dumps(json.load(open("tools/avr_toolchains.json")), separators=(",", ":")))')
@@ -201,7 +353,7 @@ jobs:
   avr-profiles:
     name: AVR profile (${{ matrix.toolchain.name }}, ${{ matrix.target.mcu }}, ${{ matrix.target.profile }})
     needs: avr-matrix
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     strategy:
       fail-fast: false
       max-parallel: 6
@@ -209,7 +361,7 @@ jobs:
         toolchain: ${{ fromJSON(needs.avr-matrix.outputs.toolchains) }}
         target: ${{ fromJSON(needs.avr-matrix.outputs.matrix).include }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Set up AVR toolchain
         uses: ./.github/actions/setup-avr
@@ -230,7 +382,7 @@ jobs:
         run: cmake --build build-avr --target etl_avr_std_${{ matrix.target.profile }}_smoke_check --parallel 2
 
       - name: Upload ELF, HEX and link map
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: avr-${{ matrix.toolchain.name }}-${{ matrix.target.mcu }}-${{ matrix.target.profile }}
           path: |
@@ -244,13 +396,16 @@ jobs:
   ci-ok:
     name: ci-ok
     if: always()
-    needs: [source-policy, host-tests, avr-smoke, avr-matrix, avr-profiles]
-    runs-on: ubuntu-24.04
+    needs: [source-policy, host-tests, sanitizers, static-analysis, coverage, avr-smoke, avr-matrix, avr-profiles]
+    runs-on: ubuntu-26.04
     steps:
       - name: Check that all CI jobs succeeded
         run: |
           echo "source-policy: ${{ needs.source-policy.result }}"
           echo "host-tests: ${{ needs.host-tests.result }}"
+          echo "sanitizers: ${{ needs.sanitizers.result }}"
+          echo "static-analysis: ${{ needs.static-analysis.result }}"
+          echo "coverage: ${{ needs.coverage.result }}"
           echo "avr-smoke: ${{ needs.avr-smoke.result }}"
           echo "avr-matrix: ${{ needs.avr-matrix.result }}"
           echo "avr-profiles: ${{ needs.avr-profiles.result }}"
@@ -258,4 +413,7 @@ jobs:
           test "${{ needs.avr-profiles.result }}" = success
           test "${{ needs.source-policy.result }}" = success
           test "${{ needs.host-tests.result }}" = success
+          test "${{ needs.sanitizers.result }}" = success
+          test "${{ needs.static-analysis.result }}" = success
+          test "${{ needs.coverage.result }}" = success
           test "${{ needs.avr-smoke.result }}" = success

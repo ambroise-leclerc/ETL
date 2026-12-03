@@ -1,0 +1,26 @@
+# Checks gated in CI (job "static analysis", clang-tidy 23). Every enabled check passes on the current tree:
+# a new finding is a regression. The disabled checks below are the known backlog, not a verdict
+# that they are irrelevant; re-enable one when its findings are fixed.
+Checks: >
+  -*,
+  clang-analyzer-*,
+  bugprone-*,
+  performance-*,
+  portability-*,
+  -bugprone-chained-comparison,
+  -bugprone-derived-method-shadowing-base-method,
+  -bugprone-easily-swappable-parameters,
+  -bugprone-implicit-widening-of-multiplication-result,
+  -bugprone-reserved-identifier,
+  -bugprone-signed-bitwise,
+  -bugprone-std-exception-baseclass,
+  -bugprone-switch-missing-default-case,
+  -bugprone-throwing-static-initialization,
+  -performance-enum-size,
+  -performance-faster-string-find,
+  -performance-prefer-single-char-overloads,
+  -performance-unnecessary-value-param,
+  -portability-avoid-pragma-once
+WarningsAsErrors: '*'
+HeaderFilterRegex: '.*/(include/etl|libstd/include|test)/.*'
+FormatStyle: file
