@@ -12,7 +12,7 @@ runs:
   steps:
     - name: Cache AVR toolchain
       id: cache-toolchain
-      uses: actions/cache@v4
+      uses: actions/cache@v6
       with:
         path: toolchain
         key: avr-toolchain-${{ inputs.sha256 }}

@@ -1,0 +1,12 @@
+version: 2
+updates:
+  # Workflow actions and the local composite actions
+  - package-ecosystem: github-actions
+    directories:
+      - /
+      - /.github/actions/*
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]
