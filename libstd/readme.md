@@ -83,7 +83,7 @@ The baseline is WG21 N4950 and P1642R11, with the C++23 defect reports accepted 
 | `header` | Standard header, such as `<type_traits>`. |
 | `entity` | Entity or overload group. A class entry covers its whole public contract; a function entry covers all its freestanding overloads. |
 | `status` | `missing` (nothing provided), `partial` (provided, incomplete or not audited), `implemented` (complete, evidence incomplete), `verified` (complete and tested). |
-| `profile` | `minimal`, `full` or `both`. |
+| `profile` | `minimal`, `full` or `both`. A mandatory entity must cover both profiles, with `both` or two records. |
 | `feature_test_macro` | `{name, value}` with the N4950 value, or `null` with a `No feature-test macro:` justification in `notes`. |
 | `source_paths`, `test_paths` | Repository-relative files. Both must be non-empty for `verified`. |
 | `notes` | Free text, never empty. |

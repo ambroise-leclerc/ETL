@@ -48,6 +48,18 @@ def iso_date(value):
         return False
 
 
+def mandatory_coverage(items):
+    """Map each well-formed (header, entity) of the records to the profiles it covers."""
+    coverage = {}
+    for item in items:
+        if not isinstance(item, dict):
+            continue
+        header, entity, profile = (item.get(k) for k in ('header', 'entity', 'profile'))
+        if isinstance(header, str) and isinstance(entity, str) and isinstance(profile, str) and profile in PROFILES:
+            coverage.setdefault((header, entity), set()).update({'minimal', 'full'} if profile == 'both' else {profile})
+    return coverage
+
+
 def validate(data, root):
     """Return all schema/evidence errors; never mutate the ledger or evidence."""
     errors = []
@@ -147,6 +159,12 @@ def validate(data, root):
                         errors.append(f'{label}: {field}: invalid path {path}: {exc}')
                 if status == 'verified':
                     check(bool(paths), label, f'verified requires nonempty {field}')
+    # Freestanding obligations hold in both profiles: one profile cannot go unrecorded.
+    mandatory = data.get('mandatory')
+    if isinstance(mandatory, list):
+        for (header, entity), covered in mandatory_coverage(mandatory).items():
+            missing = {'minimal', 'full'} - covered
+            check(not missing, f'{header} {entity}', f'mandatory entity has no record for profile: {", ".join(sorted(missing))}')
     if isinstance(meta, dict):
         reports = meta.get('defect_reports')
         if check(isinstance(reports, list) and bool(reports), 'metadata', 'defect_reports must be a nonempty list'):

@@ -77,11 +77,23 @@ class ConformanceTests(unittest.TestCase):
             self.assertIn('extensions verified: 0/1', result.stdout)
 
     def test_required_obligations_in_each_profile_block_release(self):
-        for profile in checker.PROFILES:
-            data = self.fixture()
-            data['mandatory'][0]['profile'] = profile
+        for profile in ('minimal', 'full'):
+            data = self.fixture('verified')
+            entry = data['mandatory'][0]
+            entry['profile'] = 'minimal'
+            data['mandatory'].append(dict(entry, id='fs.fixture.full', profile='full'))
+            next(i for i in data['mandatory'] if i['profile'] == profile)['status'] = 'implemented'
             self.assertEqual(self.invoke(data).returncode, 0)
             self.assertEqual(self.invoke(data, release=True).returncode, 1)
+
+    def test_mandatory_entity_must_cover_both_profiles(self):
+        for profile, missing in (('minimal', 'full'), ('full', 'minimal')):
+            data = self.fixture('verified')
+            data['mandatory'][0]['profile'] = profile
+            for release in (False, True):
+                result = self.invoke(data, release=release)
+                self.assertEqual(result.returncode, 1)
+                self.assertIn(f'no record for profile: {missing}', result.stderr)
 
     def test_schema_and_evidence_negative_fixtures(self):
         changes = [
