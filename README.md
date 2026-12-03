@@ -97,7 +97,7 @@ ETL targets a single **C++23** baseline across the repository, and is validated 
 - host tests build with **GCC 13+** or **Clang 18+** and are validated in CI with GCC 13, 14, 15, 16 and Clang 18, 23 in C++23, and with GCC 16 and Clang 23 in C++26
 - AVR smoke builds target **avr-gcc 14.2+** and are validated in CI, in C++23 and C++26, with GCC 14.2 (modern-avr), 15.2 and 16.1 (ZakKemble)
 - the AVR smoke targets build without libstdc++, relying only on avr-libc and the bundled `libstd`; the 15.2 and 16.1 CI jobs check this, as their toolchains ship no libstdc++
-- the default build system baseline is **CMake 3.25+**
+- the default build system baseline is **CMake 3.25+**; building in C++26 (`-DETL_CXX_STANDARD=26`) needs **CMake 3.30+**, the first release that knows GCC's C++26 option, and GCC 14+ or Clang 17+
 
 The bundled `libstd` directory remains a focused compatibility layer for the subset of standard-library facilities ETL uses on embedded targets; it is not a full reimplementation of the entire C++23 standard library. In particular, `<string>` now means a small owning string subset with `string_view` interop, append/resize/reserve support, and explicit non-goals around full hosted `std::string` parity.
 

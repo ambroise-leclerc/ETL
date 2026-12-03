@@ -25,9 +25,6 @@ foreach(flag -ffreestanding -fno-exceptions -fno-rtti -fexceptions -frtti -nostd
 endforeach()
 
 set(ETLSTD_CXX_STANDARD_OPTION "${CMAKE_CXX${ETL_CXX_STANDARD}_STANDARD_COMPILE_OPTION}")
-if (ETLSTD_CXX_STANDARD_OPTION STREQUAL "")
-    message(FATAL_ERROR "This AVR GCC has no C++${ETL_CXX_STANDARD} mode.")
-endif()
 
 add_library(etlstd_headers INTERFACE)
 set_target_properties(etlstd_headers PROPERTIES EXPORT_NAME StdHeaders)

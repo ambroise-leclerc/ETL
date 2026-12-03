@@ -138,6 +138,11 @@ jobs:
         with:
           version: ${{ matrix.llvm }}
 
+      # Only recommended by the clang package: do not depend on the apt configuration
+      - name: Install Clang sanitizer runtimes
+        if: matrix.llvm
+        run: sudo apt-get install -y libclang-rt-${{ matrix.llvm }}-dev
+
       # C++26, ASan + UBSan, hardened standard library, pattern-initialized automatic variables
       - name: Configure instrumented host build
         run: >

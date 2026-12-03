@@ -8,6 +8,12 @@ set_property(CACHE ETL_CXX_STANDARD PROPERTY STRINGS 23 26)
 if (NOT ETL_CXX_STANDARD MATCHES "^(23|26)$")
     message(FATAL_ERROR "ETL_CXX_STANDARD must be 23 or 26 (got '${ETL_CXX_STANDARD}').")
 endif()
+# CMake learned the C++26 option of GCC in 3.30 (Clang: 3.29), and old compilers have none
+if ("${CMAKE_CXX${ETL_CXX_STANDARD}_STANDARD_COMPILE_OPTION}" STREQUAL "")
+    message(FATAL_ERROR "CMake ${CMAKE_VERSION} knows no C++${ETL_CXX_STANDARD} option for "
+                        "${CMAKE_CXX_COMPILER_ID} ${CMAKE_CXX_COMPILER_VERSION}; "
+                        "ETL_CXX_STANDARD=26 needs CMake 3.30+ and GCC 14+ or Clang 17+.")
+endif()
 set(CMAKE_CXX_STANDARD ${ETL_CXX_STANDARD})
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
