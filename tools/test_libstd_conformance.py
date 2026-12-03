@@ -38,7 +38,7 @@ INVENTORY = {
     '<limits>': (25, '42e00203221fa5149376d72fb2ac4c3c2304ec293e1a8fd79f0a716887a42b34'),
     '<memory>': (63, '7e592de1af08dc188a6904287d77a1b63e3a5daf019f38ce31209ecd24fa58df'),
     '<new>': (17, '592ec3c3beea2f38f46c1d33bc7993052a749c72c7c9caa92037feffcd9afa2a'),
-    '<ranges>': (263, '2aa49294a0b3590aaca903eceecac72b2a79304d0b0d16ee128a2596c519da87'),
+    '<ranges>': (263, 'ac35d2f3078250c520980d560b5b48ef2a49210db9170d178acc4729e7857299'),
     '<ratio>': (37, 'c5e8e9250b30be294178778b5cb5dc761a4d9fee8533952e376941f4d4b9d783'),
     '<source_location>': (1, 'bbbae1e78fbe57d3d2664e1df89a3b32dc671496a60614a8af3bfb5e9af8493f'),
     '<tuple>': (23, 'cf2a9450d8f9426cf0451532a1ed07ca559f6e0b588da9c7fd34a1683ce7d0d2'),
@@ -103,6 +103,8 @@ class ConformanceTests(unittest.TestCase):
             ('unknown field', lambda d: d['mandatory'][0].update(extra=True), 'fields differ'),
             ('wrong type', lambda d: d['mandatory'][0].update(source_paths='source.txt'), 'source_paths'),
             ('invalid id', lambda d: d['mandatory'][0].update(id='unstable id'), 'stable id'),
+            ('extension prefix', lambda d: d['mandatory'][0].update(id='ext.misplaced'), 'ids start with fs.'),
+            ('mandatory prefix', lambda d: d['extensions'].append(dict(d['mandatory'][0], id='fs.misplaced', entity='other')), 'ids start with ext.'),
             ('duplicate id', lambda d: d['extensions'].append(copy.deepcopy(d['mandatory'][0])), 'duplicate id'),
             ('duplicate entity/profile', lambda d: d['extensions'].append(dict(d['mandatory'][0], id='ext.other')), 'duplicate entity/profile'),
             ('overlap with both', lambda d: d['extensions'].append(dict(d['mandatory'][0], id='ext.other', profile='full')), 'duplicate entity/profile'),
@@ -162,6 +164,12 @@ class ConformanceTests(unittest.TestCase):
                 result = subprocess.run([sys.executable, '-B', checker.__file__, '--ledger', str(path)], capture_output=True, text=True)
                 self.assertEqual(result.returncode, 1)
                 self.assertNotIn('Traceback', result.stderr)
+
+    def test_self_test_cannot_replace_the_release_gate(self):
+        result = subprocess.run([sys.executable, '-B', checker.__file__, '--self-test', '--release-1.0'],
+                                capture_output=True, text=True)
+        self.assertEqual(result.returncode, 2)
+        self.assertIn('not allowed with', result.stderr)
 
     def test_external_symlink_is_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:

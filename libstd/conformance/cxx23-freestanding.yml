@@ -1358,6 +1358,50 @@
         ]
       },
       {
+        "id": "LWG3814",
+        "adopted": "2022-11-12",
+        "url": "https://cplusplus.github.io/LWG/issue3814",
+        "effect": "Incorporated in N4950: start_lifetime_as, repeat, stride and cartesian_product views and memory_order are freestanding.",
+        "affected_ids": [
+          "fs.memory.start-lifetime-as",
+          "fs.memory.start-lifetime-as-array",
+          "fs.ranges.ranges-repeat-view",
+          "fs.ranges.ranges-views-repeat",
+          "fs.ranges.ranges-stride-view",
+          "fs.ranges.ranges-views-stride",
+          "fs.ranges.ranges-cartesian-product-view",
+          "fs.ranges.ranges-views-cartesian-product",
+          "fs.ranges.ranges-enable-borrowed-range-of-stride-view-end",
+          "fs.ranges.ranges-repeat-view-hidden-friend-operator-equal",
+          "fs.ranges.ranges-repeat-view-hidden-friend-operator-spaceship",
+          "fs.ranges.ranges-repeat-view-hidden-friend-operator-plus",
+          "fs.ranges.ranges-repeat-view-hidden-friend-operator-minus",
+          "fs.ranges.ranges-stride-view-hidden-friend-operator-equal",
+          "fs.ranges.ranges-stride-view-hidden-friend-operator-less",
+          "fs.ranges.ranges-stride-view-hidden-friend-operator-greater",
+          "fs.ranges.ranges-stride-view-hidden-friend-operator-less-equal",
+          "fs.ranges.ranges-stride-view-hidden-friend-operator-greater-equal",
+          "fs.ranges.ranges-stride-view-hidden-friend-operator-spaceship",
+          "fs.ranges.ranges-stride-view-hidden-friend-operator-plus",
+          "fs.ranges.ranges-stride-view-hidden-friend-operator-minus",
+          "fs.ranges.ranges-stride-view-hidden-friend-iter-move",
+          "fs.ranges.ranges-stride-view-hidden-friend-iter-swap",
+          "fs.ranges.ranges-cartesian-product-view-hidden-friend-operator-equal",
+          "fs.ranges.ranges-cartesian-product-view-hidden-friend-operator-spaceship",
+          "fs.ranges.ranges-cartesian-product-view-hidden-friend-operator-plus",
+          "fs.ranges.ranges-cartesian-product-view-hidden-friend-operator-minus",
+          "fs.ranges.ranges-cartesian-product-view-hidden-friend-iter-move",
+          "fs.ranges.ranges-cartesian-product-view-hidden-friend-iter-swap",
+          "fs.atomic.memory-order",
+          "fs.atomic.memory-order-relaxed",
+          "fs.atomic.memory-order-consume",
+          "fs.atomic.memory-order-acquire",
+          "fs.atomic.memory-order-release",
+          "fs.atomic.memory-order-acq-rel",
+          "fs.atomic.memory-order-seq-cst"
+        ]
+      },
+      {
         "id": "LWG3841",
         "adopted": "2023-02-13",
         "url": "https://cplusplus.github.io/LWG/issue3841",
@@ -1508,12 +1552,14 @@
       "id": "fs.cstddef.null",
       "header": "<cstddef>",
       "entity": "NULL",
-      "status": "missing",
+      "status": "partial",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
+      "source_paths": [
+        "libstd/include/c++/v1/cstddef"
+      ],
       "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "notes": "Provided by <stddef.h> but not audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstddef.syn",
@@ -1524,12 +1570,14 @@
       "id": "fs.cstddef.offsetof",
       "header": "<cstddef>",
       "entity": "offsetof",
-      "status": "missing",
+      "status": "partial",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
+      "source_paths": [
+        "libstd/include/c++/v1/cstddef"
+      ],
       "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "notes": "Provided by <stddef.h> but not audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstddef.syn",
@@ -14825,7 +14873,7 @@
       "feature_test_macro": null,
       "source_paths": [],
       "test_paths": [],
-      "notes": "All implementation-defined bind placeholders, with M >= 10, per [func.bind.place]. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "notes": "All bind placeholders _1 to _M, for the implementation-defined M that must be documented, per [func.bind.place]. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "functional.syn; func.bind.place",
@@ -19263,13 +19311,10 @@
       "entity": "from_range_t",
       "status": "missing",
       "profile": "both",
-      "feature_test_macro": {
-        "name": "__cpp_lib_containers_ranges",
-        "value": 202202
-      },
+      "feature_test_macro": null,
       "source_paths": [],
       "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 declares these tags in <ranges>, while __cpp_lib_containers_ranges covers the container operations.",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -19282,13 +19327,10 @@
       "entity": "from_range",
       "status": "missing",
       "profile": "both",
-      "feature_test_macro": {
-        "name": "__cpp_lib_containers_ranges",
-        "value": 202202
-      },
+      "feature_test_macro": null,
       "source_paths": [],
       "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 declares these tags in <ranges>, while __cpp_lib_containers_ranges covers the container operations.",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -20328,7 +20370,7 @@
       "status": "missing",
       "profile": "both",
       "feature_test_macro": {
-        "name": "__cpp_lib_ranges_chunk",
+        "name": "__cpp_lib_ranges_chunk_by",
         "value": 202202
       },
       "source_paths": [],
@@ -20347,7 +20389,7 @@
       "status": "missing",
       "profile": "both",
       "feature_test_macro": {
-        "name": "__cpp_lib_ranges_chunk",
+        "name": "__cpp_lib_ranges_chunk_by",
         "value": 202202
       },
       "source_paths": [],
@@ -22741,7 +22783,7 @@
       "status": "missing",
       "profile": "both",
       "feature_test_macro": {
-        "name": "__cpp_lib_ranges_chunk",
+        "name": "__cpp_lib_ranges_chunk_by",
         "value": 202202
       },
       "source_paths": [],
@@ -23069,7 +23111,7 @@
       },
       "source_paths": [],
       "test_paths": [],
-      "notes": "Required indirectly by [freestanding.item], including all nested iterator/sentinel friends and operand orders actually specified for this view. Exposition-only type names do not remove the operation contract.",
+      "notes": "Required expressions R | C and C | D of [range.adaptor.object]; N4950 declares no hidden friend, so verify the expressions.",
       "normative_reference": {
         "document": "N4950",
         "section": "freestanding.item; ranges.syn; range.range.adaptor.closure",
@@ -24849,7 +24891,7 @@
       "feature_test_macro": null,
       "source_paths": [],
       "test_paths": [],
-      "notes": "Required as the target of a freestanding atomic alias by [freestanding.item]; all members, including integral operations, are covered. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "notes": "Required as the target of a freestanding atomic alias by [freestanding.item]; all members of the primary template [atomics.types.generic] are covered. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",

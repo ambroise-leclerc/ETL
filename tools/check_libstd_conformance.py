@@ -104,6 +104,8 @@ def validate(data, root):
                 continue
             records.append(item)
             ident = item.get('id')
+            prefix = 'fs.' if collection == 'mandatory' else 'ext.'
+            check(isinstance(ident, str) and ident.startswith(prefix), label, f'{collection} ids start with {prefix}')
             if check(isinstance(ident, str) and re.fullmatch(r'[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*', ident),
                      label, 'invalid stable id'):
                 check(ident not in ids, label, 'duplicate id')
@@ -217,8 +219,10 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--root', type=Path, default=DEFAULT_ROOT)
     parser.add_argument('--ledger', type=Path, help='absolute path or path relative to --root')
-    parser.add_argument('--self-test', action='store_true')
-    parser.add_argument('--release-1.0', dest='release', action='store_true')
+    # The self-test never reads the ledger: it must not stand in for the release gate.
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--self-test', action='store_true')
+    mode.add_argument('--release-1.0', dest='release', action='store_true')
     args = parser.parse_args(argv)
     if args.self_test:
         # No repository bytecode or fixtures are written by this command.
