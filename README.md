@@ -317,6 +317,10 @@ handler, and the exception classes. A program links only what it references.
   linked by `ETL::StdFull`); otherwise it calls `std::terminate`. A program using the exception support
   does not fit in 4 KiB of flash.
 
+**One heap per program.** `etl::FreeStore` manages the same memory as the C library heap, without
+knowing about it. A profile program uses either `new` / `malloc`, or the `etl::FreeStore` functions,
+never both.
+
 Using ETLStd without CMake
 --------------------------
 
