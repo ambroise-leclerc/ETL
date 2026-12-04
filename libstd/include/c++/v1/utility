@@ -35,6 +35,8 @@
 #include "__etl/traits_operations.h"
 #include "__etl/traits_add.h"
 
+#define __cpp_lib_integer_sequence 201304L
+
 namespace std {
 
 /// Returns an rvalue reference to arg and converts arg to an xvalue.
@@ -64,7 +66,7 @@ template <typename T, T... Ints>
 struct integer_sequence {
     static_assert(is_integral<T>::value, "not an integral type");
     using type = integer_sequence;
-    using value_type = size_t;
+    using value_type = T;
     static constexpr size_t size() noexcept { return sizeof...(Ints); }
 };
 
@@ -74,34 +76,21 @@ namespace __etl {
     struct merge_integer_seq<T, integer_sequence<T, I1...>, integer_sequence<T, I2...>>
         : integer_sequence<T, I1..., (sizeof...(I1)+I2)...>
     { };
+
+    // Leaf selects the end of the recursion for N == 0 and N == 1, whatever the integral type.
+    template<typename T, T N, int Leaf = (N == T(0) ? 0 : N == T(1) ? 1 : 2)>
+    struct make_integer_seq : merge_integer_seq<T, typename make_integer_seq<T, T(N / 2)>::type,
+                                                   typename make_integer_seq<T, T(N - N / 2)>::type> {
+        static_assert(!(N < T(0)), "negative integer sequence size");
+    };
+    template<typename T, T N> struct make_integer_seq<T, N, 0> : integer_sequence<T> { };
+    template<typename T, T N> struct make_integer_seq<T, N, 1> : integer_sequence<T, T(0)> { };
 } // namespace __etl
-
-template<typename T, T N>
-struct make_integer_sequence : __etl::merge_integer_seq<T,  typename make_integer_sequence<T, N / 2>::type,
-                                                                typename make_integer_sequence<T, N - N / 2>::type> { };
-
-
-template<> struct make_integer_sequence<char, 0> : integer_sequence<char> { };
-template<> struct make_integer_sequence<char, 1> : integer_sequence<char, 0> { };
-template<> struct make_integer_sequence<int8_t, 0> : integer_sequence<int8_t> { };
-template<> struct make_integer_sequence<int8_t, 1> : integer_sequence<int8_t, 0> { };
-template<> struct make_integer_sequence<uint8_t, 0> : integer_sequence<uint8_t> { };
-template<> struct make_integer_sequence<uint8_t, 1> : integer_sequence<uint8_t, 0> { };
-template<> struct make_integer_sequence<int16_t, 0> : integer_sequence<int16_t> { };
-template<> struct make_integer_sequence<int16_t, 1> : integer_sequence<int16_t, 0> { };
-template<> struct make_integer_sequence<uint16_t, 0> : integer_sequence<uint16_t> { };
-template<> struct make_integer_sequence<uint16_t, 1> : integer_sequence<uint16_t, 0> { };
-template<> struct make_integer_sequence<int32_t, 0> : integer_sequence<int32_t> { };
-template<> struct make_integer_sequence<int32_t, 1> : integer_sequence<int32_t, 0> { };
-template<> struct make_integer_sequence<uint32_t, 0> : integer_sequence<uint32_t> { };
-template<> struct make_integer_sequence<uint32_t, 1> : integer_sequence<uint32_t, 0> { };
-template<> struct make_integer_sequence<int64_t, 0> : integer_sequence<int64_t> { };
-template<> struct make_integer_sequence<int64_t, 1> : integer_sequence<int64_t, 0> { };
-template<> struct make_integer_sequence<uint64_t, 0> : integer_sequence<uint64_t> { };
-template<> struct make_integer_sequence<uint64_t, 1> : integer_sequence<uint64_t, 0> { };
+template<typename T, T N> using make_integer_sequence = typename __etl::make_integer_seq<T, N>::type;
 
 template<size_t... Ints> using index_sequence = integer_sequence<size_t, Ints...>;
 template<size_t N> using make_index_sequence = make_integer_sequence<size_t, N>;
+template<typename... T> using index_sequence_for = make_index_sequence<sizeof...(T)>;
 
 
 template<typename T> void swap(T& a, T& b) {
