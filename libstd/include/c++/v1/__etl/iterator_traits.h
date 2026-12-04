@@ -32,6 +32,8 @@
 //  POSSIBILITY OF SUCH DAMAGE.
 #pragma once
 
+#include "../cstddef"
+
 namespace std {
 
 // Iterator_tags : define the category of an iterator.

@@ -35,6 +35,9 @@
 #include "algorithm"
 #include "iterator"
 #include "stdexcept"
+#include "utility"
+
+#define __cpp_lib_tuple_like 202207L
 
 namespace std {
 
@@ -208,5 +211,33 @@ template <typename T, size_t N> bool operator<=(const array<T, N> &x, const arra
 template <typename T, size_t N> bool operator>(const array<T, N> &x, const array<T, N> &y) { return y < x; }
 
 template <typename T, size_t N> bool operator>=(const array<T, N> &x, const array<T, N> &y) { return !(x < y); }
+
+// The tuple interface ([array.tuple])
+template <typename T, size_t N> struct tuple_size<array<T, N>> : integral_constant<size_t, N> {};
+template <size_t I, typename T, size_t N> struct tuple_element<I, array<T, N>> {
+    static_assert(I < N, "array index out of range");
+    using type = T;
+};
+
+namespace __etl {
+template <typename T, size_t N> inline constexpr bool tuple_like_template<std::array<T, N>> = true;
+} // namespace __etl
+
+template <size_t I, typename T, size_t N> constexpr T &get(array<T, N> &a) noexcept {
+    static_assert(I < N, "array index out of range");
+    return a.elems[I];
+}
+template <size_t I, typename T, size_t N> constexpr const T &get(const array<T, N> &a) noexcept {
+    static_assert(I < N, "array index out of range");
+    return a.elems[I];
+}
+template <size_t I, typename T, size_t N> constexpr T &&get(array<T, N> &&a) noexcept {
+    static_assert(I < N, "array index out of range");
+    return static_cast<T &&>(a.elems[I]);
+}
+template <size_t I, typename T, size_t N> constexpr const T &&get(const array<T, N> &&a) noexcept {
+    static_assert(I < N, "array index out of range");
+    return static_cast<const T &&>(a.elems[I]);
+}
 
 } // namespace std

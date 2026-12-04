@@ -134,7 +134,9 @@ set(ETL_LIBSTD_CORE_HEADER_TESTS bit cfloat climits compare concepts cstdarg cst
 set(ETL_LIBSTD_CORE_SUITES core_bit core_compare core_concepts core_cstddef core_limits support_cstdlib support_version
                            support_coroutine support_exception support_new support_source_location support_typeinfo
                            traits_categories traits_operations traits_transformations traits_invocation
-                           utility_functions utility_pair utility_ratio)
+                           utility_functions utility_pair utility_ratio
+                           tuple_protocol functional_objects functional_wrappers
+                           memory_facilities memory_unique_ptr memory_uninitialized)
 
 if (ETL_BUILD_HOST_TESTS)
     add_executable(TestsETL
@@ -287,7 +289,7 @@ if (ETL_BUILD_HOST_TESTS)
     foreach (suite ${ETL_LIBSTD_CORE_SUITES})
         string(REPLACE "_" "-" name ${suite})
         set(variant "")
-        if (suite MATCHES "^support_(exception|new|typeinfo)$")
+        if (suite MATCHES "^(support_(exception|new|typeinfo)|memory_uninitialized)$")
             set(variant FULL)
         endif ()
         etl_add_libstd_isolated_test(${name} test/libstd/${suite}.cpp TEST_NAME libstd-${name} ${variant})

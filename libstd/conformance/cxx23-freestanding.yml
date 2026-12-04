@@ -14797,19 +14797,21 @@
       "id": "fs.utility.pair",
       "header": "<utility>",
       "entity": "pair",
-      "status": "implemented",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_tuple_like",
         "value": 202207
       },
       "source_paths": [
-        "libstd/include/c++/v1/utility"
+        "libstd/include/c++/v1/utility",
+        "libstd/include/c++/v1/array"
       ],
       "test_paths": [
-        "test/libstd/utility_pair.cpp"
+        "test/libstd/utility_pair.cpp",
+        "test/libstd/tuple_protocol.cpp"
       ],
-      "notes": "Implemented and tested, except for std::array which has no tuple interface yet. __cpp_lib_tuple_like is not defined until <tuple> and <array> are complete.",
+      "notes": "Complete N4950 contract, tested.",
       "normative_reference": {
         "document": "N4950",
         "section": "utility.syn",
@@ -14820,19 +14822,21 @@
       "id": "fs.utility.make-pair",
       "header": "<utility>",
       "entity": "make_pair",
-      "status": "implemented",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_tuple_like",
         "value": 202207
       },
       "source_paths": [
-        "libstd/include/c++/v1/utility"
+        "libstd/include/c++/v1/utility",
+        "libstd/include/c++/v1/array"
       ],
       "test_paths": [
-        "test/libstd/utility_pair.cpp"
+        "test/libstd/utility_pair.cpp",
+        "test/libstd/tuple_protocol.cpp"
       ],
-      "notes": "Implemented and tested, except for std::array which has no tuple interface yet. __cpp_lib_tuple_like is not defined until <tuple> and <array> are complete.",
+      "notes": "Complete N4950 contract, tested.",
       "normative_reference": {
         "document": "N4950",
         "section": "utility.syn",
@@ -14925,16 +14929,18 @@
       "id": "fs.utility.tuple",
       "header": "<utility>",
       "entity": "tuple",
-      "status": "partial",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
       "source_paths": [
-        "libstd/include/c++/v1/utility"
+        "libstd/include/c++/v1/utility",
+        "libstd/include/c++/v1/tuple"
       ],
       "test_paths": [
-        "test/libstd/utility_pair.cpp"
+        "test/libstd/utility_pair.cpp",
+        "test/libstd/tuple_protocol.cpp"
       ],
-      "notes": "<utility> declares the class template; its contract is that of <tuple>, not yet audited. No feature-test macro: N4950 defines no dedicated macro for this entry.",
+      "notes": "<utility> declares the class template, whose contract is the one of <tuple>. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "utility.syn",
@@ -15065,19 +15071,21 @@
       "id": "fs.utility.basic-common-reference-of-pair-pair-end",
       "header": "<utility>",
       "entity": "basic_common_reference<pair,pair>",
-      "status": "implemented",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_tuple_like",
         "value": 202207
       },
       "source_paths": [
-        "libstd/include/c++/v1/utility"
+        "libstd/include/c++/v1/utility",
+        "libstd/include/c++/v1/array"
       ],
       "test_paths": [
-        "test/libstd/utility_pair.cpp"
+        "test/libstd/utility_pair.cpp",
+        "test/libstd/tuple_protocol.cpp"
       ],
-      "notes": "Implemented and tested, except for std::array which has no tuple interface yet. __cpp_lib_tuple_like is not defined until <tuple> and <array> are complete.",
+      "notes": "Complete N4950 contract, tested.",
       "normative_reference": {
         "document": "N4950",
         "section": "utility.syn; pairs; pair.astuple",
@@ -15088,19 +15096,21 @@
       "id": "fs.utility.common-type-of-pair-pair-end",
       "header": "<utility>",
       "entity": "common_type<pair,pair>",
-      "status": "implemented",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_tuple_like",
         "value": 202207
       },
       "source_paths": [
-        "libstd/include/c++/v1/utility"
+        "libstd/include/c++/v1/utility",
+        "libstd/include/c++/v1/array"
       ],
       "test_paths": [
-        "test/libstd/utility_pair.cpp"
+        "test/libstd/utility_pair.cpp",
+        "test/libstd/tuple_protocol.cpp"
       ],
-      "notes": "Implemented and tested, except for std::array which has no tuple interface yet. __cpp_lib_tuple_like is not defined until <tuple> and <array> are complete.",
+      "notes": "Complete N4950 contract, tested.",
       "normative_reference": {
         "document": "N4950",
         "section": "utility.syn; pairs; pair.astuple",
@@ -15111,19 +15121,21 @@
       "id": "fs.utility.operator-equal-pair",
       "header": "<utility>",
       "entity": "operator==(pair)",
-      "status": "implemented",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_tuple_like",
         "value": 202207
       },
       "source_paths": [
-        "libstd/include/c++/v1/utility"
+        "libstd/include/c++/v1/utility",
+        "libstd/include/c++/v1/array"
       ],
       "test_paths": [
-        "test/libstd/utility_pair.cpp"
+        "test/libstd/utility_pair.cpp",
+        "test/libstd/tuple_protocol.cpp"
       ],
-      "notes": "Implemented and tested, except for std::array which has no tuple interface yet. __cpp_lib_tuple_like is not defined until <tuple> and <array> are complete.",
+      "notes": "Complete N4950 contract, tested.",
       "normative_reference": {
         "document": "N4950",
         "section": "utility.syn; pairs; pair.astuple",
@@ -15134,19 +15146,21 @@
       "id": "fs.utility.operator-spaceship-pair",
       "header": "<utility>",
       "entity": "operator<=>(pair)",
-      "status": "implemented",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_tuple_like",
         "value": 202207
       },
       "source_paths": [
-        "libstd/include/c++/v1/utility"
+        "libstd/include/c++/v1/utility",
+        "libstd/include/c++/v1/array"
       ],
       "test_paths": [
-        "test/libstd/utility_pair.cpp"
+        "test/libstd/utility_pair.cpp",
+        "test/libstd/tuple_protocol.cpp"
       ],
-      "notes": "Implemented and tested, except for std::array which has no tuple interface yet. __cpp_lib_tuple_like is not defined until <tuple> and <array> are complete.",
+      "notes": "Complete N4950 contract, tested.",
       "normative_reference": {
         "document": "N4950",
         "section": "utility.syn; pairs; pair.astuple",
@@ -15157,19 +15171,21 @@
       "id": "fs.utility.swap-pair",
       "header": "<utility>",
       "entity": "swap(pair)",
-      "status": "implemented",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_tuple_like",
         "value": 202207
       },
       "source_paths": [
-        "libstd/include/c++/v1/utility"
+        "libstd/include/c++/v1/utility",
+        "libstd/include/c++/v1/array"
       ],
       "test_paths": [
-        "test/libstd/utility_pair.cpp"
+        "test/libstd/utility_pair.cpp",
+        "test/libstd/tuple_protocol.cpp"
       ],
-      "notes": "Implemented and tested, except for std::array which has no tuple interface yet. __cpp_lib_tuple_like is not defined until <tuple> and <array> are complete.",
+      "notes": "Complete N4950 contract, tested.",
       "normative_reference": {
         "document": "N4950",
         "section": "utility.syn; pairs; pair.astuple",
@@ -15180,19 +15196,21 @@
       "id": "fs.utility.tuple-size-of-pair-end",
       "header": "<utility>",
       "entity": "tuple_size<pair>",
-      "status": "implemented",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_tuple_like",
         "value": 202207
       },
       "source_paths": [
-        "libstd/include/c++/v1/utility"
+        "libstd/include/c++/v1/utility",
+        "libstd/include/c++/v1/array"
       ],
       "test_paths": [
-        "test/libstd/utility_pair.cpp"
+        "test/libstd/utility_pair.cpp",
+        "test/libstd/tuple_protocol.cpp"
       ],
-      "notes": "Implemented and tested, except for std::array which has no tuple interface yet. __cpp_lib_tuple_like is not defined until <tuple> and <array> are complete.",
+      "notes": "Complete N4950 contract, tested.",
       "normative_reference": {
         "document": "N4950",
         "section": "utility.syn; pairs; pair.astuple",
@@ -15203,19 +15221,21 @@
       "id": "fs.utility.tuple-element-of-i-pair-end",
       "header": "<utility>",
       "entity": "tuple_element<I,pair>",
-      "status": "implemented",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_tuple_like",
         "value": 202207
       },
       "source_paths": [
-        "libstd/include/c++/v1/utility"
+        "libstd/include/c++/v1/utility",
+        "libstd/include/c++/v1/array"
       ],
       "test_paths": [
-        "test/libstd/utility_pair.cpp"
+        "test/libstd/utility_pair.cpp",
+        "test/libstd/tuple_protocol.cpp"
       ],
-      "notes": "Implemented and tested, except for std::array which has no tuple interface yet. __cpp_lib_tuple_like is not defined until <tuple> and <array> are complete.",
+      "notes": "Complete N4950 contract, tested.",
       "normative_reference": {
         "document": "N4950",
         "section": "utility.syn; pairs; pair.astuple",
@@ -15226,19 +15246,21 @@
       "id": "fs.utility.get-pair",
       "header": "<utility>",
       "entity": "get(pair)",
-      "status": "implemented",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_tuple_like",
         "value": 202207
       },
       "source_paths": [
-        "libstd/include/c++/v1/utility"
+        "libstd/include/c++/v1/utility",
+        "libstd/include/c++/v1/array"
       ],
       "test_paths": [
-        "test/libstd/utility_pair.cpp"
+        "test/libstd/utility_pair.cpp",
+        "test/libstd/tuple_protocol.cpp"
       ],
-      "notes": "Implemented and tested, except for std::array which has no tuple interface yet. __cpp_lib_tuple_like is not defined until <tuple> and <array> are complete.",
+      "notes": "Complete N4950 contract, tested.",
       "normative_reference": {
         "document": "N4950",
         "section": "utility.syn; pairs; pair.astuple",
@@ -15249,19 +15271,20 @@
       "id": "fs.tuple.tuple",
       "header": "<tuple>",
       "entity": "tuple",
-      "status": "partial",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_tuple_like",
         "value": 202207
       },
       "source_paths": [
-        "libstd/include/c++/v1/tuple"
+        "libstd/include/c++/v1/tuple",
+        "libstd/include/c++/v1/utility"
       ],
       "test_paths": [
-        "test/libstd/tuple.cpp"
+        "test/libstd/tuple_protocol.cpp"
       ],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. Existing subset requires full contract and feature-macro audit. The legacy test/libstd suite runs as an isolated executable; not recorded as verification evidence.",
+      "notes": "Complete N4950 contract, tested.",
       "normative_reference": {
         "document": "N4950",
         "section": "tuple.syn",
@@ -15272,12 +15295,17 @@
       "id": "fs.tuple.ignore",
       "header": "<tuple>",
       "entity": "ignore",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/tuple",
+        "libstd/include/c++/v1/utility"
+      ],
+      "test_paths": [
+        "test/libstd/tuple_protocol.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "tuple.syn",
@@ -15288,16 +15316,17 @@
       "id": "fs.tuple.make-tuple",
       "header": "<tuple>",
       "entity": "make_tuple",
-      "status": "partial",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
       "source_paths": [
-        "libstd/include/c++/v1/tuple"
+        "libstd/include/c++/v1/tuple",
+        "libstd/include/c++/v1/utility"
       ],
       "test_paths": [
-        "test/libstd/tuple.cpp"
+        "test/libstd/tuple_protocol.cpp"
       ],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract. Existing subset requires full contract and feature-macro audit. The legacy test/libstd suite runs as an isolated executable; not recorded as verification evidence.",
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "tuple.syn",
@@ -15308,12 +15337,17 @@
       "id": "fs.tuple.forward-as-tuple",
       "header": "<tuple>",
       "entity": "forward_as_tuple",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/tuple",
+        "libstd/include/c++/v1/utility"
+      ],
+      "test_paths": [
+        "test/libstd/tuple_protocol.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "tuple.syn",
@@ -15324,16 +15358,17 @@
       "id": "fs.tuple.tie",
       "header": "<tuple>",
       "entity": "tie",
-      "status": "partial",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
       "source_paths": [
-        "libstd/include/c++/v1/tuple"
+        "libstd/include/c++/v1/tuple",
+        "libstd/include/c++/v1/utility"
       ],
       "test_paths": [
-        "test/libstd/tuple.cpp"
+        "test/libstd/tuple_protocol.cpp"
       ],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract. Existing subset requires full contract and feature-macro audit. The legacy test/libstd suite runs as an isolated executable; not recorded as verification evidence.",
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "tuple.syn",
@@ -15344,12 +15379,17 @@
       "id": "fs.tuple.tuple-cat",
       "header": "<tuple>",
       "entity": "tuple_cat",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/tuple",
+        "libstd/include/c++/v1/utility"
+      ],
+      "test_paths": [
+        "test/libstd/tuple_protocol.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "tuple.syn",
@@ -15360,15 +15400,20 @@
       "id": "fs.tuple.apply",
       "header": "<tuple>",
       "entity": "apply",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_apply",
         "value": 201603
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/tuple",
+        "libstd/include/c++/v1/utility"
+      ],
+      "test_paths": [
+        "test/libstd/tuple_protocol.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested.",
       "normative_reference": {
         "document": "N4950",
         "section": "tuple.syn",
@@ -15379,15 +15424,20 @@
       "id": "fs.tuple.make-from-tuple",
       "header": "<tuple>",
       "entity": "make_from_tuple",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_make_from_tuple",
         "value": 201606
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/tuple",
+        "libstd/include/c++/v1/utility"
+      ],
+      "test_paths": [
+        "test/libstd/tuple_protocol.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested.",
       "normative_reference": {
         "document": "N4950",
         "section": "tuple.syn",
@@ -15398,14 +15448,17 @@
       "id": "fs.tuple.tuple-size",
       "header": "<tuple>",
       "entity": "tuple_size",
-      "status": "partial",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
       "source_paths": [
-        "libstd/include/c++/v1/tuple"
+        "libstd/include/c++/v1/tuple",
+        "libstd/include/c++/v1/utility"
       ],
-      "test_paths": [],
-      "notes": "A declaration exists but is not audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "test_paths": [
+        "test/libstd/tuple_protocol.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "tuple.syn",
@@ -15416,14 +15469,17 @@
       "id": "fs.tuple.tuple-element",
       "header": "<tuple>",
       "entity": "tuple_element",
-      "status": "partial",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
       "source_paths": [
-        "libstd/include/c++/v1/tuple"
+        "libstd/include/c++/v1/tuple",
+        "libstd/include/c++/v1/utility"
       ],
-      "test_paths": [],
-      "notes": "A declaration exists but is not audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "test_paths": [
+        "test/libstd/tuple_protocol.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "tuple.syn",
@@ -15434,14 +15490,17 @@
       "id": "fs.tuple.tuple-element-t",
       "header": "<tuple>",
       "entity": "tuple_element_t",
-      "status": "partial",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
       "source_paths": [
-        "libstd/include/c++/v1/tuple"
+        "libstd/include/c++/v1/tuple",
+        "libstd/include/c++/v1/utility"
       ],
-      "test_paths": [],
-      "notes": "A declaration exists but is not audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "test_paths": [
+        "test/libstd/tuple_protocol.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "tuple.syn",
@@ -15452,14 +15511,17 @@
       "id": "fs.tuple.tuple-size-v",
       "header": "<tuple>",
       "entity": "tuple_size_v",
-      "status": "partial",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
       "source_paths": [
-        "libstd/include/c++/v1/tuple"
+        "libstd/include/c++/v1/tuple",
+        "libstd/include/c++/v1/utility"
       ],
-      "test_paths": [],
-      "notes": "A declaration exists but is not audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "test_paths": [
+        "test/libstd/tuple_protocol.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "tuple.syn",
@@ -15470,12 +15532,17 @@
       "id": "fs.tuple.basic-common-reference-of-tuple-like-tuple-like-end",
       "header": "<tuple>",
       "entity": "basic_common_reference<tuple-like,tuple-like>",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Complete N4950 tuple-like overloads, cv/ref forms and const swap; the legacy test/libstd suite is not recorded as verification. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/tuple",
+        "libstd/include/c++/v1/utility"
+      ],
+      "test_paths": [
+        "test/libstd/tuple_protocol.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "tuple.syn",
@@ -15486,12 +15553,17 @@
       "id": "fs.tuple.common-type-of-tuple-like-tuple-like-end",
       "header": "<tuple>",
       "entity": "common_type<tuple-like,tuple-like>",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Complete N4950 tuple-like overloads, cv/ref forms and const swap; the legacy test/libstd suite is not recorded as verification. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/tuple",
+        "libstd/include/c++/v1/utility"
+      ],
+      "test_paths": [
+        "test/libstd/tuple_protocol.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "tuple.syn",
@@ -15502,12 +15574,17 @@
       "id": "fs.tuple.tuple-size-of-const-t-end",
       "header": "<tuple>",
       "entity": "tuple_size<const T>",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Complete N4950 tuple-like overloads, cv/ref forms and const swap; the legacy test/libstd suite is not recorded as verification. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/tuple",
+        "libstd/include/c++/v1/utility"
+      ],
+      "test_paths": [
+        "test/libstd/tuple_protocol.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "tuple.syn",
@@ -15518,12 +15595,17 @@
       "id": "fs.tuple.tuple-size-of-tuple-end",
       "header": "<tuple>",
       "entity": "tuple_size<tuple>",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Complete N4950 tuple-like overloads, cv/ref forms and const swap; the legacy test/libstd suite is not recorded as verification. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/tuple",
+        "libstd/include/c++/v1/utility"
+      ],
+      "test_paths": [
+        "test/libstd/tuple_protocol.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "tuple.syn",
@@ -15534,12 +15616,17 @@
       "id": "fs.tuple.tuple-element-of-i-const-t-end",
       "header": "<tuple>",
       "entity": "tuple_element<I,const T>",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Complete N4950 tuple-like overloads, cv/ref forms and const swap; the legacy test/libstd suite is not recorded as verification. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/tuple",
+        "libstd/include/c++/v1/utility"
+      ],
+      "test_paths": [
+        "test/libstd/tuple_protocol.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "tuple.syn",
@@ -15550,12 +15637,17 @@
       "id": "fs.tuple.tuple-element-of-i-tuple-end",
       "header": "<tuple>",
       "entity": "tuple_element<I,tuple>",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Complete N4950 tuple-like overloads, cv/ref forms and const swap; the legacy test/libstd suite is not recorded as verification. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/tuple",
+        "libstd/include/c++/v1/utility"
+      ],
+      "test_paths": [
+        "test/libstd/tuple_protocol.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "tuple.syn",
@@ -15566,19 +15658,20 @@
       "id": "fs.tuple.get-tuple",
       "header": "<tuple>",
       "entity": "get(tuple)",
-      "status": "partial",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_tuple_like",
         "value": 202207
       },
       "source_paths": [
-        "libstd/include/c++/v1/tuple"
+        "libstd/include/c++/v1/tuple",
+        "libstd/include/c++/v1/utility"
       ],
       "test_paths": [
-        "test/libstd/tuple.cpp"
+        "test/libstd/tuple_protocol.cpp"
       ],
-      "notes": "Complete N4950 tuple-like overloads, cv/ref forms and const swap; the legacy test/libstd suite is not recorded as verification. Existing subset requires full contract and feature-macro audit. The legacy test/libstd suite runs as an isolated executable; not recorded as verification evidence.",
+      "notes": "Complete N4950 contract, tested.",
       "normative_reference": {
         "document": "N4950",
         "section": "tuple.syn",
@@ -15589,15 +15682,20 @@
       "id": "fs.tuple.operator-equal-tuple",
       "header": "<tuple>",
       "entity": "operator==(tuple)",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_tuple_like",
         "value": 202207
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Complete N4950 tuple-like overloads, cv/ref forms and const swap; the legacy test/libstd suite is not recorded as verification.",
+      "source_paths": [
+        "libstd/include/c++/v1/tuple",
+        "libstd/include/c++/v1/utility"
+      ],
+      "test_paths": [
+        "test/libstd/tuple_protocol.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested.",
       "normative_reference": {
         "document": "N4950",
         "section": "tuple.syn",
@@ -15608,15 +15706,20 @@
       "id": "fs.tuple.operator-spaceship-tuple",
       "header": "<tuple>",
       "entity": "operator<=>(tuple)",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_tuple_like",
         "value": 202207
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Complete N4950 tuple-like overloads, cv/ref forms and const swap; the legacy test/libstd suite is not recorded as verification.",
+      "source_paths": [
+        "libstd/include/c++/v1/tuple",
+        "libstd/include/c++/v1/utility"
+      ],
+      "test_paths": [
+        "test/libstd/tuple_protocol.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested.",
       "normative_reference": {
         "document": "N4950",
         "section": "tuple.syn",
@@ -15627,12 +15730,17 @@
       "id": "fs.tuple.uses-allocator-of-tuple-alloc-end",
       "header": "<tuple>",
       "entity": "uses_allocator<tuple,Alloc>",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Complete N4950 tuple-like overloads, cv/ref forms and const swap; the legacy test/libstd suite is not recorded as verification. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/tuple",
+        "libstd/include/c++/v1/__etl/uses_allocator.h"
+      ],
+      "test_paths": [
+        "test/libstd/tuple_protocol.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "tuple.syn",
@@ -15643,12 +15751,17 @@
       "id": "fs.tuple.swap-tuple",
       "header": "<tuple>",
       "entity": "swap(tuple)",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Complete N4950 tuple-like overloads, cv/ref forms and const swap; the legacy test/libstd suite is not recorded as verification. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/tuple",
+        "libstd/include/c++/v1/utility"
+      ],
+      "test_paths": [
+        "test/libstd/tuple_protocol.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "tuple.syn",
@@ -15659,14 +15772,17 @@
       "id": "fs.memory.pointer-traits",
       "header": "<memory>",
       "entity": "pointer_traits",
-      "status": "partial",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
       "source_paths": [
-        "libstd/include/c++/v1/memory"
+        "libstd/include/c++/v1/memory",
+        "libstd/include/c++/v1/__etl/pointer.h"
       ],
-      "test_paths": [],
-      "notes": "A declaration exists but is not audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "test_paths": [
+        "test/libstd/memory_facilities.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "memory.syn",
@@ -15677,12 +15793,17 @@
       "id": "fs.memory.pointer-traits-of-t-pointer-end",
       "header": "<memory>",
       "entity": "pointer_traits<T*>",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/memory",
+        "libstd/include/c++/v1/__etl/pointer.h"
+      ],
+      "test_paths": [
+        "test/libstd/memory_facilities.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "memory.syn",
@@ -15693,15 +15814,20 @@
       "id": "fs.memory.to-address",
       "header": "<memory>",
       "entity": "to_address",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_to_address",
         "value": 201711
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/memory",
+        "libstd/include/c++/v1/__etl/pointer.h"
+      ],
+      "test_paths": [
+        "test/libstd/memory_facilities.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested.",
       "normative_reference": {
         "document": "N4950",
         "section": "memory.syn",
@@ -15712,12 +15838,17 @@
       "id": "fs.memory.align",
       "header": "<memory>",
       "entity": "align",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/memory",
+        "libstd/include/c++/v1/__etl/pointer.h"
+      ],
+      "test_paths": [
+        "test/libstd/memory_facilities.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "memory.syn",
@@ -15728,15 +15859,20 @@
       "id": "fs.memory.assume-aligned",
       "header": "<memory>",
       "entity": "assume_aligned",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_assume_aligned",
         "value": 201811
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/memory",
+        "libstd/include/c++/v1/__etl/pointer.h"
+      ],
+      "test_paths": [
+        "test/libstd/memory_facilities.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested.",
       "normative_reference": {
         "document": "N4950",
         "section": "memory.syn",
@@ -15747,15 +15883,20 @@
       "id": "fs.memory.start-lifetime-as",
       "header": "<memory>",
       "entity": "start_lifetime_as",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_start_lifetime_as",
         "value": 202207
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/memory",
+        "libstd/include/c++/v1/__etl/pointer.h"
+      ],
+      "test_paths": [
+        "test/libstd/memory_facilities.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested.",
       "normative_reference": {
         "document": "N4950",
         "section": "memory.syn",
@@ -15766,15 +15907,20 @@
       "id": "fs.memory.start-lifetime-as-array",
       "header": "<memory>",
       "entity": "start_lifetime_as_array",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_start_lifetime_as",
         "value": 202207
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/memory",
+        "libstd/include/c++/v1/__etl/pointer.h"
+      ],
+      "test_paths": [
+        "test/libstd/memory_facilities.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested.",
       "normative_reference": {
         "document": "N4950",
         "section": "memory.syn",
@@ -15785,12 +15931,18 @@
       "id": "fs.memory.allocator-arg-t",
       "header": "<memory>",
       "entity": "allocator_arg_t",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/memory",
+        "libstd/include/c++/v1/__etl/uses_allocator.h",
+        "libstd/include/c++/v1/__etl/uses_allocator_construction.h"
+      ],
+      "test_paths": [
+        "test/libstd/memory_facilities.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "memory.syn",
@@ -15801,12 +15953,18 @@
       "id": "fs.memory.allocator-arg",
       "header": "<memory>",
       "entity": "allocator_arg",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/memory",
+        "libstd/include/c++/v1/__etl/uses_allocator.h",
+        "libstd/include/c++/v1/__etl/uses_allocator_construction.h"
+      ],
+      "test_paths": [
+        "test/libstd/memory_facilities.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "memory.syn",
@@ -15817,12 +15975,18 @@
       "id": "fs.memory.uses-allocator",
       "header": "<memory>",
       "entity": "uses_allocator",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/memory",
+        "libstd/include/c++/v1/__etl/uses_allocator.h",
+        "libstd/include/c++/v1/__etl/uses_allocator_construction.h"
+      ],
+      "test_paths": [
+        "test/libstd/memory_facilities.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "memory.syn",
@@ -15833,15 +15997,21 @@
       "id": "fs.memory.uses-allocator-v",
       "header": "<memory>",
       "entity": "uses_allocator_v",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_type_trait_variable_templates",
         "value": 201510
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/memory",
+        "libstd/include/c++/v1/__etl/uses_allocator.h",
+        "libstd/include/c++/v1/__etl/uses_allocator_construction.h"
+      ],
+      "test_paths": [
+        "test/libstd/memory_facilities.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested.",
       "normative_reference": {
         "document": "N4950",
         "section": "memory.syn",
@@ -15852,12 +16022,18 @@
       "id": "fs.memory.uses-allocator-construction-args",
       "header": "<memory>",
       "entity": "uses_allocator_construction_args",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/memory",
+        "libstd/include/c++/v1/__etl/uses_allocator.h",
+        "libstd/include/c++/v1/__etl/uses_allocator_construction.h"
+      ],
+      "test_paths": [
+        "test/libstd/memory_facilities.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "memory.syn",
@@ -15868,12 +16044,18 @@
       "id": "fs.memory.make-obj-using-allocator",
       "header": "<memory>",
       "entity": "make_obj_using_allocator",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/memory",
+        "libstd/include/c++/v1/__etl/uses_allocator.h",
+        "libstd/include/c++/v1/__etl/uses_allocator_construction.h"
+      ],
+      "test_paths": [
+        "test/libstd/memory_facilities.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "memory.syn",
@@ -15884,12 +16066,18 @@
       "id": "fs.memory.uninitialized-construct-using-allocator",
       "header": "<memory>",
       "entity": "uninitialized_construct_using_allocator",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/memory",
+        "libstd/include/c++/v1/__etl/uses_allocator.h",
+        "libstd/include/c++/v1/__etl/uses_allocator_construction.h"
+      ],
+      "test_paths": [
+        "test/libstd/memory_facilities.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "memory.syn",
@@ -15900,14 +16088,17 @@
       "id": "fs.memory.allocator-traits",
       "header": "<memory>",
       "entity": "allocator_traits",
-      "status": "partial",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
       "source_paths": [
-        "libstd/include/c++/v1/memory"
+        "libstd/include/c++/v1/memory",
+        "libstd/include/c++/v1/__etl/allocator.h"
       ],
-      "test_paths": [],
-      "notes": "A declaration exists but is not audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "test_paths": [
+        "test/libstd/memory_facilities.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "memory.syn",
@@ -15918,15 +16109,20 @@
       "id": "fs.memory.allocation-result",
       "header": "<memory>",
       "entity": "allocation_result",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_allocate_at_least",
         "value": 202302
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/memory",
+        "libstd/include/c++/v1/__etl/allocator.h"
+      ],
+      "test_paths": [
+        "test/libstd/memory_facilities.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested.",
       "normative_reference": {
         "document": "N4950",
         "section": "memory.syn",
@@ -15937,19 +16133,20 @@
       "id": "fs.memory.addressof",
       "header": "<memory>",
       "entity": "addressof",
-      "status": "partial",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_addressof_constexpr",
         "value": 201603
       },
       "source_paths": [
-        "libstd/include/c++/v1/memory"
+        "libstd/include/c++/v1/memory",
+        "libstd/include/c++/v1/__etl/pointer.h"
       ],
       "test_paths": [
-        "test/libstd/memory.cpp"
+        "test/libstd/memory_facilities.cpp"
       ],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. Existing subset requires full contract and feature-macro audit. The legacy test/libstd suite runs as an isolated executable; not recorded as verification evidence.",
+      "notes": "Complete N4950 contract, tested.",
       "normative_reference": {
         "document": "N4950",
         "section": "memory.syn",
@@ -15960,19 +16157,21 @@
       "id": "fs.memory.default-delete",
       "header": "<memory>",
       "entity": "default_delete",
-      "status": "partial",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_constexpr_memory",
         "value": 202202
       },
       "source_paths": [
-        "libstd/include/c++/v1/memory"
+        "libstd/include/c++/v1/memory",
+        "libstd/include/c++/v1/__etl/unique_ptr.h",
+        "libstd/include/c++/v1/__etl/default_delete.h"
       ],
       "test_paths": [
-        "test/libstd/memory.cpp"
+        "test/libstd/memory_unique_ptr.cpp"
       ],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. Existing subset requires full contract and feature-macro audit. The legacy test/libstd suite runs as an isolated executable; not recorded as verification evidence.",
+      "notes": "Complete N4950 contract, tested.",
       "normative_reference": {
         "document": "N4950",
         "section": "memory.syn",
@@ -15983,19 +16182,21 @@
       "id": "fs.memory.default-delete-of-t-array-end",
       "header": "<memory>",
       "entity": "default_delete<T[]>",
-      "status": "partial",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_constexpr_memory",
         "value": 202202
       },
       "source_paths": [
-        "libstd/include/c++/v1/memory"
+        "libstd/include/c++/v1/memory",
+        "libstd/include/c++/v1/__etl/unique_ptr.h",
+        "libstd/include/c++/v1/__etl/default_delete.h"
       ],
       "test_paths": [
-        "test/libstd/memory.cpp"
+        "test/libstd/memory_unique_ptr.cpp"
       ],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. Existing subset requires full contract and feature-macro audit. The legacy test/libstd suite runs as an isolated executable; not recorded as verification evidence.",
+      "notes": "Complete N4950 contract, tested.",
       "normative_reference": {
         "document": "N4950",
         "section": "memory.syn",
@@ -16006,19 +16207,21 @@
       "id": "fs.memory.unique-ptr",
       "header": "<memory>",
       "entity": "unique_ptr",
-      "status": "partial",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_constexpr_memory",
         "value": 202202
       },
       "source_paths": [
-        "libstd/include/c++/v1/memory"
+        "libstd/include/c++/v1/memory",
+        "libstd/include/c++/v1/__etl/unique_ptr.h",
+        "libstd/include/c++/v1/__etl/default_delete.h"
       ],
       "test_paths": [
-        "test/libstd/memory.cpp"
+        "test/libstd/memory_unique_ptr.cpp"
       ],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. Existing subset requires full contract and feature-macro audit. The legacy test/libstd suite runs as an isolated executable; not recorded as verification evidence.",
+      "notes": "Complete N4950 contract, tested.",
       "normative_reference": {
         "document": "N4950",
         "section": "memory.syn",
@@ -16029,19 +16232,21 @@
       "id": "fs.memory.unique-ptr-of-t-array-d-end",
       "header": "<memory>",
       "entity": "unique_ptr<T[],D>",
-      "status": "partial",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_constexpr_memory",
         "value": 202202
       },
       "source_paths": [
-        "libstd/include/c++/v1/memory"
+        "libstd/include/c++/v1/memory",
+        "libstd/include/c++/v1/__etl/unique_ptr.h",
+        "libstd/include/c++/v1/__etl/default_delete.h"
       ],
       "test_paths": [
-        "test/libstd/memory.cpp"
+        "test/libstd/memory_unique_ptr.cpp"
       ],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. Existing subset requires full contract and feature-macro audit. The legacy test/libstd suite runs as an isolated executable; not recorded as verification evidence.",
+      "notes": "Complete N4950 contract, tested.",
       "normative_reference": {
         "document": "N4950",
         "section": "memory.syn",
@@ -16052,12 +16257,18 @@
       "id": "fs.memory.hash",
       "header": "<memory>",
       "entity": "hash",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/memory",
+        "libstd/include/c++/v1/__etl/hash.h"
+      ],
+      "test_paths": [
+        "test/libstd/functional_objects.cpp",
+        "test/libstd/memory_unique_ptr.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "memory.syn",
@@ -16068,12 +16279,18 @@
       "id": "fs.memory.hash-of-unique-ptr-of-t-d-end-end",
       "header": "<memory>",
       "entity": "hash<unique_ptr<T,D>>",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/memory",
+        "libstd/include/c++/v1/__etl/unique_ptr.h",
+        "libstd/include/c++/v1/__etl/default_delete.h"
+      ],
+      "test_paths": [
+        "test/libstd/memory_unique_ptr.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "memory.syn",
@@ -16084,12 +16301,16 @@
       "id": "fs.memory.atomic",
       "header": "<memory>",
       "entity": "atomic",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/memory"
+      ],
+      "test_paths": [
+        "test/libstd/memory_facilities.cpp"
+      ],
+      "notes": "<memory> declares the primary template; its specializations belong to hosted headers. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "memory.syn",
@@ -16100,12 +16321,17 @@
       "id": "fs.memory.uninitialized-default-construct",
       "header": "<memory>",
       "entity": "uninitialized_default_construct",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Only freestanding-marked overloads; execution-policy overloads are hosted. Ranges groups include iterator/sentinel and range overloads when specified. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/memory",
+        "libstd/include/c++/v1/__etl/uninitialized.h"
+      ],
+      "test_paths": [
+        "test/libstd/memory_uninitialized.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "memory.syn",
@@ -16121,7 +16347,7 @@
       "feature_test_macro": null,
       "source_paths": [],
       "test_paths": [],
-      "notes": "Only freestanding-marked overloads; execution-policy overloads are hosted. Ranges groups include iterator/sentinel and range overloads when specified. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "notes": "Not provided: needs the iterator, sentinel and range concepts of the iterator/ranges work (#138). No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "memory.syn",
@@ -16132,12 +16358,17 @@
       "id": "fs.memory.uninitialized-default-construct-n",
       "header": "<memory>",
       "entity": "uninitialized_default_construct_n",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Only freestanding-marked overloads; execution-policy overloads are hosted. Ranges groups include iterator/sentinel and range overloads when specified. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/memory",
+        "libstd/include/c++/v1/__etl/uninitialized.h"
+      ],
+      "test_paths": [
+        "test/libstd/memory_uninitialized.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "memory.syn",
@@ -16153,7 +16384,7 @@
       "feature_test_macro": null,
       "source_paths": [],
       "test_paths": [],
-      "notes": "Only freestanding-marked overloads; execution-policy overloads are hosted. Ranges groups include iterator/sentinel and range overloads when specified. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "notes": "Not provided: needs the iterator, sentinel and range concepts of the iterator/ranges work (#138). No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "memory.syn",
@@ -16164,12 +16395,17 @@
       "id": "fs.memory.uninitialized-value-construct",
       "header": "<memory>",
       "entity": "uninitialized_value_construct",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Only freestanding-marked overloads; execution-policy overloads are hosted. Ranges groups include iterator/sentinel and range overloads when specified. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/memory",
+        "libstd/include/c++/v1/__etl/uninitialized.h"
+      ],
+      "test_paths": [
+        "test/libstd/memory_uninitialized.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "memory.syn",
@@ -16185,7 +16421,7 @@
       "feature_test_macro": null,
       "source_paths": [],
       "test_paths": [],
-      "notes": "Only freestanding-marked overloads; execution-policy overloads are hosted. Ranges groups include iterator/sentinel and range overloads when specified. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "notes": "Not provided: needs the iterator, sentinel and range concepts of the iterator/ranges work (#138). No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "memory.syn",
@@ -16196,12 +16432,17 @@
       "id": "fs.memory.uninitialized-value-construct-n",
       "header": "<memory>",
       "entity": "uninitialized_value_construct_n",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Only freestanding-marked overloads; execution-policy overloads are hosted. Ranges groups include iterator/sentinel and range overloads when specified. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/memory",
+        "libstd/include/c++/v1/__etl/uninitialized.h"
+      ],
+      "test_paths": [
+        "test/libstd/memory_uninitialized.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "memory.syn",
@@ -16217,7 +16458,7 @@
       "feature_test_macro": null,
       "source_paths": [],
       "test_paths": [],
-      "notes": "Only freestanding-marked overloads; execution-policy overloads are hosted. Ranges groups include iterator/sentinel and range overloads when specified. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "notes": "Not provided: needs the iterator, sentinel and range concepts of the iterator/ranges work (#138). No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "memory.syn",
@@ -16228,12 +16469,17 @@
       "id": "fs.memory.uninitialized-copy",
       "header": "<memory>",
       "entity": "uninitialized_copy",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Only freestanding-marked overloads; execution-policy overloads are hosted. Ranges groups include iterator/sentinel and range overloads when specified. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/memory",
+        "libstd/include/c++/v1/__etl/uninitialized.h"
+      ],
+      "test_paths": [
+        "test/libstd/memory_uninitialized.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "memory.syn",
@@ -16249,7 +16495,7 @@
       "feature_test_macro": null,
       "source_paths": [],
       "test_paths": [],
-      "notes": "Only freestanding-marked overloads; execution-policy overloads are hosted. Ranges groups include iterator/sentinel and range overloads when specified. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "notes": "Not provided: needs the iterator, sentinel and range concepts of the iterator/ranges work (#138). No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "memory.syn",
@@ -16260,12 +16506,17 @@
       "id": "fs.memory.uninitialized-copy-n",
       "header": "<memory>",
       "entity": "uninitialized_copy_n",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Only freestanding-marked overloads; execution-policy overloads are hosted. Ranges groups include iterator/sentinel and range overloads when specified. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/memory",
+        "libstd/include/c++/v1/__etl/uninitialized.h"
+      ],
+      "test_paths": [
+        "test/libstd/memory_uninitialized.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "memory.syn",
@@ -16281,7 +16532,7 @@
       "feature_test_macro": null,
       "source_paths": [],
       "test_paths": [],
-      "notes": "Only freestanding-marked overloads; execution-policy overloads are hosted. Ranges groups include iterator/sentinel and range overloads when specified. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "notes": "Not provided: needs the iterator, sentinel and range concepts of the iterator/ranges work (#138). No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "memory.syn",
@@ -16292,12 +16543,17 @@
       "id": "fs.memory.uninitialized-move",
       "header": "<memory>",
       "entity": "uninitialized_move",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Only freestanding-marked overloads; execution-policy overloads are hosted. Ranges groups include iterator/sentinel and range overloads when specified. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/memory",
+        "libstd/include/c++/v1/__etl/uninitialized.h"
+      ],
+      "test_paths": [
+        "test/libstd/memory_uninitialized.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "memory.syn",
@@ -16313,7 +16569,7 @@
       "feature_test_macro": null,
       "source_paths": [],
       "test_paths": [],
-      "notes": "Only freestanding-marked overloads; execution-policy overloads are hosted. Ranges groups include iterator/sentinel and range overloads when specified. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "notes": "Not provided: needs the iterator, sentinel and range concepts of the iterator/ranges work (#138). No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "memory.syn",
@@ -16324,12 +16580,17 @@
       "id": "fs.memory.uninitialized-move-n",
       "header": "<memory>",
       "entity": "uninitialized_move_n",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Only freestanding-marked overloads; execution-policy overloads are hosted. Ranges groups include iterator/sentinel and range overloads when specified. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/memory",
+        "libstd/include/c++/v1/__etl/uninitialized.h"
+      ],
+      "test_paths": [
+        "test/libstd/memory_uninitialized.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "memory.syn",
@@ -16345,7 +16606,7 @@
       "feature_test_macro": null,
       "source_paths": [],
       "test_paths": [],
-      "notes": "Only freestanding-marked overloads; execution-policy overloads are hosted. Ranges groups include iterator/sentinel and range overloads when specified. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "notes": "Not provided: needs the iterator, sentinel and range concepts of the iterator/ranges work (#138). No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "memory.syn",
@@ -16356,12 +16617,17 @@
       "id": "fs.memory.uninitialized-fill",
       "header": "<memory>",
       "entity": "uninitialized_fill",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Only freestanding-marked overloads; execution-policy overloads are hosted. Ranges groups include iterator/sentinel and range overloads when specified. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/memory",
+        "libstd/include/c++/v1/__etl/uninitialized.h"
+      ],
+      "test_paths": [
+        "test/libstd/memory_uninitialized.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "memory.syn",
@@ -16377,7 +16643,7 @@
       "feature_test_macro": null,
       "source_paths": [],
       "test_paths": [],
-      "notes": "Only freestanding-marked overloads; execution-policy overloads are hosted. Ranges groups include iterator/sentinel and range overloads when specified. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "notes": "Not provided: needs the iterator, sentinel and range concepts of the iterator/ranges work (#138). No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "memory.syn",
@@ -16388,12 +16654,17 @@
       "id": "fs.memory.uninitialized-fill-n",
       "header": "<memory>",
       "entity": "uninitialized_fill_n",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Only freestanding-marked overloads; execution-policy overloads are hosted. Ranges groups include iterator/sentinel and range overloads when specified. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/memory",
+        "libstd/include/c++/v1/__etl/uninitialized.h"
+      ],
+      "test_paths": [
+        "test/libstd/memory_uninitialized.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "memory.syn",
@@ -16409,7 +16680,7 @@
       "feature_test_macro": null,
       "source_paths": [],
       "test_paths": [],
-      "notes": "Only freestanding-marked overloads; execution-policy overloads are hosted. Ranges groups include iterator/sentinel and range overloads when specified. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "notes": "Not provided: needs the iterator, sentinel and range concepts of the iterator/ranges work (#138). No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "memory.syn",
@@ -16420,15 +16691,21 @@
       "id": "fs.memory.construct-at",
       "header": "<memory>",
       "entity": "construct_at",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_constexpr_dynamic_alloc",
         "value": 201907
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Only freestanding-marked overloads; execution-policy overloads are hosted. Ranges groups include iterator/sentinel and range overloads when specified.",
+      "source_paths": [
+        "libstd/include/c++/v1/memory",
+        "libstd/include/c++/v1/__etl/construct.h"
+      ],
+      "test_paths": [
+        "test/libstd/memory_facilities.cpp",
+        "test/libstd/memory_uninitialized.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested.",
       "normative_reference": {
         "document": "N4950",
         "section": "memory.syn",
@@ -16439,12 +16716,18 @@
       "id": "fs.memory.ranges-construct-at",
       "header": "<memory>",
       "entity": "ranges::construct_at",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Only freestanding-marked overloads; execution-policy overloads are hosted. Ranges groups include iterator/sentinel and range overloads when specified. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/memory",
+        "libstd/include/c++/v1/__etl/construct.h"
+      ],
+      "test_paths": [
+        "test/libstd/memory_facilities.cpp",
+        "test/libstd/memory_uninitialized.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "memory.syn",
@@ -16455,15 +16738,21 @@
       "id": "fs.memory.destroy-at",
       "header": "<memory>",
       "entity": "destroy_at",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_constexpr_dynamic_alloc",
         "value": 201907
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Only freestanding-marked overloads; execution-policy overloads are hosted. Ranges groups include iterator/sentinel and range overloads when specified.",
+      "source_paths": [
+        "libstd/include/c++/v1/memory",
+        "libstd/include/c++/v1/__etl/construct.h"
+      ],
+      "test_paths": [
+        "test/libstd/memory_facilities.cpp",
+        "test/libstd/memory_uninitialized.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested.",
       "normative_reference": {
         "document": "N4950",
         "section": "memory.syn",
@@ -16474,12 +16763,18 @@
       "id": "fs.memory.ranges-destroy-at",
       "header": "<memory>",
       "entity": "ranges::destroy_at",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Only freestanding-marked overloads; execution-policy overloads are hosted. Ranges groups include iterator/sentinel and range overloads when specified. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/memory",
+        "libstd/include/c++/v1/__etl/construct.h"
+      ],
+      "test_paths": [
+        "test/libstd/memory_facilities.cpp",
+        "test/libstd/memory_uninitialized.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "memory.syn",
@@ -16490,15 +16785,21 @@
       "id": "fs.memory.destroy",
       "header": "<memory>",
       "entity": "destroy",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_constexpr_dynamic_alloc",
         "value": 201907
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Only freestanding-marked overloads; execution-policy overloads are hosted. Ranges groups include iterator/sentinel and range overloads when specified.",
+      "source_paths": [
+        "libstd/include/c++/v1/memory",
+        "libstd/include/c++/v1/__etl/construct.h"
+      ],
+      "test_paths": [
+        "test/libstd/memory_facilities.cpp",
+        "test/libstd/memory_uninitialized.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested.",
       "normative_reference": {
         "document": "N4950",
         "section": "memory.syn",
@@ -16514,7 +16815,7 @@
       "feature_test_macro": null,
       "source_paths": [],
       "test_paths": [],
-      "notes": "Only freestanding-marked overloads; execution-policy overloads are hosted. Ranges groups include iterator/sentinel and range overloads when specified. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "notes": "Not provided: needs the iterator, sentinel and range concepts of the iterator/ranges work (#138). No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "memory.syn",
@@ -16525,15 +16826,21 @@
       "id": "fs.memory.destroy-n",
       "header": "<memory>",
       "entity": "destroy_n",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_constexpr_dynamic_alloc",
         "value": 201907
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Only freestanding-marked overloads; execution-policy overloads are hosted. Ranges groups include iterator/sentinel and range overloads when specified.",
+      "source_paths": [
+        "libstd/include/c++/v1/memory",
+        "libstd/include/c++/v1/__etl/construct.h"
+      ],
+      "test_paths": [
+        "test/libstd/memory_facilities.cpp",
+        "test/libstd/memory_uninitialized.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested.",
       "normative_reference": {
         "document": "N4950",
         "section": "memory.syn",
@@ -16549,7 +16856,7 @@
       "feature_test_macro": null,
       "source_paths": [],
       "test_paths": [],
-      "notes": "Only freestanding-marked overloads; execution-policy overloads are hosted. Ranges groups include iterator/sentinel and range overloads when specified. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "notes": "Not provided: needs the iterator, sentinel and range concepts of the iterator/ranges work (#138). No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "memory.syn",
@@ -16565,7 +16872,7 @@
       "feature_test_macro": null,
       "source_paths": [],
       "test_paths": [],
-      "notes": "Alias and target in_out_result are mandatory under [freestanding.item]. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "notes": "Not provided: needs the iterator, sentinel and range concepts of the iterator/ranges work (#138). No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "memory.syn",
@@ -16581,7 +16888,7 @@
       "feature_test_macro": null,
       "source_paths": [],
       "test_paths": [],
-      "notes": "Alias and target in_out_result are mandatory under [freestanding.item]. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "notes": "Not provided: needs the iterator, sentinel and range concepts of the iterator/ranges work (#138). No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "memory.syn",
@@ -16597,7 +16904,7 @@
       "feature_test_macro": null,
       "source_paths": [],
       "test_paths": [],
-      "notes": "Alias and target in_out_result are mandatory under [freestanding.item]. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "notes": "Not provided: needs the iterator, sentinel and range concepts of the iterator/ranges work (#138). No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "memory.syn",
@@ -16613,7 +16920,7 @@
       "feature_test_macro": null,
       "source_paths": [],
       "test_paths": [],
-      "notes": "Alias and target in_out_result are mandatory under [freestanding.item]. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "notes": "Not provided: needs the iterator, sentinel and range concepts of the iterator/ranges work (#138). No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "memory.syn",
@@ -16640,12 +16947,18 @@
       "id": "fs.memory.swap-unique-ptr",
       "header": "<memory>",
       "entity": "swap(unique_ptr)",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Entire non-member overload groups, including nullptr operands and reversed overloads. Stream insertion is hosted. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/memory",
+        "libstd/include/c++/v1/__etl/unique_ptr.h",
+        "libstd/include/c++/v1/__etl/default_delete.h"
+      ],
+      "test_paths": [
+        "test/libstd/memory_unique_ptr.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "memory.syn",
@@ -16656,12 +16969,18 @@
       "id": "fs.memory.operator-equal-unique-ptr",
       "header": "<memory>",
       "entity": "operator==(unique_ptr)",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Entire non-member overload groups, including nullptr operands and reversed overloads. Stream insertion is hosted. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/memory",
+        "libstd/include/c++/v1/__etl/unique_ptr.h",
+        "libstd/include/c++/v1/__etl/default_delete.h"
+      ],
+      "test_paths": [
+        "test/libstd/memory_unique_ptr.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "memory.syn",
@@ -16672,12 +16991,18 @@
       "id": "fs.memory.operator-less-unique-ptr",
       "header": "<memory>",
       "entity": "operator<(unique_ptr)",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Entire non-member overload groups, including nullptr operands and reversed overloads. Stream insertion is hosted. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/memory",
+        "libstd/include/c++/v1/__etl/unique_ptr.h",
+        "libstd/include/c++/v1/__etl/default_delete.h"
+      ],
+      "test_paths": [
+        "test/libstd/memory_unique_ptr.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "memory.syn",
@@ -16688,12 +17013,18 @@
       "id": "fs.memory.operator-greater-unique-ptr",
       "header": "<memory>",
       "entity": "operator>(unique_ptr)",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Entire non-member overload groups, including nullptr operands and reversed overloads. Stream insertion is hosted. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/memory",
+        "libstd/include/c++/v1/__etl/unique_ptr.h",
+        "libstd/include/c++/v1/__etl/default_delete.h"
+      ],
+      "test_paths": [
+        "test/libstd/memory_unique_ptr.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "memory.syn",
@@ -16704,12 +17035,18 @@
       "id": "fs.memory.operator-less-equal-unique-ptr",
       "header": "<memory>",
       "entity": "operator<=(unique_ptr)",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Entire non-member overload groups, including nullptr operands and reversed overloads. Stream insertion is hosted. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/memory",
+        "libstd/include/c++/v1/__etl/unique_ptr.h",
+        "libstd/include/c++/v1/__etl/default_delete.h"
+      ],
+      "test_paths": [
+        "test/libstd/memory_unique_ptr.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "memory.syn",
@@ -16720,12 +17057,18 @@
       "id": "fs.memory.operator-greater-equal-unique-ptr",
       "header": "<memory>",
       "entity": "operator>=(unique_ptr)",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Entire non-member overload groups, including nullptr operands and reversed overloads. Stream insertion is hosted. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/memory",
+        "libstd/include/c++/v1/__etl/unique_ptr.h",
+        "libstd/include/c++/v1/__etl/default_delete.h"
+      ],
+      "test_paths": [
+        "test/libstd/memory_unique_ptr.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "memory.syn",
@@ -16736,12 +17079,18 @@
       "id": "fs.memory.operator-spaceship-unique-ptr",
       "header": "<memory>",
       "entity": "operator<=>(unique_ptr)",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Entire non-member overload groups, including nullptr operands and reversed overloads. Stream insertion is hosted. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/memory",
+        "libstd/include/c++/v1/__etl/unique_ptr.h",
+        "libstd/include/c++/v1/__etl/default_delete.h"
+      ],
+      "test_paths": [
+        "test/libstd/memory_unique_ptr.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "memory.syn",
@@ -16752,17 +17101,21 @@
       "id": "fs.functional.invoke",
       "header": "<functional>",
       "entity": "invoke",
-      "status": "partial",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_invoke",
         "value": 201411
       },
       "source_paths": [
-        "libstd/include/c++/v1/__etl/functional.h"
+        "libstd/include/c++/v1/functional",
+        "libstd/include/c++/v1/__etl/functional.h",
+        "libstd/include/c++/v1/__etl/functional_reference_wrapper.h"
       ],
-      "test_paths": [],
-      "notes": "A declaration exists but is not audited against the complete normative contract; no verification claimed.",
+      "test_paths": [
+        "test/libstd/functional_wrappers.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested.",
       "normative_reference": {
         "document": "N4950",
         "section": "functional.syn",
@@ -16773,15 +17126,21 @@
       "id": "fs.functional.invoke-r",
       "header": "<functional>",
       "entity": "invoke_r",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_invoke_r",
         "value": 202106
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/functional",
+        "libstd/include/c++/v1/__etl/functional.h",
+        "libstd/include/c++/v1/__etl/functional_reference_wrapper.h"
+      ],
+      "test_paths": [
+        "test/libstd/functional_wrappers.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested.",
       "normative_reference": {
         "document": "N4950",
         "section": "functional.syn",
@@ -16792,19 +17151,21 @@
       "id": "fs.functional.reference-wrapper",
       "header": "<functional>",
       "entity": "reference_wrapper",
-      "status": "partial",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_constexpr_functional",
         "value": 201907
       },
       "source_paths": [
-        "libstd/include/c++/v1/functional"
+        "libstd/include/c++/v1/functional",
+        "libstd/include/c++/v1/__etl/functional.h",
+        "libstd/include/c++/v1/__etl/functional_reference_wrapper.h"
       ],
       "test_paths": [
-        "test/libstd/functional.cpp"
+        "test/libstd/functional_wrappers.cpp"
       ],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. Existing subset requires full contract and feature-macro audit. The legacy test/libstd suite runs as an isolated executable; not recorded as verification evidence.",
+      "notes": "Complete N4950 contract, tested.",
       "normative_reference": {
         "document": "N4950",
         "section": "functional.syn",
@@ -16815,16 +17176,18 @@
       "id": "fs.functional.ref",
       "header": "<functional>",
       "entity": "ref",
-      "status": "partial",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
       "source_paths": [
-        "libstd/include/c++/v1/functional"
+        "libstd/include/c++/v1/functional",
+        "libstd/include/c++/v1/__etl/functional.h",
+        "libstd/include/c++/v1/__etl/functional_reference_wrapper.h"
       ],
       "test_paths": [
-        "test/libstd/functional.cpp"
+        "test/libstd/functional_wrappers.cpp"
       ],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract. Existing subset requires full contract and feature-macro audit. The legacy test/libstd suite runs as an isolated executable; not recorded as verification evidence.",
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "functional.syn",
@@ -16835,16 +17198,18 @@
       "id": "fs.functional.cref",
       "header": "<functional>",
       "entity": "cref",
-      "status": "partial",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
       "source_paths": [
-        "libstd/include/c++/v1/functional"
+        "libstd/include/c++/v1/functional",
+        "libstd/include/c++/v1/__etl/functional.h",
+        "libstd/include/c++/v1/__etl/functional_reference_wrapper.h"
       ],
       "test_paths": [
-        "test/libstd/functional.cpp"
+        "test/libstd/functional_wrappers.cpp"
       ],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract. Existing subset requires full contract and feature-macro audit. The legacy test/libstd suite runs as an isolated executable; not recorded as verification evidence.",
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "functional.syn",
@@ -16855,12 +17220,17 @@
       "id": "fs.functional.compare-three-way",
       "header": "<functional>",
       "entity": "compare_three_way",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/functional",
+        "libstd/include/c++/v1/compare"
+      ],
+      "test_paths": [
+        "test/libstd/functional_objects.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "functional.syn",
@@ -16871,15 +17241,20 @@
       "id": "fs.functional.identity",
       "header": "<functional>",
       "entity": "identity",
-      "status": "missing",
+      "status": "implemented",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_ranges",
         "value": 202302
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/functional",
+        "libstd/include/c++/v1/__etl/functional_operators.h"
+      ],
+      "test_paths": [
+        "test/libstd/functional_objects.cpp"
+      ],
+      "notes": "Complete and tested. __cpp_lib_ranges is not defined until the ranges library exists (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "functional.syn",
@@ -16890,15 +17265,21 @@
       "id": "fs.functional.not-fn",
       "header": "<functional>",
       "entity": "not_fn",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_not_fn",
         "value": 201603
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/functional",
+        "libstd/include/c++/v1/__etl/functional.h",
+        "libstd/include/c++/v1/__etl/functional_reference_wrapper.h"
+      ],
+      "test_paths": [
+        "test/libstd/functional_wrappers.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested.",
       "normative_reference": {
         "document": "N4950",
         "section": "functional.syn",
@@ -16909,15 +17290,21 @@
       "id": "fs.functional.bind-front",
       "header": "<functional>",
       "entity": "bind_front",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_bind_front",
         "value": 201907
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/functional",
+        "libstd/include/c++/v1/__etl/functional.h",
+        "libstd/include/c++/v1/__etl/functional_reference_wrapper.h"
+      ],
+      "test_paths": [
+        "test/libstd/functional_wrappers.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested.",
       "normative_reference": {
         "document": "N4950",
         "section": "functional.syn",
@@ -16928,15 +17315,21 @@
       "id": "fs.functional.bind-back",
       "header": "<functional>",
       "entity": "bind_back",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_bind_back",
         "value": 202202
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/functional",
+        "libstd/include/c++/v1/__etl/functional.h",
+        "libstd/include/c++/v1/__etl/functional_reference_wrapper.h"
+      ],
+      "test_paths": [
+        "test/libstd/functional_wrappers.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested.",
       "normative_reference": {
         "document": "N4950",
         "section": "functional.syn",
@@ -16947,12 +17340,18 @@
       "id": "fs.functional.is-bind-expression",
       "header": "<functional>",
       "entity": "is_bind_expression",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/functional",
+        "libstd/include/c++/v1/__etl/functional.h",
+        "libstd/include/c++/v1/__etl/functional_reference_wrapper.h"
+      ],
+      "test_paths": [
+        "test/libstd/functional_wrappers.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "functional.syn",
@@ -16963,15 +17362,21 @@
       "id": "fs.functional.is-bind-expression-v",
       "header": "<functional>",
       "entity": "is_bind_expression_v",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_type_trait_variable_templates",
         "value": 201510
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/functional",
+        "libstd/include/c++/v1/__etl/functional.h",
+        "libstd/include/c++/v1/__etl/functional_reference_wrapper.h"
+      ],
+      "test_paths": [
+        "test/libstd/functional_wrappers.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested.",
       "normative_reference": {
         "document": "N4950",
         "section": "functional.syn",
@@ -16982,12 +17387,18 @@
       "id": "fs.functional.is-placeholder",
       "header": "<functional>",
       "entity": "is_placeholder",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/functional",
+        "libstd/include/c++/v1/__etl/functional.h",
+        "libstd/include/c++/v1/__etl/functional_reference_wrapper.h"
+      ],
+      "test_paths": [
+        "test/libstd/functional_wrappers.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "functional.syn",
@@ -16998,15 +17409,21 @@
       "id": "fs.functional.is-placeholder-v",
       "header": "<functional>",
       "entity": "is_placeholder_v",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_type_trait_variable_templates",
         "value": 201510
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/functional",
+        "libstd/include/c++/v1/__etl/functional.h",
+        "libstd/include/c++/v1/__etl/functional_reference_wrapper.h"
+      ],
+      "test_paths": [
+        "test/libstd/functional_wrappers.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested.",
       "normative_reference": {
         "document": "N4950",
         "section": "functional.syn",
@@ -17017,15 +17434,21 @@
       "id": "fs.functional.bind",
       "header": "<functional>",
       "entity": "bind",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_constexpr_functional",
         "value": 201907
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/functional",
+        "libstd/include/c++/v1/__etl/functional.h",
+        "libstd/include/c++/v1/__etl/functional_reference_wrapper.h"
+      ],
+      "test_paths": [
+        "test/libstd/functional_wrappers.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested.",
       "normative_reference": {
         "document": "N4950",
         "section": "functional.syn",
@@ -17036,12 +17459,18 @@
       "id": "fs.functional.mem-fn",
       "header": "<functional>",
       "entity": "mem_fn",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/functional",
+        "libstd/include/c++/v1/__etl/functional.h",
+        "libstd/include/c++/v1/__etl/functional_reference_wrapper.h"
+      ],
+      "test_paths": [
+        "test/libstd/functional_wrappers.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "functional.syn",
@@ -17052,15 +17481,20 @@
       "id": "fs.functional.default-searcher",
       "header": "<functional>",
       "entity": "default_searcher",
-      "status": "missing",
+      "status": "implemented",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_boyer_moore_searcher",
         "value": 201603
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/functional",
+        "libstd/include/c++/v1/__etl/functional_operators.h"
+      ],
+      "test_paths": [
+        "test/libstd/functional_objects.cpp"
+      ],
+      "notes": "Complete and tested. __cpp_lib_boyer_moore_searcher is not defined: the Boyer-Moore searchers, hosted, are not provided.",
       "normative_reference": {
         "document": "N4950",
         "section": "functional.syn",
@@ -17071,12 +17505,17 @@
       "id": "fs.functional.hash",
       "header": "<functional>",
       "entity": "hash",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/functional",
+        "libstd/include/c++/v1/__etl/hash.h"
+      ],
+      "test_paths": [
+        "test/libstd/functional_objects.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "functional.syn",
@@ -17087,16 +17526,17 @@
       "id": "fs.functional.plus",
       "header": "<functional>",
       "entity": "plus",
-      "status": "partial",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
       "source_paths": [
-        "libstd/include/c++/v1/functional"
+        "libstd/include/c++/v1/functional",
+        "libstd/include/c++/v1/__etl/functional_operators.h"
       ],
       "test_paths": [
-        "test/libstd/functional.cpp"
+        "test/libstd/functional_objects.cpp"
       ],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract. Existing subset requires full contract and feature-macro audit. The legacy test/libstd suite runs as an isolated executable; not recorded as verification evidence.",
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "functional.syn",
@@ -17107,12 +17547,17 @@
       "id": "fs.functional.plus-of-void-end",
       "header": "<functional>",
       "entity": "plus<void>",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/functional",
+        "libstd/include/c++/v1/__etl/functional_operators.h"
+      ],
+      "test_paths": [
+        "test/libstd/functional_objects.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "functional.syn",
@@ -17123,16 +17568,17 @@
       "id": "fs.functional.minus",
       "header": "<functional>",
       "entity": "minus",
-      "status": "partial",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
       "source_paths": [
-        "libstd/include/c++/v1/functional"
+        "libstd/include/c++/v1/functional",
+        "libstd/include/c++/v1/__etl/functional_operators.h"
       ],
       "test_paths": [
-        "test/libstd/functional.cpp"
+        "test/libstd/functional_objects.cpp"
       ],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract. Existing subset requires full contract and feature-macro audit. The legacy test/libstd suite runs as an isolated executable; not recorded as verification evidence.",
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "functional.syn",
@@ -17143,12 +17589,17 @@
       "id": "fs.functional.minus-of-void-end",
       "header": "<functional>",
       "entity": "minus<void>",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/functional",
+        "libstd/include/c++/v1/__etl/functional_operators.h"
+      ],
+      "test_paths": [
+        "test/libstd/functional_objects.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "functional.syn",
@@ -17159,16 +17610,17 @@
       "id": "fs.functional.multiplies",
       "header": "<functional>",
       "entity": "multiplies",
-      "status": "partial",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
       "source_paths": [
-        "libstd/include/c++/v1/functional"
+        "libstd/include/c++/v1/functional",
+        "libstd/include/c++/v1/__etl/functional_operators.h"
       ],
       "test_paths": [
-        "test/libstd/functional.cpp"
+        "test/libstd/functional_objects.cpp"
       ],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract. Existing subset requires full contract and feature-macro audit. The legacy test/libstd suite runs as an isolated executable; not recorded as verification evidence.",
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "functional.syn",
@@ -17179,12 +17631,17 @@
       "id": "fs.functional.multiplies-of-void-end",
       "header": "<functional>",
       "entity": "multiplies<void>",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/functional",
+        "libstd/include/c++/v1/__etl/functional_operators.h"
+      ],
+      "test_paths": [
+        "test/libstd/functional_objects.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "functional.syn",
@@ -17195,16 +17652,17 @@
       "id": "fs.functional.divides",
       "header": "<functional>",
       "entity": "divides",
-      "status": "partial",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
       "source_paths": [
-        "libstd/include/c++/v1/functional"
+        "libstd/include/c++/v1/functional",
+        "libstd/include/c++/v1/__etl/functional_operators.h"
       ],
       "test_paths": [
-        "test/libstd/functional.cpp"
+        "test/libstd/functional_objects.cpp"
       ],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract. Existing subset requires full contract and feature-macro audit. The legacy test/libstd suite runs as an isolated executable; not recorded as verification evidence.",
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "functional.syn",
@@ -17215,12 +17673,17 @@
       "id": "fs.functional.divides-of-void-end",
       "header": "<functional>",
       "entity": "divides<void>",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/functional",
+        "libstd/include/c++/v1/__etl/functional_operators.h"
+      ],
+      "test_paths": [
+        "test/libstd/functional_objects.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "functional.syn",
@@ -17231,16 +17694,17 @@
       "id": "fs.functional.modulus",
       "header": "<functional>",
       "entity": "modulus",
-      "status": "partial",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
       "source_paths": [
-        "libstd/include/c++/v1/functional"
+        "libstd/include/c++/v1/functional",
+        "libstd/include/c++/v1/__etl/functional_operators.h"
       ],
       "test_paths": [
-        "test/libstd/functional.cpp"
+        "test/libstd/functional_objects.cpp"
       ],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract. Existing subset requires full contract and feature-macro audit. The legacy test/libstd suite runs as an isolated executable; not recorded as verification evidence.",
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "functional.syn",
@@ -17251,12 +17715,17 @@
       "id": "fs.functional.modulus-of-void-end",
       "header": "<functional>",
       "entity": "modulus<void>",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/functional",
+        "libstd/include/c++/v1/__etl/functional_operators.h"
+      ],
+      "test_paths": [
+        "test/libstd/functional_objects.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "functional.syn",
@@ -17267,16 +17736,17 @@
       "id": "fs.functional.negate",
       "header": "<functional>",
       "entity": "negate",
-      "status": "partial",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
       "source_paths": [
-        "libstd/include/c++/v1/functional"
+        "libstd/include/c++/v1/functional",
+        "libstd/include/c++/v1/__etl/functional_operators.h"
       ],
       "test_paths": [
-        "test/libstd/functional.cpp"
+        "test/libstd/functional_objects.cpp"
       ],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract. Existing subset requires full contract and feature-macro audit. The legacy test/libstd suite runs as an isolated executable; not recorded as verification evidence.",
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "functional.syn",
@@ -17287,12 +17757,17 @@
       "id": "fs.functional.negate-of-void-end",
       "header": "<functional>",
       "entity": "negate<void>",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/functional",
+        "libstd/include/c++/v1/__etl/functional_operators.h"
+      ],
+      "test_paths": [
+        "test/libstd/functional_objects.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "functional.syn",
@@ -17303,16 +17778,17 @@
       "id": "fs.functional.equal-to",
       "header": "<functional>",
       "entity": "equal_to",
-      "status": "partial",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
       "source_paths": [
-        "libstd/include/c++/v1/functional"
+        "libstd/include/c++/v1/functional",
+        "libstd/include/c++/v1/__etl/functional_operators.h"
       ],
       "test_paths": [
-        "test/libstd/functional.cpp"
+        "test/libstd/functional_objects.cpp"
       ],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract. Existing subset requires full contract and feature-macro audit. The legacy test/libstd suite runs as an isolated executable; not recorded as verification evidence.",
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "functional.syn",
@@ -17323,12 +17799,17 @@
       "id": "fs.functional.equal-to-of-void-end",
       "header": "<functional>",
       "entity": "equal_to<void>",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/functional",
+        "libstd/include/c++/v1/__etl/functional_operators.h"
+      ],
+      "test_paths": [
+        "test/libstd/functional_objects.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "functional.syn",
@@ -17339,16 +17820,17 @@
       "id": "fs.functional.not-equal-to",
       "header": "<functional>",
       "entity": "not_equal_to",
-      "status": "partial",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
       "source_paths": [
-        "libstd/include/c++/v1/functional"
+        "libstd/include/c++/v1/functional",
+        "libstd/include/c++/v1/__etl/functional_operators.h"
       ],
       "test_paths": [
-        "test/libstd/functional.cpp"
+        "test/libstd/functional_objects.cpp"
       ],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract. Existing subset requires full contract and feature-macro audit. The legacy test/libstd suite runs as an isolated executable; not recorded as verification evidence.",
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "functional.syn",
@@ -17359,12 +17841,17 @@
       "id": "fs.functional.not-equal-to-of-void-end",
       "header": "<functional>",
       "entity": "not_equal_to<void>",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/functional",
+        "libstd/include/c++/v1/__etl/functional_operators.h"
+      ],
+      "test_paths": [
+        "test/libstd/functional_objects.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "functional.syn",
@@ -17375,16 +17862,17 @@
       "id": "fs.functional.greater",
       "header": "<functional>",
       "entity": "greater",
-      "status": "partial",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
       "source_paths": [
-        "libstd/include/c++/v1/functional"
+        "libstd/include/c++/v1/functional",
+        "libstd/include/c++/v1/__etl/functional_operators.h"
       ],
       "test_paths": [
-        "test/libstd/functional.cpp"
+        "test/libstd/functional_objects.cpp"
       ],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract. Existing subset requires full contract and feature-macro audit. The legacy test/libstd suite runs as an isolated executable; not recorded as verification evidence.",
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "functional.syn",
@@ -17395,12 +17883,17 @@
       "id": "fs.functional.greater-of-void-end",
       "header": "<functional>",
       "entity": "greater<void>",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/functional",
+        "libstd/include/c++/v1/__etl/functional_operators.h"
+      ],
+      "test_paths": [
+        "test/libstd/functional_objects.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "functional.syn",
@@ -17411,16 +17904,17 @@
       "id": "fs.functional.less",
       "header": "<functional>",
       "entity": "less",
-      "status": "partial",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
       "source_paths": [
-        "libstd/include/c++/v1/functional"
+        "libstd/include/c++/v1/functional",
+        "libstd/include/c++/v1/__etl/functional_operators.h"
       ],
       "test_paths": [
-        "test/libstd/functional.cpp"
+        "test/libstd/functional_objects.cpp"
       ],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract. Existing subset requires full contract and feature-macro audit. The legacy test/libstd suite runs as an isolated executable; not recorded as verification evidence.",
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "functional.syn",
@@ -17431,12 +17925,17 @@
       "id": "fs.functional.less-of-void-end",
       "header": "<functional>",
       "entity": "less<void>",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/functional",
+        "libstd/include/c++/v1/__etl/functional_operators.h"
+      ],
+      "test_paths": [
+        "test/libstd/functional_objects.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "functional.syn",
@@ -17447,16 +17946,17 @@
       "id": "fs.functional.greater-equal",
       "header": "<functional>",
       "entity": "greater_equal",
-      "status": "partial",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
       "source_paths": [
-        "libstd/include/c++/v1/functional"
+        "libstd/include/c++/v1/functional",
+        "libstd/include/c++/v1/__etl/functional_operators.h"
       ],
       "test_paths": [
-        "test/libstd/functional.cpp"
+        "test/libstd/functional_objects.cpp"
       ],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract. Existing subset requires full contract and feature-macro audit. The legacy test/libstd suite runs as an isolated executable; not recorded as verification evidence.",
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "functional.syn",
@@ -17467,12 +17967,17 @@
       "id": "fs.functional.greater-equal-of-void-end",
       "header": "<functional>",
       "entity": "greater_equal<void>",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/functional",
+        "libstd/include/c++/v1/__etl/functional_operators.h"
+      ],
+      "test_paths": [
+        "test/libstd/functional_objects.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "functional.syn",
@@ -17483,16 +17988,17 @@
       "id": "fs.functional.less-equal",
       "header": "<functional>",
       "entity": "less_equal",
-      "status": "partial",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
       "source_paths": [
-        "libstd/include/c++/v1/functional"
+        "libstd/include/c++/v1/functional",
+        "libstd/include/c++/v1/__etl/functional_operators.h"
       ],
       "test_paths": [
-        "test/libstd/functional.cpp"
+        "test/libstd/functional_objects.cpp"
       ],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract. Existing subset requires full contract and feature-macro audit. The legacy test/libstd suite runs as an isolated executable; not recorded as verification evidence.",
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "functional.syn",
@@ -17503,12 +18009,17 @@
       "id": "fs.functional.less-equal-of-void-end",
       "header": "<functional>",
       "entity": "less_equal<void>",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/functional",
+        "libstd/include/c++/v1/__etl/functional_operators.h"
+      ],
+      "test_paths": [
+        "test/libstd/functional_objects.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "functional.syn",
@@ -17519,12 +18030,17 @@
       "id": "fs.functional.logical-and",
       "header": "<functional>",
       "entity": "logical_and",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/functional",
+        "libstd/include/c++/v1/__etl/functional_operators.h"
+      ],
+      "test_paths": [
+        "test/libstd/functional_objects.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "functional.syn",
@@ -17535,12 +18051,17 @@
       "id": "fs.functional.logical-and-of-void-end",
       "header": "<functional>",
       "entity": "logical_and<void>",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/functional",
+        "libstd/include/c++/v1/__etl/functional_operators.h"
+      ],
+      "test_paths": [
+        "test/libstd/functional_objects.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "functional.syn",
@@ -17551,12 +18072,17 @@
       "id": "fs.functional.logical-or",
       "header": "<functional>",
       "entity": "logical_or",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/functional",
+        "libstd/include/c++/v1/__etl/functional_operators.h"
+      ],
+      "test_paths": [
+        "test/libstd/functional_objects.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "functional.syn",
@@ -17567,12 +18093,17 @@
       "id": "fs.functional.logical-or-of-void-end",
       "header": "<functional>",
       "entity": "logical_or<void>",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/functional",
+        "libstd/include/c++/v1/__etl/functional_operators.h"
+      ],
+      "test_paths": [
+        "test/libstd/functional_objects.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "functional.syn",
@@ -17583,12 +18114,17 @@
       "id": "fs.functional.logical-not",
       "header": "<functional>",
       "entity": "logical_not",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/functional",
+        "libstd/include/c++/v1/__etl/functional_operators.h"
+      ],
+      "test_paths": [
+        "test/libstd/functional_objects.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "functional.syn",
@@ -17599,12 +18135,17 @@
       "id": "fs.functional.logical-not-of-void-end",
       "header": "<functional>",
       "entity": "logical_not<void>",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/functional",
+        "libstd/include/c++/v1/__etl/functional_operators.h"
+      ],
+      "test_paths": [
+        "test/libstd/functional_objects.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "functional.syn",
@@ -17615,12 +18156,17 @@
       "id": "fs.functional.bit-and",
       "header": "<functional>",
       "entity": "bit_and",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/functional",
+        "libstd/include/c++/v1/__etl/functional_operators.h"
+      ],
+      "test_paths": [
+        "test/libstd/functional_objects.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "functional.syn",
@@ -17631,12 +18177,17 @@
       "id": "fs.functional.bit-and-of-void-end",
       "header": "<functional>",
       "entity": "bit_and<void>",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/functional",
+        "libstd/include/c++/v1/__etl/functional_operators.h"
+      ],
+      "test_paths": [
+        "test/libstd/functional_objects.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "functional.syn",
@@ -17647,12 +18198,17 @@
       "id": "fs.functional.bit-or",
       "header": "<functional>",
       "entity": "bit_or",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/functional",
+        "libstd/include/c++/v1/__etl/functional_operators.h"
+      ],
+      "test_paths": [
+        "test/libstd/functional_objects.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "functional.syn",
@@ -17663,12 +18219,17 @@
       "id": "fs.functional.bit-or-of-void-end",
       "header": "<functional>",
       "entity": "bit_or<void>",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/functional",
+        "libstd/include/c++/v1/__etl/functional_operators.h"
+      ],
+      "test_paths": [
+        "test/libstd/functional_objects.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "functional.syn",
@@ -17679,12 +18240,17 @@
       "id": "fs.functional.bit-xor",
       "header": "<functional>",
       "entity": "bit_xor",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/functional",
+        "libstd/include/c++/v1/__etl/functional_operators.h"
+      ],
+      "test_paths": [
+        "test/libstd/functional_objects.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "functional.syn",
@@ -17695,12 +18261,17 @@
       "id": "fs.functional.bit-xor-of-void-end",
       "header": "<functional>",
       "entity": "bit_xor<void>",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/functional",
+        "libstd/include/c++/v1/__etl/functional_operators.h"
+      ],
+      "test_paths": [
+        "test/libstd/functional_objects.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "functional.syn",
@@ -17711,14 +18282,17 @@
       "id": "fs.functional.bit-not",
       "header": "<functional>",
       "entity": "bit_not",
-      "status": "partial",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
       "source_paths": [
+        "libstd/include/c++/v1/functional",
         "libstd/include/c++/v1/__etl/functional_operators.h"
       ],
-      "test_paths": [],
-      "notes": "A declaration exists but is not audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "test_paths": [
+        "test/libstd/functional_objects.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "functional.syn",
@@ -17729,12 +18303,17 @@
       "id": "fs.functional.bit-not-of-void-end",
       "header": "<functional>",
       "entity": "bit_not<void>",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/functional",
+        "libstd/include/c++/v1/__etl/functional_operators.h"
+      ],
+      "test_paths": [
+        "test/libstd/functional_objects.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "functional.syn",
@@ -17745,12 +18324,18 @@
       "id": "fs.functional.placeholders-1-m",
       "header": "<functional>",
       "entity": "placeholders::_1 ... _M",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "All bind placeholders _1 to _M, for the implementation-defined M that must be documented, per [func.bind.place]. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/functional",
+        "libstd/include/c++/v1/__etl/functional.h",
+        "libstd/include/c++/v1/__etl/functional_reference_wrapper.h"
+      ],
+      "test_paths": [
+        "test/libstd/functional_wrappers.cpp"
+      ],
+      "notes": "Complete; M is 10. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "functional.syn; func.bind.place",
@@ -17761,12 +18346,17 @@
       "id": "fs.functional.ranges-equal-to",
       "header": "<functional>",
       "entity": "ranges::equal_to",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/functional",
+        "libstd/include/c++/v1/__etl/functional_operators.h"
+      ],
+      "test_paths": [
+        "test/libstd/functional_objects.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "functional.syn",
@@ -17777,12 +18367,17 @@
       "id": "fs.functional.ranges-not-equal-to",
       "header": "<functional>",
       "entity": "ranges::not_equal_to",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/functional",
+        "libstd/include/c++/v1/__etl/functional_operators.h"
+      ],
+      "test_paths": [
+        "test/libstd/functional_objects.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "functional.syn",
@@ -17793,12 +18388,17 @@
       "id": "fs.functional.ranges-greater",
       "header": "<functional>",
       "entity": "ranges::greater",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/functional",
+        "libstd/include/c++/v1/__etl/functional_operators.h"
+      ],
+      "test_paths": [
+        "test/libstd/functional_objects.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "functional.syn",
@@ -17809,12 +18409,17 @@
       "id": "fs.functional.ranges-less",
       "header": "<functional>",
       "entity": "ranges::less",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/functional",
+        "libstd/include/c++/v1/__etl/functional_operators.h"
+      ],
+      "test_paths": [
+        "test/libstd/functional_objects.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "functional.syn",
@@ -17825,12 +18430,17 @@
       "id": "fs.functional.ranges-greater-equal",
       "header": "<functional>",
       "entity": "ranges::greater_equal",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/functional",
+        "libstd/include/c++/v1/__etl/functional_operators.h"
+      ],
+      "test_paths": [
+        "test/libstd/functional_objects.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "functional.syn",
@@ -17841,12 +18451,17 @@
       "id": "fs.functional.ranges-less-equal",
       "header": "<functional>",
       "entity": "ranges::less_equal",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/functional",
+        "libstd/include/c++/v1/__etl/functional_operators.h"
+      ],
+      "test_paths": [
+        "test/libstd/functional_objects.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "functional.syn",
@@ -17857,12 +18472,17 @@
       "id": "fs.functional.hash-of-arithmetic-end",
       "header": "<functional>",
       "entity": "hash<arithmetic>",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "All enabled hash specializations required by [unord.hash], including extended arithmetic types when present. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/functional",
+        "libstd/include/c++/v1/__etl/hash.h"
+      ],
+      "test_paths": [
+        "test/libstd/functional_objects.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "functional.syn; unord.hash",
@@ -17873,12 +18493,17 @@
       "id": "fs.functional.hash-of-enum-end",
       "header": "<functional>",
       "entity": "hash<enum>",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "All enabled hash specializations required by [unord.hash], including extended arithmetic types when present. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/functional",
+        "libstd/include/c++/v1/__etl/hash.h"
+      ],
+      "test_paths": [
+        "test/libstd/functional_objects.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "functional.syn; unord.hash",
@@ -17889,12 +18514,17 @@
       "id": "fs.functional.hash-of-pointer-end",
       "header": "<functional>",
       "entity": "hash<pointer>",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "All enabled hash specializations required by [unord.hash], including extended arithmetic types when present. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/functional",
+        "libstd/include/c++/v1/__etl/hash.h"
+      ],
+      "test_paths": [
+        "test/libstd/functional_objects.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "functional.syn; unord.hash",
@@ -17905,12 +18535,17 @@
       "id": "fs.functional.hash-of-nullptr-t-end",
       "header": "<functional>",
       "entity": "hash<nullptr_t>",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "All enabled hash specializations required by [unord.hash], including extended arithmetic types when present. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/functional",
+        "libstd/include/c++/v1/__etl/hash.h"
+      ],
+      "test_paths": [
+        "test/libstd/functional_objects.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "functional.syn; unord.hash",

@@ -1,59 +1,33 @@
-/// @file functional_reference_wrapper.h
-/// @date 06/06/2014 18:36:55
-/// @author Ambroise Leclerc
-/// @brief reference_wrapper : wraps a reference in an assignable and copyable object.
+/// @file __etl/functional_reference_wrapper.h
+/// @brief reference_wrapper, ref and cref ([refwrap]).
 //
-// Copyright (c) 2014, Ambroise Leclerc
-//   All rights reserved.
-//
-//   Redistribution and use in source and binary forms, with or without
-//   modification, are permitted provided that the following conditions are met:
-//
-//   * Redistributions of source code must retain the above copyright
-//     notice, this list of conditions and the following disclaimer.
-//   * Redistributions in binary form must reproduce the above copyright
-//     notice, this list of conditions and the following disclaimer in
-//     the documentation and/or other materials provided with the
-//     distribution.
-//   * Neither the name of the copyright holders nor the names of
-//     contributors may be used to endorse or promote products derived
-//     from this software without specific prior written permission.
-//
-//  THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS 'AS IS'
-//  AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
-//  IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
-//  ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS BE
-//  LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
-//  CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
-//  SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
-//  INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
-//  CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
-//  ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
-//  POSSIBILITY OF SUCH DAMAGE.
+// Embedded Template Library
+// Copyright (c) 2026, Ambroise Leclerc
+//   All rights reserved. BSD license, see the LICENSE file of the repository.
 #pragma once
 
 #include "functional.h"
 
 namespace std {
 
+template <typename T> class reference_wrapper;
+
 namespace __etl {
-
-template <typename T> constexpr T *reference_wrapper_addressof(T &value) noexcept {
-#if defined(__GNUC__) || defined(__clang__)
-    return __builtin_addressof(value);
-#else
-    return &value;
-#endif
-}
-
+// FUN of [refwrap.const]: only an lvalue binds
+template <typename T> void refwrap_bind(type_identity_t<T> &) noexcept;
+template <typename T> void refwrap_bind(type_identity_t<T> &&) = delete;
 } // namespace __etl
 
 template <typename T> class reference_wrapper {
 public:
     using type = T;
 
-    constexpr reference_wrapper(T &value) noexcept : data_(__etl::reference_wrapper_addressof(value)) {}
-    reference_wrapper(T &&) = delete;
+    template <typename U>
+        requires(!is_same_v<remove_cvref_t<U>, reference_wrapper> && requires { __etl::refwrap_bind<T>(std::declval<U>()); })
+    constexpr reference_wrapper(U &&u) noexcept(noexcept(__etl::refwrap_bind<T>(std::declval<U>()))) {
+        T &reference = std::forward<U>(u);
+        data_ = __builtin_addressof(reference);
+    }
     constexpr reference_wrapper(const reference_wrapper &) noexcept = default;
     constexpr reference_wrapper &operator=(const reference_wrapper &) noexcept = default;
 
@@ -61,31 +35,26 @@ public:
     constexpr T &get() const noexcept { return *data_; }
 
     template <typename... Args>
-    constexpr auto operator()(Args &&...args) const noexcept(noexcept(std::invoke(get(), forward<Args>(args)...)))
-        -> decltype(std::invoke(get(), forward<Args>(args)...)) {
-        return std::invoke(get(), forward<Args>(args)...);
+    constexpr invoke_result_t<T &, Args...> operator()(Args &&...args) const noexcept(is_nothrow_invocable_v<T &, Args...>) {
+        return __etl::invoke(get(), std::forward<Args>(args)...);
     }
 
 private:
-    T *data_;
+    T *data_ = nullptr;
 };
 
+template <typename T> reference_wrapper(T &) -> reference_wrapper<T>;
+
 template <typename T> constexpr reference_wrapper<T> ref(T &value) noexcept { return reference_wrapper<T>(value); }
-
-template <typename T> constexpr reference_wrapper<T> ref(reference_wrapper<T> value) noexcept {
-    return reference_wrapper<T>(value.get());
-}
-
+template <typename T> constexpr reference_wrapper<T> ref(reference_wrapper<T> value) noexcept { return value; }
 template <typename T> void ref(const T &&) = delete;
 
 template <typename T> constexpr reference_wrapper<const T> cref(const T &value) noexcept {
     return reference_wrapper<const T>(value);
 }
-
 template <typename T> constexpr reference_wrapper<const T> cref(reference_wrapper<T> value) noexcept {
-    return cref(value.get());
+    return reference_wrapper<const T>(value.get());
 }
-
 template <typename T> void cref(const T &&) = delete;
 
 } // namespace std

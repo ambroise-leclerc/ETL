@@ -1,36 +1,348 @@
 /// @file <functional>
-/// @data 14/03/2014 17:02:55
-/// @author Ambroise Leclerc
-/// @brief Function objects.
+/// @brief Function objects ([function.objects]).
 //
-// Copyright (c) 2014, Ambroise Leclerc
-//   All rights reserved.
-//
-//   Redistribution and use in source and binary forms, with or without
-//   modification, are permitted provided that the following conditions are met:
-//
-//   * Redistributions of source code must retain the above copyright
-//     notice, this list of conditions and the following disclaimer.
-//   * Redistributions in binary form must reproduce the above copyright
-//     notice, this list of conditions and the following disclaimer in
-//     the documentation and/or other materials provided with the
-//     distribution.
-//   * Neither the name of the copyright holders nor the names of
-//     contributors may be used to endorse or promote products derived
-//     from this software without specific prior written permission.
-//
-//  THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS 'AS IS'
-//  AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
-//  IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
-//  ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS BE
-//  LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
-//  CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
-//  SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
-//  INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
-//  CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
-//  ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
-//  POSSIBILITY OF SUCH DAMAGE.
+// Embedded Template Library
+// Copyright (c) 2014-2026, Ambroise Leclerc
+//   All rights reserved. BSD license, see the LICENSE file of the repository.
 #pragma once
+
 #include "__etl/functional.h"
 #include "__etl/functional_operators.h"
 #include "__etl/functional_reference_wrapper.h"
+#include "__etl/hash.h"
+#include "compare"
+#include "concepts"
+#include "tuple"
+
+#define __cpp_lib_invoke 201411L
+#define __cpp_lib_invoke_r 202106L
+#define __cpp_lib_constexpr_functional 201907L
+#define __cpp_lib_transparent_operators 201510L
+#define __cpp_lib_not_fn 201603L
+#define __cpp_lib_bind_front 201907L
+#define __cpp_lib_bind_back 202202L
+
+namespace std {
+
+struct identity {
+    using is_transparent = void;
+    template <typename T> [[nodiscard]] constexpr T &&operator()(T &&t) const noexcept { return std::forward<T>(t); }
+};
+
+namespace ranges {
+struct equal_to {
+    using is_transparent = void;
+    template <typename T, typename U>
+        requires equality_comparable_with<T, U>
+    constexpr bool operator()(T &&t, U &&u) const noexcept(noexcept(std::forward<T>(t) == std::forward<U>(u))) {
+        return std::forward<T>(t) == std::forward<U>(u);
+    }
+};
+struct not_equal_to {
+    using is_transparent = void;
+    template <typename T, typename U>
+        requires equality_comparable_with<T, U>
+    constexpr bool operator()(T &&t, U &&u) const noexcept(noexcept(std::forward<T>(t) == std::forward<U>(u))) {
+        return !(std::forward<T>(t) == std::forward<U>(u));
+    }
+};
+struct less {
+    using is_transparent = void;
+    template <typename T, typename U>
+        requires totally_ordered_with<T, U>
+    constexpr bool operator()(T &&t, U &&u) const noexcept(noexcept(std::forward<T>(t) < std::forward<U>(u))) {
+        return std::forward<T>(t) < std::forward<U>(u);
+    }
+};
+struct greater {
+    using is_transparent = void;
+    template <typename T, typename U>
+        requires totally_ordered_with<T, U>
+    constexpr bool operator()(T &&t, U &&u) const noexcept(noexcept(std::forward<U>(u) < std::forward<T>(t))) {
+        return std::forward<U>(u) < std::forward<T>(t);
+    }
+};
+struct greater_equal {
+    using is_transparent = void;
+    template <typename T, typename U>
+        requires totally_ordered_with<T, U>
+    constexpr bool operator()(T &&t, U &&u) const noexcept(noexcept(std::forward<T>(t) < std::forward<U>(u))) {
+        return !(std::forward<T>(t) < std::forward<U>(u));
+    }
+};
+struct less_equal {
+    using is_transparent = void;
+    template <typename T, typename U>
+        requires totally_ordered_with<T, U>
+    constexpr bool operator()(T &&t, U &&u) const noexcept(noexcept(std::forward<U>(u) < std::forward<T>(t))) {
+        return !(std::forward<U>(u) < std::forward<T>(t));
+    }
+};
+} // namespace ranges
+
+namespace __etl {
+
+// Perfect forwarding call wrappers ([func.require]): the state takes the value category of the wrapper, and a
+// call that is invalid for it is deleted instead of selecting another overload.
+#define ETL_FORWARDING_CALL(QUALIFIERS, STATE)                                                                                 \
+    template <typename... Args, typename Self = type_identity<F>>                                                              \
+        requires(valid<STATE, typename Self::type, Args...>)                                                                   \
+    constexpr decltype(auto) operator()(Args &&...args) QUALIFIERS noexcept(nothrow<STATE, typename Self::type, Args...>) {    \
+        return call(static_cast<STATE>(*this), indices{}, std::forward<Args>(args)...);                                        \
+    }                                                                                                                          \
+    template <typename... Args, typename Self = type_identity<F>>                                                              \
+        requires(!valid<STATE, typename Self::type, Args...>)                                                                  \
+    void operator()(Args &&...) QUALIFIERS = delete;
+
+enum class partial_kind { negation, front, back };
+
+// The type of a member of type T of an object of type Object (a reference)
+template <typename Object, typename T>
+using member_of =
+    conditional_t<is_lvalue_reference_v<Object>, conditional_t<is_const_v<remove_reference_t<Object>>, const T &, T &>,
+                  conditional_t<is_const_v<remove_reference_t<Object>>, const T &&, T &&>>;
+
+template <partial_kind Kind, typename Object, typename F, typename Bound, typename Args> struct partial_call;
+template <typename Object, typename F, typename... Bound, typename... Args>
+struct partial_call<partial_kind::negation, Object, F, types<Bound...>, types<Args...>> {
+    static constexpr bool valid = requires { !std::declval<invoke_result_t<member_of<Object, F>, Args...>>(); };
+    static constexpr bool nothrow = [] {
+        if constexpr (valid)
+            return is_nothrow_invocable_v<member_of<Object, F>, Args...> &&
+                   noexcept(!std::declval<invoke_result_t<member_of<Object, F>, Args...>>());
+        else
+            return false;
+    }();
+};
+template <typename Object, typename F, typename... Bound, typename... Args>
+struct partial_call<partial_kind::front, Object, F, types<Bound...>, types<Args...>> {
+    static constexpr bool valid = is_invocable_v<member_of<Object, F>, member_of<Object, Bound>..., Args...>;
+    static constexpr bool nothrow = is_nothrow_invocable_v<member_of<Object, F>, member_of<Object, Bound>..., Args...>;
+};
+template <typename Object, typename F, typename... Bound, typename... Args>
+struct partial_call<partial_kind::back, Object, F, types<Bound...>, types<Args...>> {
+    static constexpr bool valid = is_invocable_v<member_of<Object, F>, Args..., member_of<Object, Bound>...>;
+    static constexpr bool nothrow = is_nothrow_invocable_v<member_of<Object, F>, Args..., member_of<Object, Bound>...>;
+};
+
+template <partial_kind Kind, typename F, typename... Bound> class partial {
+    using indices = index_sequence_for<Bound...>;
+    template <typename Object, typename Fn, typename... Args>
+    static constexpr bool valid = partial_call<Kind, Object, Fn, types<Bound...>, types<Args...>>::valid;
+    template <typename Object, typename Fn, typename... Args>
+    static constexpr bool nothrow = partial_call<Kind, Object, Fn, types<Bound...>, types<Args...>>::nothrow;
+
+    F f_;
+    std::tuple<Bound...> bound_;
+
+    template <typename Object, size_t... I, typename... Args>
+    static constexpr decltype(auto) call(Object &&self, index_sequence<I...>, Args &&...args) {
+        if constexpr (Kind == partial_kind::negation) {
+            return !__etl::invoke(std::forward<Object>(self).f_, std::forward<Args>(args)...);
+        } else if constexpr (Kind == partial_kind::front) {
+            return __etl::invoke(std::forward<Object>(self).f_, std::get<I>(std::forward<Object>(self).bound_)...,
+                                 std::forward<Args>(args)...);
+        } else {
+            return __etl::invoke(std::forward<Object>(self).f_, std::forward<Args>(args)...,
+                                 std::get<I>(std::forward<Object>(self).bound_)...);
+        }
+    }
+
+public:
+    template <typename Fn, typename... Values>
+    constexpr explicit partial(forward_elements, Fn &&f, Values &&...values)
+        : f_(std::forward<Fn>(f)), bound_(std::forward<Values>(values)...) {}
+
+    ETL_FORWARDING_CALL(&, partial &)
+    ETL_FORWARDING_CALL(const &, const partial &)
+    ETL_FORWARDING_CALL(&&, partial &&)
+    ETL_FORWARDING_CALL(const &&, const partial &&)
+};
+#undef ETL_FORWARDING_CALL
+
+template <partial_kind Kind, typename F, typename... Args>
+constexpr partial<Kind, decay_t<F>, decay_t<Args>...> make_partial(F &&f, Args &&...args) {
+    static_assert(is_constructible_v<decay_t<F>, F> && is_move_constructible_v<decay_t<F>> &&
+                      (is_constructible_v<decay_t<Args>, Args> && ...) && (is_move_constructible_v<decay_t<Args>> && ...),
+                  "the function and the bound arguments must be copyable or movable into the call wrapper");
+    return partial<Kind, decay_t<F>, decay_t<Args>...>(forward_elements{}, std::forward<F>(f), std::forward<Args>(args)...);
+}
+} // namespace __etl
+
+template <typename F> [[nodiscard]] constexpr auto not_fn(F &&f) {
+    return __etl::make_partial<__etl::partial_kind::negation>(std::forward<F>(f));
+}
+template <typename F, typename... Args> [[nodiscard]] constexpr auto bind_front(F &&f, Args &&...args) {
+    return __etl::make_partial<__etl::partial_kind::front>(std::forward<F>(f), std::forward<Args>(args)...);
+}
+template <typename F, typename... Args> [[nodiscard]] constexpr auto bind_back(F &&f, Args &&...args) {
+    return __etl::make_partial<__etl::partial_kind::back>(std::forward<F>(f), std::forward<Args>(args)...);
+}
+
+// mem_fn
+namespace __etl {
+template <typename Member> class member_function_wrapper {
+    Member member_;
+
+public:
+    constexpr explicit member_function_wrapper(Member member) noexcept : member_(member) {}
+
+    template <typename... Args, typename M = Member>
+    constexpr invoke_result_t<const M &, Args...> operator()(Args &&...args) const
+        noexcept(is_nothrow_invocable_v<const M &, Args...>) {
+        return __etl::invoke(member_, std::forward<Args>(args)...);
+    }
+};
+} // namespace __etl
+
+template <typename M, typename T> [[nodiscard]] constexpr auto mem_fn(M T::*member) noexcept {
+    return __etl::member_function_wrapper<M T::*>(member);
+}
+
+// bind ([func.bind])
+namespace __etl {
+template <int N> struct placeholder {};
+struct no_result_type {};
+} // namespace __etl
+
+namespace placeholders {
+inline constexpr std::__etl::placeholder<1> _1{};
+inline constexpr std::__etl::placeholder<2> _2{};
+inline constexpr std::__etl::placeholder<3> _3{};
+inline constexpr std::__etl::placeholder<4> _4{};
+inline constexpr std::__etl::placeholder<5> _5{};
+inline constexpr std::__etl::placeholder<6> _6{};
+inline constexpr std::__etl::placeholder<7> _7{};
+inline constexpr std::__etl::placeholder<8> _8{};
+inline constexpr std::__etl::placeholder<9> _9{};
+inline constexpr std::__etl::placeholder<10> _10{};
+} // namespace placeholders
+
+template <typename T> struct is_placeholder : integral_constant<int, 0> {};
+template <int N> struct is_placeholder<__etl::placeholder<N>> : integral_constant<int, N> {};
+template <typename T> inline constexpr int is_placeholder_v = is_placeholder<T>::value;
+
+namespace __etl {
+template <typename R, typename... Bound> class binder;
+} // namespace __etl
+
+template <typename T> struct is_bind_expression : false_type {};
+template <typename R, typename... Bound> struct is_bind_expression<__etl::binder<R, Bound...>> : true_type {};
+template <typename T> inline constexpr bool is_bind_expression_v = is_bind_expression<T>::value;
+
+namespace __etl {
+// What one bound argument becomes for a call with the arguments `unbound`
+template <typename Bound>
+inline constexpr int bound_kind = invoke_unwraps<remove_cv_t<Bound>>         ? 1
+                                  : is_bind_expression_v<remove_cv_t<Bound>> ? 2
+                                  : is_placeholder_v<remove_cv_t<Bound>> > 0 ? 3
+                                                                             : 0;
+
+template <typename Bound, typename Unbound>
+    requires(bound_kind<Bound> == 0)
+constexpr Bound &bind_argument(Bound &bound, Unbound &) noexcept {
+    return bound;
+}
+template <typename Bound, typename Unbound>
+    requires(bound_kind<Bound> == 1)
+constexpr auto bind_argument(Bound &bound, Unbound &) noexcept -> decltype(bound.get()) {
+    return bound.get();
+}
+template <typename Bound, typename... U>
+    requires(bound_kind<Bound> == 2)
+constexpr auto bind_argument(Bound &bound, std::tuple<U...> &unbound) -> decltype(bound(std::declval<U>()...)) {
+    return [&]<size_t... I>(index_sequence<I...>) -> decltype(auto) {
+        return bound(std::get<I>(std::move(unbound))...);
+    }(index_sequence_for<U...>{});
+}
+template <typename Bound, typename... U>
+    requires(bound_kind<Bound> == 3 && is_placeholder_v<remove_cv_t<Bound>> <= static_cast<int>(sizeof...(U)))
+constexpr auto bind_argument(Bound &, std::tuple<U...> &unbound) noexcept ->
+    typename tuple_type_at<is_placeholder_v<remove_cv_t<Bound>> - 1, U...>::type {
+    return std::get<is_placeholder_v<remove_cv_t<Bound>> - 1>(std::move(unbound));
+}
+
+template <typename R, typename F, typename... Args> constexpr decltype(auto) bind_invoke(F &f, Args &&...args) {
+    if constexpr (is_same_v<R, no_result_type>) {
+        return __etl::invoke(f, std::forward<Args>(args)...);
+    } else {
+        return std::invoke_r<R>(f, std::forward<Args>(args)...);
+    }
+}
+template <typename R, typename F, typename... Args> struct bind_result : invoke_result<F &, Args...> {};
+template <typename R, typename F, typename... Args>
+    requires(!is_same_v<R, no_result_type> && is_invocable_r_v<R, F &, Args...>)
+struct bind_result<R, F, Args...> {
+    using type = R;
+};
+template <typename R, typename F, typename... Args>
+    requires(!is_same_v<R, no_result_type> && !is_invocable_r_v<R, F &, Args...>)
+struct bind_result<R, F, Args...> {};
+
+// R is the requested result type, or no_result_type
+template <typename R, typename F, typename... Bound> class binder<R, F, Bound...> {
+    F f_;
+    std::tuple<Bound...> bound_;
+
+    template <typename Self, size_t... I, typename Unbound>
+    static constexpr decltype(auto) call(Self &self, index_sequence<I...>, Unbound unbound) {
+        return __etl::bind_invoke<R>(self.f_, __etl::bind_argument(std::get<I>(self.bound_), unbound)...);
+    }
+
+public:
+    template <typename Fn, typename... Values>
+    constexpr explicit binder(forward_elements, Fn &&f, Values &&...values)
+        : f_(std::forward<Fn>(f)), bound_(std::forward<Values>(values)...) {}
+
+    template <typename... U, typename Fn = F>
+    constexpr auto operator()(U &&...u) -> typename bind_result<
+        R, Fn, decltype(__etl::bind_argument(std::declval<Bound &>(), std::declval<std::tuple<U &&...> &>()))...>::type {
+        return call(*this, index_sequence_for<Bound...>{}, std::forward_as_tuple(std::forward<U>(u)...));
+    }
+    template <typename... U, typename Fn = F>
+    constexpr auto operator()(U &&...u) const ->
+        typename bind_result<R, const Fn,
+                             decltype(__etl::bind_argument(std::declval<const Bound &>(),
+                                                           std::declval<std::tuple<U &&...> &>()))...>::type {
+        return call(*this, index_sequence_for<Bound...>{}, std::forward_as_tuple(std::forward<U>(u)...));
+    }
+};
+
+template <typename R, typename F, typename... Args> constexpr auto make_binder(F &&f, Args &&...args) {
+    return binder<R, decay_t<F>, decay_t<Args>...>(forward_elements{}, std::forward<F>(f), std::forward<Args>(args)...);
+}
+} // namespace __etl
+
+template <typename F, typename... Args> constexpr auto bind(F &&f, Args &&...args) {
+    return __etl::make_binder<__etl::no_result_type>(std::forward<F>(f), std::forward<Args>(args)...);
+}
+template <typename R, typename F, typename... Args> constexpr auto bind(F &&f, Args &&...args) {
+    return __etl::make_binder<R>(std::forward<F>(f), std::forward<Args>(args)...);
+}
+
+// default_searcher ([func.search.default])
+template <typename PatternIt, typename BinaryPredicate = equal_to<>> class default_searcher {
+    PatternIt first_;
+    PatternIt last_;
+    BinaryPredicate predicate_;
+
+public:
+    constexpr default_searcher(PatternIt pattern_first, PatternIt pattern_last, BinaryPredicate predicate = BinaryPredicate())
+        : first_(pattern_first), last_(pattern_last), predicate_(predicate) {}
+
+    template <typename ForwardIt> constexpr pair<ForwardIt, ForwardIt> operator()(ForwardIt first, ForwardIt last) const {
+        for (;; ++first) {
+            ForwardIt position = first;
+            for (PatternIt pattern = first_;; ++position, static_cast<void>(++pattern)) {
+                if (pattern == last_)
+                    return pair<ForwardIt, ForwardIt>(first, position);
+                if (position == last)
+                    return pair<ForwardIt, ForwardIt>(last, last);
+                if (!predicate_(*position, *pattern))
+                    break;
+            }
+        }
+    }
+};
+
+} // namespace std

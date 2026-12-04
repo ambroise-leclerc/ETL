@@ -1,0 +1,88 @@
+// Function objects, comparisons, hash and searcher of <functional>
+#include "../libstd_harness/harness.h"
+
+#include <functional>
+#include <type_traits>
+#include <utility>
+
+namespace {
+
+static_assert(__cpp_lib_transparent_operators == 201510L);
+
+template <typename Op, typename T> constexpr bool transparent = requires { typename Op::is_transparent; };
+
+static_assert(std::plus<int>()(2, 3) == 5 && std::plus<>()(2, 3L) == 5L);
+static_assert(std::minus<int>()(7, 3) == 4 && std::minus<>()(7, 3) == 4);
+static_assert(std::multiplies<int>()(2, 3) == 6 && std::multiplies<>()(2, 3) == 6);
+static_assert(std::divides<int>()(7, 2) == 3 && std::divides<>()(7, 2) == 3);
+static_assert(std::modulus<int>()(7, 2) == 1 && std::modulus<>()(7, 2) == 1);
+static_assert(std::negate<int>()(7) == -7 && std::negate<>()(7) == -7);
+static_assert(std::equal_to<int>()(1, 1) && std::equal_to<>()(1, 1L));
+static_assert(std::not_equal_to<int>()(1, 2) && std::not_equal_to<>()(1, 2));
+static_assert(std::greater<int>()(2, 1) && std::greater<>()(2, 1));
+static_assert(std::less<int>()(1, 2) && std::less<>()(1, 2));
+static_assert(std::greater_equal<int>()(2, 2) && std::greater_equal<>()(2, 2));
+static_assert(std::less_equal<int>()(2, 2) && std::less_equal<>()(2, 2));
+static_assert(std::logical_and<bool>()(true, true) && std::logical_and<>()(1, 2));
+static_assert(std::logical_or<bool>()(false, true) && std::logical_or<>()(0, 2));
+static_assert(std::logical_not<bool>()(false) && std::logical_not<>()(0));
+static_assert(std::bit_and<int>()(6, 3) == 2 && std::bit_and<>()(6, 3) == 2);
+static_assert(std::bit_or<int>()(6, 3) == 7 && std::bit_or<>()(6, 3) == 7);
+static_assert(std::bit_xor<int>()(6, 3) == 5 && std::bit_xor<>()(6, 3) == 5);
+static_assert(std::bit_not<int>()(0) == -1 && std::bit_not<>()(0) == -1);
+static_assert(std::is_same_v<std::plus<>::is_transparent, std::less<>::is_transparent>);
+static_assert(!std::is_invocable_v<std::plus<>, int *, int *>);
+
+static_assert(std::identity()(3) == 3 && std::is_same_v<decltype(std::identity()(std::declval<int &>())), int &>);
+static_assert(std::ranges::equal_to()(1, 1) && std::ranges::not_equal_to()(1, 2));
+static_assert(std::ranges::less()(1, 2) && std::ranges::greater()(2, 1));
+static_assert(std::ranges::less_equal()(2, 2) && std::ranges::greater_equal()(2, 2));
+struct only_less {
+    friend constexpr bool operator<(only_less, only_less) { return true; }
+};
+static_assert(!std::is_invocable_v<std::ranges::less, only_less, only_less>);
+static_assert(std::compare_three_way()(1, 2) < 0);
+
+// hash
+enum class color : unsigned char { red = 1 };
+struct unhashable {};
+static_assert(std::is_default_constructible_v<std::hash<int>> && std::is_default_constructible_v<std::hash<color>>);
+static_assert(!std::is_default_constructible_v<std::hash<unhashable>> && !std::is_copy_constructible_v<std::hash<unhashable>>);
+static_assert(!std::is_copy_assignable_v<std::hash<unhashable>>);
+static_assert(std::is_same_v<decltype(std::hash<long>()(1L)), std::size_t>);
+static_assert(noexcept(std::hash<int>()(1)));
+
+template <typename T> bool hashes(T a) { return std::hash<T>()(a) == std::hash<T>()(T(a)); }
+
+constexpr bool search() {
+    const char text[] = {'a', 'b', 'a', 'c'};
+    const char pattern[] = {'a', 'c'};
+    const char absent[] = {'c', 'a'};
+    std::default_searcher searcher(pattern + 0, pattern + 2);
+    auto found = searcher(text + 0, text + 4);
+    auto missing = std::default_searcher(absent + 0, absent + 2)(text + 0, text + 4);
+    auto empty = std::default_searcher(pattern + 0, pattern + 0)(text + 0, text + 4);
+    auto custom = std::default_searcher(pattern + 0, pattern + 1, std::not_equal_to<>())(text + 0, text + 4);
+    return found.first == text + 2 && found.second == text + 4 && missing.first == text + 4 && missing.second == text + 4 &&
+           empty.first == text && empty.second == text && custom.first == text + 1;
+}
+static_assert(search());
+
+} // namespace
+
+TEST_CASE("hash of the scalar types") {
+    int object = 0;
+    CHECK(hashes(true));
+    CHECK(hashes('c'));
+    CHECK(hashes(-5));
+    CHECK(hashes(123456789012345LL));
+    CHECK(hashes(1.5F));
+    CHECK(hashes(2.5));
+    CHECK(hashes(3.5L));
+    CHECK(hashes(color::red));
+    CHECK(hashes(&object));
+    CHECK(hashes(nullptr));
+    CHECK(std::hash<double>()(0.0) == std::hash<double>()(-0.0));
+    CHECK(std::hash<int>()(1) != std::hash<int>()(2));
+    CHECK(search());
+}

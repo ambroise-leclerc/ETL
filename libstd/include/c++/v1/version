@@ -8,7 +8,13 @@
 #pragma once
 
 // A macro appears here and in its own headers once the facility is complete, never before.
+#define __cpp_lib_addressof_constexpr 201603L
+#define __cpp_lib_allocate_at_least 202302L
+#define __cpp_lib_apply 201603L
 #define __cpp_lib_as_const 201510L
+#define __cpp_lib_assume_aligned 201811L
+#define __cpp_lib_bind_back 202202L
+#define __cpp_lib_bind_front 201907L
 #define __cpp_lib_bit_cast 201806L
 #define __cpp_lib_bitops 201907L
 #define __cpp_lib_bool_constant 201505L
@@ -19,6 +25,11 @@
 #define __cpp_lib_constexpr_charconv 202207L
 // Not on AVR: GCC does not fold there the comparison of two distinct type_info objects
 #if !defined(__AVR__)
+#if defined(__cpp_constexpr_dynamic_alloc)
+#define __cpp_lib_constexpr_dynamic_alloc 201907L
+#endif
+#define __cpp_lib_constexpr_functional 201907L
+#define __cpp_lib_constexpr_memory 202202L
 #define __cpp_lib_constexpr_typeinfo 202106L
 #endif
 #if defined(__cpp_impl_coroutine)
@@ -35,6 +46,8 @@
 #define __cpp_lib_int_pow2 202002L
 #define __cpp_lib_integer_comparison_functions 202002L
 #define __cpp_lib_integer_sequence 201304L
+#define __cpp_lib_invoke 201411L
+#define __cpp_lib_invoke_r 202106L
 #define __cpp_lib_is_aggregate 201703L
 #define __cpp_lib_is_constant_evaluated 201811L
 #define __cpp_lib_is_final 201402L
@@ -45,10 +58,18 @@
 #define __cpp_lib_is_swappable 201603L
 #define __cpp_lib_launder 201606L
 #define __cpp_lib_logical_traits 201510L
+#define __cpp_lib_make_from_tuple 201606L
+#define __cpp_lib_not_fn 201603L
 #define __cpp_lib_remove_cvref 201711L
 #define __cpp_lib_source_location 201907L
+#define __cpp_lib_start_lifetime_as 202207L
 #define __cpp_lib_three_way_comparison 201907L
+#define __cpp_lib_to_address 201711L
 #define __cpp_lib_to_underlying 202102L
+#define __cpp_lib_transparent_operators 201510L
+#define __cpp_lib_tuple_element_t 201402L
+#define __cpp_lib_tuple_like 202207L
+#define __cpp_lib_tuples_by_type 201304L
 #define __cpp_lib_type_identity 201806L
 #define __cpp_lib_type_trait_variable_templates 201510L
 #define __cpp_lib_uncaught_exceptions 201411L

@@ -43,6 +43,9 @@
 #define __cpp_lib_integer_comparison_functions 202002L
 #define __cpp_lib_to_underlying 202102L
 #define __cpp_lib_unreachable 202202L
+#define __cpp_lib_tuple_element_t 201402L
+#define __cpp_lib_tuples_by_type 201304L
+#define __cpp_lib_tuple_like 202207L
 
 namespace std {
 
@@ -219,6 +222,8 @@ template <size_t I, typename T> struct tuple_element<I, const volatile T> {
 
 template <typename T1, typename T2> struct pair;
 
+template <size_t I, typename T> using tuple_element_t = typename tuple_element<I, T>::type;
+
 template <typename T1, typename T2> struct tuple_size<pair<T1, T2>> : integral_constant<size_t, 2> {};
 template <size_t I, typename T1, typename T2> struct tuple_element<I, pair<T1, T2>> {
     static_assert(I < 2, "pair index out of range");
@@ -239,6 +244,9 @@ namespace __etl {
 template <typename T> inline constexpr bool tuple_like_template = false;
 template <typename T1, typename T2> inline constexpr bool tuple_like_template<std::pair<T1, T2>> = true;
 template <typename... Types> inline constexpr bool tuple_like_template<std::tuple<Types...>> = true;
+
+template <typename T>
+concept tuple_like = tuple_like_template<typename std::remove_cvref<T>::type>;
 
 template <typename P>
 concept pair_like = tuple_like_template<typename std::remove_cvref<P>::type> &&

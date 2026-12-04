@@ -33,7 +33,6 @@
 #include "../libstd_harness/bdd.h"
 
 #define __Mock_Mock__
-#include <new> // placement new, which <memory> uses without including <new>
 
 #include <memory>
 #include <utility>
