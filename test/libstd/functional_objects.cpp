@@ -71,6 +71,20 @@ constexpr bool constant_pointer_order() {
 }
 static_assert(constant_pointer_order());
 
+// A < rewritten from <=> is not a pointer comparison, even for a class converting to a pointer
+struct keyed_pointer {
+    int key;
+    constexpr operator int *() const { return nullptr; }
+    friend constexpr std::strong_ordering operator<=>(const keyed_pointer &a, const keyed_pointer &b) { return a.key <=> b.key; }
+    friend constexpr bool operator==(const keyed_pointer &a, const keyed_pointer &b) { return a.key == b.key; }
+};
+TEST_CASE("ranges::less keeps the comparison rewritten from <=> at run time", "[libstd][functional]") {
+    volatile int low = 1;
+    const keyed_pointer a{low}, b{2};
+    CHECK(std::ranges::less()(a, b));
+    CHECK(!std::ranges::less()(b, a));
+}
+
 // hash
 enum class color : unsigned char { red = 1 };
 struct unhashable {};

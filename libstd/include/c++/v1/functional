@@ -36,7 +36,12 @@ template <typename T, typename U>
 concept builtin_pointer_less = requires(T &&t, U &&u) { std::forward<T>(t) < std::forward<U>(u); } &&
                                is_convertible_v<T, const volatile void *> && is_convertible_v<U, const volatile void *> &&
                                !requires(T &&t, U &&u) { operator<(std::forward<T>(t), std::forward<U>(u)); } &&
-                               !requires(T &&t, U &&u) { std::forward<T>(t).operator<(std::forward<U>(u)); };
+                               !requires(T &&t, U &&u) { std::forward<T>(t).operator<(std::forward<U>(u)); } &&
+                               // nor a < rewritten from a <=> of either operand order
+                               !requires(T &&t, U &&u) { operator<=>(std::forward<T>(t), std::forward<U>(u)); } &&
+                               !requires(T &&t, U &&u) { operator<=>(std::forward<U>(u), std::forward<T>(t)); } &&
+                               !requires(T &&t, U &&u) { std::forward<T>(t).operator<=>(std::forward<U>(u)); } &&
+                               !requires(T &&t, U &&u) { std::forward<U>(u).operator<=>(std::forward<T>(t)); };
 } // namespace __etl
 
 namespace ranges {
