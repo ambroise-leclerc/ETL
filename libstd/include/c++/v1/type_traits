@@ -402,11 +402,26 @@ inline constexpr bool nothrow_invocable_expression<F, Args...> =
 // A prvalue of type T, so that the conversion to R of an immovable result stays valid
 template <typename T> T result_of_type() noexcept;
 
+#if !__has_builtin(__reference_converts_from_temporary) || !__has_builtin(__reference_constructs_from_temporary)
+// For the compilers without the C++23 builtins (Clang 18). __reference_binds_to_temporary alone treats T as the
+// operand of std::declval, hence misses a prvalue T bound to a reference to the same type or to a base
+template <typename R, typename T> consteval bool binds_to_temporary_fallback() {
+    if constexpr (!std::is_reference<R>::value) {
+        return false;
+    } else if constexpr (!std::is_reference<T>::value &&
+                         (__is_same(unqualified<R>, unqualified<T>) || __is_base_of(unqualified<R>, unqualified<T>))) {
+        return true;
+    } else {
+        return __reference_binds_to_temporary(R, T);
+    }
+}
+#endif
+
 template <typename R, typename T> consteval bool converts_from_temporary() {
 #if __has_builtin(__reference_converts_from_temporary)
     return __reference_converts_from_temporary(R, T);
 #else
-    return __reference_binds_to_temporary(R, T);
+    return binds_to_temporary_fallback<R, T>();
 #endif
 }
 

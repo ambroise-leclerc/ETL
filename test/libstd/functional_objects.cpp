@@ -1,6 +1,7 @@
 // Function objects, comparisons, hash and searcher of <functional>
 #include "../libstd_harness/harness.h"
 
+#include <cstdint>
 #include <functional>
 #include <type_traits>
 #include <utility>
@@ -42,6 +43,32 @@ struct only_less {
 };
 static_assert(!std::is_invocable_v<std::ranges::less, only_less, only_less>);
 static_assert(std::compare_three_way()(1, 2) < 0);
+
+// noexcept covers the conversion of the result to bool
+struct throwing_bool {
+    operator bool() const noexcept(false);
+};
+struct proxied {
+    friend throwing_bool operator==(proxied, proxied) noexcept { return {}; }
+    friend throwing_bool operator!=(proxied, proxied) noexcept { return {}; }
+    friend throwing_bool operator<(proxied, proxied) noexcept { return {}; }
+    friend throwing_bool operator>(proxied, proxied) noexcept { return {}; }
+    friend throwing_bool operator<=(proxied, proxied) noexcept { return {}; }
+    friend throwing_bool operator>=(proxied, proxied) noexcept { return {}; }
+};
+template <typename Op, typename T> constexpr bool nothrow_comparison = noexcept(Op()(std::declval<T>(), std::declval<T>()));
+static_assert(!nothrow_comparison<std::ranges::equal_to, proxied> && !nothrow_comparison<std::ranges::not_equal_to, proxied>);
+static_assert(!nothrow_comparison<std::ranges::less, proxied> && !nothrow_comparison<std::ranges::greater, proxied>);
+static_assert(!nothrow_comparison<std::ranges::less_equal, proxied>);
+static_assert(!nothrow_comparison<std::ranges::greater_equal, proxied>);
+static_assert(nothrow_comparison<std::ranges::less, int> && nothrow_comparison<std::ranges::greater_equal, int *>);
+
+constexpr bool constant_pointer_order() {
+    const int values[2] = {};
+    return std::ranges::less()(values, values + 1) && std::ranges::greater()(values + 1, values) &&
+           std::ranges::less_equal()(values, values) && !std::ranges::greater_equal()(values, values + 1);
+}
+static_assert(constant_pointer_order());
 
 // hash
 enum class color : unsigned char { red = 1 };
@@ -85,4 +112,17 @@ TEST_CASE("hash of the scalar types") {
     CHECK(std::hash<double>()(0.0) == std::hash<double>()(-0.0));
     CHECK(std::hash<int>()(1) != std::hash<int>()(2));
     CHECK(search());
+}
+
+TEST_CASE("ranges comparisons order unrelated pointers like their addresses") {
+    int first = 0;
+    int second = 0;
+    int *p = &first;
+    int *q = &second;
+    const bool below = reinterpret_cast<std::uintptr_t>(p) < reinterpret_cast<std::uintptr_t>(q);
+    CHECK(std::ranges::less()(p, q) == below);
+    CHECK(std::ranges::greater()(p, q) != below);
+    CHECK(std::ranges::less_equal()(p, q) == below);
+    CHECK(std::ranges::greater_equal()(p, q) != below);
+    CHECK(!std::ranges::equal_to()(p, q) && std::ranges::not_equal_to()(p, q));
 }

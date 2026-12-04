@@ -54,6 +54,22 @@ static_assert([] {
 template <typename T> constexpr bool addressable = requires { std::addressof(std::declval<T>()); };
 static_assert(addressable<int &> && !addressable<const int>);
 
+// An explicit member wins over the replacement of the first template argument
+template <typename Tag> struct tagged_pointer {
+    using element_type = int;
+    static constexpr tagged_pointer pointer_to(int &r) { return {&r}; }
+    int *p;
+};
+template <typename T> struct tag {};
+template <typename T, typename Tag> struct rebinding_pointer {
+    template <typename U> using rebind = rebinding_pointer<U, tag<U>>;
+};
+static_assert(std::is_same_v<std::pointer_traits<tagged_pointer<char>>::element_type, int>);
+inline int pointee = 0;
+static_assert(std::pointer_traits<tagged_pointer<char>>::pointer_to(pointee).p == &pointee);
+static_assert(
+    std::is_same_v<std::pointer_traits<rebinding_pointer<int, tag<int>>>::rebind<char>, rebinding_pointer<char, tag<char>>>);
+
 // allocator_traits
 template <typename T> struct minimal_allocator {
     using value_type = T;
@@ -95,6 +111,17 @@ static_assert(std::allocator_traits<rich_allocator>::propagate_on_container_swap
 static_assert(std::is_same_v<std::allocator_traits<rich_allocator>::size_type, unsigned char>);
 static_assert(std::is_same_v<std::allocator_traits<rich_allocator>::const_pointer, fancy<const int>>);
 static_assert(std::is_same_v<std::allocator_traits<rich_allocator>::rebind_alloc<char>, minimal_allocator<char>>);
+
+template <typename T> struct pool_allocator {
+    using value_type = T;
+};
+template <typename T> struct delegating_allocator {
+    using value_type = T;
+    template <typename U> struct rebind {
+        using other = pool_allocator<U>;
+    };
+};
+static_assert(std::is_same_v<std::allocator_traits<delegating_allocator<int>>::rebind_alloc<char>, pool_allocator<char>>);
 
 constexpr bool allocator_members() {
     rich_allocator rich{};

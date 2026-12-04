@@ -188,18 +188,18 @@ template <typename... Types> class tuple {
         : storage_(tag, a, forward_tag, get<I>(std::forward<Source>(source))...) {}
 
     template <typename Source, size_t... I> constexpr void assign(Source &&source, index_sequence<I...>) {
-        ((std::get<I>(*this) = get<I>(std::forward<Source>(source))), ...);
+        (static_cast<void>(std::get<I>(*this) = get<I>(std::forward<Source>(source))), ...);
     }
     template <typename Source, size_t... I> constexpr void assign(Source &&source, index_sequence<I...>) const {
-        ((std::get<I>(*this) = get<I>(std::forward<Source>(source))), ...);
+        (static_cast<void>(std::get<I>(*this) = get<I>(std::forward<Source>(source))), ...);
     }
     template <size_t... I> constexpr void swap_elements(tuple &other, index_sequence<I...>) {
         using std::swap;
-        (swap(std::get<I>(*this), std::get<I>(other)), ...);
+        (static_cast<void>(swap(std::get<I>(*this), std::get<I>(other))), ...);
     }
     template <size_t... I> constexpr void swap_elements(const tuple &other, index_sequence<I...>) const {
         using std::swap;
-        (swap(std::get<I>(*this), std::get<I>(other)), ...);
+        (static_cast<void>(swap(std::get<I>(*this), std::get<I>(other))), ...);
     }
 
 public:

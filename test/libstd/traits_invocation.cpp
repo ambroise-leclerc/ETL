@@ -78,6 +78,17 @@ TRAIT(is_nothrow_invocable_r, true, immovable, immovable (*)() noexcept);
 
 static_assert(__cpp_lib_is_invocable == 201703L);
 
+// invoke_r never returns a reference to the temporary that a result would be bound to
+struct result_base {};
+struct derived_result : result_base {};
+static_assert(!std::is_invocable_r_v<const int &, int (*)()>);
+static_assert(!std::is_invocable_r_v<int &&, int (*)()>);
+static_assert(!std::is_invocable_r_v<const int &, long &(*)()>);
+static_assert(!std::is_invocable_r_v<const result_base &, derived_result (*)()>);
+static_assert(std::is_invocable_r_v<const int &, int &(*)()>);
+static_assert(std::is_invocable_r_v<const int &, int &&(*)()>);
+static_assert(std::is_invocable_r_v<const result_base &, derived_result &(*)()>);
+
 } // namespace
 
 TEST_CASE("std::invoke agrees with the traits") {

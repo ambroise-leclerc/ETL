@@ -136,6 +136,8 @@ struct left {};
 struct right {};
 void swap(left &, right &) noexcept;
 void swap(right &, left &) noexcept;
+struct throwing_rows {};
+void swap(throwing_rows (&)[2], throwing_rows (&)[2]) noexcept(false);
 } // namespace user
 
 TRAIT(is_swappable, true, int);
@@ -143,6 +145,10 @@ TRAIT(is_swappable, true, int[2][3]);
 TRAIT(is_swappable, true, user::adl);
 TRAIT(is_swappable, true, user::adl[2]);
 TRAIT(is_swappable, false, immovable);
+// The nothrow trait of an array sees the overloads for its element arrays
+TRAIT(is_nothrow_swappable, true, int[3][2]);
+TRAIT(is_nothrow_swappable, false, user::throwing_rows[2]);
+TRAIT(is_nothrow_swappable, false, user::throwing_rows[3][2]);
 TRAIT(is_swappable, false, immovable[2]);
 TRAIT(is_swappable, false, const int);
 TRAIT(is_swappable, false, void);

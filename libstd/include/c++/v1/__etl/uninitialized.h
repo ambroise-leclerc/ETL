@@ -12,6 +12,28 @@
 namespace std {
 
 namespace __etl {
+// Advances first itself: copying the bounds of a forward iterator may throw, and this runs while unwinding
+template <typename ForwardIt> void destroy_built(ForwardIt &first, const ForwardIt &last) {
+    for (; first != last; ++first)
+        std::destroy_at(__builtin_addressof(*first));
+}
+
+// Builds the value an algorithm returns, once [first, last) is complete: if that throws, the range is destroyed too
+template <typename ForwardIt, typename Make> auto hand_over(ForwardIt &first, const ForwardIt &last, Make make) {
+#if defined(__cpp_exceptions)
+    try {
+        return make();
+    } catch (...) {
+        destroy_built(first, last);
+        throw;
+    }
+#else
+    static_cast<void>(first);
+    static_cast<void>(last);
+    return make();
+#endif
+}
+
 // Destroys the objects already built unless the whole range was: the rollback of a throwing construction
 template <typename ForwardIt> struct constructed_range {
     ForwardIt first;
@@ -19,7 +41,7 @@ template <typename ForwardIt> struct constructed_range {
     bool complete = false;
     ~constructed_range() {
         if (!complete)
-            std::destroy(first, current);
+            destroy_built(first, current);
     }
 };
 
@@ -36,7 +58,8 @@ ForwardIt construct_while(ForwardIt first, Done done, Construct construct, Advan
         advance();
     }
     built.complete = true;
-    return current;
+    // A copy, so that a failure leaves current, the end of the range to destroy, unchanged
+    return __etl::hand_over(first, current, [&current] { return ForwardIt(current); });
 }
 
 template <typename ForwardIt, typename Size, typename Construct, typename Advance = void (*)()>
@@ -87,7 +110,7 @@ template <typename InputIt, typename Size, typename ForwardIt>
 pair<InputIt, ForwardIt> uninitialized_move_n(InputIt first, Size n, ForwardIt result) {
     ForwardIt end = __etl::construct_count(
         result, n, [&](void *storage) { ::new (storage) __etl::iterated<ForwardIt>(std::move(*first)); }, [&] { ++first; });
-    return {first, end};
+    return __etl::hand_over(result, end, [&] { return pair<InputIt, ForwardIt>(first, end); });
 }
 
 template <typename ForwardIt, typename T> void uninitialized_fill(ForwardIt first, ForwardIt last, const T &value) {

@@ -60,8 +60,10 @@ struct allocator_size<Alloc, Difference> {
     using type = typename Alloc::size_type;
 };
 
+// Alloc::rebind<U>::other when it exists; the first template argument is replaced only otherwise
 template <typename Alloc, typename U> struct rebind_allocator {};
 template <template <typename, typename...> class Alloc, typename T, typename... Args, typename U>
+    requires(!requires { typename Alloc<T, Args...>::template rebind<U>::other; })
 struct rebind_allocator<Alloc<T, Args...>, U> {
     using type = Alloc<U, Args...>;
 };

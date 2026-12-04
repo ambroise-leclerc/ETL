@@ -1,7 +1,9 @@
 // Algorithms on uninitialized storage, with their rollback ([specialized.algorithms])
 #include "../libstd_harness/harness.h"
 
+#include <iterator>
 #include <memory> // placement new comes with it: <new> is not included
+#include <type_traits>
 #include <utility>
 
 namespace {
@@ -193,6 +195,104 @@ TEST_CASE("a throwing input increment destroys the elements already built, the l
     try {
         std::uninitialized_copy(failing_increment{source, source}, failing_increment{source + 3, source}, storage.data());
     } catch (int) { thrown = true; }
+    CHECK(thrown);
+    CHECK_EQ(alive, before);
+}
+#endif
+
+namespace {
+/// Forward iterator without a pointer alias; its copies throw once the budget is spent
+struct fragile_iterator {
+    using value_type = tracked;
+    using reference = tracked &;
+    using difference_type = int;
+    using iterator_category = std::forward_iterator_tag;
+    static inline int copies_left = -1; // unlimited when negative
+    tracked *current;
+
+    explicit fragile_iterator(tracked *p) : current(p) {}
+    fragile_iterator(const fragile_iterator &other) : current(other.current) { spend(); }
+    fragile_iterator &operator=(const fragile_iterator &) = default;
+    static void spend() {
+#if defined(__cpp_exceptions)
+        if (copies_left == 0)
+            throw 2;
+#endif
+        if (copies_left > 0)
+            --copies_left;
+    }
+    tracked &operator*() const { return *current; }
+    fragile_iterator &operator++() {
+        ++current;
+        return *this;
+    }
+    bool operator!=(const fragile_iterator &other) const { return current != other.current; }
+};
+static_assert(std::is_same_v<std::iterator_traits<fragile_iterator>::pointer, void>);
+static_assert(std::is_same_v<std::iterator_traits<int *>::pointer, int *>);
+} // namespace
+
+TEST_CASE("a destination iterator needs no pointer alias") {
+    reset();
+    buffer<tracked> storage;
+    fragile_iterator::copies_left = -1;
+    CHECK(std::uninitialized_value_construct_n(fragile_iterator(storage.data()), 2).current == storage.data() + 2);
+    CHECK_EQ(alive, 2);
+    std::destroy_n(storage.data(), 2);
+}
+
+#if defined(__cpp_exceptions)
+TEST_CASE("a throwing iterator copy leaves no element, during the rollback and when returning") {
+    // Each possible failing copy, with and without a construction that throws as well
+    for (int failing = 0; failing <= 3; ++failing) {
+        for (int budget = 0; budget < 8; ++budget) {
+            reset(failing);
+            buffer<tracked> storage;
+            fragile_iterator first(storage.data());
+            fragile_iterator::copies_left = budget;
+            bool thrown = false;
+            try {
+                static_cast<void>(std::uninitialized_value_construct_n(first, 3));
+            } catch (int) { thrown = true; }
+            fragile_iterator::copies_left = -1;
+            throw_at = 0;
+            if (!thrown)
+                std::destroy_n(storage.data(), 3);
+            CHECK_EQ(alive, 0);
+        }
+    }
+}
+
+namespace {
+/// Input iterator whose copy throws once armed
+struct fragile_source {
+    const tracked *current;
+    static inline bool armed = false;
+    explicit fragile_source(const tracked *p) : current(p) {}
+    fragile_source(const fragile_source &other) : current(other.current) {
+        if (armed)
+            throw 2;
+    }
+    const tracked &operator*() const { return *current; }
+    fragile_source &operator++() {
+        ++current;
+        return *this;
+    }
+};
+} // namespace
+
+TEST_CASE("uninitialized_move_n destroys its elements when the returned pair cannot be built") {
+    reset();
+    const tracked source[3]{};
+    const int before = alive;
+    buffer<tracked> storage;
+    fragile_source first(source);
+    fragile_source::armed = true; // the first copy is the one into the pair
+    bool thrown = false;
+    try {
+        static_cast<void>(std::uninitialized_move_n(first, 0, storage.data()));
+    } catch (int) { thrown = true; }
+    fragile_source::armed = false;
     CHECK(thrown);
     CHECK_EQ(alive, before);
 }

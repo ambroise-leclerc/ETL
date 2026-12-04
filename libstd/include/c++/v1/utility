@@ -262,7 +262,7 @@ template <typename T, typename U> consteval bool binds_temporary() {
 #if __has_builtin(__reference_constructs_from_temporary)
     return __reference_constructs_from_temporary(T, U);
 #else
-    return __reference_binds_to_temporary(T, U);
+    return binds_to_temporary_fallback<T, U>();
 #endif
 }
 

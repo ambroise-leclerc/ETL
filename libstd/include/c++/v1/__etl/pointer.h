@@ -20,6 +20,7 @@ namespace __etl {
 // element_type, from the member or from the first argument of the template
 template <typename Ptr> struct pointer_element {};
 template <template <typename, typename...> class Pointer, typename T, typename... Args>
+    requires(!requires { typename Pointer<T, Args...>::element_type; })
 struct pointer_element<Pointer<T, Args...>> {
     using type = T;
 };
@@ -31,6 +32,7 @@ struct pointer_element<Ptr> {
 
 template <typename Ptr, typename U> struct pointer_rebind {};
 template <template <typename, typename...> class Pointer, typename T, typename... Args, typename U>
+    requires(!requires { typename Pointer<T, Args...>::template rebind<U>; })
 struct pointer_rebind<Pointer<T, Args...>, U> {
     using type = Pointer<U, Args...>;
 };

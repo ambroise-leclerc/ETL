@@ -15,24 +15,29 @@ constexpr void swap(T &a, T &b) noexcept(is_nothrow_move_constructible<T>::value
 }
 
 namespace __etl {
-// Evaluated here: finds the swap above and, by argument-dependent lookup, the overloads of the element type
+// Defined after the array overload, which its expressions must find for arrays of arrays
+template <typename T> struct element_swap;
+} // namespace __etl
+
+template <typename T, size_t N>
+    requires __etl::element_swap<T>::value
+constexpr void swap(T (&a)[N], T (&b)[N]) noexcept(__etl::element_swap<T>::nothrow) {
+    for (size_t i = 0; i < N; ++i)
+        swap(a[i], b[i]);
+}
+
+namespace __etl {
+// Evaluated here: finds both overloads above and, by argument-dependent lookup, those of the element type
 template <typename T>
 concept element_swappable = requires(T &a, T &b) { swap(a, b); };
 template <typename T> inline constexpr bool element_nothrow_swappable = false;
 template <element_swappable T>
 inline constexpr bool element_nothrow_swappable<T> = noexcept(swap(std::declval<T &>(), std::declval<T &>()));
-template <typename T> struct swap_element {
-    using type = T;
+template <typename T> struct element_swap {
+    static constexpr bool value = element_swappable<T>;
+    static constexpr bool nothrow = element_nothrow_swappable<T>;
 };
-template <typename T, size_t N> struct swap_element<T[N]> : swap_element<T> {};
 } // namespace __etl
-
-template <typename T, size_t N>
-    requires __etl::element_swappable<typename __etl::swap_element<T>::type>
-constexpr void swap(T (&a)[N], T (&b)[N]) noexcept(__etl::element_nothrow_swappable<typename __etl::swap_element<T>::type>) {
-    for (size_t i = 0; i < N; ++i)
-        swap(a[i], b[i]);
-}
 
 namespace __etl {
 template <typename T, typename U>

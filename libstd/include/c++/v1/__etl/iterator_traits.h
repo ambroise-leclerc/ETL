@@ -43,12 +43,24 @@ struct forward_iterator_tag : public input_iterator_tag { };
 struct bidirectional_iterator_tag : public forward_iterator_tag { };
 struct random_access_iterator_tag : public bidirectional_iterator_tag { };
 
+namespace __etl {
+// pointer is the one optional member of a C++17 iterator ([iterator.traits])
+template <typename Iterator> struct iterator_pointer {
+  using type = void;
+};
+template <typename Iterator>
+  requires requires { typename Iterator::pointer; }
+struct iterator_pointer<Iterator> {
+  using type = typename Iterator::pointer;
+};
+} // namespace __etl
+
 template<typename Iterator>
 struct iterator_traits {
   using iterator_category = typename Iterator::iterator_category;
   using value_type        = typename Iterator::value_type;
   using difference_type   = typename Iterator::difference_type;
-  using pointer           = typename Iterator::pointer;
+  using pointer           = typename __etl::iterator_pointer<Iterator>::type;
   using reference         = typename Iterator::reference;
 };
 

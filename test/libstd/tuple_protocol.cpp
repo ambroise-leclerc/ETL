@@ -255,6 +255,28 @@ constexpr bool allocator_extended() {
 }
 static_assert(allocator_extended());
 
+// The results of the element assignments and swaps are discarded: no operator, of theirs is run
+struct token {
+    friend void operator,(token, token) noexcept(false);
+};
+struct returns_token {
+    returns_token() = default;
+    returns_token(returns_token &&) = default;
+    constexpr token operator=(returns_token &&) noexcept { return {}; }
+    constexpr token operator=(const returns_token &) noexcept { return {}; }
+    friend constexpr token swap(returns_token &, returns_token &) noexcept { return {}; }
+    friend constexpr token swap(const returns_token &, const returns_token &) noexcept { return {}; }
+};
+// operator, is declared and never defined: using it would not be a constant expression
+constexpr bool discards_results() {
+    tuple<returns_token, returns_token> a;
+    tuple<returns_token, returns_token> b;
+    a = std::move(b);
+    a.swap(b);
+    return true;
+}
+static_assert(discards_results());
+
 } // namespace
 
 TEST_CASE("tuple construction, assignment and comparison at run time") {

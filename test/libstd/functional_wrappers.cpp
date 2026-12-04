@@ -24,6 +24,7 @@ static_assert(std::invoke_r<long>(subtract, 5, 2) == 3L);
 static_assert(std::is_same_v<decltype(std::invoke_r<void>(subtract, 1, 1)), void>);
 template <typename R, typename F> constexpr bool invocable_r = requires(F f) { std::invoke_r<R>(f); };
 static_assert(invocable_r<long, int (*)()> && !invocable_r<int *, int (*)()>);
+static_assert(!invocable_r<const int &, int (*)()> && invocable_r<const int &, int &(*)()>);
 
 // reference_wrapper
 struct incomplete;
