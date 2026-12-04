@@ -10,6 +10,7 @@
 //
 // main() lives in main.cpp and returns non-zero if any check failed.
 //
+// With ETL_HARNESS_SIM the suites run on a simulated AVR (test/avr/).
 // With ETL_HARNESS_COMPILE_ONLY (AVR builds) test bodies are only compiled: static assertions are checked,
 // no check is executed.
 #pragma once
@@ -21,6 +22,105 @@
 #define TEST_CASE(title, ...) [[maybe_unused]] static void ETL_HARNESS_CONCAT(etl_test_, __LINE__)()
 #define CHECK(expression) static_cast<void>(expression)
 #define CHECK_EQ(left, right) static_cast<void>((left) == (right))
+
+#elif defined(ETL_HARNESS_SIM)
+
+// Simulated AVR target (simavr): output goes to the simulator console register declared in
+// test/avr/sim_mcu.c. Failures report their line only, to spare SRAM.
+#include <avr/interrupt.h>
+#include <avr/io.h>
+#include <avr/sleep.h>
+
+namespace etl_harness {
+
+inline void put(const char *text) {
+    while (*text)
+        GPIOR0 = *text++;
+}
+inline void endLine() { GPIOR0 = '\r'; }
+inline void put(unsigned long value) {
+    char digits[11];
+    char *first = digits + sizeof(digits) - 1;
+    *first = '\0';
+    do {
+        *--first = static_cast<char>('0' + value % 10);
+        value /= 10;
+    } while (value != 0);
+    put(first);
+}
+
+struct TestCase {
+    const char *title;
+    void (*function)();
+    TestCase *next;
+};
+
+inline TestCase *firstTest = nullptr;
+inline TestCase *lastTest = nullptr;
+inline unsigned checks = 0;
+inline unsigned failures = 0;
+
+struct Registrar {
+    Registrar(TestCase &test) {
+        if (lastTest)
+            lastTest->next = &test;
+        else
+            firstTest = &test;
+        lastTest = &test;
+    }
+};
+
+inline void check(bool ok, unsigned line) {
+    ++checks;
+    if (!ok) {
+        ++failures;
+        put("failed check, line ");
+        put(line);
+        endLine();
+    }
+}
+
+/// Runs the test cases, then stops the simulator: sleeping with interrupts disabled ends simavr.
+[[noreturn]] inline void run() {
+    unsigned tests = 0;
+    for (TestCase *test = firstTest; test; test = test->next) {
+        const unsigned failuresBefore = failures;
+        test->function();
+        cli();
+        ++tests;
+        put(failures == failuresBefore ? "[ok] " : "[FAILED] ");
+        put(test->title);
+        endLine();
+    }
+    put(tests);
+    put(" test cases, ");
+    put(checks);
+    put(" checks, ");
+    put(failures);
+    put(" failed");
+    endLine();
+    put(failures == 0 && tests != 0 ? "PASS" : "FAIL");
+    endLine();
+    cli();
+    set_sleep_mode(SLEEP_MODE_PWR_DOWN);
+    sleep_enable();
+    for (;;)
+        sleep_cpu();
+}
+
+} // namespace etl_harness
+
+#define ETL_HARNESS_CONCAT_(a, b) a##b
+#define ETL_HARNESS_CONCAT(a, b) ETL_HARNESS_CONCAT_(a, b)
+
+#define TEST_CASE(title, ...)                                                                                   \
+    static void ETL_HARNESS_CONCAT(etl_test_, __LINE__)();                                                      \
+    static etl_harness::TestCase ETL_HARNESS_CONCAT(etl_test_case_, __LINE__){title, ETL_HARNESS_CONCAT(etl_test_, __LINE__), nullptr}; \
+    static etl_harness::Registrar ETL_HARNESS_CONCAT(etl_registrar_, __LINE__){ETL_HARNESS_CONCAT(etl_test_case_, __LINE__)}; \
+    static void ETL_HARNESS_CONCAT(etl_test_, __LINE__)()
+
+#define CHECK(expression) etl_harness::check(static_cast<bool>(expression), __LINE__)
+#define CHECK_EQ(left, right) etl_harness::check((left) == (right), __LINE__)
 
 #else
 
@@ -122,4 +222,4 @@ inline int run() {
             etl_harness::fail(__FILE__, __LINE__, "CHECK_THROWS_AS", #expression ", " #exceptionType);          \
     } while (false)
 
-#endif // ETL_HARNESS_COMPILE_ONLY
+#endif // ETL_HARNESS_COMPILE_ONLY / ETL_HARNESS_SIM

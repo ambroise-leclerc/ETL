@@ -1,0 +1,3 @@
+[ok] std::size and std::data
+1 test cases, 8 checks, 0 failed
+PASS

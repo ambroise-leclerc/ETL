@@ -201,6 +201,30 @@ That produces:
 
 You can override `ETL_AVR_MCU` to validate another supported MCU such as `attiny84`.
 
+Target tests on a simulator
+---------------------------
+
+`ETL_BUILD_AVR_SIM=ON` builds the programs of `test/avr` and runs them with
+[simavr](https://github.com/buserror/simavr) through CTest, on ATmega328P and ATtiny84
+(Debian/Ubuntu packages `simavr` and `libsimavr-dev`):
+
+```sh
+cmake -S . -B build-sim -DCMAKE_TOOLCHAIN_FILE=cmake/avr-gcc-toolchain.cmake \
+  -DETL_BUILD_HOST_TESTS=OFF -DETL_BUILD_AVR_SIM=ON -DETL_AVR_MCU=atmega328p
+cmake --build build-sim
+ctest --test-dir build-sim --output-on-failure
+```
+
+- `avr-sim-*` compare what the program prints (simulator console, or USART0) with
+  `test/avr/expected`; `avr-sim-gpio` also checks the `PORTB` trace. They cover `ioports`,
+  `CircularBuffer`, Timer0 interrupts, USART0 transmission (ATmega328P) and some `libstd` suites.
+- `avr-sim-codegen` checks that single-bit pin operations compile to `sbi` / `cbi`.
+- `avr-sim-size` fails when a program exceeds its flash budget in `test/avr/size_budgets.json`
+  (about 10 % above the largest of the CI toolchains). Raise a budget only for an intended growth.
+
+simavr 1.6 does not reproduce every device behavior: `sbi` on a `PINx` register toggles every
+high pin of the port there, and only the addressed one on the hardware. UART reception is not covered.
+
 ETLStd CMake package
 --------------------
 
