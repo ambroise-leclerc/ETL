@@ -30,14 +30,14 @@
 //  CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
 //  ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
 //  POSSIBILITY OF SUCH DAMAGE.
-#include <catch.hpp>
+#include "../libstd_harness/bdd.h"
 
 #define __Mock_Mock__
-#define ETLSTD etlstd
-#include "MockDevice.h"
-#include <libstd/include/vector>
+#include <new> // placement new, which <memory> uses without including <new>
 
-using namespace ETLSTD;
+#include <vector>
+
+using namespace std;
 
 namespace {
 struct CountingObject {
@@ -54,6 +54,7 @@ struct CountingObject {
         ++copyCount;
     }
 
+    // NOLINTNEXTLINE(performance-noexcept-move-constructor)
     CountingObject(CountingObject &&other) : value(other.value) {
         other.value = -1;
         ++liveObjects;
@@ -66,6 +67,7 @@ struct CountingObject {
         return *this;
     }
 
+    // NOLINTNEXTLINE(performance-noexcept-move-constructor)
     CountingObject &operator=(CountingObject &&other) {
         value = other.value;
         other.value = -1;
@@ -87,99 +89,103 @@ void resetCounts() {
 }
 } // namespace
 
-SCENARIO("vector starts empty", "[libstd][vector]") {
+const auto vector_starts_empty_scenario = bdd::scenario("vector starts empty", "[libstd][vector]", [] {
     vector<char> values;
 
-    REQUIRE(values.empty());
-    REQUIRE(values.size() == 0);
-    REQUIRE(values.capacity() == 0);
-    REQUIRE(values.begin() == values.end());
-}
+    bdd::require(values.empty());
+    bdd::require(values.size() == 0);
+    bdd::require(values.capacity() == 0);
+    bdd::require(values.begin() == values.end());
+});
 
-SCENARIO("vector supports construction and assignment from ranges", "[libstd][vector]") {
-    const int initial[] = {1, 2, 3, 4};
-    const int replacement[] = {8, 6, 4};
+const auto vector_supports_construction_and_assignment_from_ranges_scenario =
+    bdd::scenario("vector supports construction and assignment from ranges", "[libstd][vector]", [] {
+        const int initial[] = {1, 2, 3, 4};
+        const int replacement[] = {8, 6, 4};
 
-    vector<int> values(initial, initial + 4);
-    REQUIRE(values.size() == 4);
-    REQUIRE(values.capacity() >= values.size());
-    REQUIRE(values.front() == 1);
-    REQUIRE(values.back() == 4);
+        vector<int> values(initial, initial + 4);
+        bdd::require(values.size() == 4);
+        bdd::require(values.capacity() >= values.size());
+        bdd::require(values.front() == 1);
+        bdd::require(values.back() == 4);
 
-    values.assign(5, 9);
-    REQUIRE(values.size() == 5);
-    REQUIRE(values.capacity() >= 5);
-    for (size_t index = 0; index < values.size(); ++index) {
-        REQUIRE(values[index] == 9);
-    }
+        values.assign(5, 9);
+        bdd::require(values.size() == 5);
+        bdd::require(values.capacity() >= 5);
+        for (size_t index = 0; index < values.size(); ++index) {
+            bdd::require(values[index] == 9);
+        }
 
-    values.assign(replacement, replacement + 3);
-    REQUIRE(values.size() == 3);
-    REQUIRE(values[0] == 8);
-    REQUIRE(values[1] == 6);
-    REQUIRE(values[2] == 4);
+        values.assign(replacement, replacement + 3);
+        bdd::require(values.size() == 3);
+        bdd::require(values[0] == 8);
+        bdd::require(values[1] == 6);
+        bdd::require(values[2] == 4);
 
-    vector<int> copy(values);
-    vector<int> moved(ETLSTD::move(copy));
-    REQUIRE(moved.size() == 3);
-    REQUIRE(moved[0] == 8);
-    REQUIRE(moved[2] == 4);
-    REQUIRE(copy.empty());
-}
+        vector<int> copy(values);
+        vector<int> moved(std::move(copy));
+        bdd::require(moved.size() == 3);
+        bdd::require(moved[0] == 8);
+        bdd::require(moved[2] == 4);
+        // NOLINTNEXTLINE(bugprone-use-after-move): the moved-from state is checked
+        bdd::require(copy.empty());
+    });
 
-SCENARIO("vector reserves and resizes without losing elements", "[libstd][vector]") {
-    vector<char> values;
+const auto vector_reserves_and_resizes_without_losing_elements_scenario =
+    bdd::scenario("vector reserves and resizes without losing elements", "[libstd][vector]", [] {
+        vector<char> values;
 
-    values.reserve(4);
-    REQUIRE(values.capacity() >= 4);
-    REQUIRE(values.empty());
+        values.reserve(4);
+        bdd::require(values.capacity() >= 4);
+        bdd::require(values.empty());
 
-    values.push_back('a');
-    values.emplace_back('b');
-    values.resize(4, 'z');
-    REQUIRE(values.size() == 4);
-    REQUIRE(values[0] == 'a');
-    REQUIRE(values[1] == 'b');
-    REQUIRE(values[2] == 'z');
-    REQUIRE(values[3] == 'z');
+        values.push_back('a');
+        values.emplace_back('b');
+        values.resize(4, 'z');
+        bdd::require(values.size() == 4);
+        bdd::require(values[0] == 'a');
+        bdd::require(values[1] == 'b');
+        bdd::require(values[2] == 'z');
+        bdd::require(values[3] == 'z');
 
-    values.resize(1);
-    REQUIRE(values.size() == 1);
-    REQUIRE(values.front() == 'a');
+        values.resize(1);
+        bdd::require(values.size() == 1);
+        bdd::require(values.front() == 'a');
 
-    values.pop_back();
-    REQUIRE(values.empty());
-}
+        values.pop_back();
+        bdd::require(values.empty());
+    });
 
-SCENARIO("vector manages non-trivial element lifetimes", "[libstd][vector]") {
-    resetCounts();
+const auto vector_manages_non_trivial_element_lifetimes_scenario =
+    bdd::scenario("vector manages non-trivial element lifetimes", "[libstd][vector]", [] {
+        resetCounts();
 
-    {
-        vector<CountingObject> values;
-        values.emplace_back(7);
+        {
+            vector<CountingObject> values;
+            values.emplace_back(7);
 
-        CountingObject copySource(9);
-        values.push_back(copySource);
-        REQUIRE(CountingObject::liveObjects == 3);
+            CountingObject copySource(9);
+            values.push_back(copySource);
+            bdd::require(CountingObject::liveObjects == 3);
 
-        values.reserve(64);
-        REQUIRE(values.size() == 2);
-        REQUIRE(values[0].value == 7);
-        REQUIRE(values[1].value == 9);
+            values.reserve(64);
+            bdd::require(values.size() == 2);
+            bdd::require(values[0].value == 7);
+            bdd::require(values[1].value == 9);
 
-        values.resize(3, CountingObject(11));
-        REQUIRE(values.size() == 3);
-        REQUIRE(values[2].value == 11);
-        REQUIRE(CountingObject::liveObjects == 4);
+            values.resize(3, CountingObject(11));
+            bdd::require(values.size() == 3);
+            bdd::require(values[2].value == 11);
+            bdd::require(CountingObject::liveObjects == 4);
 
-        values.assign(2, CountingObject(5));
-        REQUIRE(values.size() == 2);
-        REQUIRE(values[0].value == 5);
-        REQUIRE(values[1].value == 5);
-        REQUIRE(CountingObject::liveObjects == 3);
-    }
+            values.assign(2, CountingObject(5));
+            bdd::require(values.size() == 2);
+            bdd::require(values[0].value == 5);
+            bdd::require(values[1].value == 5);
+            bdd::require(CountingObject::liveObjects == 3);
+        }
 
-    REQUIRE(CountingObject::liveObjects == 0);
-    REQUIRE(CountingObject::copyCount > 0);
-    REQUIRE(CountingObject::moveCount > 0);
-}
+        bdd::require(CountingObject::liveObjects == 0);
+        bdd::require(CountingObject::copyCount > 0);
+        bdd::require(CountingObject::moveCount > 0);
+    });

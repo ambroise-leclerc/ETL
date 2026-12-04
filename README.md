@@ -107,7 +107,7 @@ Within `libstd`, ETL now distinguishes between **supported**, **experimental**, 
 Host-side build and tests
 =========================
 
-The repository is header-only, but it ships a host-side Catch test runner for validating the mock architecture and bundled `libstd` implementation.
+The repository is header-only, but it ships host-side tests for the mock architecture and the bundled `libstd` implementation, written as BDD scenarios on a small internal harness (`test/libstd_harness/`, no external test framework).
 
 ```sh
 cmake -S . -B build
@@ -150,12 +150,31 @@ run-clang-tidy -quiet -p build-host 'test/'
 Useful test runner commands:
 
 ```sh
-./build/TestsETL --list-tests
-./build/TestsETL '[GPIO]'
-./build/TestsETL '[libstd]'
-./build/TestsETL '[thread]'
-./build/TestsETL 'Scenario: std::tuple'
+./build/TestsETL --list-tests                    # titles and tags of the Mock architecture scenarios
+./build/TestsETL '[GPIO]'                        # by tag; '~[adc]' excludes one
+./build/TestsETL 'ADC conversions'               # by title; 'Interrupt*' matches a prefix
+ctest --test-dir build -R TestsETL               # the Mock architecture tests
+ctest --test-dir build -L libstd                 # every libstd test
+ctest --test-dir build -R libstd-thread -V       # one libstd suite, with its output
+./build/libstd-isolated-tuple 'std::tuple'       # one scenario of a libstd suite
 ```
+
+Each runner prints, per scenario, the number of BDD leaf paths and of checks it executed. It exits with 1 when a check fails, reporting the file, the line and the BDD path, and with 2 when no test matches the filters.
+
+Writing a test (`test/libstd_harness/bdd.h`): every `GIVEN` / `WHEN` / `THEN` path runs the scenario from the start, so that sibling branches never share state. There is no macro; `require` takes an optional label, shown in place of the expression.
+
+```cpp
+#include "libstd_harness/bdd.h"
+
+const auto vectors = bdd::scenario("interrupt vectors", "[interrupt]", [] {
+    int overflows = 0;
+    bdd::given("no handler", [&] {
+        bdd::then("raising does nothing", [&] { bdd::require(overflows == 0, "overflows == 0"); });
+    });
+});
+```
+
+`bdd::when`, `bdd::and_when`, `bdd::require_false` and `bdd::require_throws<Exception>(lambda)` complete the API. Add a new file to `ETL_TESTS` in `CMakeLists.txt`; for a `libstd` suite, see `libstd/readme.md`.
 
 Open AVR workflow
 =================

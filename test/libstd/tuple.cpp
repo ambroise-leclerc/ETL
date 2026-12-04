@@ -30,23 +30,15 @@
 //  CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
 //  ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
 //  POSSIBILITY OF SUCH DAMAGE.
-#include <catch.hpp>
+#include "../libstd_harness/bdd.h"
+#include <string.h>
 #include <string>
 #include <tuple>
 
 #define __Mock_Mock__
-#define ETLSTD etlstd
-#include <libstd/include/tuple>
+#include <tuple>
 
-// Structured bindings look up tuple_size/tuple_element in ::std regardless of the type's own
-// namespace, so forward the real specializations to etlstd's to exercise `auto [a, b] = t;`.
-namespace std {
-template <typename... T> struct tuple_size<etlstd::tuple<T...>> : etlstd::tuple_size<etlstd::tuple<T...>> {};
-template <size_t I, typename... T>
-struct tuple_element<I, etlstd::tuple<T...>> : etlstd::tuple_element<I, etlstd::tuple<T...>> {};
-} // namespace std
-
-using namespace ETLSTD;
+using namespace std;
 
 namespace {
 
@@ -68,9 +60,14 @@ struct MoveOnly {
 
 class Serializer {
 public:
-    ::std::string output;
+    std::string output;
 
-    void f(ETLSTD::size_t s) { output += ::std::to_string(s); }
+    // libstd has no std::to_string
+    void f(std::size_t s) {
+        if (s >= 10)
+            f(s / 10);
+        output.push_back(static_cast<char>('0' + s % 10));
+    }
 
     template <typename T, T... Indices> void transform(integer_sequence<T, Indices...>) {
         int ignore[]{(f(Indices), 0)...};
@@ -89,128 +86,128 @@ static_assert(sizeof(tuple<Empty, uint8_t>) == sizeof(uint8_t));
 
 } // namespace
 
-SCENARIO("std::integer_sequence", "[libstd][tuple]") {
+const auto std_integer_sequence_scenario = bdd::scenario("std::integer_sequence", "[libstd][tuple]", [] {
     using seq5 = make_integer_sequence<int, 5>;
     using seq10 = make_index_sequence<10>;
     using seq18 = make_integer_sequence<char, 18>;
     using seq140 = make_integer_sequence<uint64_t, 140>;
-    REQUIRE(seq5::size() == 5);
-    REQUIRE(seq10::size() == 10);
-    REQUIRE(seq18::size() == 18);
-    REQUIRE(seq140::size() == 140);
+    bdd::require(seq5::size() == 5);
+    bdd::require(seq10::size() == 10);
+    bdd::require(seq18::size() == 18);
+    bdd::require(seq140::size() == 140);
 
     Serializer s;
     s.transform(index_sequence<4, 2, 3, 1, 5>{});
-    REQUIRE(s.output == "42315");
+    bdd::require(strcmp(s.output.c_str(), "42315") == 0);
 
     s.transform(make_integer_sequence<uint8_t, 12>{});
-    REQUIRE(s.output == "4231501234567891011");
+    bdd::require(strcmp(s.output.c_str(), "4231501234567891011") == 0);
 
     s.transform(make_index_sequence<13>{});
-    REQUIRE(s.output == "42315012345678910110123456789101112");
-}
+    bdd::require(strcmp(s.output.c_str(), "42315012345678910110123456789101112") == 0);
+});
 
-SCENARIO("std::tuple", "[libstd][tuple]") {
-    GIVEN("heterogeneous values constructed in place") {
-        tuple<int, bool, ::std::string> values(42, true, "embedded");
+const auto std_tuple_scenario = bdd::scenario("std::tuple", "[libstd][tuple]", [] {
+    bdd::given("heterogeneous values constructed in place", [&] {
+        tuple<int, bool, std::string> values(42, true, "embedded");
 
-        THEN("get exposes the stored elements") {
-            REQUIRE(get<0>(values) == 42);
-            REQUIRE(get<1>(values));
-            REQUIRE(get<2>(values) == "embedded");
-        }
-    }
+        bdd::then("get exposes the stored elements", [&] {
+            bdd::require(get<0>(values) == 42);
+            bdd::require(get<1>(values));
+            bdd::require(strcmp(get<2>(values).c_str(), "embedded") == 0);
+        });
+    });
 
-    GIVEN("a tuple with references produced by tie") {
+    bdd::given("a tuple with references produced by tie", [&] {
         int number = 3;
         bool enabled = false;
         tuple<int &, bool &> refs = tie(number, enabled);
 
-        WHEN("assigning from another tuple") {
+        bdd::when("assigning from another tuple", [&] {
             refs = make_tuple(9, true);
 
-            THEN("the referenced objects are updated") {
-                REQUIRE(number == 9);
-                REQUIRE(enabled);
-            }
-        }
+            bdd::then("the referenced objects are updated", [&] {
+                bdd::require(number == 9);
+                bdd::require(enabled);
+            });
+        });
 
-        WHEN("ignore is used during assignment") {
+        bdd::when("ignore is used during assignment", [&] {
             tie(number, ignore) = make_tuple(12, "unused");
 
-            THEN("only selected elements are updated") {
-                REQUIRE(number == 12);
-                REQUIRE_FALSE(enabled);
-            }
-        }
-    }
+            bdd::then("only selected elements are updated", [&] {
+                bdd::require(number == 12);
+                bdd::require_false(enabled);
+            });
+        });
+    });
 
-    GIVEN("a tuple built with make_tuple") {
+    bdd::given("a tuple built with make_tuple", [&] {
         int counter = 7;
         auto values = make_tuple("ticks", ref(counter), 4u);
 
-        THEN("reference_wrapper arguments remain references") {
+        bdd::then("reference_wrapper arguments remain references", [&] {
             static_assert(is_same_v<decltype(values), tuple<const char *, int &, unsigned int>>);
             get<1>(values) = 11;
-            REQUIRE(counter == 11);
-            REQUIRE(get<0>(values) == "ticks");
-            REQUIRE(get<2>(values) == 4u);
-        }
-    }
+            bdd::require(counter == 11);
+            bdd::require(get<0>(values) == "ticks"); // the same literal
+            bdd::require(get<2>(values) == 4u);
+        });
+    });
 
-    GIVEN("a tuple converted from another tuple type") {
+    bdd::given("a tuple converted from another tuple type", [&] {
         tuple<short, uint8_t> small_values(5, 1);
 
-        WHEN("constructing and assigning a wider tuple") {
+        bdd::when("constructing and assigning a wider tuple", [&] {
             tuple<int, bool> converted(small_values);
             tuple<long, int> assigned(0, 0);
             assigned = converted;
 
-            THEN("element-wise conversions are preserved") {
-                REQUIRE(get<0>(converted) == 5);
-                REQUIRE(get<1>(converted));
-                REQUIRE(get<0>(assigned) == 5);
-                REQUIRE(get<1>(assigned) == 1);
-            }
-        }
-    }
+            bdd::then("element-wise conversions are preserved", [&] {
+                bdd::require(get<0>(converted) == 5);
+                bdd::require(get<1>(converted));
+                bdd::require(get<0>(assigned) == 5);
+                bdd::require(get<1>(assigned) == 1);
+            });
+        });
+    });
 
-    GIVEN("a tuple containing a move-only value") {
+    bdd::given("a tuple containing a move-only value", [&] {
         tuple<MoveOnly, int> moved(MoveOnly(17), 5);
 
-        THEN("move construction stores the value once") {
-            REQUIRE(get<0>(moved).value == 17);
-            REQUIRE(get<1>(moved) == 5);
-        }
-    }
+        bdd::then("move construction stores the value once", [&] {
+            bdd::require(get<0>(moved).value == 17);
+            bdd::require(get<1>(moved) == 5);
+        });
+    });
 
-    GIVEN("a tuple of empty and non-empty types") {
+    bdd::given("a tuple of empty and non-empty types", [&] {
         tuple<Empty, uint8_t> compact(Empty{}, 9);
 
-        THEN("empty elements do not add payload storage") {
-            REQUIRE(get<1>(compact) == 9);
-            REQUIRE(sizeof(compact) == sizeof(uint8_t));
-        }
-    }
+        bdd::then("empty elements do not add payload storage", [&] {
+            bdd::require(get<1>(compact) == 9);
+            bdd::require(sizeof(compact) == sizeof(uint8_t));
+        });
+    });
 
-    GIVEN("a tuple destructured with structured bindings") {
-        tuple<int, ::std::string, bool> values(3, "abc", true);
+    bdd::given("a tuple destructured with structured bindings", [&] {
+        tuple<int, std::string, bool> values(3, "abc", true);
 
-        WHEN("binding by value") {
+        bdd::when("binding by value", [&] {
             auto [number, text, flag] = values;
 
-            THEN("each binding reads the matching element") {
-                REQUIRE(number == 3);
-                REQUIRE(text == "abc");
-                REQUIRE(flag);
-            }
-        }
+            bdd::then("each binding reads the matching element", [&] {
+                bdd::require(number == 3); // NOLINT(clang-analyzer-core.NullDereference): false positive on the binding
+                bdd::require(strcmp(text.c_str(), "abc") == 0);
+                bdd::require(flag);
+            });
+        });
 
-        WHEN("binding by reference") {
+        bdd::when("binding by reference", [&] {
             auto &[number, text, flag] = values;
             number = 9;
 
-            THEN("the binding aliases the tuple's storage") { REQUIRE(get<0>(values) == 9); }
-        }
-    }
-}
+            bdd::then("the binding aliases the tuple's storage", [&] { bdd::require(get<0>(values) == 9); });
+        });
+    });
+});

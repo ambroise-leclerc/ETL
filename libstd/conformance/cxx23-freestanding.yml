@@ -5979,7 +5979,7 @@
       "test_paths": [
         "test/libstd/exception.cpp"
       ],
-      "notes": "Whole declared entity and members, including unspecified exception_ptr target type and its non-member operations. Minimal must also satisfy the normative contract. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract. Existing subset requires full contract and feature-macro audit. Legacy Catch suite is disabled by default and cannot compile alongside the host standard library; not verification evidence.",
+      "notes": "Whole declared entity and members, including unspecified exception_ptr target type and its non-member operations. Minimal must also satisfy the normative contract. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract. Existing subset requires full contract and feature-macro audit. The legacy test/libstd suite runs as an isolated executable; not recorded as verification evidence.",
       "normative_reference": {
         "document": "N4950",
         "section": "exception.syn; propagation; except.nested",
@@ -5999,7 +5999,7 @@
       "test_paths": [
         "test/libstd/exception.cpp"
       ],
-      "notes": "Whole declared entity and members, including unspecified exception_ptr target type and its non-member operations. Minimal must also satisfy the normative contract. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract. Existing subset requires full contract and feature-macro audit. Legacy Catch suite is disabled by default and cannot compile alongside the host standard library; not verification evidence.",
+      "notes": "Whole declared entity and members, including unspecified exception_ptr target type and its non-member operations. Minimal must also satisfy the normative contract. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract. Existing subset requires full contract and feature-macro audit. The legacy test/libstd suite runs as an isolated executable; not recorded as verification evidence.",
       "normative_reference": {
         "document": "N4950",
         "section": "exception.syn; propagation; except.nested",
@@ -6085,7 +6085,7 @@
       "test_paths": [
         "test/libstd/exception.cpp"
       ],
-      "notes": "Whole declared entity and members, including unspecified exception_ptr target type and its non-member operations. Minimal must also satisfy the normative contract. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract. Existing subset requires full contract and feature-macro audit. Legacy Catch suite is disabled by default and cannot compile alongside the host standard library; not verification evidence.",
+      "notes": "Whole declared entity and members, including unspecified exception_ptr target type and its non-member operations. Minimal must also satisfy the normative contract. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract. Existing subset requires full contract and feature-macro audit. The legacy test/libstd suite runs as an isolated executable; not recorded as verification evidence.",
       "normative_reference": {
         "document": "N4950",
         "section": "exception.syn; propagation; except.nested",
@@ -13326,7 +13326,7 @@
       "test_paths": [
         "test/libstd/tuple.cpp"
       ],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. Existing subset requires full contract and feature-macro audit. Legacy Catch suite is disabled by default and cannot compile alongside the host standard library; not verification evidence.",
+      "notes": "Not yet audited against the complete normative contract; no verification claimed. Existing subset requires full contract and feature-macro audit. The legacy test/libstd suite runs as an isolated executable; not recorded as verification evidence.",
       "normative_reference": {
         "document": "N4950",
         "section": "tuple.syn",
@@ -13362,7 +13362,7 @@
       "test_paths": [
         "test/libstd/tuple.cpp"
       ],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract. Existing subset requires full contract and feature-macro audit. Legacy Catch suite is disabled by default and cannot compile alongside the host standard library; not verification evidence.",
+      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract. Existing subset requires full contract and feature-macro audit. The legacy test/libstd suite runs as an isolated executable; not recorded as verification evidence.",
       "normative_reference": {
         "document": "N4950",
         "section": "tuple.syn",
@@ -13398,7 +13398,7 @@
       "test_paths": [
         "test/libstd/tuple.cpp"
       ],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract. Existing subset requires full contract and feature-macro audit. Legacy Catch suite is disabled by default and cannot compile alongside the host standard library; not verification evidence.",
+      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract. Existing subset requires full contract and feature-macro audit. The legacy test/libstd suite runs as an isolated executable; not recorded as verification evidence.",
       "normative_reference": {
         "document": "N4950",
         "section": "tuple.syn",
@@ -13540,7 +13540,7 @@
       "feature_test_macro": null,
       "source_paths": [],
       "test_paths": [],
-      "notes": "Complete N4950 tuple-like overloads, cv/ref forms and const swap; disabled Catch tests are not verification. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "notes": "Complete N4950 tuple-like overloads, cv/ref forms and const swap; the legacy test/libstd suite is not recorded as verification. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "tuple.syn",
@@ -13556,7 +13556,7 @@
       "feature_test_macro": null,
       "source_paths": [],
       "test_paths": [],
-      "notes": "Complete N4950 tuple-like overloads, cv/ref forms and const swap; disabled Catch tests are not verification. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "notes": "Complete N4950 tuple-like overloads, cv/ref forms and const swap; the legacy test/libstd suite is not recorded as verification. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "tuple.syn",
@@ -13572,7 +13572,7 @@
       "feature_test_macro": null,
       "source_paths": [],
       "test_paths": [],
-      "notes": "Complete N4950 tuple-like overloads, cv/ref forms and const swap; disabled Catch tests are not verification. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "notes": "Complete N4950 tuple-like overloads, cv/ref forms and const swap; the legacy test/libstd suite is not recorded as verification. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "tuple.syn",
@@ -13588,7 +13588,7 @@
       "feature_test_macro": null,
       "source_paths": [],
       "test_paths": [],
-      "notes": "Complete N4950 tuple-like overloads, cv/ref forms and const swap; disabled Catch tests are not verification. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "notes": "Complete N4950 tuple-like overloads, cv/ref forms and const swap; the legacy test/libstd suite is not recorded as verification. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "tuple.syn",
@@ -13604,7 +13604,7 @@
       "feature_test_macro": null,
       "source_paths": [],
       "test_paths": [],
-      "notes": "Complete N4950 tuple-like overloads, cv/ref forms and const swap; disabled Catch tests are not verification. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "notes": "Complete N4950 tuple-like overloads, cv/ref forms and const swap; the legacy test/libstd suite is not recorded as verification. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "tuple.syn",
@@ -13620,7 +13620,7 @@
       "feature_test_macro": null,
       "source_paths": [],
       "test_paths": [],
-      "notes": "Complete N4950 tuple-like overloads, cv/ref forms and const swap; disabled Catch tests are not verification. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "notes": "Complete N4950 tuple-like overloads, cv/ref forms and const swap; the legacy test/libstd suite is not recorded as verification. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "tuple.syn",
@@ -13643,7 +13643,7 @@
       "test_paths": [
         "test/libstd/tuple.cpp"
       ],
-      "notes": "Complete N4950 tuple-like overloads, cv/ref forms and const swap; disabled Catch tests are not verification. Existing subset requires full contract and feature-macro audit. Legacy Catch suite is disabled by default and cannot compile alongside the host standard library; not verification evidence.",
+      "notes": "Complete N4950 tuple-like overloads, cv/ref forms and const swap; the legacy test/libstd suite is not recorded as verification. Existing subset requires full contract and feature-macro audit. The legacy test/libstd suite runs as an isolated executable; not recorded as verification evidence.",
       "normative_reference": {
         "document": "N4950",
         "section": "tuple.syn",
@@ -13662,7 +13662,7 @@
       },
       "source_paths": [],
       "test_paths": [],
-      "notes": "Complete N4950 tuple-like overloads, cv/ref forms and const swap; disabled Catch tests are not verification.",
+      "notes": "Complete N4950 tuple-like overloads, cv/ref forms and const swap; the legacy test/libstd suite is not recorded as verification.",
       "normative_reference": {
         "document": "N4950",
         "section": "tuple.syn",
@@ -13681,7 +13681,7 @@
       },
       "source_paths": [],
       "test_paths": [],
-      "notes": "Complete N4950 tuple-like overloads, cv/ref forms and const swap; disabled Catch tests are not verification.",
+      "notes": "Complete N4950 tuple-like overloads, cv/ref forms and const swap; the legacy test/libstd suite is not recorded as verification.",
       "normative_reference": {
         "document": "N4950",
         "section": "tuple.syn",
@@ -13697,7 +13697,7 @@
       "feature_test_macro": null,
       "source_paths": [],
       "test_paths": [],
-      "notes": "Complete N4950 tuple-like overloads, cv/ref forms and const swap; disabled Catch tests are not verification. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "notes": "Complete N4950 tuple-like overloads, cv/ref forms and const swap; the legacy test/libstd suite is not recorded as verification. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "tuple.syn",
@@ -13713,7 +13713,7 @@
       "feature_test_macro": null,
       "source_paths": [],
       "test_paths": [],
-      "notes": "Complete N4950 tuple-like overloads, cv/ref forms and const swap; disabled Catch tests are not verification. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "notes": "Complete N4950 tuple-like overloads, cv/ref forms and const swap; the legacy test/libstd suite is not recorded as verification. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "tuple.syn",
@@ -14014,7 +14014,7 @@
       "test_paths": [
         "test/libstd/memory.cpp"
       ],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. Existing subset requires full contract and feature-macro audit. Legacy Catch suite is disabled by default and cannot compile alongside the host standard library; not verification evidence.",
+      "notes": "Not yet audited against the complete normative contract; no verification claimed. Existing subset requires full contract and feature-macro audit. The legacy test/libstd suite runs as an isolated executable; not recorded as verification evidence.",
       "normative_reference": {
         "document": "N4950",
         "section": "memory.syn",
@@ -14037,7 +14037,7 @@
       "test_paths": [
         "test/libstd/memory.cpp"
       ],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. Existing subset requires full contract and feature-macro audit. Legacy Catch suite is disabled by default and cannot compile alongside the host standard library; not verification evidence.",
+      "notes": "Not yet audited against the complete normative contract; no verification claimed. Existing subset requires full contract and feature-macro audit. The legacy test/libstd suite runs as an isolated executable; not recorded as verification evidence.",
       "normative_reference": {
         "document": "N4950",
         "section": "memory.syn",
@@ -14060,7 +14060,7 @@
       "test_paths": [
         "test/libstd/memory.cpp"
       ],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. Existing subset requires full contract and feature-macro audit. Legacy Catch suite is disabled by default and cannot compile alongside the host standard library; not verification evidence.",
+      "notes": "Not yet audited against the complete normative contract; no verification claimed. Existing subset requires full contract and feature-macro audit. The legacy test/libstd suite runs as an isolated executable; not recorded as verification evidence.",
       "normative_reference": {
         "document": "N4950",
         "section": "memory.syn",
@@ -14083,7 +14083,7 @@
       "test_paths": [
         "test/libstd/memory.cpp"
       ],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. Existing subset requires full contract and feature-macro audit. Legacy Catch suite is disabled by default and cannot compile alongside the host standard library; not verification evidence.",
+      "notes": "Not yet audited against the complete normative contract; no verification claimed. Existing subset requires full contract and feature-macro audit. The legacy test/libstd suite runs as an isolated executable; not recorded as verification evidence.",
       "normative_reference": {
         "document": "N4950",
         "section": "memory.syn",
@@ -14106,7 +14106,7 @@
       "test_paths": [
         "test/libstd/memory.cpp"
       ],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. Existing subset requires full contract and feature-macro audit. Legacy Catch suite is disabled by default and cannot compile alongside the host standard library; not verification evidence.",
+      "notes": "Not yet audited against the complete normative contract; no verification claimed. Existing subset requires full contract and feature-macro audit. The legacy test/libstd suite runs as an isolated executable; not recorded as verification evidence.",
       "normative_reference": {
         "document": "N4950",
         "section": "memory.syn",
@@ -14869,7 +14869,7 @@
       "test_paths": [
         "test/libstd/functional.cpp"
       ],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. Existing subset requires full contract and feature-macro audit. Legacy Catch suite is disabled by default and cannot compile alongside the host standard library; not verification evidence.",
+      "notes": "Not yet audited against the complete normative contract; no verification claimed. Existing subset requires full contract and feature-macro audit. The legacy test/libstd suite runs as an isolated executable; not recorded as verification evidence.",
       "normative_reference": {
         "document": "N4950",
         "section": "functional.syn",
@@ -14889,7 +14889,7 @@
       "test_paths": [
         "test/libstd/functional.cpp"
       ],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract. Existing subset requires full contract and feature-macro audit. Legacy Catch suite is disabled by default and cannot compile alongside the host standard library; not verification evidence.",
+      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract. Existing subset requires full contract and feature-macro audit. The legacy test/libstd suite runs as an isolated executable; not recorded as verification evidence.",
       "normative_reference": {
         "document": "N4950",
         "section": "functional.syn",
@@ -14909,7 +14909,7 @@
       "test_paths": [
         "test/libstd/functional.cpp"
       ],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract. Existing subset requires full contract and feature-macro audit. Legacy Catch suite is disabled by default and cannot compile alongside the host standard library; not verification evidence.",
+      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract. Existing subset requires full contract and feature-macro audit. The legacy test/libstd suite runs as an isolated executable; not recorded as verification evidence.",
       "normative_reference": {
         "document": "N4950",
         "section": "functional.syn",
@@ -15161,7 +15161,7 @@
       "test_paths": [
         "test/libstd/functional.cpp"
       ],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract. Existing subset requires full contract and feature-macro audit. Legacy Catch suite is disabled by default and cannot compile alongside the host standard library; not verification evidence.",
+      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract. Existing subset requires full contract and feature-macro audit. The legacy test/libstd suite runs as an isolated executable; not recorded as verification evidence.",
       "normative_reference": {
         "document": "N4950",
         "section": "functional.syn",
@@ -15197,7 +15197,7 @@
       "test_paths": [
         "test/libstd/functional.cpp"
       ],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract. Existing subset requires full contract and feature-macro audit. Legacy Catch suite is disabled by default and cannot compile alongside the host standard library; not verification evidence.",
+      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract. Existing subset requires full contract and feature-macro audit. The legacy test/libstd suite runs as an isolated executable; not recorded as verification evidence.",
       "normative_reference": {
         "document": "N4950",
         "section": "functional.syn",
@@ -15233,7 +15233,7 @@
       "test_paths": [
         "test/libstd/functional.cpp"
       ],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract. Existing subset requires full contract and feature-macro audit. Legacy Catch suite is disabled by default and cannot compile alongside the host standard library; not verification evidence.",
+      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract. Existing subset requires full contract and feature-macro audit. The legacy test/libstd suite runs as an isolated executable; not recorded as verification evidence.",
       "normative_reference": {
         "document": "N4950",
         "section": "functional.syn",
@@ -15269,7 +15269,7 @@
       "test_paths": [
         "test/libstd/functional.cpp"
       ],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract. Existing subset requires full contract and feature-macro audit. Legacy Catch suite is disabled by default and cannot compile alongside the host standard library; not verification evidence.",
+      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract. Existing subset requires full contract and feature-macro audit. The legacy test/libstd suite runs as an isolated executable; not recorded as verification evidence.",
       "normative_reference": {
         "document": "N4950",
         "section": "functional.syn",
@@ -15305,7 +15305,7 @@
       "test_paths": [
         "test/libstd/functional.cpp"
       ],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract. Existing subset requires full contract and feature-macro audit. Legacy Catch suite is disabled by default and cannot compile alongside the host standard library; not verification evidence.",
+      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract. Existing subset requires full contract and feature-macro audit. The legacy test/libstd suite runs as an isolated executable; not recorded as verification evidence.",
       "normative_reference": {
         "document": "N4950",
         "section": "functional.syn",
@@ -15341,7 +15341,7 @@
       "test_paths": [
         "test/libstd/functional.cpp"
       ],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract. Existing subset requires full contract and feature-macro audit. Legacy Catch suite is disabled by default and cannot compile alongside the host standard library; not verification evidence.",
+      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract. Existing subset requires full contract and feature-macro audit. The legacy test/libstd suite runs as an isolated executable; not recorded as verification evidence.",
       "normative_reference": {
         "document": "N4950",
         "section": "functional.syn",
@@ -15377,7 +15377,7 @@
       "test_paths": [
         "test/libstd/functional.cpp"
       ],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract. Existing subset requires full contract and feature-macro audit. Legacy Catch suite is disabled by default and cannot compile alongside the host standard library; not verification evidence.",
+      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract. Existing subset requires full contract and feature-macro audit. The legacy test/libstd suite runs as an isolated executable; not recorded as verification evidence.",
       "normative_reference": {
         "document": "N4950",
         "section": "functional.syn",
@@ -15413,7 +15413,7 @@
       "test_paths": [
         "test/libstd/functional.cpp"
       ],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract. Existing subset requires full contract and feature-macro audit. Legacy Catch suite is disabled by default and cannot compile alongside the host standard library; not verification evidence.",
+      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract. Existing subset requires full contract and feature-macro audit. The legacy test/libstd suite runs as an isolated executable; not recorded as verification evidence.",
       "normative_reference": {
         "document": "N4950",
         "section": "functional.syn",
@@ -15449,7 +15449,7 @@
       "test_paths": [
         "test/libstd/functional.cpp"
       ],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract. Existing subset requires full contract and feature-macro audit. Legacy Catch suite is disabled by default and cannot compile alongside the host standard library; not verification evidence.",
+      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract. Existing subset requires full contract and feature-macro audit. The legacy test/libstd suite runs as an isolated executable; not recorded as verification evidence.",
       "normative_reference": {
         "document": "N4950",
         "section": "functional.syn",
@@ -15485,7 +15485,7 @@
       "test_paths": [
         "test/libstd/functional.cpp"
       ],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract. Existing subset requires full contract and feature-macro audit. Legacy Catch suite is disabled by default and cannot compile alongside the host standard library; not verification evidence.",
+      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract. Existing subset requires full contract and feature-macro audit. The legacy test/libstd suite runs as an isolated executable; not recorded as verification evidence.",
       "normative_reference": {
         "document": "N4950",
         "section": "functional.syn",
@@ -15521,7 +15521,7 @@
       "test_paths": [
         "test/libstd/functional.cpp"
       ],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract. Existing subset requires full contract and feature-macro audit. Legacy Catch suite is disabled by default and cannot compile alongside the host standard library; not verification evidence.",
+      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract. Existing subset requires full contract and feature-macro audit. The legacy test/libstd suite runs as an isolated executable; not recorded as verification evidence.",
       "normative_reference": {
         "document": "N4950",
         "section": "functional.syn",
@@ -15557,7 +15557,7 @@
       "test_paths": [
         "test/libstd/functional.cpp"
       ],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract. Existing subset requires full contract and feature-macro audit. Legacy Catch suite is disabled by default and cannot compile alongside the host standard library; not verification evidence.",
+      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract. Existing subset requires full contract and feature-macro audit. The legacy test/libstd suite runs as an isolated executable; not recorded as verification evidence.",
       "normative_reference": {
         "document": "N4950",
         "section": "functional.syn",
@@ -26281,7 +26281,7 @@
       "test_paths": [
         "test/libstd/memory.cpp"
       ],
-      "notes": "ETL extension beyond the N4950 freestanding subset; current support classification is not a conformance claim. Existing subset requires full contract and feature-macro audit. Legacy Catch suite is disabled by default and cannot compile alongside the host standard library; not verification evidence.",
+      "notes": "ETL extension beyond the N4950 freestanding subset; current support classification is not a conformance claim. Existing subset requires full contract and feature-macro audit. The legacy test/libstd suite runs as an isolated executable; not recorded as verification evidence.",
       "normative_reference": {
         "document": "ETL extension",
         "section": "memory.syn",
@@ -26304,7 +26304,7 @@
       "test_paths": [
         "test/libstd/memory.cpp"
       ],
-      "notes": "ETL extension beyond the N4950 freestanding subset; current support classification is not a conformance claim. Existing subset requires full contract and feature-macro audit. Legacy Catch suite is disabled by default and cannot compile alongside the host standard library; not verification evidence.",
+      "notes": "ETL extension beyond the N4950 freestanding subset; current support classification is not a conformance claim. Existing subset requires full contract and feature-macro audit. The legacy test/libstd suite runs as an isolated executable; not recorded as verification evidence.",
       "normative_reference": {
         "document": "ETL extension",
         "section": "memory.syn",
@@ -26324,7 +26324,7 @@
       "test_paths": [
         "test/libstd/bitset.cpp"
       ],
-      "notes": "ETL extension beyond the N4950 freestanding subset; current support classification is not a conformance claim. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract. Existing subset requires full contract and feature-macro audit. Legacy Catch suite is disabled by default and cannot compile alongside the host standard library; not verification evidence.",
+      "notes": "ETL extension beyond the N4950 freestanding subset; current support classification is not a conformance claim. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract. Existing subset requires full contract and feature-macro audit. The legacy test/libstd suite runs as an isolated executable; not recorded as verification evidence.",
       "normative_reference": {
         "document": "ETL extension",
         "section": "bitset.syn",
@@ -26344,7 +26344,7 @@
       "test_paths": [
         "test/libstd/chrono.cpp"
       ],
-      "notes": "ETL extension beyond the N4950 freestanding subset; current support classification is not a conformance claim. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract. Existing subset requires full contract and feature-macro audit. Legacy Catch suite is disabled by default and cannot compile alongside the host standard library; not verification evidence.",
+      "notes": "ETL extension beyond the N4950 freestanding subset; current support classification is not a conformance claim. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract. Existing subset requires full contract and feature-macro audit. The legacy test/libstd suite runs as an isolated executable; not recorded as verification evidence.",
       "normative_reference": {
         "document": "ETL extension",
         "section": "chrono.syn",
@@ -26364,7 +26364,7 @@
       "test_paths": [
         "test/libstd/chrono.cpp"
       ],
-      "notes": "ETL extension beyond the N4950 freestanding subset; current support classification is not a conformance claim. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract. Existing subset requires full contract and feature-macro audit. Legacy Catch suite is disabled by default and cannot compile alongside the host standard library; not verification evidence.",
+      "notes": "ETL extension beyond the N4950 freestanding subset; current support classification is not a conformance claim. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract. Existing subset requires full contract and feature-macro audit. The legacy test/libstd suite runs as an isolated executable; not recorded as verification evidence.",
       "normative_reference": {
         "document": "ETL extension",
         "section": "chrono.syn",
@@ -26384,7 +26384,7 @@
       "test_paths": [
         "test/libstd/chrono.cpp"
       ],
-      "notes": "ETL extension beyond the N4950 freestanding subset; current support classification is not a conformance claim. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract. Existing subset requires full contract and feature-macro audit. Legacy Catch suite is disabled by default and cannot compile alongside the host standard library; not verification evidence.",
+      "notes": "ETL extension beyond the N4950 freestanding subset; current support classification is not a conformance claim. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract. Existing subset requires full contract and feature-macro audit. The legacy test/libstd suite runs as an isolated executable; not recorded as verification evidence.",
       "normative_reference": {
         "document": "ETL extension",
         "section": "chrono.syn",
@@ -26404,7 +26404,7 @@
       "test_paths": [
         "test/libstd/queue.cpp"
       ],
-      "notes": "ETL extension beyond the N4950 freestanding subset; current support classification is not a conformance claim. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract. Existing subset requires full contract and feature-macro audit. Legacy Catch suite is disabled by default and cannot compile alongside the host standard library; not verification evidence.",
+      "notes": "ETL extension beyond the N4950 freestanding subset; current support classification is not a conformance claim. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract. Existing subset requires full contract and feature-macro audit. The legacy test/libstd suite runs as an isolated executable; not recorded as verification evidence.",
       "normative_reference": {
         "document": "ETL extension",
         "section": "queue.syn",
@@ -26424,7 +26424,7 @@
       "test_paths": [
         "test/libstd/queue.cpp"
       ],
-      "notes": "ETL extension beyond the N4950 freestanding subset; current support classification is not a conformance claim. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract. Existing subset requires full contract and feature-macro audit. Legacy Catch suite is disabled by default and cannot compile alongside the host standard library; not verification evidence.",
+      "notes": "ETL extension beyond the N4950 freestanding subset; current support classification is not a conformance claim. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract. Existing subset requires full contract and feature-macro audit. The legacy test/libstd suite runs as an isolated executable; not recorded as verification evidence.",
       "normative_reference": {
         "document": "ETL extension",
         "section": "queue.syn",
@@ -26444,7 +26444,7 @@
       "test_paths": [
         "test/libstd/vector.cpp"
       ],
-      "notes": "ETL extension beyond the N4950 freestanding subset; current support classification is not a conformance claim. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract. Existing subset requires full contract and feature-macro audit. Legacy Catch suite is disabled by default and cannot compile alongside the host standard library; not verification evidence.",
+      "notes": "ETL extension beyond the N4950 freestanding subset; current support classification is not a conformance claim. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract. Existing subset requires full contract and feature-macro audit. The legacy test/libstd suite runs as an isolated executable; not recorded as verification evidence.",
       "normative_reference": {
         "document": "ETL extension",
         "section": "vector.syn",
@@ -26464,7 +26464,7 @@
       "test_paths": [
         "test/libstd/string.cpp"
       ],
-      "notes": "ETL extension beyond the N4950 freestanding subset; current support classification is not a conformance claim. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract. Existing subset requires full contract and feature-macro audit. Legacy Catch suite is disabled by default and cannot compile alongside the host standard library; not verification evidence.",
+      "notes": "ETL extension beyond the N4950 freestanding subset; current support classification is not a conformance claim. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract. Existing subset requires full contract and feature-macro audit. The legacy test/libstd suite runs as an isolated executable; not recorded as verification evidence.",
       "normative_reference": {
         "document": "ETL extension",
         "section": "string.syn",
@@ -26484,7 +26484,7 @@
       "test_paths": [
         "test/libstd/string.cpp"
       ],
-      "notes": "ETL extension beyond the N4950 freestanding subset; current support classification is not a conformance claim. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract. Existing subset requires full contract and feature-macro audit. Legacy Catch suite is disabled by default and cannot compile alongside the host standard library; not verification evidence.",
+      "notes": "ETL extension beyond the N4950 freestanding subset; current support classification is not a conformance claim. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract. Existing subset requires full contract and feature-macro audit. The legacy test/libstd suite runs as an isolated executable; not recorded as verification evidence.",
       "normative_reference": {
         "document": "ETL extension",
         "section": "string.syn",
@@ -26504,7 +26504,7 @@
       "test_paths": [
         "test/libstd/random.cpp"
       ],
-      "notes": "ETL extension beyond the N4950 freestanding subset; current support classification is not a conformance claim. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract. Existing subset requires full contract and feature-macro audit. Legacy Catch suite is disabled by default and cannot compile alongside the host standard library; not verification evidence.",
+      "notes": "ETL extension beyond the N4950 freestanding subset; current support classification is not a conformance claim. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract. Existing subset requires full contract and feature-macro audit. The legacy test/libstd suite runs as an isolated executable; not recorded as verification evidence.",
       "normative_reference": {
         "document": "ETL extension",
         "section": "random.syn",
@@ -26524,7 +26524,7 @@
       "test_paths": [
         "test/libstd/random.cpp"
       ],
-      "notes": "ETL extension beyond the N4950 freestanding subset; current support classification is not a conformance claim. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract. Existing subset requires full contract and feature-macro audit. Legacy Catch suite is disabled by default and cannot compile alongside the host standard library; not verification evidence.",
+      "notes": "ETL extension beyond the N4950 freestanding subset; current support classification is not a conformance claim. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract. Existing subset requires full contract and feature-macro audit. The legacy test/libstd suite runs as an isolated executable; not recorded as verification evidence.",
       "normative_reference": {
         "document": "ETL extension",
         "section": "random.syn",
@@ -26544,7 +26544,7 @@
       "test_paths": [
         "test/libstd/thread.cpp"
       ],
-      "notes": "ETL extension beyond the N4950 freestanding subset; current support classification is not a conformance claim. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract. Existing subset requires full contract and feature-macro audit. Legacy Catch suite is disabled by default and cannot compile alongside the host standard library; not verification evidence.",
+      "notes": "ETL extension beyond the N4950 freestanding subset; current support classification is not a conformance claim. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract. Existing subset requires full contract and feature-macro audit. The legacy test/libstd suite runs as an isolated executable; not recorded as verification evidence.",
       "normative_reference": {
         "document": "ETL extension",
         "section": "thread.syn",

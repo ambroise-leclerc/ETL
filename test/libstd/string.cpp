@@ -30,114 +30,119 @@
 //  CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
 //  ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
 //  POSSIBILITY OF SUCH DAMAGE.
-#include <catch.hpp>
+#include "../libstd_harness/bdd.h"
 
 #define __Mock_Mock__
-#define ETLSTD etlstd
-#include <libstd/include/string>
+#include <string>
 
-using namespace ETLSTD;
+using namespace std;
 
-SCENARIO("std::string subset owns null-terminated storage", "[libstd][string]") {
-    string text("ETL");
+const auto std_string_subset_owns_null_terminated_storage_scenario =
+    bdd::scenario("std::string subset owns null-terminated storage", "[libstd][string]", [] {
+        string text("ETL");
 
-    REQUIRE(text.size() == 3);
-    REQUIRE(text.length() == 3);
-    REQUIRE_FALSE(text.empty());
-    REQUIRE(text.front() == 'E');
-    REQUIRE(text.back() == 'L');
-    REQUIRE(text[1] == 'T');
-    REQUIRE(text.c_str()[3] == '\0');
-    REQUIRE(text.view() == "ETL"sv);
-}
+        bdd::require(text.size() == 3);
+        bdd::require(text.length() == 3);
+        bdd::require_false(text.empty());
+        bdd::require(text.front() == 'E');
+        bdd::require(text.back() == 'L');
+        bdd::require(text[1] == 'T');
+        bdd::require(text.c_str()[3] == '\0');
+        bdd::require(text.view() == "ETL"sv);
+    });
 
-SCENARIO("std::string subset supports embedded-friendly growth", "[libstd][string]") {
-    string text("ET");
+const auto std_string_subset_supports_embedded_friendly_growth_scenario =
+    bdd::scenario("std::string subset supports embedded-friendly growth", "[libstd][string]", [] {
+        string text("ET");
 
-    text.reserve(8);
-    REQUIRE(text.capacity() >= 8);
-    REQUIRE(text.view() == "ET"sv);
+        text.reserve(8);
+        bdd::require(text.capacity() >= 8);
+        bdd::require(text.view() == "ET"sv);
 
-    text += 'L';
-    text.append(" std");
-    text.push_back('!');
-    REQUIRE(text.view() == "ETL std!"sv);
+        text += 'L';
+        text.append(" std");
+        text.push_back('!');
+        bdd::require(text.view() == "ETL std!"sv);
 
-    text.append(text.data(), 3);
-    REQUIRE(text.view() == "ETL std!ETL"sv);
+        text.append(text.data(), 3);
+        bdd::require(text.view() == "ETL std!ETL"sv);
 
-    text.resize(3);
-    REQUIRE(text.view() == "ETL"sv);
-    REQUIRE(text.c_str()[3] == '\0');
+        text.resize(3);
+        bdd::require(text.view() == "ETL"sv);
+        bdd::require(text.c_str()[3] == '\0');
 
-    text.resize(5, '?');
-    REQUIRE(text.view() == "ETL??"sv);
+        text.resize(5, '?');
+        bdd::require(text.view() == "ETL??"sv);
 
-    text.clear();
-    REQUIRE(text.empty());
-    REQUIRE(text.size() == 0);
-    REQUIRE(text.c_str()[0] == '\0');
-}
+        text.clear();
+        bdd::require(text.empty());
+        bdd::require(text.size() == 0);
+        bdd::require(text.c_str()[0] == '\0');
+    });
 
-SCENARIO("std::string subset handles self-assign when count exceeds capacity", "[libstd][string]") {
-    string text("AB");
-    text.append("CD");
-    text.resize(2);
-    REQUIRE(text.capacity() == 4);
+const auto std_string_subset_handles_self_assign_when_count_exceeds_capacity_scenario =
+    bdd::scenario("std::string subset handles self-assign when count exceeds capacity", "[libstd][string]", [] {
+        string text("AB");
+        text.append("CD");
+        text.resize(2);
+        bdd::require(text.capacity() == 4);
 
-    text.assign(text.data(), 5);
-    REQUIRE(text.size() == 5);
-    REQUIRE(text[0] == 'A');
-    REQUIRE(text[1] == 'B');
-    REQUIRE(text[2] == '\0');
-    REQUIRE(text[3] == 'D');
-    REQUIRE(text[4] == '\0');
+        text.assign(text.data(), 5);
+        bdd::require(text.size() == 5);
+        bdd::require(text[0] == 'A');
+        bdd::require(text[1] == 'B');
+        bdd::require(text[2] == '\0');
+        bdd::require(text[3] == 'D');
+        bdd::require(text[4] == '\0');
 
-    string tail("hi");
-    tail.reserve(6);
-    tail.resize(6, 'Z');
-    tail.resize(2);
-    REQUIRE(tail.capacity() == 6);
+        string tail("hi");
+        tail.reserve(6);
+        tail.resize(6, 'Z');
+        tail.resize(2);
+        bdd::require(tail.capacity() == 6);
 
-    tail.assign(tail.data() + 3, 7);
-    REQUIRE(tail.size() == 7);
-    REQUIRE(tail[0] == 'Z');
-    REQUIRE(tail[1] == 'Z');
-    REQUIRE(tail[2] == 'Z');
-    REQUIRE(tail[3] == '\0');
-}
+        tail.assign(tail.data() + 3, 7);
+        bdd::require(tail.size() == 7);
+        bdd::require(tail[0] == 'Z');
+        bdd::require(tail[1] == 'Z');
+        bdd::require(tail[2] == 'Z');
+        bdd::require(tail[3] == '\0');
+    });
 
-SCENARIO("std::string subset handles self-append overlap without corrupting data", "[libstd][string]") {
-    string text("ABCDEFGH");
-    text.reserve(13);
-    REQUIRE(text.capacity() >= 13);
+const auto std_string_subset_handles_self_append_overlap_without_corrupting_data_scenario =
+    bdd::scenario("std::string subset handles self-append overlap without corrupting data", "[libstd][string]", [] {
+        string text("ABCDEFGH");
+        text.reserve(13);
+        bdd::require(text.capacity() >= 13);
 
-    text.append(text.data() + 4, 5);
+        text.append(text.data() + 4, 5);
 
-    REQUIRE(text.size() == 13);
-    REQUIRE(text[8] == 'E');
-    REQUIRE(text[9] == 'F');
-    REQUIRE(text[10] == 'G');
-    REQUIRE(text[11] == 'H');
-    REQUIRE(text[12] == '\0');
-}
+        bdd::require(text.size() == 13);
+        bdd::require(text[8] == 'E');
+        bdd::require(text[9] == 'F');
+        bdd::require(text[10] == 'G');
+        bdd::require(text[11] == 'H');
+        bdd::require(text[12] == '\0');
+    });
 
-SCENARIO("std::string subset interoperates with string_view and move semantics", "[libstd][string]") {
-    string source("embedded");
-    string copy(source);
-    string_view prefix("embed");
+const auto std_string_subset_interoperates_with_string_view_and_move_semantics_scenario =
+    bdd::scenario("std::string subset interoperates with string_view and move semantics", "[libstd][string]", [] {
+        string source("embedded");
+        string copy(source);
+        string_view prefix("embed");
 
-    REQUIRE(copy == source);
-    REQUIRE(copy.starts_with(prefix));
+        bdd::require(copy == source);
+        bdd::require(copy.starts_with(prefix));
 
-    char buffer[5] = {};
-    REQUIRE(copy.copy(buffer, 4) == 4);
-    REQUIRE(string_view(buffer, 4) == "embe"sv);
+        char buffer[5] = {};
+        bdd::require(copy.copy(buffer, 4) == 4);
+        bdd::require(string_view(buffer, 4) == "embe"sv);
 
-    string tail = copy.substr(3, 5);
-    REQUIRE(tail.view() == "edded"sv);
+        string tail = copy.substr(3, 5);
+        bdd::require(tail.view() == "edded"sv);
 
-    string moved(ETLSTD::move(copy));
-    REQUIRE(moved.view() == "embedded"sv);
-    REQUIRE(copy.empty());
-}
+        string moved(std::move(copy));
+        bdd::require(moved.view() == "embedded"sv);
+        // NOLINTNEXTLINE(bugprone-use-after-move): the moved-from state is checked
+        bdd::require(copy.empty());
+    });

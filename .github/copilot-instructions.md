@@ -2,14 +2,15 @@
 
 ## Build and test
 
-- The repository is header-only; the default CMake flow builds the host-side Catch test runner:
+- The repository is header-only; the default CMake flow builds the host-side tests:
   - `cmake -S . -B build`
   - `cmake --build build`
 - Run the full suite with `ctest --test-dir build --output-on-failure` or `./build/TestsETL`
-- List available tests with `./build/TestsETL --list-tests`
-- Run a single test with a Catch filter, for example:
+- List the Mock architecture scenarios with `./build/TestsETL --list-tests`
+- Run some of them by tag, title or title prefix, for example:
   - `./build/TestsETL '[GPIO]'`
-  - `./build/TestsETL 'Scenario: vector'`
+  - `./build/TestsETL 'Interrupt*'`
+- Run the libstd suites with `ctest --test-dir build -L libstd`
 - AVR smoke builds use the dedicated toolchain file:
   - `cmake -S . -B build-avr -DCMAKE_TOOLCHAIN_FILE=cmake/avr-gcc-toolchain.cmake -DETL_BUILD_HOST_TESTS=OFF -DETL_BUILD_AVR_SMOKE=ON -DETL_AVR_MCU=atmega328p -DETL_AVR_F_CPU=16000000UL`
   - `cmake --build build-avr`
@@ -30,10 +31,10 @@
 
 ## Key repository conventions
 
-- New test files are not auto-discovered. Add them explicitly to `ETL_TESTS` or `LIBSTD_TESTS` in `CMakeLists.txt`, or they will not be compiled into `TestsETL`.
-- `test/test.cpp` owns both `CATCH_CONFIG_MAIN` and `CATCH_CONFIG_NO_POSIX_SIGNALS`. Other test translation units should only add `SCENARIO` blocks.
+- New test files are not auto-discovered. Add them to `ETL_TESTS` in `CMakeLists.txt` (compiled into `TestsETL`), or register a libstd suite with `etl_add_libstd_isolated_test`.
+- Tests are BDD scenarios on the internal harness (`test/libstd_harness/bdd.h`: `bdd::scenario`, `given`, `when`, `then`, `require`), without external framework or macro; `test/libstd_harness/main.cpp` provides `main`.
 - Tests that exercise GPIO, ports, or interrupts usually define `__Mock_Mock__` before including ETL headers so `ioports.h` resolves to the mock backend.
-- Tests that are meant to cover the bundled standard-library subset often define `ETLSTD etlstd` before ETL headers. When changing portable ETL code, prefer `ETLSTD::` and `libstd/include/...` over hard-coding `std::` and host STL headers.
+- Tests of the bundled standard-library subset are isolated executables (`-ffreestanding -nostdinc++`) which include the standard headers by their standard names (see `libstd/readme.md`).
 - Consumers need both the repository root and `include/` on their include path because ETL headers refer to bundled headers with `libstd/include/...` paths.
 - Because the repository baseline is now C++23, update docs, tests, and examples consistently when changing standard requirements; avoid leaving mixed C++14/C++17/C++23 claims behind.
 - In the mock backend, many port and pin helpers call `Device::yield()` internally. Preserve that yield-driven flow in tests and mock-oriented code instead of bypassing it with direct register mutation unless the test is intentionally inspecting raw register state.

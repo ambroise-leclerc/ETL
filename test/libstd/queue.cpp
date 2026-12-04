@@ -30,23 +30,24 @@
 //  CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
 //  ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
 //  POSSIBILITY OF SUCH DAMAGE.
-#include <catch.hpp>
+#include "../libstd_harness/bdd.h"
 
 #define __Mock_Mock__
-#define ETLSTD etlstd
-#include <etl/CircularBuffer.h>
-#include <libstd/include/cstddef>
-#include <libstd/include/memory>
-#include <libstd/include/queue>
+#include <new> // placement new, which <memory> uses without including <new>
 
-using namespace ETLSTD;
+#include <cstddef>
+#include <etl/CircularBuffer.h>
+#include <memory>
+#include <queue>
+
+using namespace std;
 
 uint32_t mockStatus;
 
 class SequenceContainerMock {
 public:
     using value_type = uint8_t;
-    using size_type = ETLSTD::size_t;
+    using size_type = std::size_t;
     using reference = value_type &;
     using const_reference = const value_type &;
 
@@ -92,7 +93,7 @@ public:
     }
     template <typename... Args> void emplace_back(Args &&...args) {
         mockStatus += Emplace;
-        new (&elemB) uint8_t(ETLSTD::forward<Args>(args)...);
+        new (&elemB) uint8_t(std::forward<Args>(args)...);
     }
     enum method {
         Size = 1,
@@ -111,55 +112,56 @@ protected:
     size_type contSize;
 };
 
-SCENARIO("Queue", "[libstd][queue]") {
-    using Fifo = ETLSTD::queue<uint8_t, SequenceContainerMock>;
-    GIVEN("An empty Fifo") {
+const auto queue_scenario = bdd::scenario("Queue", "[libstd][queue]", [] {
+    using Fifo = std::queue<uint8_t, SequenceContainerMock>;
+    bdd::given("An empty Fifo", [&] {
         Fifo fifo;
         mockStatus = 0;
-        REQUIRE(fifo.size() == 0);
+        bdd::require(fifo.size() == 0);
 
         while (fifo.size() < fifo.front())
             fifo.push(2);
-        REQUIRE(mockStatus == 8100);
+        bdd::require(mockStatus == 8100);
 
         while (fifo.size() > fifo.back())
             fifo.pop();
-        REQUIRE(mockStatus == 68807);
+        bdd::require(mockStatus == 68807);
 
+        // NOLINTNEXTLINE(bugprone-standalone-empty): the call itself is checked
         fifo.empty();
-        REQUIRE(mockStatus == 168807);
+        bdd::require(mockStatus == 168807);
 
         fifo.emplace(150);
-        REQUIRE(fifo.back() == 150);
-        REQUIRE(mockStatus == 1168907);
+        bdd::require(fifo.back() == 150);
+        bdd::require(mockStatus == 1168907);
 
         Fifo fifo2;
         mockStatus = 0;
         fifo2.swap(fifo);
-        REQUIRE(mockStatus == SequenceContainerMock::MoveConstruct + 2 * SequenceContainerMock::MoveAssign);
-        REQUIRE(fifo2.back() == 150);
-        REQUIRE(fifo.back() == 2);
-    }
-}
+        bdd::require(mockStatus == SequenceContainerMock::MoveConstruct + 2 * SequenceContainerMock::MoveAssign);
+        bdd::require(fifo2.back() == 150);
+        bdd::require(fifo.back() == 2);
+    });
+});
 
-SCENARIO("Queue uses explicit embedded storage") {
-    using EmbeddedFifo = ETLSTD::queue<uint8_t, etl::CircularBuffer<uint8_t, 4>>;
+const auto queue_uses_explicit_embedded_storage_scenario = bdd::scenario("Queue uses explicit embedded storage", [] {
+    using EmbeddedFifo = std::queue<uint8_t, etl::CircularBuffer<uint8_t, 4>>;
 
     EmbeddedFifo fifo;
     fifo.push(1);
     fifo.push(2);
     fifo.emplace(3);
-    REQUIRE(fifo.front() == 1);
-    REQUIRE(fifo.back() == 3);
+    bdd::require(fifo.front() == 1);
+    bdd::require(fifo.back() == 3);
 
     fifo.pop();
-    REQUIRE(fifo.front() == 2);
+    bdd::require(fifo.front() == 2);
 
     EmbeddedFifo other;
     other.push(9);
     fifo.swap(other);
-    REQUIRE(fifo.front() == 9);
-    REQUIRE(fifo.size() == 1);
-    REQUIRE(other.front() == 2);
-    REQUIRE(other.back() == 3);
-}
+    bdd::require(fifo.front() == 9);
+    bdd::require(fifo.size() == 1);
+    bdd::require(other.front() == 2);
+    bdd::require(other.back() == 3);
+});

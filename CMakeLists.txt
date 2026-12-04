@@ -21,11 +21,7 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 # #includes of the isolated libstd suites into its own <bits/stdc++.h>, which -nostdinc++ hides.
 set(CMAKE_CXX_SCAN_FOR_MODULES OFF)
 
-option(ETL_BUILD_HOST_TESTS "Build the host-side Catch test suite" ON)
-# The libstd headers now declare their facilities in std, so they cannot be compiled next to the host
-# standard library that Catch loads. These Catch suites are disabled until they are converted to the
-# isolated harness (#128 and the libstd conformance issues).
-option(ETL_BUILD_LIBSTD_HOST_TESTS "Build the Catch suites that include libstd next to the host library (does not compile)" OFF)
+option(ETL_BUILD_HOST_TESTS "Build the host-side test suite" ON)
 option(ETL_BUILD_AVR_SMOKE "Build the AVR smoke example with avr-g++" OFF)
 
 if (ETL_BUILD_AVR_SMOKE AND NOT CMAKE_SYSTEM_PROCESSOR STREQUAL "avr")
@@ -67,17 +63,10 @@ file(GLOB LIBSTD_IMPL_HEADERS CONFIGURE_DEPENDS libstd/include/c++/v1/__etl/*.h)
 file(GLOB LIBSTD_COMPAT_HEADERS CONFIGURE_DEPENDS libstd/include/*)
 list(FILTER LIBSTD_COMPAT_HEADERS EXCLUDE REGEX "/c\\+\\+$")
 list(APPEND LIBSTD_HEADERS ${LIBSTD_IMPL_HEADERS} ${LIBSTD_COMPAT_HEADERS})
-set(LIBSTD_TESTS test/libstd/bitset.cpp test/libstd/chrono.cpp test/libstd/exception.cpp test/libstd/functional.cpp
-                 test/libstd/limits.cpp test/libstd/memory.cpp test/libstd/random.cpp test/libstd/thread.cpp test/libstd/tuple.cpp
-                 test/libstd/queue.cpp test/libstd/string.cpp test/libstd/vector.cpp)
-                 
-set(ETL_TESTS test/test.cpp test/SetClearTest.cpp test/InterruptsTest.cpp test/InterruptVectorTest.cpp test/AdcTest.cpp
-              test/DisplayTest.cpp)
-if (ETL_BUILD_LIBSTD_HOST_TESTS)
-    list(APPEND ETL_TESTS test/CircularBuffer.cpp)
-else ()
-    set(LIBSTD_TESTS)
-endif ()
+# BDD scenarios of TestsETL, on the Mock architecture (test/libstd_harness/bdd.h, no external test framework).
+# The libstd suites are separate executables, registered with etl_add_libstd_isolated_test below.
+set(ETL_TESTS test/SetClearTest.cpp test/InterruptsTest.cpp test/InterruptVectorTest.cpp test/AdcTest.cpp
+              test/DisplayTest.cpp test/libstd_harness/main.cpp)
 set(ETL_ARCHITECTURE include/etl/architecture/MockCore.h include/etl/architecture/adc_Mock.h
                      include/etl/architecture/gpio_Mock.h)
 set(ETL_DRIVERS include/etl/drivers/hd44780.h include/etl/drivers/tm1638.h include/etl/drivers/gfx/win32gdi.hpp
@@ -141,12 +130,11 @@ set(ETL_LIBSTD_C_HEADER_TESTS cassert cctype cerrno cfenv cfloat climits clocale
 if (ETL_BUILD_HOST_TESTS)
     add_executable(TestsETL
         ${ETL_TESTS}
-        ${LIBSTD_TESTS}
         ${HEADERS}
     )
 
     target_link_libraries(TestsETL PRIVATE etl etl_host_instrumentation)
-    target_include_directories(TestsETL PRIVATE 3rdParty test)
+    target_include_directories(TestsETL PRIVATE test)
     
     set(THREADS_PREFER_PTHREAD_FLAG ON)
     find_package(Threads REQUIRED)
@@ -166,10 +154,7 @@ if (ETL_BUILD_HOST_TESTS)
         include(CTest)
     endif()
     if (BUILD_TESTING)
-        add_test(NAME TestsETL COMMAND TestsETL ~[libstd])
-        if (ETL_BUILD_LIBSTD_HOST_TESTS)
-            add_test(NAME TestsETL-libstd COMMAND TestsETL [libstd])
-        endif ()
+        add_test(NAME TestsETL COMMAND TestsETL)
 
         find_package(Python3 COMPONENTS Interpreter)
         if (Python3_Interpreter_FOUND)
@@ -216,7 +201,7 @@ if (ETL_BUILD_HOST_TESTS)
         endforeach ()
     endif()
 
-    # Isolated libstd suites: canonical ETLStd headers only, no host C++ headers, no Catch, no Threads.
+    # Isolated libstd suites: canonical ETLStd headers only, no host C++ headers, no Threads.
     # To add a suite: write test/libstd/<name>.cpp with test/libstd_harness/harness.h and register it below.
     # TEST_NAME overrides the CTest name, libstd-isolated-<name> by default.
     # The ETLStd runtime on the host, for the isolated suites: without and with exceptions
@@ -358,10 +343,46 @@ if (ETL_BUILD_HOST_TESTS)
         endif ()
     endif ()
 
+    # The libstd suites with BDD scenarios (ctest -L libstd runs every libstd-* test)
+    foreach (name bitset chrono exception functional limits memory queue random string thread tuple vector)
+        etl_add_libstd_isolated_test(${name} test/libstd/${name}.cpp TEST_NAME libstd-${name})
+        # ETL headers, searched after the stubs
+        target_include_directories(libstd-isolated-${name} SYSTEM PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/include)
+    endforeach ()
+    etl_add_libstd_isolated_test(circular-buffer test/CircularBuffer.cpp TEST_NAME libstd-circular-buffer)
+    target_include_directories(libstd-isolated-circular-buffer SYSTEM PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/include)
+
+    # The BDD runner: sibling branches start from a new state
+    etl_add_libstd_isolated_test(bdd-selftest test/libstd_harness/bdd_selftest.cpp TEST_NAME bdd-selftest)
+    # Intentional failures: their diagnostics give the file, the line and the BDD path, and they fail the process
+    etl_add_libstd_isolated_test(failing-scenarios test/libstd_harness/failing_scenarios.cpp)
+    if (BUILD_TESTING)
+        set_tests_properties(libstd-isolated-failing-scenarios PROPERTIES WILL_FAIL TRUE)
+        set(failing_at "failing_scenarios\\.cpp:[0-9]+: ")
+        set(failing_path "\n    SCENARIO: intentional failures\n    GIVEN: ")
+        add_test(NAME bdd-diagnostic-assertion COMMAND libstd-isolated-failing-scenarios)
+        set_tests_properties(bdd-diagnostic-assertion PROPERTIES PASS_REGULAR_EXPRESSION
+            "${failing_at}require\\(1 \\+ 1 == 3\\) failed${failing_path}a false assertion\n    THEN: it is reported")
+        add_test(NAME bdd-diagnostic-missing-exception COMMAND libstd-isolated-failing-scenarios)
+        set_tests_properties(bdd-diagnostic-missing-exception PROPERTIES PASS_REGULAR_EXPRESSION
+            "${failing_at}require_throws\\(no throw\\) failed${failing_path}a missing exception\n    WHEN: nothing is thrown")
+        add_test(NAME bdd-unknown-filter COMMAND TestsETL "no such test")
+        set_tests_properties(bdd-unknown-filter PROPERTIES WILL_FAIL TRUE)
+    endif ()
+
     # Intentional failures: the harness must turn them into a non-zero exit status
     etl_add_libstd_isolated_test(failing-fixture test/libstd_harness/failing_fixture.cpp)
     if (BUILD_TESTING)
         set_tests_properties(libstd-isolated-failing-fixture PROPERTIES WILL_FAIL TRUE)
+    endif ()
+
+    if (BUILD_TESTING)
+        get_property(etl_tests DIRECTORY PROPERTY TESTS)
+        foreach (test IN LISTS etl_tests)
+            if (test MATCHES "^libstd-" AND NOT test MATCHES "failing")
+                set_property(TEST ${test} APPEND PROPERTY LABELS libstd)
+            endif ()
+        endforeach ()
     endif ()
 
     set_property(DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR} PROPERTY VS_STARTUP_PROJECT TestsETL)

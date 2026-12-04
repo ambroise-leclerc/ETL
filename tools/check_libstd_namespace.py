@@ -36,7 +36,7 @@ RULES = {
     "etlstd-namespace-decl": (re.compile(r"\bnamespace\s+etlstd\b"), "namespace etlstd must not be declared", True),
 }
 NON_ALLOWLISTABLE = {"etlstd-namespace-decl"}
-# Only 0.2 compatibility paths may be allowlisted: the ETLSTD bridge and the legacy Catch suites.
+# Only 0.2 compatibility paths may be allowlisted: the ETLSTD bridge and the legacy test suites.
 ALLOWLISTABLE_PREFIXES = ("libstd/include/c++/compat/", "test/libstd/")
 
 

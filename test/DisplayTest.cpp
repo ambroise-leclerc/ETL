@@ -1,4 +1,4 @@
-#include <catch.hpp>
+#include "libstd_harness/bdd.h"
 
 #include <string>
 
@@ -34,31 +34,31 @@ constexpr RGB24 white{255, 255, 255};
 
 } // namespace
 
-SCENARIO("Display drawing", "[display]") {
-    GIVEN("a blank screen") {
+const auto display_drawing_scenario = bdd::scenario("Display drawing", "[display]", [] {
+    bdd::given("a blank screen", [&] {
         Screen screen;
 
-        WHEN("a rectangle is filled") {
+        bdd::when("a rectangle is filled", [&] {
             screen.fill(1, 1, 3, 2, white);
-            THEN("exactly width x height pixels are written") {
-                REQUIRE(screen.writes == 6);
-                REQUIRE(screen.picture() == "      "
-                                            " ***  "
-                                            " ***  "
-                                            "      ");
-            }
-        }
+            bdd::then("exactly width x height pixels are written", [&] {
+                bdd::require(screen.writes == 6);
+                bdd::require(screen.picture() == "      "
+                                                 " ***  "
+                                                 " ***  "
+                                                 "      ");
+            });
+        });
 
-        WHEN("a rectangle crosses the right and bottom edges") {
+        bdd::when("a rectangle crosses the right and bottom edges", [&] {
             screen.fill(4, 3, 0xFFFF, 0xFFFF, white);
-            THEN("it is clipped, without wrapping to the next line") {
-                REQUIRE(screen.writes == 2);
-                REQUIRE(screen.lit(4, 3));
-                REQUIRE(screen.lit(5, 3));
-            }
-        }
+            bdd::then("it is clipped, without wrapping to the next line", [&] {
+                bdd::require(screen.writes == 2);
+                bdd::require(screen.lit(4, 3));
+                bdd::require(screen.lit(5, 3));
+            });
+        });
 
-        WHEN("drawing is empty or outside of the screen") {
+        bdd::when("drawing is empty or outside of the screen", [&] {
             screen.fill(0, 0, 0, 4, white);
             screen.fill(0, 0, 6, 0, white);
             screen.fill(6, 0, 1, 1, white);
@@ -66,59 +66,60 @@ SCENARIO("Display drawing", "[display]") {
             screen.setPixel(6, 0, white);
             screen.setPixel(0, 4, 255, 255, 255);
             screen.fill(6, 4, white, shape);
-            THEN("nothing is written") { REQUIRE(screen.writes == 0); }
-        }
+            bdd::then("nothing is written", [&] { bdd::require(screen.writes == 0); });
+        });
 
-        WHEN("a pixel is set from a 15 bits color") {
+        bdd::when("a pixel is set from a 15 bits color", [&] {
             screen.setPixel(2, 3, RGB15(0xF8, 0x80, 0x08));
-            THEN("its channels are converted") {
+            bdd::then("its channels are converted", [&] {
                 const auto pixel = screen.pixels[3 * 6 + 2];
-                REQUIRE(pixel.red() == 0xF8);
-                REQUIRE(pixel.green() == 0x80);
-                REQUIRE(pixel.blue() == 0x08);
-            }
-        }
+                bdd::require(pixel.red() == 0xF8);
+                bdd::require(pixel.green() == 0x80);
+                bdd::require(pixel.blue() == 0x08);
+            });
+        });
 
-        WHEN("a bitmask is drawn") {
+        bdd::when("a bitmask is drawn", [&] {
             screen.fill(1, 0, white, shape);
-            THEN("it keeps its orientation") {
-                REQUIRE(screen.picture() == " *    "
-                                            "  *   "
-                                            "     *"
-                                            " ** **");
-            }
-        }
+            bdd::then("it keeps its orientation", [&] {
+                bdd::require(screen.picture() == " *    "
+                                                 "  *   "
+                                                 "     *"
+                                                 " ** **");
+            });
+        });
 
-        WHEN("a bitmask is clipped") {
+        bdd::when("a bitmask is clipped", [&] {
             screen.fill(3, 1, white, shape);
-            THEN("its lines are not skewed") {
-                REQUIRE(screen.picture() == "      "
-                                            "   *  "
-                                            "    * "
-                                            "      ");
-            }
-        }
-    }
+            bdd::then("its lines are not skewed", [&] {
+                bdd::require(screen.picture() == "      "
+                                                 "   *  "
+                                                 "    * "
+                                                 "      ");
+            });
+        });
+    });
 
-    GIVEN("a panel with all the hooks") {
+    bdd::given("a panel with all the hooks", [&] {
         MockPanel panel;
 
-        WHEN("it is filled") {
+        bdd::when("it is filled", [&] {
             panel.fill(10, 6, 100, 100, white);
-            THEN("the rectangle hook receives the clipped area") {
-                REQUIRE(panel.rect == MockPanel::Rectangle{10, 6, 6, 2});
-                REQUIRE(panel.rectWrites == 1);
-                REQUIRE(panel.pixelWrites == 0);
-            }
-        }
+            bdd::then("the rectangle hook receives the clipped area", [&] {
+                bdd::require(panel.rect == MockPanel::Rectangle{10, 6, 6, 2});
+                bdd::require(panel.rectWrites == 1);
+                bdd::require(panel.pixelWrites == 0);
+            });
+        });
 
-        WHEN("a window is selected") {
+        bdd::when("a window is selected", [&] {
             panel.selectWindow(2, 3, 100, 2);
-            THEN("the window hook receives the clipped area") { REQUIRE(panel.window == MockPanel::Rectangle{2, 3, 14, 2}); }
-            THEN("an empty window is not forwarded") {
+            bdd::then("the window hook receives the clipped area",
+                      [&] { bdd::require(panel.window == MockPanel::Rectangle{2, 3, 14, 2}); });
+            bdd::then("an empty window is not forwarded", [&] {
                 panel.selectWindow(16, 0, 1, 1);
-                REQUIRE(panel.window == MockPanel::Rectangle{2, 3, 14, 2});
-            }
-        }
-    }
-}
+                bdd::require(panel.window == MockPanel::Rectangle{2, 3, 14, 2});
+            });
+        });
+    });
+});
