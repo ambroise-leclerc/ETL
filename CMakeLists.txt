@@ -126,6 +126,10 @@ if (ETL_ENABLE_HARDENING)
 endif()
 
 set(ETL_LIBSTD_C_HEADER_TESTS cassert cctype cerrno cfenv cfloat climits clocale cstddef cstdint order_c_first order_cpp_first)
+# Core-support headers: each alone and in both inclusion orders, then their suites (also compiled for AVR)
+set(ETL_LIBSTD_CORE_HEADER_TESTS bit cfloat climits compare concepts cstdarg cstddef cstdint cstdlib initializer_list limits
+                                 version order_forward order_reverse)
+set(ETL_LIBSTD_CORE_SUITES core_bit core_compare core_concepts core_cstddef core_limits support_cstdlib support_version)
 
 if (ETL_BUILD_HOST_TESTS)
     add_executable(TestsETL
@@ -193,6 +197,18 @@ if (ETL_BUILD_HOST_TESTS)
                              -Wall -Werror -I${CMAKE_CURRENT_SOURCE_DIR}/libstd/include/c++/v1 -fsyntax-only
                              ${CMAKE_CURRENT_SOURCE_DIR}/test/libstd_headers/c/${header}.cpp)
         endforeach ()
+        foreach (header ${ETL_LIBSTD_CORE_HEADER_TESTS})
+            add_test(NAME libstd-support-header-${header}
+                     COMMAND ${CMAKE_CXX_COMPILER} ${CMAKE_CXX${ETL_CXX_STANDARD}_STANDARD_COMPILE_OPTION} -nostdinc++ ${ETL_LIBSTD_ISOLATED_OPTIONS}
+                             -Wall -Werror -I${CMAKE_CURRENT_SOURCE_DIR}/libstd/include/c++/v1 -fsyntax-only
+                             ${CMAKE_CURRENT_SOURCE_DIR}/test/libstd_headers/core/${header}.cpp)
+        endforeach ()
+        # Must not compile: an unrepresentable bit_ceil is not a constant expression
+        add_test(NAME libstd-core-bit-ceil-overflow
+                 COMMAND ${CMAKE_CXX_COMPILER} ${CMAKE_CXX${ETL_CXX_STANDARD}_STANDARD_COMPILE_OPTION} -nostdinc++ ${ETL_LIBSTD_ISOLATED_OPTIONS}
+                         -I${CMAKE_CURRENT_SOURCE_DIR}/libstd/include/c++/v1 -fsyntax-only
+                         ${CMAKE_CURRENT_SOURCE_DIR}/test/libstd_headers/core/bit_ceil_overflow.cpp)
+        set_tests_properties(libstd-core-bit-ceil-overflow PROPERTIES WILL_FAIL TRUE)
         foreach (header array memory tuple)
             add_test(NAME libstd-header-${header}
                      COMMAND ${CMAKE_CXX_COMPILER} ${CMAKE_CXX${ETL_CXX_STANDARD}_STANDARD_COMPILE_OPTION} -nostdinc++ ${ETL_LIBSTD_ISOLATED_OPTIONS}
@@ -252,6 +268,11 @@ if (ETL_BUILD_HOST_TESTS)
     etl_add_libstd_isolated_test(logical-traits test/libstd/logical_traits.cpp TEST_NAME libstd-logical-traits)
 
     etl_add_libstd_isolated_test(size-data test/libstd/size_data.cpp TEST_NAME libstd-size-data)
+
+    foreach (suite ${ETL_LIBSTD_CORE_SUITES})
+        string(REPLACE "_" "-" name ${suite})
+        etl_add_libstd_isolated_test(${name} test/libstd/${suite}.cpp TEST_NAME libstd-${name})
+    endforeach ()
 
     etl_add_libstd_isolated_test(charconv test/libstd/charconv.cpp TEST_NAME libstd-charconv)
     etl_add_libstd_isolated_test(text-stream test/libstd/text_stream.cpp TEST_NAME libstd-text-stream)

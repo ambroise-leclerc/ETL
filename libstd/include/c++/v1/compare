@@ -1,0 +1,463 @@
+/// @file compare
+/// @author Ambroise Leclerc
+/// @brief Three-way comparison support ([compare]).
+//
+// Embedded Template Library
+// Copyright (c) 2026, Ambroise Leclerc
+//   All rights reserved. BSD license, see the LICENSE file of the repository.
+#pragma once
+
+#if !defined(__cpp_impl_three_way_comparison) || __cpp_impl_three_way_comparison < 201907L
+#error "ETLStd <compare> needs the compiler support of operator<=>"
+#endif
+#if !__has_builtin(__builtin_bit_cast) || !__has_builtin(__builtin_isnan) || !__has_builtin(__builtin_signbit)
+#error "ETLStd <compare> needs the GCC builtins __builtin_bit_cast, __builtin_isnan and __builtin_signbit"
+#endif
+
+#include "concepts"
+#include "cstdint"
+
+#define __cpp_lib_three_way_comparison 201907L
+
+namespace std {
+
+namespace __etl {
+/// The parameter type which only the literal 0 converts to
+struct literal_zero {
+    consteval literal_zero(literal_zero *) noexcept {}
+};
+inline constexpr signed char order_unordered = 2;
+} // namespace __etl
+
+class partial_ordering {
+    signed char value_;
+    constexpr explicit partial_ordering(signed char value) noexcept : value_(value) {}
+    friend class weak_ordering;
+    friend class strong_ordering;
+
+public:
+    static const partial_ordering less;
+    static const partial_ordering equivalent;
+    static const partial_ordering greater;
+    static const partial_ordering unordered;
+
+    friend constexpr bool operator==(partial_ordering v, __etl::literal_zero) noexcept { return v.value_ == 0; }
+    friend constexpr bool operator==(partial_ordering v, partial_ordering w) noexcept = default;
+    friend constexpr bool operator<(partial_ordering v, __etl::literal_zero) noexcept { return v.value_ == -1; }
+    friend constexpr bool operator>(partial_ordering v, __etl::literal_zero) noexcept { return v.value_ == 1; }
+    friend constexpr bool operator<=(partial_ordering v, __etl::literal_zero) noexcept { return v.value_ <= 0; }
+    friend constexpr bool operator>=(partial_ordering v, __etl::literal_zero) noexcept {
+        return v.value_ == 0 || v.value_ == 1;
+    }
+    friend constexpr bool operator<(__etl::literal_zero, partial_ordering v) noexcept { return v.value_ == 1; }
+    friend constexpr bool operator>(__etl::literal_zero, partial_ordering v) noexcept { return v.value_ == -1; }
+    friend constexpr bool operator<=(__etl::literal_zero, partial_ordering v) noexcept {
+        return v.value_ == 0 || v.value_ == 1;
+    }
+    friend constexpr bool operator>=(__etl::literal_zero, partial_ordering v) noexcept { return v.value_ <= 0; }
+    friend constexpr partial_ordering operator<=>(partial_ordering v, __etl::literal_zero) noexcept { return v; }
+    friend constexpr partial_ordering operator<=>(__etl::literal_zero, partial_ordering v) noexcept {
+        return v.value_ == __etl::order_unordered ? v : partial_ordering(static_cast<signed char>(-v.value_));
+    }
+};
+inline constexpr partial_ordering partial_ordering::less{-1};
+inline constexpr partial_ordering partial_ordering::equivalent{0};
+inline constexpr partial_ordering partial_ordering::greater{1};
+inline constexpr partial_ordering partial_ordering::unordered{__etl::order_unordered};
+
+class weak_ordering {
+    signed char value_;
+    constexpr explicit weak_ordering(signed char value) noexcept : value_(value) {}
+    friend class strong_ordering;
+
+public:
+    static const weak_ordering less;
+    static const weak_ordering equivalent;
+    static const weak_ordering greater;
+
+    constexpr operator partial_ordering() const noexcept { return partial_ordering(value_); }
+
+    friend constexpr bool operator==(weak_ordering v, __etl::literal_zero) noexcept { return v.value_ == 0; }
+    friend constexpr bool operator==(weak_ordering v, weak_ordering w) noexcept = default;
+    friend constexpr bool operator<(weak_ordering v, __etl::literal_zero) noexcept { return v.value_ < 0; }
+    friend constexpr bool operator>(weak_ordering v, __etl::literal_zero) noexcept { return v.value_ > 0; }
+    friend constexpr bool operator<=(weak_ordering v, __etl::literal_zero) noexcept { return v.value_ <= 0; }
+    friend constexpr bool operator>=(weak_ordering v, __etl::literal_zero) noexcept { return v.value_ >= 0; }
+    friend constexpr bool operator<(__etl::literal_zero, weak_ordering v) noexcept { return v.value_ > 0; }
+    friend constexpr bool operator>(__etl::literal_zero, weak_ordering v) noexcept { return v.value_ < 0; }
+    friend constexpr bool operator<=(__etl::literal_zero, weak_ordering v) noexcept { return v.value_ >= 0; }
+    friend constexpr bool operator>=(__etl::literal_zero, weak_ordering v) noexcept { return v.value_ <= 0; }
+    friend constexpr weak_ordering operator<=>(weak_ordering v, __etl::literal_zero) noexcept { return v; }
+    friend constexpr weak_ordering operator<=>(__etl::literal_zero, weak_ordering v) noexcept {
+        return weak_ordering(static_cast<signed char>(-v.value_));
+    }
+};
+inline constexpr weak_ordering weak_ordering::less{-1};
+inline constexpr weak_ordering weak_ordering::equivalent{0};
+inline constexpr weak_ordering weak_ordering::greater{1};
+
+class strong_ordering {
+    signed char value_;
+    constexpr explicit strong_ordering(signed char value) noexcept : value_(value) {}
+
+public:
+    static const strong_ordering less;
+    static const strong_ordering equal;
+    static const strong_ordering equivalent;
+    static const strong_ordering greater;
+
+    constexpr operator partial_ordering() const noexcept { return partial_ordering(value_); }
+    constexpr operator weak_ordering() const noexcept { return weak_ordering(value_); }
+
+    friend constexpr bool operator==(strong_ordering v, __etl::literal_zero) noexcept { return v.value_ == 0; }
+    friend constexpr bool operator==(strong_ordering v, strong_ordering w) noexcept = default;
+    friend constexpr bool operator<(strong_ordering v, __etl::literal_zero) noexcept { return v.value_ < 0; }
+    friend constexpr bool operator>(strong_ordering v, __etl::literal_zero) noexcept { return v.value_ > 0; }
+    friend constexpr bool operator<=(strong_ordering v, __etl::literal_zero) noexcept { return v.value_ <= 0; }
+    friend constexpr bool operator>=(strong_ordering v, __etl::literal_zero) noexcept { return v.value_ >= 0; }
+    friend constexpr bool operator<(__etl::literal_zero, strong_ordering v) noexcept { return v.value_ > 0; }
+    friend constexpr bool operator>(__etl::literal_zero, strong_ordering v) noexcept { return v.value_ < 0; }
+    friend constexpr bool operator<=(__etl::literal_zero, strong_ordering v) noexcept { return v.value_ >= 0; }
+    friend constexpr bool operator>=(__etl::literal_zero, strong_ordering v) noexcept { return v.value_ <= 0; }
+    friend constexpr strong_ordering operator<=>(strong_ordering v, __etl::literal_zero) noexcept { return v; }
+    friend constexpr strong_ordering operator<=>(__etl::literal_zero, strong_ordering v) noexcept {
+        return strong_ordering(static_cast<signed char>(-v.value_));
+    }
+};
+inline constexpr strong_ordering strong_ordering::less{-1};
+inline constexpr strong_ordering strong_ordering::equal{0};
+inline constexpr strong_ordering strong_ordering::equivalent{0};
+inline constexpr strong_ordering strong_ordering::greater{1};
+
+// [cmp.alg] named comparisons
+constexpr bool is_eq(partial_ordering cmp) noexcept { return cmp == 0; }
+constexpr bool is_neq(partial_ordering cmp) noexcept { return cmp != 0; }
+constexpr bool is_lt(partial_ordering cmp) noexcept { return cmp < 0; }
+constexpr bool is_lteq(partial_ordering cmp) noexcept { return cmp <= 0; }
+constexpr bool is_gt(partial_ordering cmp) noexcept { return cmp > 0; }
+constexpr bool is_gteq(partial_ordering cmp) noexcept { return cmp >= 0; }
+
+// [cmp.common]
+namespace __etl {
+template <typename... T> constexpr auto common_category() {
+    if constexpr (!((__is_same(T, partial_ordering) || __is_same(T, weak_ordering) || __is_same(T, strong_ordering)) && ...)) {
+        return;
+    } else if constexpr ((__is_same(T, partial_ordering) || ...)) {
+        return partial_ordering::equivalent;
+    } else if constexpr ((__is_same(T, weak_ordering) || ...)) {
+        return weak_ordering::equivalent;
+    } else {
+        return strong_ordering::equivalent;
+    }
+}
+} // namespace __etl
+
+template <typename... T> struct common_comparison_category {
+    using type = decltype(__etl::common_category<T...>());
+};
+template <typename... T> using common_comparison_category_t = typename common_comparison_category<T...>::type;
+
+// [cmp.concept]
+namespace __etl {
+template <typename T, typename Category>
+concept compares_as = same_as<common_comparison_category_t<T, Category>, Category>;
+} // namespace __etl
+
+template <typename T, typename Category = partial_ordering>
+concept three_way_comparable = __etl::weakly_equality_comparable_with<T, T> && __etl::partially_ordered_with<T, T> &&
+                               requires(__etl::const_lvalue<T> a, __etl::const_lvalue<T> b) {
+                                   { a <=> b } -> __etl::compares_as<Category>;
+                               };
+
+template <typename T, typename U, typename Category = partial_ordering>
+concept three_way_comparable_with =
+    three_way_comparable<T, Category> && three_way_comparable<U, Category> && __etl::comparison_common_type<T, U> &&
+    three_way_comparable<common_reference_t<__etl::const_lvalue<T>, __etl::const_lvalue<U>>, Category> &&
+    __etl::weakly_equality_comparable_with<T, U> && __etl::partially_ordered_with<T, U> &&
+    requires(__etl::const_lvalue<T> t, __etl::const_lvalue<U> u) {
+        { t <=> u } -> __etl::compares_as<Category>;
+        { u <=> t } -> __etl::compares_as<Category>;
+    };
+
+// [cmp.result]
+namespace __etl {
+template <typename T, typename U> struct three_way_result {};
+template <typename T, typename U>
+    requires requires(const_lvalue<T> t, const_lvalue<U> u) { t <=> u; }
+struct three_way_result<T, U> {
+    using type = decltype(std::declval<const_lvalue<T>>() <=> std::declval<const_lvalue<U>>());
+};
+} // namespace __etl
+
+template <typename T, typename U = T> struct compare_three_way_result : __etl::three_way_result<T, U> {};
+template <typename T, typename U = T> using compare_three_way_result_t = typename compare_three_way_result<T, U>::type;
+
+// [comparisons.three.way]
+namespace __etl {
+/// <=> resolves to the built-in comparison of pointers, whose order must then be total
+template <typename T, typename U>
+concept builtin_pointer_comparison = convertible_to<T, const volatile void *> && convertible_to<U, const volatile void *> &&
+                                     !requires(T &&t, U &&u) { operator<=>(static_cast<T &&>(t), static_cast<U &&>(u)); } &&
+                                     !requires(T &&t, U &&u) { static_cast<T &&>(t).operator<=>(static_cast<U &&>(u)); };
+} // namespace __etl
+
+struct compare_three_way {
+    template <typename T, typename U>
+        requires three_way_comparable_with<T, U>
+    constexpr auto operator()(T &&t, U &&u) const noexcept(noexcept(std::declval<T>() <=> std::declval<U>())) {
+        if constexpr (__etl::builtin_pointer_comparison<T, U>) {
+            if !consteval {
+                return reinterpret_cast<uintptr_t>(static_cast<const volatile void *>(static_cast<T &&>(t))) <=>
+                       reinterpret_cast<uintptr_t>(static_cast<const volatile void *>(static_cast<U &&>(u)));
+            }
+        }
+        return static_cast<T &&>(t) <=> static_cast<U &&>(u);
+    }
+    using is_transparent = void;
+};
+
+// [cmp.alg]: strong_order, weak_order, partial_order and the fallbacks
+namespace __etl::order_cpo {
+void strong_order() = delete;
+void weak_order() = delete;
+void partial_order() = delete;
+
+template <typename T, typename U>
+concept same_decayed = __is_same(decayed<T>, decayed<U>);
+template <typename T>
+concept floating = is_floating_point<decayed<T>>::value;
+
+/// Integer, or sign-and-magnitude pair, ordered like ISO 60559 totalOrder
+template <typename T> constexpr strong_ordering total_order(T x, T y) noexcept {
+#if __LDBL_MANT_DIG__ == 64
+    if constexpr (__is_same(T, long double)) {
+        // x87 extended format: explicit significand, then sign and exponent, then padding bytes,
+        // which only unsigned char may receive during constant evaluation
+        struct bits {
+            unsigned long long significand;
+            unsigned short sign_exponent;
+            unsigned char padding[sizeof(long double) - 10];
+        };
+        const bits a = __builtin_bit_cast(bits, x);
+        const bits b = __builtin_bit_cast(bits, y);
+        const bool negative = (a.sign_exponent & 0x8000U) != 0;
+        if (negative != ((b.sign_exponent & 0x8000U) != 0))
+            return negative ? strong_ordering::less : strong_ordering::greater;
+        strong_ordering magnitude = (a.sign_exponent & 0x7fffU) <=> (b.sign_exponent & 0x7fffU);
+        if (magnitude == 0)
+            magnitude = a.significand <=> b.significand;
+        return negative ? 0 <=> magnitude : magnitude;
+    } else
+#endif
+    {
+        static_assert(sizeof(T) == 4 || sizeof(T) == 8
+#ifdef __SIZEOF_INT128__
+                          || sizeof(T) == 16
+#endif
+                      ,
+                      "unsupported floating-point format");
+        const auto order = []<typename Int>(Int a, Int b) {
+            // Negative values: the greater magnitude is the smaller one
+            const Int magnitude = static_cast<Int>(~(static_cast<Int>(1) << (sizeof(Int) * __CHAR_BIT__ - 1)));
+            if (a < 0)
+                a ^= magnitude;
+            if (b < 0)
+                b ^= magnitude;
+            return a < b ? strong_ordering::less : b < a ? strong_ordering::greater : strong_ordering::equal;
+        };
+        if constexpr (sizeof(T) == 4) {
+            return order(__builtin_bit_cast(int32_t, x), __builtin_bit_cast(int32_t, y));
+        } else if constexpr (sizeof(T) == 8) {
+            return order(__builtin_bit_cast(int64_t, x), __builtin_bit_cast(int64_t, y));
+        }
+#ifdef __SIZEOF_INT128__
+        else {
+            __extension__ using int128 = __int128;
+            return order(__builtin_bit_cast(int128, x), __builtin_bit_cast(int128, y));
+        }
+#endif
+    }
+}
+
+/// -NaN < numbers (with -0 equivalent to +0) < +NaN
+template <typename T> constexpr weak_ordering weak_float_order(T x, T y) noexcept {
+    const auto position = [](T v) { return !__builtin_isnan(v) ? 0 : __builtin_signbit(v) ? -1 : 1; };
+    const int a = position(x);
+    const int b = position(y);
+    if (a != b)
+        return a < b ? weak_ordering::less : weak_ordering::greater;
+    if (a != 0)
+        return weak_ordering::equivalent;
+    return x < y ? weak_ordering::less : y < x ? weak_ordering::greater : weak_ordering::equivalent;
+}
+
+template <typename T, typename U>
+concept adl_strong = requires(T &&t, U &&u) { strong_ordering(strong_order(static_cast<T &&>(t), static_cast<U &&>(u))); };
+template <typename T, typename U>
+concept adl_weak = requires(T &&t, U &&u) { weak_ordering(weak_order(static_cast<T &&>(t), static_cast<U &&>(u))); };
+template <typename T, typename U>
+concept adl_partial = requires(T &&t, U &&u) { partial_ordering(partial_order(static_cast<T &&>(t), static_cast<U &&>(u))); };
+template <typename Category, typename T, typename U>
+concept spaceship = requires(T &&t, U &&u) { Category(compare_three_way()(static_cast<T &&>(t), static_cast<U &&>(u))); };
+
+struct strong_order_function {
+    template <typename T, typename U>
+        requires same_decayed<T, U> && (adl_strong<T, U> || floating<T> || spaceship<strong_ordering, T, U>)
+    constexpr strong_ordering operator()(T &&t, U &&u) const noexcept(nothrow<T, U>()) {
+        if constexpr (adl_strong<T, U>) {
+            return strong_ordering(strong_order(static_cast<T &&>(t), static_cast<U &&>(u)));
+        } else if constexpr (floating<T>) {
+            return __etl::order_cpo::total_order<decayed<T>>(t, u);
+        } else {
+            return strong_ordering(compare_three_way()(static_cast<T &&>(t), static_cast<U &&>(u)));
+        }
+    }
+
+private:
+    template <typename T, typename U> static consteval bool nothrow() {
+        if constexpr (adl_strong<T, U>) {
+            return noexcept(strong_ordering(strong_order(std::declval<T>(), std::declval<U>())));
+        } else if constexpr (floating<T>) {
+            return true;
+        } else {
+            return noexcept(strong_ordering(compare_three_way()(std::declval<T>(), std::declval<U>())));
+        }
+    }
+};
+
+struct weak_order_function {
+    template <typename T, typename U>
+        requires same_decayed<T, U> &&
+                 (adl_weak<T, U> || floating<T> || spaceship<weak_ordering, T, U> ||
+                  requires(T &&t, U &&u) { strong_order_function()(static_cast<T &&>(t), static_cast<U &&>(u)); })
+    constexpr weak_ordering operator()(T &&t, U &&u) const noexcept(nothrow<T, U>()) {
+        if constexpr (adl_weak<T, U>) {
+            return weak_ordering(weak_order(static_cast<T &&>(t), static_cast<U &&>(u)));
+        } else if constexpr (floating<T>) {
+            return __etl::order_cpo::weak_float_order<decayed<T>>(t, u);
+        } else if constexpr (spaceship<weak_ordering, T, U>) {
+            return weak_ordering(compare_three_way()(static_cast<T &&>(t), static_cast<U &&>(u)));
+        } else {
+            return weak_ordering(strong_order_function()(static_cast<T &&>(t), static_cast<U &&>(u)));
+        }
+    }
+
+private:
+    template <typename T, typename U> static consteval bool nothrow() {
+        if constexpr (adl_weak<T, U>) {
+            return noexcept(weak_ordering(weak_order(std::declval<T>(), std::declval<U>())));
+        } else if constexpr (floating<T>) {
+            return true;
+        } else if constexpr (spaceship<weak_ordering, T, U>) {
+            return noexcept(weak_ordering(compare_three_way()(std::declval<T>(), std::declval<U>())));
+        } else {
+            return noexcept(strong_order_function()(std::declval<T>(), std::declval<U>()));
+        }
+    }
+};
+
+struct partial_order_function {
+    template <typename T, typename U>
+        requires same_decayed<T, U> &&
+                 (adl_partial<T, U> || spaceship<partial_ordering, T, U> ||
+                  requires(T &&t, U &&u) { weak_order_function()(static_cast<T &&>(t), static_cast<U &&>(u)); })
+    constexpr partial_ordering operator()(T &&t, U &&u) const noexcept(nothrow<T, U>()) {
+        if constexpr (adl_partial<T, U>) {
+            return partial_ordering(partial_order(static_cast<T &&>(t), static_cast<U &&>(u)));
+        } else if constexpr (spaceship<partial_ordering, T, U>) {
+            return partial_ordering(compare_three_way()(static_cast<T &&>(t), static_cast<U &&>(u)));
+        } else {
+            return partial_ordering(weak_order_function()(static_cast<T &&>(t), static_cast<U &&>(u)));
+        }
+    }
+
+private:
+    template <typename T, typename U> static consteval bool nothrow() {
+        if constexpr (adl_partial<T, U>) {
+            return noexcept(partial_ordering(partial_order(std::declval<T>(), std::declval<U>())));
+        } else if constexpr (spaceship<partial_ordering, T, U>) {
+            return noexcept(partial_ordering(compare_three_way()(std::declval<T>(), std::declval<U>())));
+        } else {
+            return noexcept(weak_order_function()(std::declval<T>(), std::declval<U>()));
+        }
+    }
+};
+
+template <typename T, typename U>
+concept equal_and_less = requires(T &&t, U &&u) {
+    { t == u } -> boolean_testable;
+    { t < u } -> boolean_testable;
+};
+
+template <typename T, typename U>
+concept equal_and_both_less = equal_and_less<T, U> && requires(T &&t, U &&u) {
+    { u < t } -> boolean_testable;
+};
+
+/// compare_strong_order_fallback and compare_weak_order_fallback
+template <typename Category, typename Order> struct ordered_fallback {
+    template <typename T, typename U>
+        requires same_decayed<T, U> &&
+                 (requires(T &&t, U &&u) { Order()(static_cast<T &&>(t), static_cast<U &&>(u)); } || equal_and_less<T, U>)
+    constexpr Category operator()(T &&t, U &&u) const noexcept(nothrow<T, U>()) {
+        if constexpr (requires { Order()(static_cast<T &&>(t), static_cast<U &&>(u)); }) {
+            return Order()(static_cast<T &&>(t), static_cast<U &&>(u));
+        } else {
+            return t == u  ? Category(strong_ordering::equal)
+                   : t < u ? Category(strong_ordering::less)
+                           : Category(strong_ordering::greater);
+        }
+    }
+
+private:
+    template <typename T, typename U> static consteval bool nothrow() {
+        if constexpr (requires { Order()(std::declval<T>(), std::declval<U>()); }) {
+            return noexcept(Order()(std::declval<T>(), std::declval<U>()));
+        } else {
+            return noexcept(bool(std::declval<T &>() == std::declval<U &>())) &&
+                   noexcept(bool(std::declval<T &>() < std::declval<U &>()));
+        }
+    }
+};
+
+struct partial_order_fallback_function {
+    template <typename T, typename U>
+        requires same_decayed<T, U> && (requires(T &&t, U &&u) {
+                     partial_order_function()(static_cast<T &&>(t), static_cast<U &&>(u));
+                 } || equal_and_both_less<T, U>)
+    constexpr partial_ordering operator()(T &&t, U &&u) const noexcept(nothrow<T, U>()) {
+        if constexpr (requires { partial_order_function()(static_cast<T &&>(t), static_cast<U &&>(u)); }) {
+            return partial_order_function()(static_cast<T &&>(t), static_cast<U &&>(u));
+        } else {
+            return t == u  ? partial_ordering::equivalent
+                   : t < u ? partial_ordering::less
+                   : u < t ? partial_ordering::greater
+                           : partial_ordering::unordered;
+        }
+    }
+
+private:
+    template <typename T, typename U> static consteval bool nothrow() {
+        if constexpr (requires { partial_order_function()(std::declval<T>(), std::declval<U>()); }) {
+            return noexcept(partial_order_function()(std::declval<T>(), std::declval<U>()));
+        } else {
+            return noexcept(bool(std::declval<T &>() == std::declval<U &>())) &&
+                   noexcept(bool(std::declval<T &>() < std::declval<U &>())) &&
+                   noexcept(bool(std::declval<U &>() < std::declval<T &>()));
+        }
+    }
+};
+} // namespace __etl::order_cpo
+
+inline namespace __cpo {
+inline constexpr __etl::order_cpo::strong_order_function strong_order{};
+inline constexpr __etl::order_cpo::weak_order_function weak_order{};
+inline constexpr __etl::order_cpo::partial_order_function partial_order{};
+inline constexpr __etl::order_cpo::ordered_fallback<strong_ordering, __etl::order_cpo::strong_order_function>
+    compare_strong_order_fallback{};
+inline constexpr __etl::order_cpo::ordered_fallback<weak_ordering, __etl::order_cpo::weak_order_function>
+    compare_weak_order_fallback{};
+inline constexpr __etl::order_cpo::partial_order_fallback_function compare_partial_order_fallback{};
+} // namespace __cpo
+
+} // namespace std

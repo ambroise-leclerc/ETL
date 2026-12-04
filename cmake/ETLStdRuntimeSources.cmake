@@ -24,8 +24,10 @@ set(ETLSTD_RUNTIME_SOURCES
     ${CMAKE_CURRENT_LIST_DIR}/../libstd/src/runtime/new_nothrow.cpp
     ${CMAKE_CURRENT_LIST_DIR}/../libstd/src/runtime/new_nothrow_aligned.cpp
     ${CMAKE_CURRENT_LIST_DIR}/../libstd/src/runtime/new_scalar.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/../libstd/src/runtime/quick_exit.cpp
     ${CMAKE_CURRENT_LIST_DIR}/../libstd/src/runtime/stdexcept.cpp
     ${CMAKE_CURRENT_LIST_DIR}/../libstd/src/runtime/terminate.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/../libstd/src/runtime/underscore_exit.cpp
 )
 # Default platform hooks. The allocation backend is apart: it is the one users of the lists replace.
 set(ETLSTD_PLATFORM_COMMON_SOURCES

@@ -1,0 +1,23 @@
+/// @file cstdlib
+/// @author Ambroise Leclerc
+/// @brief Freestanding part of <stdlib.h>: sizes and program termination.
+//
+// Embedded Template Library
+// Copyright (c) 2026, Ambroise Leclerc
+//   All rights reserved. BSD license, see the LICENSE file of the repository.
+#pragma once
+
+#include <stddef.h>
+#include <stdlib.h>
+
+// The language linkage of a callback is not part of its type with GCC: one atexit and one
+// at_quick_exit declaration accept both the extern "C" and the extern "C++" handlers.
+namespace std {
+using ::_Exit;
+using ::abort;
+using ::at_quick_exit;
+using ::atexit;
+using ::exit;
+using ::quick_exit;
+using ::size_t;
+} // namespace std

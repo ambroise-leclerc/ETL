@@ -33,34 +33,29 @@
 #pragma once
 
 namespace std {
-template<typename T>
-class initializer_list {
- public:
-  using value_type      = T;
-  using reference       = const T&;
-  using const_reference = const T&;
-  using size_type       = size_t;
-  using iterator        = const T*;
-  using const_iterator  = const T*;
-  
-  
-  constexpr initializer_list() noexcept : begin_(nullptr), size_(0) {}
 
-  constexpr size_t   size()  const noexcept { return size_; }
-  constexpr const T* begin() const noexcept { return begin_; }
-  constexpr const T* end()   const noexcept { return begin_+size_; }
-    
- private:
-  iterator begin_;
-  size_type size_;
+// The compiler builds instances from the two members, in this order.
+template <typename E> class initializer_list {
+public:
+    using value_type = E;
+    using reference = const E &;
+    using const_reference = const E &;
+    using size_type = decltype(sizeof(0)); // size_t, without including <cstddef>
+    using iterator = const E *;
+    using const_iterator = const E *;
+
+    constexpr initializer_list() noexcept : begin_(nullptr), size_(0) {}
+
+    constexpr size_type size() const noexcept { return size_; }
+    constexpr const E *begin() const noexcept { return begin_; }
+    constexpr const E *end() const noexcept { return begin_ + size_; }
+
+private:
+    iterator begin_;
+    size_type size_;
 };
 
-template<typename T> 
-constexpr const T* begin(initializer_list<T> list) noexcept { return list.begin(); }
-  
-template<typename T>
-constexpr const T* end(initializer_list<T> list) noexcept { return list.end(); }
+template <typename E> constexpr const E *begin(initializer_list<E> il) noexcept { return il.begin(); }
+template <typename E> constexpr const E *end(initializer_list<E> il) noexcept { return il.end(); }
 
-
-  
-} // namespace std  
+} // namespace std

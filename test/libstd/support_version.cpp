@@ -1,0 +1,27 @@
+// <version> ([version.syn]): the macros of <version> are those of the headers
+#include "../libstd_harness/harness.h"
+
+#include <version>
+
+static_assert(__cpp_lib_bit_cast == 201806L);
+static_assert(__cpp_lib_bitops == 201907L);
+static_assert(__cpp_lib_byte == 201603L);
+static_assert(__cpp_lib_byteswap == 202110L);
+static_assert(__cpp_lib_concepts == 202207L);
+static_assert(__cpp_lib_constexpr_charconv == 202207L);
+static_assert(__cpp_lib_endian == 201907L);
+static_assert(__cpp_lib_int_pow2 == 202002L);
+static_assert(__cpp_lib_integer_sequence == 201304L);
+static_assert(__cpp_lib_logical_traits == 201510L);
+static_assert(__cpp_lib_three_way_comparison == 201907L);
+
+// The headers redefine them identically, which the compiler checks
+#include <bit>
+#include <charconv>
+#include <compare>
+#include <concepts>
+#include <cstddef>
+#include <type_traits>
+#include <utility>
+
+TEST_CASE("feature-test macros are consistent", "[libstd][support]") { CHECK(__cpp_lib_byte == 201603L); }

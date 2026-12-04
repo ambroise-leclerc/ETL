@@ -33,6 +33,8 @@
 #pragma once
 #include <stddef.h>
 
+#define __cpp_lib_byte 201603L
+
 namespace std {
 using ::ptrdiff_t;
 using ::size_t;
@@ -42,6 +44,72 @@ using max_align_t = double;
 #else
 using ::max_align_t;
 #endif
+
+enum class byte : unsigned char {};
+
+namespace __etl {
+// <type_traits> includes this header: the constraint of the byte operations cannot use it
+template <typename T> inline constexpr bool byte_operand = false;
+template <typename T> inline constexpr bool byte_operand<const T> = byte_operand<T>;
+template <typename T> inline constexpr bool byte_operand<volatile T> = byte_operand<T>;
+template <typename T> inline constexpr bool byte_operand<const volatile T> = byte_operand<T>;
+template <> inline constexpr bool byte_operand<bool> = true;
+template <> inline constexpr bool byte_operand<char> = true;
+template <> inline constexpr bool byte_operand<signed char> = true;
+template <> inline constexpr bool byte_operand<unsigned char> = true;
+template <> inline constexpr bool byte_operand<wchar_t> = true;
+template <> inline constexpr bool byte_operand<char8_t> = true;
+template <> inline constexpr bool byte_operand<char16_t> = true;
+template <> inline constexpr bool byte_operand<char32_t> = true;
+template <> inline constexpr bool byte_operand<short> = true;
+template <> inline constexpr bool byte_operand<unsigned short> = true;
+template <> inline constexpr bool byte_operand<int> = true;
+template <> inline constexpr bool byte_operand<unsigned int> = true;
+template <> inline constexpr bool byte_operand<long> = true;
+template <> inline constexpr bool byte_operand<unsigned long> = true;
+template <> inline constexpr bool byte_operand<long long> = true;
+template <> inline constexpr bool byte_operand<unsigned long long> = true;
+} // namespace __etl
+
+template <typename IntType>
+    requires __etl::byte_operand<IntType>
+constexpr byte operator<<(byte b, IntType shift) noexcept {
+    return static_cast<byte>(static_cast<unsigned int>(b) << shift);
+}
+template <typename IntType>
+    requires __etl::byte_operand<IntType>
+constexpr byte operator>>(byte b, IntType shift) noexcept {
+    return static_cast<byte>(static_cast<unsigned int>(b) >> shift);
+}
+template <typename IntType>
+    requires __etl::byte_operand<IntType>
+constexpr byte &operator<<=(byte &b, IntType shift) noexcept {
+    return b = b << shift;
+}
+template <typename IntType>
+    requires __etl::byte_operand<IntType>
+constexpr byte &operator>>=(byte &b, IntType shift) noexcept {
+    return b = b >> shift;
+}
+constexpr byte operator|(byte l, byte r) noexcept {
+    return static_cast<byte>(static_cast<unsigned int>(l) | static_cast<unsigned int>(r));
+}
+constexpr byte operator&(byte l, byte r) noexcept {
+    return static_cast<byte>(static_cast<unsigned int>(l) & static_cast<unsigned int>(r));
+}
+constexpr byte operator^(byte l, byte r) noexcept {
+    return static_cast<byte>(static_cast<unsigned int>(l) ^ static_cast<unsigned int>(r));
+}
+constexpr byte operator~(byte b) noexcept { return static_cast<byte>(~static_cast<unsigned int>(b)); }
+constexpr byte &operator|=(byte &l, byte r) noexcept { return l = l | r; }
+constexpr byte &operator&=(byte &l, byte r) noexcept { return l = l & r; }
+constexpr byte &operator^=(byte &l, byte r) noexcept { return l = l ^ r; }
+
+template <typename IntType>
+    requires __etl::byte_operand<IntType>
+constexpr IntType to_integer(byte b) noexcept {
+    return static_cast<IntType>(b);
+}
 } // namespace std
 
 using std::nullptr_t;

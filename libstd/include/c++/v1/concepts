@@ -1,0 +1,241 @@
+/// @file concepts
+/// @author Ambroise Leclerc
+/// @brief Language-related, comparison, object and callable concepts ([concepts]).
+//
+// Embedded Template Library
+// Copyright (c) 2026, Ambroise Leclerc
+//   All rights reserved. BSD license, see the LICENSE file of the repository.
+#pragma once
+
+#if !defined(__cpp_concepts) || __cpp_concepts < 201907L
+#error "ETLStd <concepts> needs C++20 concepts"
+#endif
+
+#include "__etl/common_reference.h"
+#include "__etl/invoke.h"
+#include "type_traits"
+
+#define __cpp_lib_concepts 202207L
+
+namespace std {
+
+namespace __etl {
+template <typename T, typename U>
+concept same_impl = __is_same(T, U);
+} // namespace __etl
+
+// [concepts.lang]
+template <typename T, typename U>
+concept same_as = __etl::same_impl<T, U> && __etl::same_impl<U, T>;
+
+template <typename Derived, typename Base>
+concept derived_from =
+    __is_base_of(Base, Derived) && __etl::implicitly_convertible<const volatile Derived *, const volatile Base *>;
+
+template <typename From, typename To>
+concept convertible_to = __etl::implicitly_convertible<From, To> && requires { static_cast<To>(std::declval<From>()); };
+
+template <typename T, typename U>
+concept common_reference_with = same_as<common_reference_t<T, U>, common_reference_t<U, T>> &&
+                                convertible_to<T, common_reference_t<T, U>> && convertible_to<U, common_reference_t<T, U>>;
+
+namespace __etl {
+template <typename T> using const_lvalue = const typename std::remove_reference<T>::type &;
+} // namespace __etl
+
+template <typename T, typename U>
+concept common_with =
+    same_as<common_type_t<T, U>, common_type_t<U, T>> &&
+    requires {
+        static_cast<common_type_t<T, U>>(std::declval<T>());
+        static_cast<common_type_t<T, U>>(std::declval<U>());
+    } && common_reference_with<__etl::const_lvalue<T> &, __etl::const_lvalue<U> &> &&
+    common_reference_with<common_type_t<T, U> &, common_reference_t<__etl::const_lvalue<T> &, __etl::const_lvalue<U> &>>;
+
+// [concepts.arithmetic]
+template <typename T>
+concept integral = is_integral_v<T>;
+template <typename T>
+concept signed_integral = integral<T> && is_signed_v<T>;
+template <typename T>
+concept unsigned_integral = integral<T> && !signed_integral<T>;
+template <typename T>
+concept floating_point = is_floating_point_v<T>;
+
+template <typename Lhs, typename Rhs>
+concept assignable_from =
+    is_lvalue_reference<Lhs>::value && common_reference_with<__etl::const_lvalue<Lhs>, __etl::const_lvalue<Rhs>> &&
+    requires(Lhs lhs, Rhs &&rhs) {
+        { lhs = static_cast<Rhs &&>(rhs) } -> same_as<Lhs>;
+    };
+
+// [concepts.destructible] to [concepts.copyconstruct]
+namespace __etl {
+template <typename T> inline constexpr bool nothrow_destructible = requires(T &t) { requires noexcept(t.~T()); };
+template <typename T> inline constexpr bool nothrow_destructible<T &> = true;
+template <typename T> inline constexpr bool nothrow_destructible<T &&> = true;
+template <typename T> inline constexpr bool nothrow_destructible<T[]> = false;
+template <typename T, decltype(sizeof(0)) N> inline constexpr bool nothrow_destructible<T[N]> = nothrow_destructible<T>;
+} // namespace __etl
+
+template <typename T>
+concept destructible = __etl::nothrow_destructible<T>;
+
+template <typename T, typename... Args>
+concept constructible_from = destructible<T> && __is_constructible(T, Args...);
+
+template <typename T>
+concept default_initializable = constructible_from<T> && requires { T{}; } && requires { ::new T; };
+
+template <typename T>
+concept move_constructible = constructible_from<T, T> && convertible_to<T, T>;
+
+// [concept.swappable]: the ranges::swap customization point object
+namespace __etl::swap_cpo {
+template <typename T> void swap(T &, T &) = delete;
+
+template <typename T>
+concept class_or_enum = __is_class(T) || __is_union(T) || __is_enum(T);
+
+template <typename T, typename U>
+concept found_by_adl =
+    (class_or_enum<typename std::remove_reference<T>::type> || class_or_enum<typename std::remove_reference<U>::type>) &&
+    requires(T &&t, U &&u) { swap(static_cast<T &&>(t), static_cast<U &&>(u)); };
+
+template <typename T>
+inline constexpr bool nothrow_exchange = __is_nothrow_constructible(T, T) && __is_nothrow_assignable(T &, T);
+
+struct function {
+    template <typename T, typename U>
+        requires found_by_adl<T, U>
+    constexpr void operator()(T &&t, U &&u) const noexcept(noexcept(swap(static_cast<T &&>(t), static_cast<U &&>(u)))) {
+        static_cast<void>(swap(static_cast<T &&>(t), static_cast<U &&>(u)));
+    }
+
+    // Self is deduced late: the class is complete when elements, possibly arrays, are checked
+    template <typename T, typename U, decltype(sizeof(0)) N, typename Self = function>
+        requires(!found_by_adl<T (&)[N], U (&)[N]>) && requires(const Self &self, T &t, U &u) { self(t, u); }
+    constexpr void operator()(T (&t)[N], U (&u)[N]) const
+        noexcept(noexcept(std::declval<const Self &>()(std::declval<T &>(), std::declval<U &>()))) {
+        for (decltype(sizeof(0)) i = 0; i < N; ++i)
+            (*this)(t[i], u[i]);
+    }
+
+    template <typename T>
+        requires(!found_by_adl<T &, T &>) && move_constructible<T> && assignable_from<T &, T>
+    constexpr void operator()(T &a, T &b) const noexcept(nothrow_exchange<T>) {
+        T tmp(static_cast<T &&>(a));
+        a = static_cast<T &&>(b);
+        b = static_cast<T &&>(tmp);
+    }
+};
+} // namespace __etl::swap_cpo
+
+namespace ranges {
+inline namespace __cpo {
+inline constexpr __etl::swap_cpo::function swap{};
+} // namespace __cpo
+} // namespace ranges
+
+template <typename T>
+concept swappable = requires(T &a, T &b) { ranges::swap(a, b); };
+
+template <typename T, typename U>
+concept swappable_with = common_reference_with<T, U> && requires(T &&t, U &&u) {
+    ranges::swap(static_cast<T &&>(t), static_cast<T &&>(t));
+    ranges::swap(static_cast<U &&>(u), static_cast<U &&>(u));
+    ranges::swap(static_cast<T &&>(t), static_cast<U &&>(u));
+    ranges::swap(static_cast<U &&>(u), static_cast<T &&>(t));
+};
+
+template <typename T>
+concept copy_constructible =
+    move_constructible<T> && constructible_from<T, T &> && convertible_to<T &, T> && constructible_from<T, const T &> &&
+    convertible_to<const T &, T> && constructible_from<T, const T> && convertible_to<const T, T>;
+
+// [concepts.compare]
+namespace __etl {
+template <typename B>
+concept boolean_testable_impl = convertible_to<B, bool>;
+template <typename B>
+concept boolean_testable = boolean_testable_impl<B> && requires(B &&b) {
+    { !static_cast<B &&>(b) } -> boolean_testable_impl;
+};
+
+template <typename T, typename U>
+concept weakly_equality_comparable_with = requires(const_lvalue<T> t, const_lvalue<U> u) {
+    { t == u } -> boolean_testable;
+    { t != u } -> boolean_testable;
+    { u == t } -> boolean_testable;
+    { u != t } -> boolean_testable;
+};
+
+template <typename T, typename U>
+concept partially_ordered_with = requires(const_lvalue<T> t, const_lvalue<U> u) {
+    { t < u } -> boolean_testable;
+    { t > u } -> boolean_testable;
+    { t <= u } -> boolean_testable;
+    { t >= u } -> boolean_testable;
+    { u < t } -> boolean_testable;
+    { u > t } -> boolean_testable;
+    { u <= t } -> boolean_testable;
+    { u >= t } -> boolean_testable;
+};
+
+template <typename T, typename U, typename C = common_reference_t<const T &, const U &>>
+concept comparison_common_type_impl =
+    same_as<common_reference_t<const T &, const U &>, common_reference_t<const U &, const T &>> && requires {
+        requires convertible_to<const T &, const C &> || convertible_to<T, const C &>;
+        requires convertible_to<const U &, const C &> || convertible_to<U, const C &>;
+    };
+template <typename T, typename U>
+concept comparison_common_type = comparison_common_type_impl<unqualified<T>, unqualified<U>>;
+} // namespace __etl
+
+template <typename T>
+concept equality_comparable = __etl::weakly_equality_comparable_with<T, T>;
+
+template <typename T, typename U>
+concept equality_comparable_with = equality_comparable<T> && equality_comparable<U> && __etl::comparison_common_type<T, U> &&
+                                   equality_comparable<common_reference_t<__etl::const_lvalue<T>, __etl::const_lvalue<U>>> &&
+                                   __etl::weakly_equality_comparable_with<T, U>;
+
+template <typename T>
+concept totally_ordered = equality_comparable<T> && __etl::partially_ordered_with<T, T>;
+
+template <typename T, typename U>
+concept totally_ordered_with =
+    totally_ordered<T> && totally_ordered<U> && equality_comparable_with<T, U> &&
+    totally_ordered<common_reference_t<__etl::const_lvalue<T>, __etl::const_lvalue<U>>> && __etl::partially_ordered_with<T, U>;
+
+// [concepts.object]
+template <typename T>
+concept movable = is_object_v<T> && move_constructible<T> && assignable_from<T &, T> && swappable<T>;
+template <typename T>
+concept copyable = copy_constructible<T> && movable<T> && assignable_from<T &, T &> && assignable_from<T &, const T &> &&
+                   assignable_from<T &, const T>;
+template <typename T>
+concept semiregular = copyable<T> && default_initializable<T>;
+template <typename T>
+concept regular = semiregular<T> && equality_comparable<T>;
+
+// [concepts.callable]
+template <typename F, typename... Args>
+concept invocable = requires(F &&f, Args &&...args) { __etl::invoke(static_cast<F &&>(f), static_cast<Args &&>(args)...); };
+
+template <typename F, typename... Args>
+concept regular_invocable = invocable<F, Args...>;
+
+template <typename F, typename... Args>
+concept predicate = regular_invocable<F, Args...> && requires(F &&f, Args &&...args) {
+    { __etl::invoke(static_cast<F &&>(f), static_cast<Args &&>(args)...) } -> __etl::boolean_testable;
+};
+
+template <typename R, typename T, typename U>
+concept relation = predicate<R, T, T> && predicate<R, U, U> && predicate<R, T, U> && predicate<R, U, T>;
+template <typename R, typename T, typename U>
+concept equivalence_relation = relation<R, T, U>;
+template <typename R, typename T, typename U>
+concept strict_weak_order = relation<R, T, U>;
+
+} // namespace std

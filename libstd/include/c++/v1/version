@@ -1,0 +1,21 @@
+/// @file version
+/// @author Ambroise Leclerc
+/// @brief Library feature-test macros of the complete facilities ([version.syn]).
+//
+// Embedded Template Library
+// Copyright (c) 2026, Ambroise Leclerc
+//   All rights reserved. BSD license, see the LICENSE file of the repository.
+#pragma once
+
+// A macro appears here and in its own headers once the facility is complete, never before.
+#define __cpp_lib_bit_cast 201806L
+#define __cpp_lib_bitops 201907L
+#define __cpp_lib_byte 201603L
+#define __cpp_lib_byteswap 202110L
+#define __cpp_lib_concepts 202207L
+#define __cpp_lib_constexpr_charconv 202207L
+#define __cpp_lib_endian 201907L
+#define __cpp_lib_int_pow2 202002L
+#define __cpp_lib_integer_sequence 201304L
+#define __cpp_lib_logical_traits 201510L
+#define __cpp_lib_three_way_comparison 201907L

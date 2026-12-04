@@ -1549,15 +1549,20 @@
       "id": "fs.cstddef.byte",
       "header": "<cstddef>",
       "entity": "byte",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_byte",
         "value": 201603
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/cstddef"
+      ],
+      "test_paths": [
+        "test/libstd/core_cstddef.cpp",
+        "test/libstd_headers/core/cstddef.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstddef.syn",
@@ -1612,12 +1617,17 @@
       "id": "fs.cstddef.to-integer",
       "header": "<cstddef>",
       "entity": "to_integer",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cstddef"
+      ],
+      "test_paths": [
+        "test/libstd/core_cstddef.cpp",
+        "test/libstd_headers/core/cstddef.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstddef.syn",
@@ -1628,12 +1638,17 @@
       "id": "fs.cstddef.operator-left-shift-assign-byte",
       "header": "<cstddef>",
       "entity": "operator<<=(byte)",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cstddef"
+      ],
+      "test_paths": [
+        "test/libstd/core_cstddef.cpp",
+        "test/libstd_headers/core/cstddef.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstddef.syn",
@@ -1644,12 +1659,17 @@
       "id": "fs.cstddef.operator-left-shift-byte",
       "header": "<cstddef>",
       "entity": "operator<<(byte)",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cstddef"
+      ],
+      "test_paths": [
+        "test/libstd/core_cstddef.cpp",
+        "test/libstd_headers/core/cstddef.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstddef.syn",
@@ -1660,12 +1680,17 @@
       "id": "fs.cstddef.operator-right-shift-assign-byte",
       "header": "<cstddef>",
       "entity": "operator>>=(byte)",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cstddef"
+      ],
+      "test_paths": [
+        "test/libstd/core_cstddef.cpp",
+        "test/libstd_headers/core/cstddef.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstddef.syn",
@@ -1676,12 +1701,17 @@
       "id": "fs.cstddef.operator-right-shift-byte",
       "header": "<cstddef>",
       "entity": "operator>>(byte)",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cstddef"
+      ],
+      "test_paths": [
+        "test/libstd/core_cstddef.cpp",
+        "test/libstd_headers/core/cstddef.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstddef.syn",
@@ -1692,12 +1722,17 @@
       "id": "fs.cstddef.operator-or-assign-byte",
       "header": "<cstddef>",
       "entity": "operator|=(byte)",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cstddef"
+      ],
+      "test_paths": [
+        "test/libstd/core_cstddef.cpp",
+        "test/libstd_headers/core/cstddef.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstddef.syn",
@@ -1708,12 +1743,17 @@
       "id": "fs.cstddef.operator-or-byte",
       "header": "<cstddef>",
       "entity": "operator|(byte)",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cstddef"
+      ],
+      "test_paths": [
+        "test/libstd/core_cstddef.cpp",
+        "test/libstd_headers/core/cstddef.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstddef.syn",
@@ -1724,12 +1764,17 @@
       "id": "fs.cstddef.operator-and-assign-byte",
       "header": "<cstddef>",
       "entity": "operator&=(byte)",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cstddef"
+      ],
+      "test_paths": [
+        "test/libstd/core_cstddef.cpp",
+        "test/libstd_headers/core/cstddef.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstddef.syn",
@@ -1740,12 +1785,17 @@
       "id": "fs.cstddef.operator-and-byte",
       "header": "<cstddef>",
       "entity": "operator&(byte)",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cstddef"
+      ],
+      "test_paths": [
+        "test/libstd/core_cstddef.cpp",
+        "test/libstd_headers/core/cstddef.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstddef.syn",
@@ -1756,12 +1806,17 @@
       "id": "fs.cstddef.operator-xor-assign-byte",
       "header": "<cstddef>",
       "entity": "operator^=(byte)",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cstddef"
+      ],
+      "test_paths": [
+        "test/libstd/core_cstddef.cpp",
+        "test/libstd_headers/core/cstddef.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstddef.syn",
@@ -1772,12 +1827,17 @@
       "id": "fs.cstddef.operator-xor-byte",
       "header": "<cstddef>",
       "entity": "operator^(byte)",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cstddef"
+      ],
+      "test_paths": [
+        "test/libstd/core_cstddef.cpp",
+        "test/libstd_headers/core/cstddef.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstddef.syn",
@@ -1788,12 +1848,17 @@
       "id": "fs.cstddef.operator-not-byte",
       "header": "<cstddef>",
       "entity": "operator~(byte)",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cstddef"
+      ],
+      "test_paths": [
+        "test/libstd/core_cstddef.cpp",
+        "test/libstd_headers/core/cstddef.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstddef.syn",
@@ -1804,12 +1869,18 @@
       "id": "fs.cstdlib.size-t",
       "header": "<cstdlib>",
       "entity": "size_t",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "All freestanding-marked overloads, including both language linkages for termination callbacks. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cstdlib",
+        "libstd/include/c++/v1/stdlib.h"
+      ],
+      "test_paths": [
+        "test/libstd/support_cstdlib.cpp",
+        "test/libstd_headers/core/cstdlib.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstdlib.syn",
@@ -1820,12 +1891,18 @@
       "id": "fs.cstdlib.null",
       "header": "<cstdlib>",
       "entity": "NULL",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "All freestanding-marked overloads, including both language linkages for termination callbacks. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cstdlib",
+        "libstd/include/c++/v1/stdlib.h"
+      ],
+      "test_paths": [
+        "test/libstd/support_cstdlib.cpp",
+        "test/libstd_headers/core/cstdlib.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstdlib.syn",
@@ -1836,12 +1913,18 @@
       "id": "fs.cstdlib.abort",
       "header": "<cstdlib>",
       "entity": "abort",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "All freestanding-marked overloads, including both language linkages for termination callbacks. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cstdlib",
+        "libstd/include/c++/v1/stdlib.h"
+      ],
+      "test_paths": [
+        "test/libstd/support_cstdlib.cpp",
+        "test/libstd_headers/core/cstdlib.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles. On AVR the stdlib.h wrapper declares it noexcept, which avr-libc omits. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstdlib.syn",
@@ -1852,12 +1935,18 @@
       "id": "fs.cstdlib.atexit",
       "header": "<cstdlib>",
       "entity": "atexit",
-      "status": "missing",
+      "status": "implemented",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "All freestanding-marked overloads, including both language linkages for termination callbacks. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cstdlib",
+        "libstd/include/c++/v1/stdlib.h"
+      ],
+      "test_paths": [
+        "test/libstd/support_cstdlib.cpp",
+        "test/libstd_headers/core/cstdlib.cpp"
+      ],
+      "notes": "Declared with its N4950 signature. Compiled and linked on AVR, but its run-time behaviour has not been executed on the target. GCC does not make the language linkage part of the callback type: one declaration serves both overloads. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstdlib.syn",
@@ -1868,12 +1957,20 @@
       "id": "fs.cstdlib.at-quick-exit",
       "header": "<cstdlib>",
       "entity": "at_quick_exit",
-      "status": "missing",
+      "status": "implemented",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "All freestanding-marked overloads, including both language linkages for termination callbacks. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cstdlib",
+        "libstd/include/c++/v1/stdlib.h",
+        "libstd/src/runtime/quick_exit.cpp"
+      ],
+      "test_paths": [
+        "test/libstd/support_cstdlib.cpp",
+        "test/libstd_headers/core/cstdlib.cpp",
+        "tools/test_etlstd_runtime.py"
+      ],
+      "notes": "Declared with its N4950 signature. Compiled and linked on AVR, but its run-time behaviour has not been executed on the target. GCC does not make the language linkage part of the callback type: one declaration serves both overloads. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstdlib.syn",
@@ -1884,12 +1981,18 @@
       "id": "fs.cstdlib.exit",
       "header": "<cstdlib>",
       "entity": "exit",
-      "status": "missing",
+      "status": "partial",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "All freestanding-marked overloads, including both language linkages for termination callbacks. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cstdlib",
+        "libstd/include/c++/v1/stdlib.h"
+      ],
+      "test_paths": [
+        "test/libstd/support_cstdlib.cpp",
+        "test/libstd_headers/core/cstdlib.cpp"
+      ],
+      "notes": "Declared with its N4950 signature. avr-libc runs every atexit function before every destructor of static objects: the interleaved reverse order of [support.start.term] is not met for registrations made during dynamic initialization. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstdlib.syn",
@@ -1900,12 +2003,20 @@
       "id": "fs.cstdlib.underscore-exit",
       "header": "<cstdlib>",
       "entity": "_Exit",
-      "status": "missing",
+      "status": "implemented",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "All freestanding-marked overloads, including both language linkages for termination callbacks. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cstdlib",
+        "libstd/include/c++/v1/stdlib.h",
+        "libstd/src/runtime/underscore_exit.cpp"
+      ],
+      "test_paths": [
+        "test/libstd/support_cstdlib.cpp",
+        "test/libstd_headers/core/cstdlib.cpp",
+        "tools/test_etlstd_runtime.py"
+      ],
+      "notes": "Declared with its N4950 signature. Compiled and linked on AVR, but its run-time behaviour has not been executed on the target. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstdlib.syn",
@@ -1916,12 +2027,20 @@
       "id": "fs.cstdlib.quick-exit",
       "header": "<cstdlib>",
       "entity": "quick_exit",
-      "status": "missing",
+      "status": "implemented",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "All freestanding-marked overloads, including both language linkages for termination callbacks. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cstdlib",
+        "libstd/include/c++/v1/stdlib.h",
+        "libstd/src/runtime/quick_exit.cpp"
+      ],
+      "test_paths": [
+        "test/libstd/support_cstdlib.cpp",
+        "test/libstd_headers/core/cstdlib.cpp",
+        "tools/test_etlstd_runtime.py"
+      ],
+      "notes": "Declared with its N4950 signature. Compiled and linked on AVR, but its run-time behaviour has not been executed on the target. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstdlib.syn",
@@ -3230,14 +3349,17 @@
       "id": "fs.limits.float-round-style",
       "header": "<limits>",
       "entity": "float_round_style",
-      "status": "partial",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
       "source_paths": [
         "libstd/include/c++/v1/limits"
       ],
-      "test_paths": [],
-      "notes": "A declaration exists but is not audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "test_paths": [
+        "test/libstd/core_limits.cpp",
+        "test/libstd_headers/core/limits.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "limits.syn",
@@ -3248,14 +3370,17 @@
       "id": "fs.limits.float-denorm-style",
       "header": "<limits>",
       "entity": "float_denorm_style",
-      "status": "partial",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
       "source_paths": [
         "libstd/include/c++/v1/limits"
       ],
-      "test_paths": [],
-      "notes": "A declaration exists but is not audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "test_paths": [
+        "test/libstd/core_limits.cpp",
+        "test/libstd_headers/core/limits.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "limits.syn",
@@ -3266,14 +3391,17 @@
       "id": "fs.limits.numeric-limits",
       "header": "<limits>",
       "entity": "numeric_limits",
-      "status": "partial",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
       "source_paths": [
         "libstd/include/c++/v1/limits"
       ],
-      "test_paths": [],
-      "notes": "A declaration exists but is not audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "test_paths": [
+        "test/libstd/core_limits.cpp",
+        "test/libstd_headers/core/limits.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "limits.syn",
@@ -3284,12 +3412,17 @@
       "id": "fs.limits.numeric-limits-of-const-t-end",
       "header": "<limits>",
       "entity": "numeric_limits<const T>",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Entire specialization, including all required static members and functions; extended arithmetic types must be covered when provided. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/limits"
+      ],
+      "test_paths": [
+        "test/libstd/core_limits.cpp",
+        "test/libstd_headers/core/limits.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "limits.syn; numeric.limits",
@@ -3300,12 +3433,17 @@
       "id": "fs.limits.numeric-limits-of-volatile-t-end",
       "header": "<limits>",
       "entity": "numeric_limits<volatile T>",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Entire specialization, including all required static members and functions; extended arithmetic types must be covered when provided. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/limits"
+      ],
+      "test_paths": [
+        "test/libstd/core_limits.cpp",
+        "test/libstd_headers/core/limits.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "limits.syn; numeric.limits",
@@ -3316,12 +3454,17 @@
       "id": "fs.limits.numeric-limits-of-const-volatile-t-end",
       "header": "<limits>",
       "entity": "numeric_limits<const volatile T>",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Entire specialization, including all required static members and functions; extended arithmetic types must be covered when provided. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/limits"
+      ],
+      "test_paths": [
+        "test/libstd/core_limits.cpp",
+        "test/libstd_headers/core/limits.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "limits.syn; numeric.limits",
@@ -3332,12 +3475,17 @@
       "id": "fs.limits.numeric-limits-of-bool-end",
       "header": "<limits>",
       "entity": "numeric_limits<bool>",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Entire specialization, including all required static members and functions; extended arithmetic types must be covered when provided. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/limits"
+      ],
+      "test_paths": [
+        "test/libstd/core_limits.cpp",
+        "test/libstd_headers/core/limits.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "limits.syn; numeric.limits",
@@ -3348,12 +3496,17 @@
       "id": "fs.limits.numeric-limits-of-char-end",
       "header": "<limits>",
       "entity": "numeric_limits<char>",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Entire specialization, including all required static members and functions; extended arithmetic types must be covered when provided. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/limits"
+      ],
+      "test_paths": [
+        "test/libstd/core_limits.cpp",
+        "test/libstd_headers/core/limits.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "limits.syn; numeric.limits",
@@ -3364,12 +3517,17 @@
       "id": "fs.limits.numeric-limits-of-signed-char-end",
       "header": "<limits>",
       "entity": "numeric_limits<signed char>",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Entire specialization, including all required static members and functions; extended arithmetic types must be covered when provided. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/limits"
+      ],
+      "test_paths": [
+        "test/libstd/core_limits.cpp",
+        "test/libstd_headers/core/limits.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "limits.syn; numeric.limits",
@@ -3380,12 +3538,17 @@
       "id": "fs.limits.numeric-limits-of-unsigned-char-end",
       "header": "<limits>",
       "entity": "numeric_limits<unsigned char>",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Entire specialization, including all required static members and functions; extended arithmetic types must be covered when provided. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/limits"
+      ],
+      "test_paths": [
+        "test/libstd/core_limits.cpp",
+        "test/libstd_headers/core/limits.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "limits.syn; numeric.limits",
@@ -3396,12 +3559,17 @@
       "id": "fs.limits.numeric-limits-of-char8-t-end",
       "header": "<limits>",
       "entity": "numeric_limits<char8_t>",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Entire specialization, including all required static members and functions; extended arithmetic types must be covered when provided. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/limits"
+      ],
+      "test_paths": [
+        "test/libstd/core_limits.cpp",
+        "test/libstd_headers/core/limits.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "limits.syn; numeric.limits",
@@ -3412,12 +3580,17 @@
       "id": "fs.limits.numeric-limits-of-char16-t-end",
       "header": "<limits>",
       "entity": "numeric_limits<char16_t>",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Entire specialization, including all required static members and functions; extended arithmetic types must be covered when provided. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/limits"
+      ],
+      "test_paths": [
+        "test/libstd/core_limits.cpp",
+        "test/libstd_headers/core/limits.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "limits.syn; numeric.limits",
@@ -3428,12 +3601,17 @@
       "id": "fs.limits.numeric-limits-of-char32-t-end",
       "header": "<limits>",
       "entity": "numeric_limits<char32_t>",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Entire specialization, including all required static members and functions; extended arithmetic types must be covered when provided. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/limits"
+      ],
+      "test_paths": [
+        "test/libstd/core_limits.cpp",
+        "test/libstd_headers/core/limits.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "limits.syn; numeric.limits",
@@ -3444,12 +3622,17 @@
       "id": "fs.limits.numeric-limits-of-wchar-t-end",
       "header": "<limits>",
       "entity": "numeric_limits<wchar_t>",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Entire specialization, including all required static members and functions; extended arithmetic types must be covered when provided. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/limits"
+      ],
+      "test_paths": [
+        "test/libstd/core_limits.cpp",
+        "test/libstd_headers/core/limits.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "limits.syn; numeric.limits",
@@ -3460,12 +3643,17 @@
       "id": "fs.limits.numeric-limits-of-short-end",
       "header": "<limits>",
       "entity": "numeric_limits<short>",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Entire specialization, including all required static members and functions; extended arithmetic types must be covered when provided. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/limits"
+      ],
+      "test_paths": [
+        "test/libstd/core_limits.cpp",
+        "test/libstd_headers/core/limits.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "limits.syn; numeric.limits",
@@ -3476,12 +3664,17 @@
       "id": "fs.limits.numeric-limits-of-int-end",
       "header": "<limits>",
       "entity": "numeric_limits<int>",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Entire specialization, including all required static members and functions; extended arithmetic types must be covered when provided. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/limits"
+      ],
+      "test_paths": [
+        "test/libstd/core_limits.cpp",
+        "test/libstd_headers/core/limits.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "limits.syn; numeric.limits",
@@ -3492,12 +3685,17 @@
       "id": "fs.limits.numeric-limits-of-long-end",
       "header": "<limits>",
       "entity": "numeric_limits<long>",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Entire specialization, including all required static members and functions; extended arithmetic types must be covered when provided. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/limits"
+      ],
+      "test_paths": [
+        "test/libstd/core_limits.cpp",
+        "test/libstd_headers/core/limits.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "limits.syn; numeric.limits",
@@ -3508,12 +3706,17 @@
       "id": "fs.limits.numeric-limits-of-long-long-end",
       "header": "<limits>",
       "entity": "numeric_limits<long long>",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Entire specialization, including all required static members and functions; extended arithmetic types must be covered when provided. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/limits"
+      ],
+      "test_paths": [
+        "test/libstd/core_limits.cpp",
+        "test/libstd_headers/core/limits.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "limits.syn; numeric.limits",
@@ -3524,12 +3727,17 @@
       "id": "fs.limits.numeric-limits-of-unsigned-short-end",
       "header": "<limits>",
       "entity": "numeric_limits<unsigned short>",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Entire specialization, including all required static members and functions; extended arithmetic types must be covered when provided. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/limits"
+      ],
+      "test_paths": [
+        "test/libstd/core_limits.cpp",
+        "test/libstd_headers/core/limits.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "limits.syn; numeric.limits",
@@ -3540,12 +3748,17 @@
       "id": "fs.limits.numeric-limits-of-unsigned-int-end",
       "header": "<limits>",
       "entity": "numeric_limits<unsigned int>",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Entire specialization, including all required static members and functions; extended arithmetic types must be covered when provided. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/limits"
+      ],
+      "test_paths": [
+        "test/libstd/core_limits.cpp",
+        "test/libstd_headers/core/limits.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "limits.syn; numeric.limits",
@@ -3556,12 +3769,17 @@
       "id": "fs.limits.numeric-limits-of-unsigned-long-end",
       "header": "<limits>",
       "entity": "numeric_limits<unsigned long>",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Entire specialization, including all required static members and functions; extended arithmetic types must be covered when provided. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/limits"
+      ],
+      "test_paths": [
+        "test/libstd/core_limits.cpp",
+        "test/libstd_headers/core/limits.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "limits.syn; numeric.limits",
@@ -3572,12 +3790,17 @@
       "id": "fs.limits.numeric-limits-of-unsigned-long-long-end",
       "header": "<limits>",
       "entity": "numeric_limits<unsigned long long>",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Entire specialization, including all required static members and functions; extended arithmetic types must be covered when provided. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/limits"
+      ],
+      "test_paths": [
+        "test/libstd/core_limits.cpp",
+        "test/libstd_headers/core/limits.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "limits.syn; numeric.limits",
@@ -3588,12 +3811,17 @@
       "id": "fs.limits.numeric-limits-of-float-end",
       "header": "<limits>",
       "entity": "numeric_limits<float>",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Entire specialization, including all required static members and functions; extended arithmetic types must be covered when provided. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/limits"
+      ],
+      "test_paths": [
+        "test/libstd/core_limits.cpp",
+        "test/libstd_headers/core/limits.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "limits.syn; numeric.limits",
@@ -3604,12 +3832,17 @@
       "id": "fs.limits.numeric-limits-of-double-end",
       "header": "<limits>",
       "entity": "numeric_limits<double>",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Entire specialization, including all required static members and functions; extended arithmetic types must be covered when provided. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/limits"
+      ],
+      "test_paths": [
+        "test/libstd/core_limits.cpp",
+        "test/libstd_headers/core/limits.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "limits.syn; numeric.limits",
@@ -3620,12 +3853,17 @@
       "id": "fs.limits.numeric-limits-of-long-double-end",
       "header": "<limits>",
       "entity": "numeric_limits<long double>",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Entire specialization, including all required static members and functions; extended arithmetic types must be covered when provided. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/limits"
+      ],
+      "test_paths": [
+        "test/libstd/core_limits.cpp",
+        "test/libstd_headers/core/limits.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "limits.syn; numeric.limits",
@@ -3636,12 +3874,17 @@
       "id": "fs.version.header-availability-and-implementation-information",
       "header": "<version>",
       "entity": "header availability and implementation information",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "LWG 3841 is already incorporated in N4950: the header is mandatory; its hosted feature macros are not all mandatory. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/version"
+      ],
+      "test_paths": [
+        "test/libstd/support_version.cpp",
+        "test/libstd_headers/core/version.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles. Defines the macros of the complete facilities only; later facilities add theirs when complete. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "version.syn",
@@ -6211,14 +6454,18 @@
       "id": "fs.initializer-list.initializer-list",
       "header": "<initializer_list>",
       "entity": "initializer_list",
-      "status": "partial",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
       "source_paths": [
-        "libstd/include/c++/v1/initializer_list"
+        "libstd/include/c++/v1/initializer_list",
+        "libstd/include/c++/v1/__etl/initializer_list.h"
       ],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract. Existing subset requires full contract and feature-macro audit.",
+      "test_paths": [
+        "test/libstd/core_cstddef.cpp",
+        "test/libstd_headers/core/initializer_list.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "initializer.list.syn",
@@ -6229,14 +6476,18 @@
       "id": "fs.initializer-list.begin",
       "header": "<initializer_list>",
       "entity": "begin",
-      "status": "partial",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
       "source_paths": [
-        "libstd/include/c++/v1/initializer_list"
+        "libstd/include/c++/v1/initializer_list",
+        "libstd/include/c++/v1/__etl/initializer_list.h"
       ],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract. Existing subset requires full contract and feature-macro audit.",
+      "test_paths": [
+        "test/libstd/core_cstddef.cpp",
+        "test/libstd_headers/core/initializer_list.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "initializer.list.syn",
@@ -6247,14 +6498,18 @@
       "id": "fs.initializer-list.end",
       "header": "<initializer_list>",
       "entity": "end",
-      "status": "partial",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
       "source_paths": [
-        "libstd/include/c++/v1/initializer_list"
+        "libstd/include/c++/v1/initializer_list",
+        "libstd/include/c++/v1/__etl/initializer_list.h"
       ],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract. Existing subset requires full contract and feature-macro audit.",
+      "test_paths": [
+        "test/libstd/core_cstddef.cpp",
+        "test/libstd_headers/core/initializer_list.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "initializer.list.syn",
@@ -6265,15 +6520,20 @@
       "id": "fs.compare.partial-ordering",
       "header": "<compare>",
       "entity": "partial_ordering",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_three_way_comparison",
         "value": 201907
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/compare"
+      ],
+      "test_paths": [
+        "test/libstd/core_compare.cpp",
+        "test/libstd_headers/core/compare.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles.",
       "normative_reference": {
         "document": "N4950",
         "section": "compare.syn",
@@ -6284,15 +6544,20 @@
       "id": "fs.compare.weak-ordering",
       "header": "<compare>",
       "entity": "weak_ordering",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_three_way_comparison",
         "value": 201907
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/compare"
+      ],
+      "test_paths": [
+        "test/libstd/core_compare.cpp",
+        "test/libstd_headers/core/compare.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles.",
       "normative_reference": {
         "document": "N4950",
         "section": "compare.syn",
@@ -6303,15 +6568,20 @@
       "id": "fs.compare.strong-ordering",
       "header": "<compare>",
       "entity": "strong_ordering",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_three_way_comparison",
         "value": 201907
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/compare"
+      ],
+      "test_paths": [
+        "test/libstd/core_compare.cpp",
+        "test/libstd_headers/core/compare.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles.",
       "normative_reference": {
         "document": "N4950",
         "section": "compare.syn",
@@ -6322,15 +6592,20 @@
       "id": "fs.compare.is-eq",
       "header": "<compare>",
       "entity": "is_eq",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_three_way_comparison",
         "value": 201907
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/compare"
+      ],
+      "test_paths": [
+        "test/libstd/core_compare.cpp",
+        "test/libstd_headers/core/compare.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles.",
       "normative_reference": {
         "document": "N4950",
         "section": "compare.syn",
@@ -6341,15 +6616,20 @@
       "id": "fs.compare.is-neq",
       "header": "<compare>",
       "entity": "is_neq",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_three_way_comparison",
         "value": 201907
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/compare"
+      ],
+      "test_paths": [
+        "test/libstd/core_compare.cpp",
+        "test/libstd_headers/core/compare.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles.",
       "normative_reference": {
         "document": "N4950",
         "section": "compare.syn",
@@ -6360,15 +6640,20 @@
       "id": "fs.compare.is-lt",
       "header": "<compare>",
       "entity": "is_lt",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_three_way_comparison",
         "value": 201907
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/compare"
+      ],
+      "test_paths": [
+        "test/libstd/core_compare.cpp",
+        "test/libstd_headers/core/compare.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles.",
       "normative_reference": {
         "document": "N4950",
         "section": "compare.syn",
@@ -6379,15 +6664,20 @@
       "id": "fs.compare.is-lteq",
       "header": "<compare>",
       "entity": "is_lteq",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_three_way_comparison",
         "value": 201907
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/compare"
+      ],
+      "test_paths": [
+        "test/libstd/core_compare.cpp",
+        "test/libstd_headers/core/compare.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles.",
       "normative_reference": {
         "document": "N4950",
         "section": "compare.syn",
@@ -6398,15 +6688,20 @@
       "id": "fs.compare.is-gt",
       "header": "<compare>",
       "entity": "is_gt",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_three_way_comparison",
         "value": 201907
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/compare"
+      ],
+      "test_paths": [
+        "test/libstd/core_compare.cpp",
+        "test/libstd_headers/core/compare.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles.",
       "normative_reference": {
         "document": "N4950",
         "section": "compare.syn",
@@ -6417,15 +6712,20 @@
       "id": "fs.compare.is-gteq",
       "header": "<compare>",
       "entity": "is_gteq",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_three_way_comparison",
         "value": 201907
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/compare"
+      ],
+      "test_paths": [
+        "test/libstd/core_compare.cpp",
+        "test/libstd_headers/core/compare.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles.",
       "normative_reference": {
         "document": "N4950",
         "section": "compare.syn",
@@ -6436,15 +6736,20 @@
       "id": "fs.compare.common-comparison-category",
       "header": "<compare>",
       "entity": "common_comparison_category",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_three_way_comparison",
         "value": 201907
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/compare"
+      ],
+      "test_paths": [
+        "test/libstd/core_compare.cpp",
+        "test/libstd_headers/core/compare.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles.",
       "normative_reference": {
         "document": "N4950",
         "section": "compare.syn",
@@ -6455,15 +6760,20 @@
       "id": "fs.compare.common-comparison-category-t",
       "header": "<compare>",
       "entity": "common_comparison_category_t",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_three_way_comparison",
         "value": 201907
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/compare"
+      ],
+      "test_paths": [
+        "test/libstd/core_compare.cpp",
+        "test/libstd_headers/core/compare.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles.",
       "normative_reference": {
         "document": "N4950",
         "section": "compare.syn",
@@ -6474,15 +6784,20 @@
       "id": "fs.compare.three-way-comparable",
       "header": "<compare>",
       "entity": "three_way_comparable",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_three_way_comparison",
         "value": 201907
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/compare"
+      ],
+      "test_paths": [
+        "test/libstd/core_compare.cpp",
+        "test/libstd_headers/core/compare.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles.",
       "normative_reference": {
         "document": "N4950",
         "section": "compare.syn",
@@ -6493,15 +6808,20 @@
       "id": "fs.compare.three-way-comparable-with",
       "header": "<compare>",
       "entity": "three_way_comparable_with",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_three_way_comparison",
         "value": 201907
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/compare"
+      ],
+      "test_paths": [
+        "test/libstd/core_compare.cpp",
+        "test/libstd_headers/core/compare.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles.",
       "normative_reference": {
         "document": "N4950",
         "section": "compare.syn",
@@ -6512,15 +6832,20 @@
       "id": "fs.compare.compare-three-way-result",
       "header": "<compare>",
       "entity": "compare_three_way_result",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_three_way_comparison",
         "value": 201907
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/compare"
+      ],
+      "test_paths": [
+        "test/libstd/core_compare.cpp",
+        "test/libstd_headers/core/compare.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles.",
       "normative_reference": {
         "document": "N4950",
         "section": "compare.syn",
@@ -6531,15 +6856,20 @@
       "id": "fs.compare.compare-three-way-result-t",
       "header": "<compare>",
       "entity": "compare_three_way_result_t",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_three_way_comparison",
         "value": 201907
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/compare"
+      ],
+      "test_paths": [
+        "test/libstd/core_compare.cpp",
+        "test/libstd_headers/core/compare.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles.",
       "normative_reference": {
         "document": "N4950",
         "section": "compare.syn",
@@ -6550,15 +6880,20 @@
       "id": "fs.compare.compare-three-way",
       "header": "<compare>",
       "entity": "compare_three_way",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_three_way_comparison",
         "value": 201907
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/compare"
+      ],
+      "test_paths": [
+        "test/libstd/core_compare.cpp",
+        "test/libstd_headers/core/compare.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles.",
       "normative_reference": {
         "document": "N4950",
         "section": "compare.syn",
@@ -6569,15 +6904,20 @@
       "id": "fs.compare.strong-order",
       "header": "<compare>",
       "entity": "strong_order",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_three_way_comparison",
         "value": 201907
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/compare"
+      ],
+      "test_paths": [
+        "test/libstd/core_compare.cpp",
+        "test/libstd_headers/core/compare.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles.",
       "normative_reference": {
         "document": "N4950",
         "section": "compare.syn",
@@ -6588,15 +6928,20 @@
       "id": "fs.compare.weak-order",
       "header": "<compare>",
       "entity": "weak_order",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_three_way_comparison",
         "value": 201907
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/compare"
+      ],
+      "test_paths": [
+        "test/libstd/core_compare.cpp",
+        "test/libstd_headers/core/compare.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles.",
       "normative_reference": {
         "document": "N4950",
         "section": "compare.syn",
@@ -6607,15 +6952,20 @@
       "id": "fs.compare.partial-order",
       "header": "<compare>",
       "entity": "partial_order",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_three_way_comparison",
         "value": 201907
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/compare"
+      ],
+      "test_paths": [
+        "test/libstd/core_compare.cpp",
+        "test/libstd_headers/core/compare.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles.",
       "normative_reference": {
         "document": "N4950",
         "section": "compare.syn",
@@ -6626,15 +6976,20 @@
       "id": "fs.compare.compare-strong-order-fallback",
       "header": "<compare>",
       "entity": "compare_strong_order_fallback",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_three_way_comparison",
         "value": 201907
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/compare"
+      ],
+      "test_paths": [
+        "test/libstd/core_compare.cpp",
+        "test/libstd_headers/core/compare.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles.",
       "normative_reference": {
         "document": "N4950",
         "section": "compare.syn",
@@ -6645,15 +7000,20 @@
       "id": "fs.compare.compare-weak-order-fallback",
       "header": "<compare>",
       "entity": "compare_weak_order_fallback",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_three_way_comparison",
         "value": 201907
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/compare"
+      ],
+      "test_paths": [
+        "test/libstd/core_compare.cpp",
+        "test/libstd_headers/core/compare.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles.",
       "normative_reference": {
         "document": "N4950",
         "section": "compare.syn",
@@ -6664,15 +7024,20 @@
       "id": "fs.compare.compare-partial-order-fallback",
       "header": "<compare>",
       "entity": "compare_partial_order_fallback",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_three_way_comparison",
         "value": 201907
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/compare"
+      ],
+      "test_paths": [
+        "test/libstd/core_compare.cpp",
+        "test/libstd_headers/core/compare.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles.",
       "normative_reference": {
         "document": "N4950",
         "section": "compare.syn",
@@ -6683,15 +7048,20 @@
       "id": "fs.compare.partial-ordering-hidden-friend-operator-equal",
       "header": "<compare>",
       "entity": "partial_ordering hidden friend operator==",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_three_way_comparison",
         "value": 201907
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "All friend overloads, including literal-zero and reversed operands; required indirectly by [freestanding.item].",
+      "source_paths": [
+        "libstd/include/c++/v1/compare"
+      ],
+      "test_paths": [
+        "test/libstd/core_compare.cpp",
+        "test/libstd_headers/core/compare.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles.",
       "normative_reference": {
         "document": "N4950",
         "section": "freestanding.item; cmp.categories",
@@ -6702,15 +7072,20 @@
       "id": "fs.compare.partial-ordering-hidden-friend-operator-less",
       "header": "<compare>",
       "entity": "partial_ordering hidden friend operator<",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_three_way_comparison",
         "value": 201907
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "All friend overloads, including literal-zero and reversed operands; required indirectly by [freestanding.item].",
+      "source_paths": [
+        "libstd/include/c++/v1/compare"
+      ],
+      "test_paths": [
+        "test/libstd/core_compare.cpp",
+        "test/libstd_headers/core/compare.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles.",
       "normative_reference": {
         "document": "N4950",
         "section": "freestanding.item; cmp.categories",
@@ -6721,15 +7096,20 @@
       "id": "fs.compare.partial-ordering-hidden-friend-operator-greater",
       "header": "<compare>",
       "entity": "partial_ordering hidden friend operator>",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_three_way_comparison",
         "value": 201907
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "All friend overloads, including literal-zero and reversed operands; required indirectly by [freestanding.item].",
+      "source_paths": [
+        "libstd/include/c++/v1/compare"
+      ],
+      "test_paths": [
+        "test/libstd/core_compare.cpp",
+        "test/libstd_headers/core/compare.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles.",
       "normative_reference": {
         "document": "N4950",
         "section": "freestanding.item; cmp.categories",
@@ -6740,15 +7120,20 @@
       "id": "fs.compare.partial-ordering-hidden-friend-operator-less-equal",
       "header": "<compare>",
       "entity": "partial_ordering hidden friend operator<=",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_three_way_comparison",
         "value": 201907
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "All friend overloads, including literal-zero and reversed operands; required indirectly by [freestanding.item].",
+      "source_paths": [
+        "libstd/include/c++/v1/compare"
+      ],
+      "test_paths": [
+        "test/libstd/core_compare.cpp",
+        "test/libstd_headers/core/compare.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles.",
       "normative_reference": {
         "document": "N4950",
         "section": "freestanding.item; cmp.categories",
@@ -6759,15 +7144,20 @@
       "id": "fs.compare.partial-ordering-hidden-friend-operator-greater-equal",
       "header": "<compare>",
       "entity": "partial_ordering hidden friend operator>=",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_three_way_comparison",
         "value": 201907
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "All friend overloads, including literal-zero and reversed operands; required indirectly by [freestanding.item].",
+      "source_paths": [
+        "libstd/include/c++/v1/compare"
+      ],
+      "test_paths": [
+        "test/libstd/core_compare.cpp",
+        "test/libstd_headers/core/compare.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles.",
       "normative_reference": {
         "document": "N4950",
         "section": "freestanding.item; cmp.categories",
@@ -6778,15 +7168,20 @@
       "id": "fs.compare.partial-ordering-hidden-friend-operator-spaceship",
       "header": "<compare>",
       "entity": "partial_ordering hidden friend operator<=>",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_three_way_comparison",
         "value": 201907
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "All friend overloads, including literal-zero and reversed operands; required indirectly by [freestanding.item].",
+      "source_paths": [
+        "libstd/include/c++/v1/compare"
+      ],
+      "test_paths": [
+        "test/libstd/core_compare.cpp",
+        "test/libstd_headers/core/compare.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles.",
       "normative_reference": {
         "document": "N4950",
         "section": "freestanding.item; cmp.categories",
@@ -6797,15 +7192,20 @@
       "id": "fs.compare.weak-ordering-hidden-friend-operator-equal",
       "header": "<compare>",
       "entity": "weak_ordering hidden friend operator==",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_three_way_comparison",
         "value": 201907
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "All friend overloads, including literal-zero and reversed operands; required indirectly by [freestanding.item].",
+      "source_paths": [
+        "libstd/include/c++/v1/compare"
+      ],
+      "test_paths": [
+        "test/libstd/core_compare.cpp",
+        "test/libstd_headers/core/compare.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles.",
       "normative_reference": {
         "document": "N4950",
         "section": "freestanding.item; cmp.categories",
@@ -6816,15 +7216,20 @@
       "id": "fs.compare.weak-ordering-hidden-friend-operator-less",
       "header": "<compare>",
       "entity": "weak_ordering hidden friend operator<",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_three_way_comparison",
         "value": 201907
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "All friend overloads, including literal-zero and reversed operands; required indirectly by [freestanding.item].",
+      "source_paths": [
+        "libstd/include/c++/v1/compare"
+      ],
+      "test_paths": [
+        "test/libstd/core_compare.cpp",
+        "test/libstd_headers/core/compare.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles.",
       "normative_reference": {
         "document": "N4950",
         "section": "freestanding.item; cmp.categories",
@@ -6835,15 +7240,20 @@
       "id": "fs.compare.weak-ordering-hidden-friend-operator-greater",
       "header": "<compare>",
       "entity": "weak_ordering hidden friend operator>",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_three_way_comparison",
         "value": 201907
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "All friend overloads, including literal-zero and reversed operands; required indirectly by [freestanding.item].",
+      "source_paths": [
+        "libstd/include/c++/v1/compare"
+      ],
+      "test_paths": [
+        "test/libstd/core_compare.cpp",
+        "test/libstd_headers/core/compare.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles.",
       "normative_reference": {
         "document": "N4950",
         "section": "freestanding.item; cmp.categories",
@@ -6854,15 +7264,20 @@
       "id": "fs.compare.weak-ordering-hidden-friend-operator-less-equal",
       "header": "<compare>",
       "entity": "weak_ordering hidden friend operator<=",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_three_way_comparison",
         "value": 201907
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "All friend overloads, including literal-zero and reversed operands; required indirectly by [freestanding.item].",
+      "source_paths": [
+        "libstd/include/c++/v1/compare"
+      ],
+      "test_paths": [
+        "test/libstd/core_compare.cpp",
+        "test/libstd_headers/core/compare.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles.",
       "normative_reference": {
         "document": "N4950",
         "section": "freestanding.item; cmp.categories",
@@ -6873,15 +7288,20 @@
       "id": "fs.compare.weak-ordering-hidden-friend-operator-greater-equal",
       "header": "<compare>",
       "entity": "weak_ordering hidden friend operator>=",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_three_way_comparison",
         "value": 201907
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "All friend overloads, including literal-zero and reversed operands; required indirectly by [freestanding.item].",
+      "source_paths": [
+        "libstd/include/c++/v1/compare"
+      ],
+      "test_paths": [
+        "test/libstd/core_compare.cpp",
+        "test/libstd_headers/core/compare.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles.",
       "normative_reference": {
         "document": "N4950",
         "section": "freestanding.item; cmp.categories",
@@ -6892,15 +7312,20 @@
       "id": "fs.compare.weak-ordering-hidden-friend-operator-spaceship",
       "header": "<compare>",
       "entity": "weak_ordering hidden friend operator<=>",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_three_way_comparison",
         "value": 201907
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "All friend overloads, including literal-zero and reversed operands; required indirectly by [freestanding.item].",
+      "source_paths": [
+        "libstd/include/c++/v1/compare"
+      ],
+      "test_paths": [
+        "test/libstd/core_compare.cpp",
+        "test/libstd_headers/core/compare.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles.",
       "normative_reference": {
         "document": "N4950",
         "section": "freestanding.item; cmp.categories",
@@ -6911,15 +7336,20 @@
       "id": "fs.compare.strong-ordering-hidden-friend-operator-equal",
       "header": "<compare>",
       "entity": "strong_ordering hidden friend operator==",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_three_way_comparison",
         "value": 201907
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "All friend overloads, including literal-zero and reversed operands; required indirectly by [freestanding.item].",
+      "source_paths": [
+        "libstd/include/c++/v1/compare"
+      ],
+      "test_paths": [
+        "test/libstd/core_compare.cpp",
+        "test/libstd_headers/core/compare.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles.",
       "normative_reference": {
         "document": "N4950",
         "section": "freestanding.item; cmp.categories",
@@ -6930,15 +7360,20 @@
       "id": "fs.compare.strong-ordering-hidden-friend-operator-less",
       "header": "<compare>",
       "entity": "strong_ordering hidden friend operator<",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_three_way_comparison",
         "value": 201907
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "All friend overloads, including literal-zero and reversed operands; required indirectly by [freestanding.item].",
+      "source_paths": [
+        "libstd/include/c++/v1/compare"
+      ],
+      "test_paths": [
+        "test/libstd/core_compare.cpp",
+        "test/libstd_headers/core/compare.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles.",
       "normative_reference": {
         "document": "N4950",
         "section": "freestanding.item; cmp.categories",
@@ -6949,15 +7384,20 @@
       "id": "fs.compare.strong-ordering-hidden-friend-operator-greater",
       "header": "<compare>",
       "entity": "strong_ordering hidden friend operator>",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_three_way_comparison",
         "value": 201907
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "All friend overloads, including literal-zero and reversed operands; required indirectly by [freestanding.item].",
+      "source_paths": [
+        "libstd/include/c++/v1/compare"
+      ],
+      "test_paths": [
+        "test/libstd/core_compare.cpp",
+        "test/libstd_headers/core/compare.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles.",
       "normative_reference": {
         "document": "N4950",
         "section": "freestanding.item; cmp.categories",
@@ -6968,15 +7408,20 @@
       "id": "fs.compare.strong-ordering-hidden-friend-operator-less-equal",
       "header": "<compare>",
       "entity": "strong_ordering hidden friend operator<=",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_three_way_comparison",
         "value": 201907
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "All friend overloads, including literal-zero and reversed operands; required indirectly by [freestanding.item].",
+      "source_paths": [
+        "libstd/include/c++/v1/compare"
+      ],
+      "test_paths": [
+        "test/libstd/core_compare.cpp",
+        "test/libstd_headers/core/compare.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles.",
       "normative_reference": {
         "document": "N4950",
         "section": "freestanding.item; cmp.categories",
@@ -6987,15 +7432,20 @@
       "id": "fs.compare.strong-ordering-hidden-friend-operator-greater-equal",
       "header": "<compare>",
       "entity": "strong_ordering hidden friend operator>=",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_three_way_comparison",
         "value": 201907
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "All friend overloads, including literal-zero and reversed operands; required indirectly by [freestanding.item].",
+      "source_paths": [
+        "libstd/include/c++/v1/compare"
+      ],
+      "test_paths": [
+        "test/libstd/core_compare.cpp",
+        "test/libstd_headers/core/compare.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles.",
       "normative_reference": {
         "document": "N4950",
         "section": "freestanding.item; cmp.categories",
@@ -7006,15 +7456,20 @@
       "id": "fs.compare.strong-ordering-hidden-friend-operator-spaceship",
       "header": "<compare>",
       "entity": "strong_ordering hidden friend operator<=>",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_three_way_comparison",
         "value": 201907
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "All friend overloads, including literal-zero and reversed operands; required indirectly by [freestanding.item].",
+      "source_paths": [
+        "libstd/include/c++/v1/compare"
+      ],
+      "test_paths": [
+        "test/libstd/core_compare.cpp",
+        "test/libstd_headers/core/compare.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles.",
       "normative_reference": {
         "document": "N4950",
         "section": "freestanding.item; cmp.categories",
@@ -7260,12 +7715,17 @@
       "id": "fs.cstdarg.va-list",
       "header": "<cstdarg>",
       "entity": "va_list",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cstdarg"
+      ],
+      "test_paths": [
+        "test/libstd/core_cstddef.cpp",
+        "test/libstd_headers/core/cstdarg.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstdarg.syn",
@@ -7276,12 +7736,17 @@
       "id": "fs.cstdarg.va-arg",
       "header": "<cstdarg>",
       "entity": "va_arg",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cstdarg"
+      ],
+      "test_paths": [
+        "test/libstd/core_cstddef.cpp",
+        "test/libstd_headers/core/cstdarg.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstdarg.syn",
@@ -7292,12 +7757,17 @@
       "id": "fs.cstdarg.va-copy",
       "header": "<cstdarg>",
       "entity": "va_copy",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cstdarg"
+      ],
+      "test_paths": [
+        "test/libstd/core_cstddef.cpp",
+        "test/libstd_headers/core/cstdarg.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstdarg.syn",
@@ -7308,12 +7778,17 @@
       "id": "fs.cstdarg.va-end",
       "header": "<cstdarg>",
       "entity": "va_end",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cstdarg"
+      ],
+      "test_paths": [
+        "test/libstd/core_cstddef.cpp",
+        "test/libstd_headers/core/cstdarg.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstdarg.syn",
@@ -7324,12 +7799,17 @@
       "id": "fs.cstdarg.va-start",
       "header": "<cstdarg>",
       "entity": "va_start",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/cstdarg"
+      ],
+      "test_paths": [
+        "test/libstd/core_cstddef.cpp",
+        "test/libstd_headers/core/cstdarg.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstdarg.syn",
@@ -7340,15 +7820,22 @@
       "id": "fs.concepts.same-as",
       "header": "<concepts>",
       "entity": "same_as",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_concepts",
         "value": 202207
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/concepts",
+        "libstd/include/c++/v1/__etl/invoke.h",
+        "libstd/include/c++/v1/__etl/common_reference.h"
+      ],
+      "test_paths": [
+        "test/libstd/core_concepts.cpp",
+        "test/libstd_headers/core/concepts.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles.",
       "normative_reference": {
         "document": "N4950",
         "section": "concepts.syn",
@@ -7359,15 +7846,22 @@
       "id": "fs.concepts.derived-from",
       "header": "<concepts>",
       "entity": "derived_from",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_concepts",
         "value": 202207
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/concepts",
+        "libstd/include/c++/v1/__etl/invoke.h",
+        "libstd/include/c++/v1/__etl/common_reference.h"
+      ],
+      "test_paths": [
+        "test/libstd/core_concepts.cpp",
+        "test/libstd_headers/core/concepts.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles.",
       "normative_reference": {
         "document": "N4950",
         "section": "concepts.syn",
@@ -7378,15 +7872,22 @@
       "id": "fs.concepts.convertible-to",
       "header": "<concepts>",
       "entity": "convertible_to",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_concepts",
         "value": 202207
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/concepts",
+        "libstd/include/c++/v1/__etl/invoke.h",
+        "libstd/include/c++/v1/__etl/common_reference.h"
+      ],
+      "test_paths": [
+        "test/libstd/core_concepts.cpp",
+        "test/libstd_headers/core/concepts.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles.",
       "normative_reference": {
         "document": "N4950",
         "section": "concepts.syn",
@@ -7397,15 +7898,22 @@
       "id": "fs.concepts.common-reference-with",
       "header": "<concepts>",
       "entity": "common_reference_with",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_concepts",
         "value": 202207
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/concepts",
+        "libstd/include/c++/v1/__etl/invoke.h",
+        "libstd/include/c++/v1/__etl/common_reference.h"
+      ],
+      "test_paths": [
+        "test/libstd/core_concepts.cpp",
+        "test/libstd_headers/core/concepts.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles.",
       "normative_reference": {
         "document": "N4950",
         "section": "concepts.syn",
@@ -7416,15 +7924,22 @@
       "id": "fs.concepts.common-with",
       "header": "<concepts>",
       "entity": "common_with",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_concepts",
         "value": 202207
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/concepts",
+        "libstd/include/c++/v1/__etl/invoke.h",
+        "libstd/include/c++/v1/__etl/common_reference.h"
+      ],
+      "test_paths": [
+        "test/libstd/core_concepts.cpp",
+        "test/libstd_headers/core/concepts.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles.",
       "normative_reference": {
         "document": "N4950",
         "section": "concepts.syn",
@@ -7435,15 +7950,22 @@
       "id": "fs.concepts.integral",
       "header": "<concepts>",
       "entity": "integral",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_concepts",
         "value": 202207
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/concepts",
+        "libstd/include/c++/v1/__etl/invoke.h",
+        "libstd/include/c++/v1/__etl/common_reference.h"
+      ],
+      "test_paths": [
+        "test/libstd/core_concepts.cpp",
+        "test/libstd_headers/core/concepts.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles.",
       "normative_reference": {
         "document": "N4950",
         "section": "concepts.syn",
@@ -7454,15 +7976,22 @@
       "id": "fs.concepts.signed-integral",
       "header": "<concepts>",
       "entity": "signed_integral",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_concepts",
         "value": 202207
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/concepts",
+        "libstd/include/c++/v1/__etl/invoke.h",
+        "libstd/include/c++/v1/__etl/common_reference.h"
+      ],
+      "test_paths": [
+        "test/libstd/core_concepts.cpp",
+        "test/libstd_headers/core/concepts.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles.",
       "normative_reference": {
         "document": "N4950",
         "section": "concepts.syn",
@@ -7473,15 +8002,22 @@
       "id": "fs.concepts.unsigned-integral",
       "header": "<concepts>",
       "entity": "unsigned_integral",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_concepts",
         "value": 202207
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/concepts",
+        "libstd/include/c++/v1/__etl/invoke.h",
+        "libstd/include/c++/v1/__etl/common_reference.h"
+      ],
+      "test_paths": [
+        "test/libstd/core_concepts.cpp",
+        "test/libstd_headers/core/concepts.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles.",
       "normative_reference": {
         "document": "N4950",
         "section": "concepts.syn",
@@ -7492,15 +8028,22 @@
       "id": "fs.concepts.floating-point",
       "header": "<concepts>",
       "entity": "floating_point",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_concepts",
         "value": 202207
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/concepts",
+        "libstd/include/c++/v1/__etl/invoke.h",
+        "libstd/include/c++/v1/__etl/common_reference.h"
+      ],
+      "test_paths": [
+        "test/libstd/core_concepts.cpp",
+        "test/libstd_headers/core/concepts.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles.",
       "normative_reference": {
         "document": "N4950",
         "section": "concepts.syn",
@@ -7511,15 +8054,22 @@
       "id": "fs.concepts.assignable-from",
       "header": "<concepts>",
       "entity": "assignable_from",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_concepts",
         "value": 202207
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/concepts",
+        "libstd/include/c++/v1/__etl/invoke.h",
+        "libstd/include/c++/v1/__etl/common_reference.h"
+      ],
+      "test_paths": [
+        "test/libstd/core_concepts.cpp",
+        "test/libstd_headers/core/concepts.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles.",
       "normative_reference": {
         "document": "N4950",
         "section": "concepts.syn",
@@ -7530,15 +8080,22 @@
       "id": "fs.concepts.ranges-swap",
       "header": "<concepts>",
       "entity": "ranges::swap",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_concepts",
         "value": 202207
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/concepts",
+        "libstd/include/c++/v1/__etl/invoke.h",
+        "libstd/include/c++/v1/__etl/common_reference.h"
+      ],
+      "test_paths": [
+        "test/libstd/core_concepts.cpp",
+        "test/libstd_headers/core/concepts.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles. Defined in <concepts>.",
       "normative_reference": {
         "document": "N4950",
         "section": "concepts.syn",
@@ -7549,15 +8106,22 @@
       "id": "fs.concepts.swappable",
       "header": "<concepts>",
       "entity": "swappable",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_concepts",
         "value": 202207
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/concepts",
+        "libstd/include/c++/v1/__etl/invoke.h",
+        "libstd/include/c++/v1/__etl/common_reference.h"
+      ],
+      "test_paths": [
+        "test/libstd/core_concepts.cpp",
+        "test/libstd_headers/core/concepts.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles.",
       "normative_reference": {
         "document": "N4950",
         "section": "concepts.syn",
@@ -7568,15 +8132,22 @@
       "id": "fs.concepts.swappable-with",
       "header": "<concepts>",
       "entity": "swappable_with",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_concepts",
         "value": 202207
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/concepts",
+        "libstd/include/c++/v1/__etl/invoke.h",
+        "libstd/include/c++/v1/__etl/common_reference.h"
+      ],
+      "test_paths": [
+        "test/libstd/core_concepts.cpp",
+        "test/libstd_headers/core/concepts.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles.",
       "normative_reference": {
         "document": "N4950",
         "section": "concepts.syn",
@@ -7587,15 +8158,22 @@
       "id": "fs.concepts.destructible",
       "header": "<concepts>",
       "entity": "destructible",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_concepts",
         "value": 202207
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/concepts",
+        "libstd/include/c++/v1/__etl/invoke.h",
+        "libstd/include/c++/v1/__etl/common_reference.h"
+      ],
+      "test_paths": [
+        "test/libstd/core_concepts.cpp",
+        "test/libstd_headers/core/concepts.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles.",
       "normative_reference": {
         "document": "N4950",
         "section": "concepts.syn",
@@ -7606,15 +8184,22 @@
       "id": "fs.concepts.constructible-from",
       "header": "<concepts>",
       "entity": "constructible_from",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_concepts",
         "value": 202207
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/concepts",
+        "libstd/include/c++/v1/__etl/invoke.h",
+        "libstd/include/c++/v1/__etl/common_reference.h"
+      ],
+      "test_paths": [
+        "test/libstd/core_concepts.cpp",
+        "test/libstd_headers/core/concepts.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles.",
       "normative_reference": {
         "document": "N4950",
         "section": "concepts.syn",
@@ -7625,15 +8210,22 @@
       "id": "fs.concepts.default-initializable",
       "header": "<concepts>",
       "entity": "default_initializable",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_concepts",
         "value": 202207
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/concepts",
+        "libstd/include/c++/v1/__etl/invoke.h",
+        "libstd/include/c++/v1/__etl/common_reference.h"
+      ],
+      "test_paths": [
+        "test/libstd/core_concepts.cpp",
+        "test/libstd_headers/core/concepts.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles.",
       "normative_reference": {
         "document": "N4950",
         "section": "concepts.syn",
@@ -7644,15 +8236,22 @@
       "id": "fs.concepts.move-constructible",
       "header": "<concepts>",
       "entity": "move_constructible",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_concepts",
         "value": 202207
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/concepts",
+        "libstd/include/c++/v1/__etl/invoke.h",
+        "libstd/include/c++/v1/__etl/common_reference.h"
+      ],
+      "test_paths": [
+        "test/libstd/core_concepts.cpp",
+        "test/libstd_headers/core/concepts.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles.",
       "normative_reference": {
         "document": "N4950",
         "section": "concepts.syn",
@@ -7663,15 +8262,22 @@
       "id": "fs.concepts.copy-constructible",
       "header": "<concepts>",
       "entity": "copy_constructible",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_concepts",
         "value": 202207
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/concepts",
+        "libstd/include/c++/v1/__etl/invoke.h",
+        "libstd/include/c++/v1/__etl/common_reference.h"
+      ],
+      "test_paths": [
+        "test/libstd/core_concepts.cpp",
+        "test/libstd_headers/core/concepts.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles.",
       "normative_reference": {
         "document": "N4950",
         "section": "concepts.syn",
@@ -7682,15 +8288,22 @@
       "id": "fs.concepts.equality-comparable",
       "header": "<concepts>",
       "entity": "equality_comparable",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_concepts",
         "value": 202207
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/concepts",
+        "libstd/include/c++/v1/__etl/invoke.h",
+        "libstd/include/c++/v1/__etl/common_reference.h"
+      ],
+      "test_paths": [
+        "test/libstd/core_concepts.cpp",
+        "test/libstd_headers/core/concepts.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles.",
       "normative_reference": {
         "document": "N4950",
         "section": "concepts.syn",
@@ -7701,15 +8314,22 @@
       "id": "fs.concepts.equality-comparable-with",
       "header": "<concepts>",
       "entity": "equality_comparable_with",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_concepts",
         "value": 202207
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/concepts",
+        "libstd/include/c++/v1/__etl/invoke.h",
+        "libstd/include/c++/v1/__etl/common_reference.h"
+      ],
+      "test_paths": [
+        "test/libstd/core_concepts.cpp",
+        "test/libstd_headers/core/concepts.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles.",
       "normative_reference": {
         "document": "N4950",
         "section": "concepts.syn",
@@ -7720,15 +8340,22 @@
       "id": "fs.concepts.totally-ordered",
       "header": "<concepts>",
       "entity": "totally_ordered",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_concepts",
         "value": 202207
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/concepts",
+        "libstd/include/c++/v1/__etl/invoke.h",
+        "libstd/include/c++/v1/__etl/common_reference.h"
+      ],
+      "test_paths": [
+        "test/libstd/core_concepts.cpp",
+        "test/libstd_headers/core/concepts.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles.",
       "normative_reference": {
         "document": "N4950",
         "section": "concepts.syn",
@@ -7739,15 +8366,22 @@
       "id": "fs.concepts.totally-ordered-with",
       "header": "<concepts>",
       "entity": "totally_ordered_with",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_concepts",
         "value": 202207
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/concepts",
+        "libstd/include/c++/v1/__etl/invoke.h",
+        "libstd/include/c++/v1/__etl/common_reference.h"
+      ],
+      "test_paths": [
+        "test/libstd/core_concepts.cpp",
+        "test/libstd_headers/core/concepts.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles.",
       "normative_reference": {
         "document": "N4950",
         "section": "concepts.syn",
@@ -7758,15 +8392,22 @@
       "id": "fs.concepts.movable",
       "header": "<concepts>",
       "entity": "movable",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_concepts",
         "value": 202207
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/concepts",
+        "libstd/include/c++/v1/__etl/invoke.h",
+        "libstd/include/c++/v1/__etl/common_reference.h"
+      ],
+      "test_paths": [
+        "test/libstd/core_concepts.cpp",
+        "test/libstd_headers/core/concepts.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles.",
       "normative_reference": {
         "document": "N4950",
         "section": "concepts.syn",
@@ -7777,15 +8418,22 @@
       "id": "fs.concepts.copyable",
       "header": "<concepts>",
       "entity": "copyable",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_concepts",
         "value": 202207
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/concepts",
+        "libstd/include/c++/v1/__etl/invoke.h",
+        "libstd/include/c++/v1/__etl/common_reference.h"
+      ],
+      "test_paths": [
+        "test/libstd/core_concepts.cpp",
+        "test/libstd_headers/core/concepts.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles.",
       "normative_reference": {
         "document": "N4950",
         "section": "concepts.syn",
@@ -7796,15 +8444,22 @@
       "id": "fs.concepts.semiregular",
       "header": "<concepts>",
       "entity": "semiregular",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_concepts",
         "value": 202207
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/concepts",
+        "libstd/include/c++/v1/__etl/invoke.h",
+        "libstd/include/c++/v1/__etl/common_reference.h"
+      ],
+      "test_paths": [
+        "test/libstd/core_concepts.cpp",
+        "test/libstd_headers/core/concepts.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles.",
       "normative_reference": {
         "document": "N4950",
         "section": "concepts.syn",
@@ -7815,15 +8470,22 @@
       "id": "fs.concepts.regular",
       "header": "<concepts>",
       "entity": "regular",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_concepts",
         "value": 202207
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/concepts",
+        "libstd/include/c++/v1/__etl/invoke.h",
+        "libstd/include/c++/v1/__etl/common_reference.h"
+      ],
+      "test_paths": [
+        "test/libstd/core_concepts.cpp",
+        "test/libstd_headers/core/concepts.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles.",
       "normative_reference": {
         "document": "N4950",
         "section": "concepts.syn",
@@ -7834,15 +8496,22 @@
       "id": "fs.concepts.invocable",
       "header": "<concepts>",
       "entity": "invocable",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_concepts",
         "value": 202207
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/concepts",
+        "libstd/include/c++/v1/__etl/invoke.h",
+        "libstd/include/c++/v1/__etl/common_reference.h"
+      ],
+      "test_paths": [
+        "test/libstd/core_concepts.cpp",
+        "test/libstd_headers/core/concepts.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles.",
       "normative_reference": {
         "document": "N4950",
         "section": "concepts.syn",
@@ -7853,15 +8522,22 @@
       "id": "fs.concepts.regular-invocable",
       "header": "<concepts>",
       "entity": "regular_invocable",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_concepts",
         "value": 202207
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/concepts",
+        "libstd/include/c++/v1/__etl/invoke.h",
+        "libstd/include/c++/v1/__etl/common_reference.h"
+      ],
+      "test_paths": [
+        "test/libstd/core_concepts.cpp",
+        "test/libstd_headers/core/concepts.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles.",
       "normative_reference": {
         "document": "N4950",
         "section": "concepts.syn",
@@ -7872,15 +8548,22 @@
       "id": "fs.concepts.predicate",
       "header": "<concepts>",
       "entity": "predicate",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_concepts",
         "value": 202207
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/concepts",
+        "libstd/include/c++/v1/__etl/invoke.h",
+        "libstd/include/c++/v1/__etl/common_reference.h"
+      ],
+      "test_paths": [
+        "test/libstd/core_concepts.cpp",
+        "test/libstd_headers/core/concepts.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles.",
       "normative_reference": {
         "document": "N4950",
         "section": "concepts.syn",
@@ -7891,15 +8574,22 @@
       "id": "fs.concepts.relation",
       "header": "<concepts>",
       "entity": "relation",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_concepts",
         "value": 202207
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/concepts",
+        "libstd/include/c++/v1/__etl/invoke.h",
+        "libstd/include/c++/v1/__etl/common_reference.h"
+      ],
+      "test_paths": [
+        "test/libstd/core_concepts.cpp",
+        "test/libstd_headers/core/concepts.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles.",
       "normative_reference": {
         "document": "N4950",
         "section": "concepts.syn",
@@ -7910,15 +8600,22 @@
       "id": "fs.concepts.equivalence-relation",
       "header": "<concepts>",
       "entity": "equivalence_relation",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_concepts",
         "value": 202207
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/concepts",
+        "libstd/include/c++/v1/__etl/invoke.h",
+        "libstd/include/c++/v1/__etl/common_reference.h"
+      ],
+      "test_paths": [
+        "test/libstd/core_concepts.cpp",
+        "test/libstd_headers/core/concepts.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles.",
       "normative_reference": {
         "document": "N4950",
         "section": "concepts.syn",
@@ -7929,15 +8626,22 @@
       "id": "fs.concepts.strict-weak-order",
       "header": "<concepts>",
       "entity": "strict_weak_order",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_concepts",
         "value": 202207
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/concepts",
+        "libstd/include/c++/v1/__etl/invoke.h",
+        "libstd/include/c++/v1/__etl/common_reference.h"
+      ],
+      "test_paths": [
+        "test/libstd/core_concepts.cpp",
+        "test/libstd_headers/core/concepts.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles.",
       "normative_reference": {
         "document": "N4950",
         "section": "concepts.syn",
@@ -8029,15 +8733,20 @@
       "id": "fs.type-traits.basic-common-reference",
       "header": "<type_traits>",
       "entity": "basic_common_reference",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_concepts",
         "value": 202207
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/__etl/common_reference.h",
+        "libstd/include/c++/v1/type_traits"
+      ],
+      "test_paths": [
+        "test/libstd/core_concepts.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles.",
       "normative_reference": {
         "document": "N4950",
         "section": "meta.type.synop",
@@ -12021,14 +12730,17 @@
       "id": "fs.type-traits.common-type",
       "header": "<type_traits>",
       "entity": "common_type",
-      "status": "partial",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
       "source_paths": [
+        "libstd/include/c++/v1/__etl/common_reference.h",
         "libstd/include/c++/v1/type_traits"
       ],
-      "test_paths": [],
-      "notes": "A declaration exists but is not audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "test_paths": [
+        "test/libstd/core_concepts.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "meta.type.synop",
@@ -12039,14 +12751,17 @@
       "id": "fs.type-traits.common-type-t",
       "header": "<type_traits>",
       "entity": "common_type_t",
-      "status": "partial",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
       "source_paths": [
+        "libstd/include/c++/v1/__etl/common_reference.h",
         "libstd/include/c++/v1/type_traits"
       ],
-      "test_paths": [],
-      "notes": "A declaration exists but is not audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "test_paths": [
+        "test/libstd/core_concepts.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "meta.type.synop",
@@ -12057,15 +12772,20 @@
       "id": "fs.type-traits.common-reference",
       "header": "<type_traits>",
       "entity": "common_reference",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_concepts",
         "value": 202207
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/__etl/common_reference.h",
+        "libstd/include/c++/v1/type_traits"
+      ],
+      "test_paths": [
+        "test/libstd/core_concepts.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles.",
       "normative_reference": {
         "document": "N4950",
         "section": "meta.type.synop",
@@ -12076,15 +12796,20 @@
       "id": "fs.type-traits.common-reference-t",
       "header": "<type_traits>",
       "entity": "common_reference_t",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_concepts",
         "value": 202207
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/__etl/common_reference.h",
+        "libstd/include/c++/v1/type_traits"
+      ],
+      "test_paths": [
+        "test/libstd/core_concepts.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles.",
       "normative_reference": {
         "document": "N4950",
         "section": "meta.type.synop",
@@ -12241,15 +12966,20 @@
       "id": "fs.bit.bit-cast",
       "header": "<bit>",
       "entity": "bit_cast",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_bit_cast",
         "value": 201806
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/bit"
+      ],
+      "test_paths": [
+        "test/libstd/core_bit.cpp",
+        "test/libstd_headers/core/bit.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles.",
       "normative_reference": {
         "document": "N4950",
         "section": "bit.syn",
@@ -12260,15 +12990,20 @@
       "id": "fs.bit.byteswap",
       "header": "<bit>",
       "entity": "byteswap",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_byteswap",
         "value": 202110
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/bit"
+      ],
+      "test_paths": [
+        "test/libstd/core_bit.cpp",
+        "test/libstd_headers/core/bit.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles.",
       "normative_reference": {
         "document": "N4950",
         "section": "bit.syn",
@@ -12279,15 +13014,20 @@
       "id": "fs.bit.has-single-bit",
       "header": "<bit>",
       "entity": "has_single_bit",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_int_pow2",
         "value": 202002
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/bit"
+      ],
+      "test_paths": [
+        "test/libstd/core_bit.cpp",
+        "test/libstd_headers/core/bit.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles.",
       "normative_reference": {
         "document": "N4950",
         "section": "bit.syn",
@@ -12298,15 +13038,21 @@
       "id": "fs.bit.bit-ceil",
       "header": "<bit>",
       "entity": "bit_ceil",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_int_pow2",
         "value": 202002
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/bit"
+      ],
+      "test_paths": [
+        "test/libstd/core_bit.cpp",
+        "test/libstd_headers/core/bit.cpp",
+        "test/libstd_headers/core/bit_ceil_overflow.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles.",
       "normative_reference": {
         "document": "N4950",
         "section": "bit.syn",
@@ -12317,15 +13063,20 @@
       "id": "fs.bit.bit-floor",
       "header": "<bit>",
       "entity": "bit_floor",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_int_pow2",
         "value": 202002
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/bit"
+      ],
+      "test_paths": [
+        "test/libstd/core_bit.cpp",
+        "test/libstd_headers/core/bit.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles.",
       "normative_reference": {
         "document": "N4950",
         "section": "bit.syn",
@@ -12336,15 +13087,20 @@
       "id": "fs.bit.bit-width",
       "header": "<bit>",
       "entity": "bit_width",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_int_pow2",
         "value": 202002
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/bit"
+      ],
+      "test_paths": [
+        "test/libstd/core_bit.cpp",
+        "test/libstd_headers/core/bit.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles.",
       "normative_reference": {
         "document": "N4950",
         "section": "bit.syn",
@@ -12355,15 +13111,20 @@
       "id": "fs.bit.rotl",
       "header": "<bit>",
       "entity": "rotl",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_bitops",
         "value": 201907
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/bit"
+      ],
+      "test_paths": [
+        "test/libstd/core_bit.cpp",
+        "test/libstd_headers/core/bit.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles.",
       "normative_reference": {
         "document": "N4950",
         "section": "bit.syn",
@@ -12374,15 +13135,20 @@
       "id": "fs.bit.rotr",
       "header": "<bit>",
       "entity": "rotr",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_bitops",
         "value": 201907
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/bit"
+      ],
+      "test_paths": [
+        "test/libstd/core_bit.cpp",
+        "test/libstd_headers/core/bit.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles.",
       "normative_reference": {
         "document": "N4950",
         "section": "bit.syn",
@@ -12393,15 +13159,20 @@
       "id": "fs.bit.countl-zero",
       "header": "<bit>",
       "entity": "countl_zero",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_bitops",
         "value": 201907
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/bit"
+      ],
+      "test_paths": [
+        "test/libstd/core_bit.cpp",
+        "test/libstd_headers/core/bit.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles.",
       "normative_reference": {
         "document": "N4950",
         "section": "bit.syn",
@@ -12412,15 +13183,20 @@
       "id": "fs.bit.countl-one",
       "header": "<bit>",
       "entity": "countl_one",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_bitops",
         "value": 201907
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/bit"
+      ],
+      "test_paths": [
+        "test/libstd/core_bit.cpp",
+        "test/libstd_headers/core/bit.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles.",
       "normative_reference": {
         "document": "N4950",
         "section": "bit.syn",
@@ -12431,15 +13207,20 @@
       "id": "fs.bit.countr-zero",
       "header": "<bit>",
       "entity": "countr_zero",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_bitops",
         "value": 201907
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/bit"
+      ],
+      "test_paths": [
+        "test/libstd/core_bit.cpp",
+        "test/libstd_headers/core/bit.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles.",
       "normative_reference": {
         "document": "N4950",
         "section": "bit.syn",
@@ -12450,15 +13231,20 @@
       "id": "fs.bit.countr-one",
       "header": "<bit>",
       "entity": "countr_one",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_bitops",
         "value": 201907
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/bit"
+      ],
+      "test_paths": [
+        "test/libstd/core_bit.cpp",
+        "test/libstd_headers/core/bit.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles.",
       "normative_reference": {
         "document": "N4950",
         "section": "bit.syn",
@@ -12469,15 +13255,20 @@
       "id": "fs.bit.popcount",
       "header": "<bit>",
       "entity": "popcount",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_bitops",
         "value": 201907
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/bit"
+      ],
+      "test_paths": [
+        "test/libstd/core_bit.cpp",
+        "test/libstd_headers/core/bit.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles.",
       "normative_reference": {
         "document": "N4950",
         "section": "bit.syn",
@@ -12488,15 +13279,20 @@
       "id": "fs.bit.endian",
       "header": "<bit>",
       "entity": "endian",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_endian",
         "value": 201907
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/bit"
+      ],
+      "test_paths": [
+        "test/libstd/core_bit.cpp",
+        "test/libstd_headers/core/bit.cpp"
+      ],
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles.",
       "normative_reference": {
         "document": "N4950",
         "section": "bit.syn",
