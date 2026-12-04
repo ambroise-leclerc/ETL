@@ -146,10 +146,23 @@ etl_avr_add_programming_targets(application)
 | Target | Effect |
 |---|---|
 | `application-production` | `application.flash.hex`, `.eeprom.hex`, `.fuse.hex`, `.lock.hex` (a memory the ELF does not define gives a file with no data) |
-| `application-flash` | writes the flash image |
+| `application-flash` | writes the flash image ([may erase the EEPROM](#cmake-targets)) |
 | `application-verify` | compares the device flash with the image |
 
 None is part of the default build, and none writes fuses or lock bits.
+
+**Flashing can erase the EEPROM.** On ISP parts avrdude erases the whole chip before writing the
+flash, EEPROM included unless the `EESAVE` fuse is programmed (it is not on a factory device). Before
+updating a board that holds per-board data, program `EESAVE`, or save the EEPROM and write it back:
+
+```sh
+avrdude -c <programmer> -p <mcu> -U eeprom:r:board.eep:i
+cmake --build build-avr --target application-flash
+avrdude -c <programmer> -p <mcu> -U eeprom:w:board.eep:i
+```
+
+Do not work around it with `-D` (no erase): on these parts flash bits cannot be set again without
+an erase, and the new image would be corrupted.
 
 | Cache variable | Meaning |
 |---|---|

@@ -5,6 +5,9 @@
 #
 # adds <target>-flash, <target>-verify and <target>-production. None of them is built by default,
 # and none writes fuses or lock bits.
+#
+# <target>-flash can erase the EEPROM: on ISP parts avrdude first erases the chip, which keeps the
+# EEPROM only when the EESAVE fuse is programmed. See docs/programming.md.
 
 set(ETL_AVR_AVRDUDE "avrdude" CACHE STRING "avrdude executable")
 set(ETL_AVR_PROGRAMMER "" CACHE STRING "avrdude programmer id (-c), e.g. usbasp, atmelice_isp, serialupdi")
