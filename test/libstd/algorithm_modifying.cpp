@@ -53,7 +53,8 @@ constexpr bool copies() {
     ok = ok && same(o, a);
     move_only m[3] = {1, 2, 3};
     move_only n[3];
-    ok = ok && std::move(m, m + 3, n) == n + 3 && n[2].value == 3 && m[2].value == -1;
+    // The moved-from state is what is checked
+    ok = ok && std::move(m, m + 3, n) == n + 3 && n[2].value == 3 && m[2].value == -1; // NOLINT(bugprone-use-after-move)
     ok = ok && std::move_backward(n, n + 3, m + 3) == m && m[0].value == 1;
     ok = ok && r::move(m, n).out == n + 3 && n[1].value == 2 && r::move_backward(n, m + 3).out == m && m[2].value == 3;
     int moves = 0;

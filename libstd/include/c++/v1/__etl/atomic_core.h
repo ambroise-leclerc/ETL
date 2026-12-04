@@ -216,7 +216,12 @@ inline void atomic_pause() noexcept {}
 template <typename T> struct __attribute__((__may_alias__)) alignas(atomic_alignment<T>) atomic_bytes {
     unsigned char data[sizeof(T)];
 };
-template <typename T> using atomic_representation = conditional_t<atomic_may_have_padding<T>, atomic_bytes<T>, T>;
+template <typename T> struct atomic_representation_of {
+    using type = conditional_t<atomic_may_have_padding<T>, atomic_bytes<T>, T>;
+    // sizeof completes atomic_bytes<T>: Clang 18 takes an incomplete type for one which is not trivially copyable
+    static_assert(sizeof(type) == sizeof(T));
+};
+template <typename T> using atomic_representation = typename atomic_representation_of<T>::type;
 
 template <typename T> volatile atomic_representation<T> *atomic_as_representation(volatile T *object) noexcept {
     return reinterpret_cast<volatile atomic_representation<T> *>(object);
