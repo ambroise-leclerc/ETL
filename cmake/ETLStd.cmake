@@ -40,6 +40,10 @@ endif()
 set(ETL_STD_FULL "AUTO" CACHE STRING "Build the full ETLStd profile: AUTO (when libsupc++ is available), ON or OFF")
 set_property(CACHE ETL_STD_FULL PROPERTY STRINGS AUTO ON OFF)
 etlstd_find_gcc_runtime(libsupc++.a ETLSTD_LIBSUPCXX)
+# GCC falls back to the default library directory: only the archive of the selected multilib will link
+if (NOT ETLSTD_MULTILIB STREQUAL "." AND NOT ETLSTD_LIBSUPCXX MATCHES "/${ETLSTD_MULTILIB}/[^/]+$")
+    set(ETLSTD_LIBSUPCXX "")
+endif()
 set(ETLSTD_PROFILES minimal)
 set(libsupcxx_missing "ETLStd full profile needs libsupc++.a, which ${CMAKE_CXX_COMPILER} does not provide for \
 ETL_AVR_MCU=${ETL_AVR_MCU}. Use an AVR toolchain shipping it (see libstd/toolchain.md), or configure with \

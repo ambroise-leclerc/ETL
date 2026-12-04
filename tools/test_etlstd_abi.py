@@ -61,7 +61,8 @@ def main():
                 run(*command)
             except RuntimeError as error:
                 # The exception support does not fit in the flash of the smallest devices
-                if profile == "full" and "overflowed" in str(error):
+                others = re.search("undefined reference|multiple definition|cannot find", str(error))
+                if profile == "full" and "overflowed" in str(error) and not others:
                     print(f"[skip] full profile: the probes do not fit in {args.mcu}")
                     continue
                 raise

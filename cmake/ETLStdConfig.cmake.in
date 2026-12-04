@@ -29,7 +29,8 @@ if (ETLStd_Full_FOUND)
     # The package has the profile, the consumer's toolchain must still provide its C++ ABI
     execute_process(COMMAND "${CMAKE_CXX_COMPILER}" "-mmcu=${ETL_AVR_MCU}" -print-file-name=libsupc++.a
                     OUTPUT_VARIABLE libsupcxx OUTPUT_STRIP_TRAILING_WHITESPACE)
-    if (NOT IS_ABSOLUTE "${libsupcxx}")
+    get_filename_component(libsupcxx "${libsupcxx}" REALPATH BASE_DIR /nonexistent)
+    if (NOT EXISTS "${libsupcxx}" OR (NOT multilib STREQUAL "." AND NOT libsupcxx MATCHES "/${multilib}/[^/]+$"))
         set(ETLStd_Full_FOUND FALSE)
         message(STATUS "ETLStd: the full profile needs libsupc++.a, which ${CMAKE_CXX_COMPILER} does not provide.")
     endif()

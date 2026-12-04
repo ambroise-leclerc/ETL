@@ -93,7 +93,8 @@ def main():
                     *(["-lsupc++"] if profile == "full" else []), "-Wl,--gc-sections", "-o", temp / f"program-{profile}.elf")
             except RuntimeError as error:
                 # The exception support does not fit in the flash of the smallest devices
-                if profile != "full" or "overflowed" not in str(error):
+                others = re.search("undefined reference|multiple definition|cannot find", str(error))
+                if profile != "full" or "overflowed" not in str(error) or others:
                     raise
             print(f"[ok] {archive.name}: {len(definitions)} symbols, each defined once")
 
