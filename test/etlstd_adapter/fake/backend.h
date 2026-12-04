@@ -37,6 +37,7 @@ struct Device {
     }
 };
 
+inline size_t blockSize(const void*) { return Heap::lastSize; }
 inline const void* heapLimit(const char*) { return nullptr; }
 
 } // namespace etlstd_adapter

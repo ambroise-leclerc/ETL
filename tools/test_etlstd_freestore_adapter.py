@@ -42,6 +42,11 @@ def main():
                 # Strong (T) from the adapter, weak (W) from the avr-libc defaults
                 if kinds != ["T" if adapter else "W"]:
                     raise RuntimeError(f"adapter={adapter}: {hook} is {kinds}")
+            # The C heap of the program is redirected with the operators
+            if bool(re.search(r" T __wrap_malloc$", symbols, re.MULTILINE)) != adapter:
+                raise RuntimeError(f"adapter={adapter}: unexpected malloc redirection")
+            if adapter and re.search(r" [TW] (malloc|free)$", symbols, re.MULTILINE):
+                raise RuntimeError("the avr-libc heap is still linked next to the free store")
             if ("FreeStore" in run(args.nm, "-C", build / "consumer")) != adapter:
                 raise RuntimeError(f"adapter={adapter}: unexpected FreeStore use")
             print(f"[ok] adapter={adapter}")

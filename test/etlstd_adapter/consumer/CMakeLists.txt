@@ -2,6 +2,8 @@ cmake_minimum_required(VERSION 3.25)
 project(ETLStdAdapterConsumer LANGUAGES CXX)
 find_package(ETLStd CONFIG REQUIRED)
 option(USE_ADAPTER "Link the FreeStore platform adapter" ON)
+# Definitions of the program also apply to the adapter, built from its sources
+add_compile_definitions(ETL_FREESTORE_LOG_DEPTH=4)
 add_executable(consumer main.cpp other.cpp)
 target_link_libraries(consumer PRIVATE ETL::StdMinimal)
 if (USE_ADAPTER)

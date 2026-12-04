@@ -23,4 +23,7 @@ inline const void* heapLimit(const char* stackTop) {
     return __malloc_heap_end != nullptr ? __malloc_heap_end : stackTop - __malloc_margin;
 }
 
+/// Size of a block returned by Heap::Allocate(): the low bits of the chunk descriptor preceding it
+inline size_t blockSize(const void* ptr) { return *(static_cast<const uint16_t*>(ptr) - 1) & 0x1FFF; }
+
 } // namespace etlstd_adapter

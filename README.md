@@ -321,7 +321,7 @@ handler, and the exception classes. A program links only what it references.
 **One heap per program.** `etl::FreeStore` manages the same memory as the C library heap, without
 knowing about it. A profile program uses either `new` / `malloc`, or the `etl::FreeStore` functions,
 never both, unless it links the [`ETL::StdPlatformFreeStore` adapter](libstd/platform.md#etl-freestore-adapter),
-which makes `new` and `etl::FreeStore` the same heap (`malloc` must then not be used).
+which makes `new`, `malloc` and `etl::FreeStore` the same heap.
 
 Using ETLStd without CMake
 --------------------------

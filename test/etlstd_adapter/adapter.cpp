@@ -29,6 +29,25 @@ TEST_CASE("failures follow the profile policy") {
     CHECK_EQ(Heap::allocations, 1u);
 }
 
+extern "C" void* __wrap_malloc(size_t size) noexcept;
+extern "C" void* __wrap_realloc(void* ptr, size_t size) noexcept;
+extern "C" void __wrap_free(void* ptr) noexcept;
+
+TEST_CASE("the C heap forwards to the free store") {
+    const auto allocations = Heap::allocations;
+    const auto deallocations = Heap::deallocations;
+    void* const block = __wrap_malloc(8);
+    CHECK(block == Heap::storage);
+    CHECK(__wrap_realloc(nullptr, 6) == Heap::storage);
+    __wrap_free(block);
+    CHECK_EQ(Heap::allocations - allocations, 2u);
+    CHECK_EQ(Heap::deallocations - deallocations, 1u);
+    Heap::full = true;
+    CHECK(__wrap_realloc(block, 32) == nullptr);  // the block is kept
+    CHECK_EQ(Heap::deallocations - deallocations, 1u);
+    Heap::full = false;
+}
+
 TEST_CASE("the clock forwards to the device") {
     Device::now = 41;
     CHECK_EQ(etlstd_ticks_per_second(), 500u);

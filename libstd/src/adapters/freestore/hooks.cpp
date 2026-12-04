@@ -23,6 +23,25 @@ extern "C" void etlstd_deallocate(void* ptr, size_t) noexcept {
     }
 }
 
+// The C heap goes to the free store as well: avr-libc malloc() would manage the same memory on its own, and
+// libsupc++ allocates exceptions with it. Linked with -Wl,--wrap for each of these functions.
+extern "C" void* __wrap_malloc(size_t size) noexcept {
+    return etlstd_allocate(size != 0 ? size : 1, alignof(max_align_t));
+}
+
+extern "C" void __wrap_free(void* ptr) noexcept { etlstd_deallocate(ptr, alignof(max_align_t)); }
+
+// avr-libc realloc() works on the internals of its own heap: it has to be replaced too
+extern "C" void* __wrap_realloc(void* ptr, size_t size) noexcept {
+    void* const block = __wrap_malloc(size);
+    if (block != nullptr && ptr != nullptr) {
+        const size_t previous = etlstd_adapter::blockSize(ptr);
+        __builtin_memcpy(block, ptr, previous < size ? previous : size);
+        __wrap_free(ptr);
+    }
+    return block;
+}
+
 #ifdef ETLSTD_ADAPTER_HAS_CLOCK
 // The three hooks go together: a frequency without a ticking counter would freeze the callers' deadlines
 using etlstd_adapter::Device;

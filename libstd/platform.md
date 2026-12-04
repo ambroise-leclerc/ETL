@@ -34,15 +34,18 @@ target_link_libraries(app PRIVATE ETL::StdMinimal ETL::StdPlatformFreeStore)
 ```
 
 It replaces `etlstd_allocate` / `etlstd_deallocate` with `etl::FreeStore`, bounded like avr-libc `malloc`.
-An over-aligned request fails, and the profile's failure policy applies. `new` / `delete` and the
-`etl::FreeStore` functions then share one heap. **`malloc` / `free` are not redirected** and still manage
-the same memory on their own: a program linking the adapter must not call them.
+An over-aligned request fails, and the profile's failure policy applies. `malloc`, `calloc`, `realloc` and
+`free` are redirected too (`-Wl,--wrap`), including the exception allocation of `libsupc++`: the program
+has a single heap, which it may also inspect with the `etl::FreeStore` functions.
+
+The adapter is delivered as sources, compiled with the program: `etl::FreeStore` follows the program's
+definitions, such as `ETL_FREESTORE_LOG_DEPTH` (define them for the whole target).
 
 The adapter forwards the three clock hooks only to a device providing a complete clock (frequency, tick
 count and sleep). No ETL device counts time today, so the clock keeps its default: unavailable.
 
-Without CMake, add the installed object file (`lib/ETLStd/<multilib>/objects*/etlstd_platform_freestore/`) to
-the link line: it must not go through a static library.
+Without CMake, compile `share/ETLStd/adapters/freestore/hooks.cpp` with the program's flags and the
+`include/ETLStd/vendor` directory, and link with `-Wl,--wrap=malloc,--wrap=free,--wrap=realloc`.
 
 ABI versioning
 --------------
