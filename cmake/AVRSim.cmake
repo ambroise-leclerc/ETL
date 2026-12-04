@@ -92,13 +92,12 @@ execute_process(COMMAND ${CMAKE_CXX_COMPILER} -mmcu=${ETL_AVR_MCU} -nostartfiles
                         -o ${CMAKE_CURRENT_BINARY_DIR}/etl_sim_probe.elf
                 OUTPUT_VARIABLE linker_output ERROR_QUIET)
 string(REGEX REPLACE "^.*\n=+\n(.*)\n=+\n.*$" "\\1" linker_script "${linker_output}")
-set(progmem_rule "*(.progmem.gcc*)")
-string(FIND "${linker_script}" "${progmem_rule}" progmem_position)
-if (linker_script STREQUAL linker_output OR progmem_position EQUAL -1)
+set(text_end "_etext = . ;")
+string(FIND "${linker_script}" "${text_end}" text_end_position)
+if (linker_script STREQUAL linker_output OR text_end_position EQUAL -1)
     message(FATAL_ERROR "Cannot derive the simulator linker script from the default one.")
 endif()
-string(REPLACE "${progmem_rule}" "${progmem_rule}\n    *(.gcc_except_table .gcc_except_table.*)" linker_script
-       "${linker_script}")
+string(REPLACE "${text_end}" "*(.gcc_except_table .gcc_except_table.*)\n    ${text_end}" linker_script "${linker_script}")
 set(ETL_SIM_LINKER_SCRIPT ${CMAKE_CURRENT_BINARY_DIR}/etl_sim.ld)
 file(WRITE ${ETL_SIM_LINKER_SCRIPT} "${linker_script}\n")
 
@@ -121,8 +120,8 @@ function(etl_add_etlstd_sim_test scenario profile)
     target_link_options(${target} PRIVATE -Wl,--gc-sections -Wl,--undefined=_mmcu -Wl,--section-start=.mmcu=0x910000
         "-Wl,-Map,${PROJECT_BINARY_DIR}/${target}.map")
     if (profile STREQUAL "full")
-        # LINK_FLAGS precedes the inherited options: profile.ld inserts into this script, which must come first
-        set_property(TARGET ${target} APPEND_STRING PROPERTY LINK_FLAGS " -Wl,-T,${ETL_SIM_LINKER_SCRIPT}")
+        # As a library, to follow the inherited -T profile.ld: ld rejects the reverse order
+        target_link_libraries(${target} PRIVATE "-Wl,-T,${ETL_SIM_LINKER_SCRIPT}")
     endif()
     set_target_properties(${target} PROPERTIES SUFFIX .elf)
     add_test(NAME etlstd-sim-${scenario}-${profile}
