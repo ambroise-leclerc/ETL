@@ -37,8 +37,7 @@ Current classification:
 
 | Header family | Status | Notes |
 | --- | --- | --- |
-| `memory`, `utility`, `type_traits`, `cstddef`, `cstdint`, `limits`, `ratio`, `chrono`, `iterator`, `array`, `bitset`, `charconv`, `string`, `vector`, `functional`, `queue`, `string_view`, `exception`, `stdexcept`, `initializer_list`, `new`, `tuple`, `bit`, `compare`, `concepts`, `cstdarg`, `cstdlib` (freestanding part), `version`, `typeinfo`, `source_location`, `coroutine`, `atomic` | Supported | These headers are part of the maintained embedded subset and are expected to stay usable under the current C++23 baseline. |
-| `thread`, `random` | Experimental | Present and exercised, but still evolving toward a clearer embedded contract and deeper validation. `random` currently offers only `xorshift32_engine` and `uniform_int_distribution`, a small modulo-biased embedded subset, not a full `<random>` implementation. |
+| `memory`, `utility`, `type_traits`, `cstddef`, `cstdint`, `limits`, `ratio`, `chrono`, `iterator`, `array`, `bitset`, `charconv`, `string`, `vector`, `functional`, `queue`, `string_view`, `exception`, `stdexcept`, `initializer_list`, `new`, `tuple`, `bit`, `compare`, `concepts`, `cstdarg`, `cstdlib` (freestanding part), `version`, `typeinfo`, `source_location`, `coroutine`, `atomic`, `thread`, `random` | Supported | These headers are part of the maintained embedded subset and are expected to stay usable under the current C++23 baseline. |
 
 `<version>` defines the feature-test macros of complete facilities only. `<cstdlib>` provides the freestanding part: `size_t`, `NULL` and the termination functions. On AVR, a `stdlib.h` wrapper next to the canonical headers declares `abort` `noexcept` and adds `_Exit`, `quick_exit` and `at_quick_exit`, which the runtime defines. avr-libc `exit` runs the `atexit` functions before the destructors of static objects, not interleaved with them.
 
@@ -99,7 +98,17 @@ This bundled library is intentionally partial. It primarily covers the following
 
 Migrating from the former subset: `string::view()` is gone (the string converts to `string_view`), `array::elems` has a reserved name, `substr` and `copy` throw `out_of_range` for a position past the end, a default `string_view` has a null `data()`, and `bitset::set` / `reset` / `flip` check their position.
 
-`<thread>` is part of the evolving embedded subset: `this_thread::sleep_for` is supported as a timing helper when the target `Device` exposes `delayTicks`, and mock validation should treat it as a cycle-accounted delay rather than as a high-precision wall-clock guarantee.
+`<chrono>` provides the C++23 durations, time points, their traits, arithmetic, comparisons, `duration_cast`, `time_point_cast`, `floor`, `ceil`, `round`, `abs`, `is_clock` and the duration literals (`__cpp_lib_chrono_udls`). The calendar, the time zones, `hh_mm_ss`, formatting, stream input and output, `system_clock` and `high_resolution_clock` are not provided, and `__cpp_lib_chrono` is not defined.
+
+**Timing services** need a platform clock. Define `ETLSTD_CLOCK_FREQUENCY`, its ticks per second, for the whole program (the same value in every translation unit), and the three clock hooks of [platform.md](platform.md). `std::chrono::steady_clock` (period `ratio<1, ETLSTD_CLOCK_FREQUENCY>`) and `std::this_thread::sleep_for` are then declared, with `include/` on the include path; without the macro they do not exist and using them does not compile. Nothing else of `<thread>` is provided. `sleep_for` returns at once for a non-positive duration, otherwise it rounds up to ticks and sleeps through `etlstd_sleep_ticks`; it never uses `etl::Device`. A hook which cannot sleep, or another `etlstd_ticks_per_second()`, calls `std::terminate`. `now()` extends the 32-bit tick count in software: call it at least once every 2^32 ticks, or periods are lost (the clock never goes backwards).
+
+`<random>` provides `uniform_int_distribution` only, unbiased (rejection sampling), usable with any uniform random bit generator. No standard engine is provided, hence no `default_random_engine`. The xorshift generator is the ETL facility `etl::xorshift32_engine` of `<etl/random.h>`.
+
+Migrating from the former subset:
+
+* `std::xorshift32_engine` and `std::default_random_engine` become `etl::xorshift32_engine` (`#include <etl/random.h>`); there is no `std` alias. `uniform_int_distribution` draws other sequences than before.
+* The predefined durations are signed (`seconds::rep` was `uint32_t`) and `duration` is no longer implicitly constructible from a count: write `milliseconds(n)`.
+* `sleep_for` no longer calls `etl::Device::delayTicks` and `std::this_thread::clock_cycles` is gone: either configure the clock, or use `etl::delayMicroseconds<N>()` of `<etl/delay.h>` for a fixed busy wait, as the ETL drivers do.
 
 
 C++23 freestanding conformance ledger

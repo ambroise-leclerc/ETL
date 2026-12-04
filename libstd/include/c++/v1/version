@@ -28,6 +28,7 @@
 #define __cpp_lib_bounded_array_traits 201902L
 #define __cpp_lib_byte 201603L
 #define __cpp_lib_byteswap 202110L
+#define __cpp_lib_chrono_udls 201304L
 #define __cpp_lib_clamp 201603L
 #define __cpp_lib_concepts 202207L
 #define __cpp_lib_constexpr_algorithms 201806L

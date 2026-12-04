@@ -32,33 +32,46 @@
 //  POSSIBILITY OF SUCH DAMAGE.
 #include "../libstd_harness/bdd.h"
 
-#define __Mock_Mock__
-#include <etl/ioports.h>
 #include <thread>
 
+#include "clock_fixture.h"
+
 using namespace std;
+using namespace std::chrono;
 using namespace std::chrono_literals;
 
-const auto std_this_thread_sleep_for_constant_duration_path_scenario =
-    bdd::scenario("std::this_thread::sleep_for constant-duration path", "[libstd][thread]", [] {
-        etl::Device::resetDelayTicksLog();
-        using clock_cycles = std::chrono::duration<unsigned long, std::ratio<1, etl::Device::McuFrequency>>;
+// One tick per microsecond (ETLSTD_CLOCK_FREQUENCY, CMakeLists.txt)
+static unsigned long long ticks_of(auto duration) {
+    mock_clock::reset();
+    this_thread::sleep_for(duration);
+    return mock_clock::slept;
+}
 
-        std::this_thread::sleep_for(3us);
-
-        bdd::require(etl::Device::lastDelayTicks() == chrono::duration_cast<clock_cycles>(3us).count());
-        bdd::require(etl::Device::totalDelayTicks() == etl::Device::lastDelayTicks());
+const auto sleep_for_scenario = bdd::scenario("std::this_thread::sleep_for", "[libstd][thread]", [] {
+    bdd::then("it sleeps the duration, rounded up to whole ticks", [&] {
+        bdd::require(ticks_of(3us) == 3);
+        bdd::require(ticks_of(2ms) == 2000);
+        bdd::require(ticks_of(1ns) == 1);
+        bdd::require(ticks_of(1001ns) == 2);
+        bdd::require(ticks_of(duration<int, ratio<1, 3>>(1)) == 333334);
+        const auto lvalue = 5ms;
+        bdd::require(ticks_of(lvalue) == 5000);
     });
-
-const auto std_this_thread_sleep_for_millisecond_runtime_path_scenario =
-    bdd::scenario("std::this_thread::sleep_for millisecond runtime path", "[libstd][thread]", [] {
-        etl::Device::resetDelayTicksLog();
-        using clock_cycles = std::chrono::duration<unsigned long, std::ratio<1, etl::Device::McuFrequency>>;
-
-        auto duration = 2ms;
-        std::this_thread::sleep_for(duration);
-
-        const auto ticksPerMs = chrono::duration_cast<clock_cycles>(1ms).count() - (64 / etl::Device::architectureWidth);
-        bdd::require(etl::Device::lastDelayTicks() == ticksPerMs);
-        bdd::require(etl::Device::totalDelayTicks() == static_cast<uint64_t>(ticksPerMs) * 2);
+    bdd::then("non-positive durations return at once", [&] {
+        bdd::require(ticks_of(0s) == 0);
+        bdd::require(ticks_of(-1s) == 0);
+        bdd::require(ticks_of(seconds::min()) == 0);
+        bdd::require(ticks_of(duration<double>(-1.0)) == 0);
+        bdd::require(ticks_of(duration<double>(__builtin_nan(""))) == 0);
+        bdd::require(mock_clock::sleeps == 0);
     });
+    bdd::then("floating durations are never shortened", [&] {
+        const auto slept = ticks_of(duration<double, micro>(2.5));
+        bdd::require(slept >= 3 && slept <= 4);
+        bdd::require(ticks_of(duration<double>(5000.0)) >= 5000000000ULL);
+    });
+    bdd::then("long sleeps are cut into pieces the hook can take", [&] {
+        bdd::require(ticks_of(hours(2)) == 7200000000ULL);
+        bdd::require(mock_clock::sleeps == 2);
+    });
+});

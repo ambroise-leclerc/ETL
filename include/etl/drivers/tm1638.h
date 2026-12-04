@@ -31,6 +31,8 @@
 //  ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
 //  POSSIBILITY OF SUCH DAMAGE.
 
+#include <etl/delay.h>
+
 #include <cstdint>
 
 namespace etl {
@@ -71,13 +73,10 @@ public:
     }
 
     static uint8_t readKey() {
-        using namespace std;
-        using namespace chrono_literals;
-       
 	    Strobe::clear();
         write(static_cast<uint8_t>(Commands::READ));
         Data::setInput();
-        this_thread::sleep_for(1us);
+        delayMicroseconds<1>();
         uint8_t buttons = 0;
         for (auto bitIndex = 0; bitIndex < 4; ++bitIndex) {
             auto byteRead = read();

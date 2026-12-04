@@ -3,17 +3,19 @@ ETLStd platform hooks
 
 The ETLStd runtime reaches the hardware through the C functions of
 [`include/etlstd/platform.h`](../include/etlstd/platform.h) only. The standard headers do not include it:
-they declare standard entities, and the compiled runtime calls the hooks.
+they declare standard entities, and the compiled runtime calls the hooks (the exception is a configured clock, below).
 
 | Hook | Default (`libetlstd_platform_avr.a`) | Needed by |
 | --- | --- | --- |
 | `etlstd_allocate`, `etlstd_deallocate` | avr-libc `malloc` / `free`, with over-alignment | `operator new` / `operator delete` (both profiles) |
 | `etlstd_panic` | `abort()` | `std::terminate` (both profiles) |
-| `etlstd_ticks_per_second`, `etlstd_ticks`, `etlstd_sleep_ticks` | no clock: 0, 0, `false` | time and thread extensions, once provided |
+| `etlstd_ticks_per_second`, `etlstd_ticks`, `etlstd_sleep_ticks` | no clock: 0, 0, `false` | `std::chrono::steady_clock` and `std::this_thread::sleep_for` |
 | `etlstd_critical_enter`, `etlstd_critical_leave` | save `SREG` and `cli`; restore `SREG` | nothing in the standard headers: the AVR `<atomic>` is header-only and masks the interrupts inline |
 
 Every hook has a default, so none is mandatory to link. A program using a clock must define the three
-clock hooks.
+clock hooks, and `ETLSTD_CLOCK_FREQUENCY` with the value `etlstd_ticks_per_second()` returns: only then do
+`<chrono>` and `<thread>` declare the clock and `sleep_for` (they include this header, so `include/` has to be
+on the include path). `etlstd_sleep_ticks` must leave the interrupt state as it found it.
 
 Replacing a hook
 ----------------

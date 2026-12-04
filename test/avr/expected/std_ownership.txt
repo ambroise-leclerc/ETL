@@ -1,0 +1,4 @@
+[ok] vector
+[ok] shared ownership
+2 test cases, 11 checks, 0 failed
+PASS

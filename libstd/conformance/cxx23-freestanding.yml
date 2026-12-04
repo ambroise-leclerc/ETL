@@ -32003,39 +32003,51 @@
       "id": "ext.chrono.duration",
       "header": "<chrono>",
       "entity": "duration",
-      "status": "partial",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
       "source_paths": [
-        "libstd/include/c++/v1/chrono"
+        "libstd/include/c++/v1/chrono",
+        "libstd/include/c++/v1/__etl/duration.h"
       ],
       "test_paths": [
-        "test/libstd/chrono.cpp"
+        "test/libstd/chrono.cpp",
+        "test/libstd_headers/time_random.cpp"
       ],
-      "notes": "ETL extension beyond the N4950 freestanding subset; current support classification is not a conformance claim. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract. Existing subset requires full contract and feature-macro audit. The legacy test/libstd suite runs as an isolated executable; not recorded as verification evidence.",
+      "notes": "ETL extension beyond the N4950 freestanding subset. Checked against N4950, tested on the host; compiled for AVR. Members and non-member arithmetic and comparisons. The predefined types are signed, as [time.syn] requires. Stream insertion, from_stream, formatting and the C++26 hash are not provided. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "ETL extension",
-        "section": "chrono.syn",
+        "section": "time.duration",
         "url": "https://github.com/ambroise-leclerc/ETL/tree/master/libstd"
+      },
+      "api_matrix": {
+        "constructors and constraints": "verified",
+        "observers and member arithmetic": "verified",
+        "non-member arithmetic": "verified",
+        "comparisons": "verified",
+        "special values": "verified",
+        "predefined duration types": "verified"
       }
     },
     {
       "id": "ext.chrono.duration-cast",
       "header": "<chrono>",
       "entity": "duration_cast",
-      "status": "partial",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
       "source_paths": [
-        "libstd/include/c++/v1/chrono"
+        "libstd/include/c++/v1/chrono",
+        "libstd/include/c++/v1/__etl/duration.h"
       ],
       "test_paths": [
-        "test/libstd/chrono.cpp"
+        "test/libstd/chrono.cpp",
+        "test/libstd_headers/time_random.cpp"
       ],
-      "notes": "ETL extension beyond the N4950 freestanding subset; current support classification is not a conformance claim. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract. Existing subset requires full contract and feature-macro audit. The legacy test/libstd suite runs as an isolated executable; not recorded as verification evidence.",
+      "notes": "ETL extension beyond the N4950 freestanding subset. Checked against N4950, tested on the host; compiled for AVR. Computed in the common type of both representations and intmax_t. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "ETL extension",
-        "section": "chrono.syn",
+        "section": "time.duration.cast",
         "url": "https://github.com/ambroise-leclerc/ETL/tree/master/libstd"
       }
     },
@@ -32043,19 +32055,196 @@
       "id": "ext.chrono.time-point",
       "header": "<chrono>",
       "entity": "time_point",
-      "status": "partial",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
       "source_paths": [
-        "libstd/include/c++/v1/chrono"
+        "libstd/include/c++/v1/chrono",
+        "libstd/include/c++/v1/__etl/duration.h"
       ],
       "test_paths": [
-        "test/libstd/chrono.cpp"
+        "test/libstd/chrono.cpp",
+        "test/libstd_headers/time_random.cpp"
       ],
-      "notes": "ETL extension beyond the N4950 freestanding subset; current support classification is not a conformance claim. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract. Existing subset requires full contract and feature-macro audit. The legacy test/libstd suite runs as an isolated executable; not recorded as verification evidence.",
+      "notes": "ETL extension beyond the N4950 freestanding subset. Checked against N4950, tested on the host; compiled for AVR. Members, arithmetic, comparisons and time_point_cast. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "ETL extension",
-        "section": "chrono.syn",
+        "section": "time.point",
+        "url": "https://github.com/ambroise-leclerc/ETL/tree/master/libstd"
+      },
+      "api_matrix": {
+        "constructors": "verified",
+        "observers and member arithmetic": "verified",
+        "non-member arithmetic": "verified",
+        "comparisons": "verified",
+        "time_point_cast": "verified"
+      }
+    },
+    {
+      "id": "ext.chrono.duration-traits",
+      "header": "<chrono>",
+      "entity": "treat_as_floating_point, duration_values and common_type",
+      "status": "verified",
+      "profile": "both",
+      "feature_test_macro": null,
+      "source_paths": [
+        "libstd/include/c++/v1/chrono",
+        "libstd/include/c++/v1/__etl/duration.h"
+      ],
+      "test_paths": [
+        "test/libstd/chrono.cpp",
+        "test/libstd_headers/time_random.cpp"
+      ],
+      "notes": "ETL extension beyond the N4950 freestanding subset. Checked against N4950, tested on the host; compiled for AVR. No feature-test macro: N4950 defines no dedicated macro for this entry.",
+      "normative_reference": {
+        "document": "ETL extension",
+        "section": "time.traits",
+        "url": "https://github.com/ambroise-leclerc/ETL/tree/master/libstd"
+      }
+    },
+    {
+      "id": "ext.chrono.rounding",
+      "header": "<chrono>",
+      "entity": "floor, ceil, round and abs",
+      "status": "verified",
+      "profile": "both",
+      "feature_test_macro": null,
+      "source_paths": [
+        "libstd/include/c++/v1/chrono",
+        "libstd/include/c++/v1/__etl/duration.h"
+      ],
+      "test_paths": [
+        "test/libstd/chrono.cpp",
+        "test/libstd_headers/time_random.cpp"
+      ],
+      "notes": "ETL extension beyond the N4950 freestanding subset. Checked against N4950, tested on the host; compiled for AVR. For duration and time_point. No feature-test macro: N4950 defines no dedicated macro for this entry.",
+      "normative_reference": {
+        "document": "ETL extension",
+        "section": "time.duration.alg",
+        "url": "https://github.com/ambroise-leclerc/ETL/tree/master/libstd"
+      }
+    },
+    {
+      "id": "ext.chrono.literals",
+      "header": "<chrono>",
+      "entity": "chrono_literals",
+      "status": "verified",
+      "profile": "both",
+      "feature_test_macro": {
+        "name": "__cpp_lib_chrono_udls",
+        "value": 201304
+      },
+      "source_paths": [
+        "libstd/include/c++/v1/chrono",
+        "libstd/include/c++/v1/__etl/duration.h"
+      ],
+      "test_paths": [
+        "test/libstd/chrono.cpp",
+        "test/libstd_headers/time_random.cpp",
+        "test/libstd_headers/chrono_literal_overflow.cpp"
+      ],
+      "notes": "ETL extension beyond the N4950 freestanding subset. Checked against N4950, tested on the host; compiled for AVR. The suffixes h, min, s, ms, us and ns; an integer literal which does not fit is rejected. The calendar suffixes d and y are not provided.",
+      "normative_reference": {
+        "document": "ETL extension",
+        "section": "time.duration.literals",
+        "url": "https://github.com/ambroise-leclerc/ETL/tree/master/libstd"
+      }
+    },
+    {
+      "id": "ext.chrono.is-clock",
+      "header": "<chrono>",
+      "entity": "is_clock",
+      "status": "verified",
+      "profile": "both",
+      "feature_test_macro": null,
+      "source_paths": [
+        "libstd/include/c++/v1/chrono",
+        "libstd/include/c++/v1/__etl/duration.h"
+      ],
+      "test_paths": [
+        "test/libstd/chrono.cpp",
+        "test/libstd_headers/time_random.cpp"
+      ],
+      "notes": "ETL extension beyond the N4950 freestanding subset. Checked against N4950, tested on the host; compiled for AVR. No feature-test macro: N4950 defines no dedicated macro for this entry.",
+      "normative_reference": {
+        "document": "ETL extension",
+        "section": "time.clock.req",
+        "url": "https://github.com/ambroise-leclerc/ETL/tree/master/libstd"
+      }
+    },
+    {
+      "id": "ext.chrono.steady-clock",
+      "header": "<chrono>",
+      "entity": "steady_clock",
+      "status": "verified",
+      "profile": "both",
+      "feature_test_macro": null,
+      "source_paths": [
+        "libstd/include/c++/v1/chrono",
+        "libstd/include/c++/v1/__etl/steady_clock.h"
+      ],
+      "test_paths": [
+        "test/libstd/chrono.cpp",
+        "test/avr/std/chrono.cpp",
+        "test/libstd_headers/chrono_availability.cpp"
+      ],
+      "notes": "ETL extension beyond the N4950 freestanding subset. Declared only when ETLSTD_CLOCK_FREQUENCY configures the platform clock hooks; period ratio<1, ETLSTD_CLOCK_FREQUENCY>. A different etlstd_ticks_per_second() calls std::terminate. The 32-bit tick count is extended in software: now() has to run once per 2^32 ticks or time is lost, never reversed. Tested on the host with mock hooks; the AVR simulator scenario test/avr/std/chrono.cpp runs in CI. No feature-test macro: N4950 defines no dedicated macro for this entry.",
+      "normative_reference": {
+        "document": "ETL extension",
+        "section": "time.clock.steady",
+        "url": "https://github.com/ambroise-leclerc/ETL/tree/master/libstd"
+      }
+    },
+    {
+      "id": "ext.random.uniform-int-distribution",
+      "header": "<random>",
+      "entity": "uniform_int_distribution",
+      "status": "verified",
+      "profile": "both",
+      "feature_test_macro": null,
+      "source_paths": [
+        "libstd/include/c++/v1/random",
+        "libstd/include/c++/v1/__etl/random_distributions.h",
+        "libstd/include/c++/v1/__etl/algorithm_random.h"
+      ],
+      "test_paths": [
+        "test/libstd/random.cpp",
+        "test/libstd_headers/time_random.cpp"
+      ],
+      "notes": "ETL extension beyond the N4950 freestanding subset. Checked against N4950, tested on the host; compiled for AVR. Distribution requirements, with rejection sampling. The stream operators (hosted I/O) are not provided. No feature-test macro: N4950 defines no dedicated macro for this entry.",
+      "normative_reference": {
+        "document": "ETL extension",
+        "section": "rand.dist.uni.int",
+        "url": "https://github.com/ambroise-leclerc/ETL/tree/master/libstd"
+      },
+      "api_matrix": {
+        "param_type": "verified",
+        "constructors and members": "verified",
+        "generation": "verified",
+        "equality": "verified"
+      }
+    },
+    {
+      "id": "ext.thread.this-thread-sleep-for",
+      "header": "<thread>",
+      "entity": "this_thread::sleep_for",
+      "status": "verified",
+      "profile": "both",
+      "feature_test_macro": null,
+      "source_paths": [
+        "libstd/include/c++/v1/thread",
+        "libstd/include/c++/v1/__etl/sleep.h"
+      ],
+      "test_paths": [
+        "test/libstd/thread.cpp",
+        "test/libstd_headers/time_random.cpp",
+        "test/avr/std/chrono.cpp",
+        "test/libstd_headers/chrono_availability.cpp"
+      ],
+      "notes": "ETL extension beyond the N4950 freestanding subset. Declared only when ETLSTD_CLOCK_FREQUENCY configures the platform clock hooks. Returns at once for a non-positive duration, otherwise sleeps at least the duration, rounded up to ticks, through etlstd_sleep_ticks; a hook which cannot sleep calls std::terminate. Tested on the host with mock hooks; the AVR simulator scenario test/avr/std/chrono.cpp runs in CI. No feature-test macro: N4950 defines no dedicated macro for this entry.",
+      "normative_reference": {
+        "document": "ETL extension",
+        "section": "thread.thread.this",
         "url": "https://github.com/ambroise-leclerc/ETL/tree/master/libstd"
       }
     },
@@ -32202,66 +32391,6 @@
       "normative_reference": {
         "document": "ETL extension",
         "section": "string.syn",
-        "url": "https://github.com/ambroise-leclerc/ETL/tree/master/libstd"
-      }
-    },
-    {
-      "id": "ext.random.xorshift32-engine",
-      "header": "<random>",
-      "entity": "xorshift32_engine",
-      "status": "partial",
-      "profile": "both",
-      "feature_test_macro": null,
-      "source_paths": [
-        "libstd/include/c++/v1/random"
-      ],
-      "test_paths": [
-        "test/libstd/random.cpp"
-      ],
-      "notes": "ETL extension beyond the N4950 freestanding subset; current support classification is not a conformance claim. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract. Existing subset requires full contract and feature-macro audit. The legacy test/libstd suite runs as an isolated executable; not recorded as verification evidence.",
-      "normative_reference": {
-        "document": "ETL extension",
-        "section": "random.syn",
-        "url": "https://github.com/ambroise-leclerc/ETL/tree/master/libstd"
-      }
-    },
-    {
-      "id": "ext.random.uniform-int-distribution",
-      "header": "<random>",
-      "entity": "uniform_int_distribution",
-      "status": "partial",
-      "profile": "both",
-      "feature_test_macro": null,
-      "source_paths": [
-        "libstd/include/c++/v1/random"
-      ],
-      "test_paths": [
-        "test/libstd/random.cpp"
-      ],
-      "notes": "ETL extension beyond the N4950 freestanding subset; current support classification is not a conformance claim. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract. Existing subset requires full contract and feature-macro audit. The legacy test/libstd suite runs as an isolated executable; not recorded as verification evidence.",
-      "normative_reference": {
-        "document": "ETL extension",
-        "section": "random.syn",
-        "url": "https://github.com/ambroise-leclerc/ETL/tree/master/libstd"
-      }
-    },
-    {
-      "id": "ext.thread.this-thread-sleep-for",
-      "header": "<thread>",
-      "entity": "this_thread::sleep_for",
-      "status": "partial",
-      "profile": "both",
-      "feature_test_macro": null,
-      "source_paths": [
-        "libstd/include/c++/v1/thread"
-      ],
-      "test_paths": [
-        "test/libstd/thread.cpp"
-      ],
-      "notes": "ETL extension beyond the N4950 freestanding subset; current support classification is not a conformance claim. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract. Existing subset requires full contract and feature-macro audit. The legacy test/libstd suite runs as an isolated executable; not recorded as verification evidence.",
-      "normative_reference": {
-        "document": "ETL extension",
-        "section": "thread.syn",
         "url": "https://github.com/ambroise-leclerc/ETL/tree/master/libstd"
       }
     },

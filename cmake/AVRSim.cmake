@@ -83,3 +83,45 @@ endforeach()
 add_test(NAME avr-sim-size
     COMMAND ${Python3_EXECUTABLE} ${PROJECT_SOURCE_DIR}/tools/check_avr_sizes.py --size ${ETL_AVR_SIZE}
         --budgets ${sim}/size_budgets.json --mcu ${ETL_AVR_MCU} ${sim_elfs})
+
+# ETLStd scenarios (test/avr/std), linked to one profile only: etlstd-sim-<scenario>-<profile>
+function(etl_add_etlstd_sim_test scenario profile)
+    if (profile STREQUAL "minimal")
+        set(library ETL::StdMinimal)
+    else()
+        set(library ETL::StdFull)
+    endif()
+    if (NOT TARGET ${library})
+        return()
+    endif()
+    set(target etlstd_sim_${scenario}_${profile})
+    add_executable(${target} ${sim}/std/${scenario}.cpp ${ARGN} ${sim}/sim_mcu.c)
+    target_link_libraries(${target} PRIVATE ${library})
+    target_compile_definitions(${target} PRIVATE F_CPU=${ETL_AVR_F_CPU} ETL_HARNESS_SIM ETL_SIM_MCU="${ETL_AVR_MCU}")
+    target_compile_options(${target} PRIVATE -Os -ffunction-sections -fdata-sections
+        $<$<COMPILE_LANGUAGE:CXX>:-Wno-literal-suffix>)
+    target_link_options(${target} PRIVATE -Wl,--gc-sections -Wl,--undefined=_mmcu -Wl,--section-start=.mmcu=0x910000
+        "-Wl,-Map,${PROJECT_BINARY_DIR}/${target}.map")
+    set_target_properties(${target} PROPERTIES SUFFIX .elf)
+    add_test(NAME etlstd-sim-${scenario}-${profile}
+        COMMAND ${Python3_EXECUTABLE} ${PROJECT_SOURCE_DIR}/tools/run_avr_sim.py --simavr ${ETL_SIMAVR}
+            --mcu ${ETL_AVR_MCU} --frequency ${ETL_AVR_F_CPU} --elf $<TARGET_FILE:${target}>
+            --expected ${sim}/expected/std_${scenario}.txt --link-map ${PROJECT_BINARY_DIR}/${target}.map)
+endfunction()
+
+if (NOT TARGET ETL::StdMinimal)
+    message(FATAL_ERROR "ETL_BUILD_AVR_SIM requires ETL_BUILD_STD=ON.")
+endif()
+foreach(profile minimal full)
+    etl_add_etlstd_sim_test(atomic ${profile} ${harness_main})
+    etl_add_etlstd_sim_test(chrono ${profile} ${harness_main})
+    etl_add_etlstd_sim_test(termination ${profile})
+    # The full profile throws from operator new and the containers: its unwinder does not fit in an ATtiny84
+    if (profile STREQUAL "minimal" OR ETL_AVR_MCU STREQUAL "atmega328p")
+        etl_add_etlstd_sim_test(allocation ${profile} ${harness_main})
+        etl_add_etlstd_sim_test(ownership ${profile} ${harness_main})
+    endif()
+endforeach()
+if (ETL_AVR_MCU STREQUAL "atmega328p")
+    etl_add_etlstd_sim_test(exception_rtti full ${harness_main})
+endif()

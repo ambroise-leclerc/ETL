@@ -20,8 +20,8 @@ concept uniform_bit_generator = invocable<G &> && unsigned_integral<invoke_resul
     requires bool_constant<(G::min() < G::max())>::value;
 };
 
-// An unbiased value in [0, bound), bound > 0: bits are gathered from the generator, out of range values drawn again
-template <typename U, typename G> U uniform_below(G &g, U bound) {
+// An unbiased value in [0, largest]: bits are gathered from the generator, out of range values drawn again
+template <typename U, typename G> U uniform_up_to(G &g, U largest) {
     using Generator = remove_reference_t<G>;
     using R = remove_cvref_t<invoke_result_t<G &>>;
     constexpr R range = static_cast<R>(Generator::max() - Generator::min());
@@ -33,7 +33,6 @@ template <typename U, typename G> U uniform_below(G &g, U bound) {
         const bool full = (range & static_cast<R>(range + 1)) == 0;
         return full ? width : width - 1;
     }();
-    const U largest = static_cast<U>(bound - 1);
     int needed = 0;
     for (U v = largest; v != 0; v = static_cast<U>(v >> 1))
         ++needed;
@@ -55,6 +54,11 @@ template <typename U, typename G> U uniform_below(G &g, U bound) {
         if (value <= largest)
             return value;
     }
+}
+
+// An unbiased value in [0, bound), bound > 0
+template <typename U, typename G> U uniform_below(G &g, U bound) {
+    return std::__etl::uniform_up_to<U>(g, static_cast<U>(bound - 1));
 }
 
 } // namespace std::__etl
