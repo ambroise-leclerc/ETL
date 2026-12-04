@@ -634,4 +634,7 @@ avrdude -c <programmer> -p <mcu> -U flash:w:build-avr/etl_avr_smoke.hex:i
 [docs/programming.md](docs/programming.md) covers production flows: programming interfaces and tools,
 fuses and lock bits kept in the ELF, traceability, debugging, and the `flash` / `verify` / `production`
 CMake targets of [cmake/AVRProgramming.cmake](cmake/AVRProgramming.cmake).
+
+Modern AVR devices (tinyAVR 0/1/2, AVR Dx/Ex) are not supported yet:
+[docs/modern-avr.md](docs/modern-avr.md) studies how they could be.
   
