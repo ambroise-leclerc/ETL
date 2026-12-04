@@ -267,6 +267,9 @@ jobs:
       - name: Check ETLStd package and profile boundaries
         run: ctest --test-dir build-avr -R 'etlstd-(profile|runtime|platform|abi|freestore)' --output-on-failure
 
+      - name: Check the programming and production-image targets
+        run: python3 tools/test_avr_programming.py
+
       - name: Check HEX outputs
         run: |
           test -f build-avr/etl_avr_smoke.hex

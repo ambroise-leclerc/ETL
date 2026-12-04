@@ -348,6 +348,7 @@ endif()
 
 if (ETL_BUILD_AVR_SMOKE)
     include(cmake/AVRProfileSmoke.cmake)
+    include(cmake/AVRProgramming.cmake)
 
     function(etl_add_avr_smoke_target target_name)
         add_executable(${target_name}
@@ -374,6 +375,7 @@ if (ETL_BUILD_AVR_SMOKE)
     endfunction()
 
     etl_add_avr_smoke_target(etl_avr_smoke examples/avr/smoke.cpp)
+    etl_avr_add_programming_targets(etl_avr_smoke)
     etl_add_avr_smoke_target(etl_avr_libstd_smoke examples/avr/libstd_smoke.cpp)
     etl_add_avr_smoke_target(etl_avr_user_isr_smoke examples/avr/user_isr_smoke.cpp)
     etl_add_avr_smoke_target(etl_avr_uart0_smoke examples/avr/uart0_smoke.cpp)
