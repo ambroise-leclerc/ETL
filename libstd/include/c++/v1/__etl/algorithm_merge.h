@@ -56,7 +56,8 @@ constexpr ranges::in_in_out_result<I1, I2, O> union_loop(I1 first1, S1 last1, I2
     auto rest2 = __etl::copy_loop(std::move(first2), std::move(last2), std::move(rest1.out));
     return {std::move(rest1.in), std::move(rest2.in), std::move(rest2.out)};
 }
-template <typename I1, typename S1, typename I2, typename S2, typename O, typename Less12, typename Less21>
+// ConsumeAll: ranges::set_intersection returns the ends of both inputs, the std overload stops at the first one
+template <bool ConsumeAll, typename I1, typename S1, typename I2, typename S2, typename O, typename Less12, typename Less21>
 constexpr ranges::in_in_out_result<I1, I2, O> intersection_loop(I1 first1, S1 last1, I2 first2, S2 last2, O out, Less12 less12,
                                                                 Less21 less21) {
     while (first1 != last1 && first2 != last2) {
@@ -71,11 +72,12 @@ constexpr ranges::in_in_out_result<I1, I2, O> intersection_loop(I1 first1, S1 la
             ++first2;
         }
     }
-    // ranges::set_intersection returns the ends of both inputs
-    while (first1 != last1)
-        ++first1;
-    while (first2 != last2)
-        ++first2;
+    if constexpr (ConsumeAll) {
+        while (first1 != last1)
+            ++first1;
+        while (first2 != last2)
+            ++first2;
+    }
     return {std::move(first1), std::move(first2), std::move(out)};
 }
 template <typename I1, typename S1, typename I2, typename S2, typename O, typename Less12, typename Less21>
@@ -197,7 +199,7 @@ template <typename InputIt1, typename InputIt2, typename OutputIt, typename Comp
 constexpr OutputIt set_intersection(InputIt1 first1, InputIt1 last1, InputIt2 first2, InputIt2 last2, OutputIt result,
                                     Compare comp) {
     auto less = [&](auto &&a, auto &&b) -> bool { return comp(a, b); };
-    return __etl::intersection_loop(first1, last1, first2, last2, result, less, less).out;
+    return __etl::intersection_loop<false>(first1, last1, first2, last2, result, less, less).out;
 }
 template <typename InputIt1, typename InputIt2, typename OutputIt>
 constexpr OutputIt set_intersection(InputIt1 first1, InputIt1 last1, InputIt2 first2, InputIt2 last2, OutputIt result) {
@@ -267,9 +269,9 @@ struct set_intersection_fn {
         requires mergeable<I1, I2, O, Comp, Proj1, Proj2>
     constexpr ranges::in_in_out_result<I1, I2, O> operator()(I1 first1, S1 last1, I2 first2, S2 last2, O out, Comp comp = {},
                                                              Proj1 proj1 = {}, Proj2 proj2 = {}) const {
-        return __etl::intersection_loop(std::move(first1), std::move(last1), std::move(first2), std::move(last2),
-                                        std::move(out), projected_binary{comp, proj1, proj2},
-                                        projected_binary{comp, proj2, proj1});
+        return __etl::intersection_loop<true>(std::move(first1), std::move(last1), std::move(first2), std::move(last2),
+                                              std::move(out), projected_binary{comp, proj1, proj2},
+                                              projected_binary{comp, proj2, proj1});
     }
     template <ranges::input_range R1, ranges::input_range R2, weakly_incrementable O, typename Comp = ranges::less,
               typename Proj1 = identity, typename Proj2 = identity>

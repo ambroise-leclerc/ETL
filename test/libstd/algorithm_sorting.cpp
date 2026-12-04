@@ -75,6 +75,40 @@ constexpr bool searches() {
 }
 static_assert(searches());
 
+// A single-pass input which counts how far it has been advanced
+struct counting_input {
+    using iterator_category = std::input_iterator_tag;
+    using value_type = int;
+    using difference_type = std::ptrdiff_t;
+    using pointer = const int *;
+    using reference = const int &;
+    const int *p;
+    int *steps;
+    constexpr const int &operator*() const { return *p; }
+    constexpr counting_input &operator++() {
+        ++p;
+        ++*steps;
+        return *this;
+    }
+    constexpr counting_input operator++(int) {
+        counting_input old = *this;
+        ++*this;
+        return old;
+    }
+    friend constexpr bool operator==(const counting_input &a, const counting_input &b) { return a.p == b.p; }
+};
+constexpr bool intersection_stops_at_the_first_end() {
+    const int a[1] = {1};
+    const int b[4] = {1, 2, 3, 4};
+    int o[1] = {};
+    int steps1 = 0;
+    int steps2 = 0;
+    std::set_intersection(counting_input{a, &steps1}, counting_input{a + 1, &steps1}, counting_input{b, &steps2},
+                          counting_input{b + 4, &steps2}, o);
+    return o[0] == 1 && steps1 == 1 && steps2 == 1;
+}
+static_assert(intersection_stops_at_the_first_end());
+
 constexpr bool merges() {
     const int a[4] = {1, 2, 2, 5};
     const int b[4] = {2, 3, 5, 7};
