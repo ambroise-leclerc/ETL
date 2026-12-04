@@ -291,7 +291,11 @@ if (ETL_BUILD_HOST_TESTS)
     endforeach ()
 
     # The platform ABI: a mock backend replacing every hook, then the default hooks
-    foreach(backend mock default)
+    set(ETL_PLATFORM_TEST_BACKENDS mock default)
+    if (ETL_SANITIZERS MATCHES "address")
+        set(ETL_PLATFORM_TEST_BACKENDS default)  # the mock observes the allocations of operator new
+    endif ()
+    foreach(backend IN LISTS ETL_PLATFORM_TEST_BACKENDS)
         set(target etlstd-platform-${backend})
         add_executable(${target} test/etlstd_platform/${backend}.cpp test/libstd_harness/main.cpp)
         if (backend STREQUAL "mock")
