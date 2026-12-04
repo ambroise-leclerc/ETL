@@ -210,6 +210,8 @@ if (ETL_BUILD_HOST_TESTS)
 
     etl_add_libstd_isolated_test(logical-traits test/libstd/logical_traits.cpp TEST_NAME libstd-logical-traits)
 
+    etl_add_libstd_isolated_test(size-data test/libstd/size_data.cpp TEST_NAME libstd-size-data)
+
     # Intentional failures: the harness must turn them into a non-zero exit status
     etl_add_libstd_isolated_test(failing-fixture test/libstd_harness/failing_fixture.cpp)
     if (BUILD_TESTING)

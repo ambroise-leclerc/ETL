@@ -17446,12 +17446,16 @@
       "id": "fs.iterator.size",
       "header": "<iterator>",
       "entity": "size",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/__etl/iterator_access.h"
+      ],
+      "test_paths": [
+        "test/libstd/size_data.cpp"
+      ],
+      "notes": "Checked against [iterator.access]: overload set, return types, constexpr and noexcept. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -17494,12 +17498,16 @@
       "id": "fs.iterator.data",
       "header": "<iterator>",
       "entity": "data",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/__etl/iterator_access.h"
+      ],
+      "test_paths": [
+        "test/libstd/size_data.cpp"
+      ],
+      "notes": "Checked against [iterator.access]: overload set, return types, constexpr and noexcept. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
