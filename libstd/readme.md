@@ -13,7 +13,7 @@ Layout
 
 The canonical standard headers live in `libstd/include/c++/v1/` and their reserved implementation headers in `libstd/include/c++/v1/__etl/`. The former `libstd/include/<header>` paths remain for release 0.2 as generated wrappers that emit a deprecation warning and include the canonical header; they are removed in release 0.3. Regenerate them with `python3 tools/generate_libstd_compat_headers.py`; the `libstd-compat-headers` CTest runs the same script with `--check` and fails on missing, extra or stale wrappers.
 
-The canonical headers declare their facilities directly in `std` (the former `ETLSTD` macro survives only as a deprecated alias set by the legacy wrappers, through `libstd/include/c++/compat/etlstd.h`). They therefore cannot be compiled next to the host standard library, which Catch loads. The Catch suites under `test/libstd/` and `test/CircularBuffer.cpp` are disabled by default (`-DETL_BUILD_LIBSTD_HOST_TESTS=ON` re-enables them, but they do not compile) until they are converted to isolated test executables. `array`, `type_traits` and `string_view` are already converted (see below). `libstd-source-policy` (`tools/check_libstd_namespace.py`, self-tested by `libstd-source-policy-self-test`) rejects `ETLSTD`/`etlstd`, `namespace etlstd` and `<libstd/include/...>` includes in `libstd/include/c++`, `include/`, `examples/` and `test/`, except for the 0.2 compatibility files listed in `tools/libstd_source_policy_allowlist.txt` (stale entries fail; the allowlist becomes empty when 0.3 removes the bridge), and `libstd-header-*` compile `<array>`, `<memory>` and `<tuple>` with `-nostdinc++` against the canonical include root only.
+The canonical headers declare their facilities directly in `std` (the former `ETLSTD` macro survives only as a deprecated alias set by the legacy wrappers, through `libstd/include/c++/compat/etlstd.h`). They therefore cannot be compiled next to the host standard library: their suites under `test/libstd/`, and `test/CircularBuffer.cpp`, are isolated test executables (see below). `libstd-source-policy` (`tools/check_libstd_namespace.py`, self-tested by `libstd-source-policy-self-test`) rejects `ETLSTD`/`etlstd`, `namespace etlstd` and `<libstd/include/...>` includes in `libstd/include/c++`, `include/`, `examples/` and `test/`, except for the 0.2 compatibility files listed in `tools/libstd_source_policy_allowlist.txt` (stale entries fail; the allowlist becomes empty when 0.3 removes the bridge), and `libstd-header-*` compile `<array>`, `<memory>` and `<tuple>` with `-nostdinc++` against the canonical include root only.
 
 Using it, and migrating
 =======================
@@ -37,8 +37,39 @@ Current classification:
 
 | Header family | Status | Notes |
 | --- | --- | --- |
-| `memory`, `utility`, `type_traits`, `cstddef`, `cstdint`, `limits`, `ratio`, `chrono`, `iterator`, `array`, `bitset`, `functional`, `queue`, `string_view`, `exception`, `stdexcept`, `initializer_list`, `new` | Supported | These headers are part of the maintained embedded subset and are expected to stay usable under the current C++23 baseline. |
-| `thread`, `vector`, `random`, `string`, `tuple` | Experimental | Present and exercised, but still evolving toward a clearer embedded contract and deeper validation. `random` currently offers only `xorshift32_engine` and `uniform_int_distribution`, a small modulo-biased embedded subset, not a full `<random>` implementation. `string` and `tuple` have real, tested implementations (see below for `string`'s documented scope) but are narrower than the hosted standard library. |
+| `memory`, `utility`, `type_traits`, `cstddef`, `cstdint`, `limits`, `ratio`, `chrono`, `iterator`, `array`, `bitset`, `charconv`, `string`, `vector`, `functional`, `queue`, `string_view`, `exception`, `stdexcept`, `initializer_list`, `new`, `tuple`, `bit`, `compare`, `concepts`, `cstdarg`, `cstdlib` (freestanding part), `version`, `typeinfo`, `source_location`, `coroutine`, `atomic` | Supported | These headers are part of the maintained embedded subset and are expected to stay usable under the current C++23 baseline. |
+| `thread`, `random` | Experimental | Present and exercised, but still evolving toward a clearer embedded contract and deeper validation. `random` currently offers only `xorshift32_engine` and `uniform_int_distribution`, a small modulo-biased embedded subset, not a full `<random>` implementation. |
+
+`<version>` defines the feature-test macros of complete facilities only. `<cstdlib>` provides the freestanding part: `size_t`, `NULL` and the termination functions. On AVR, a `stdlib.h` wrapper next to the canonical headers declares `abort` `noexcept` and adds `_Exit`, `quick_exit` and `at_quick_exit`, which the runtime defines. avr-libc `exit` runs the `atexit` functions before the destructors of static objects, not interleaved with them.
+
+`<type_traits>` and `<ratio>` follow C++23. Traits that only the compiler can answer are declared when it has the builtin, with their feature-test macro: `is_implicit_lifetime` needs GCC 16 or a recent Clang (not the AVR baseline), and Clang has neither `is_corresponding_member` nor `is_pointer_interconvertible_with_class`. `<ratio>` declares the SI prefixes that a 64-bit `intmax_t` represents (`atto` to `exa`). The piecewise constructor of `pair`, declared by `<utility>`, is defined by `<tuple>`. `<array>` provides the tuple interface (`get`, `tuple_size`, `tuple_element`).
+
+`<tuple>`, `<functional>` and `<memory>` follow C++23, with these exceptions: `__cpp_lib_ranges` (see `<ranges>` below) and `__cpp_lib_boyer_moore_searcher` are not defined although `identity` and `default_searcher` are provided. The placeholders go up to `_10`. `<memory>` includes `<new>`.
+
+Shared ownership (`shared_ptr`, `weak_ptr`, `enable_shared_from_this`, `owner_less` and the creation, cast and deleter functions) follows C++23 and allocates (full profile use). `atomic<shared_ptr>`, the deprecated atomic access functions, the stream inserter, `out_ptr` and `inout_ptr` are not provided. The reference counts use the compiler `__atomic_*` builtins; on AVR they are updated with the interrupts masked (the inline critical section of `<atomic>`, not the replaceable platform hooks), so nothing is lock-free. A count which would overflow calls `std::terminate`.
+
+`<vector>` follows C++23 and allocates, without the `vector<bool>` specialization (declared, never defined) nor `std::pmr`. `max_size()` keeps sizes in bytes within `ptrdiff_t` (32767 bytes on AVR).
+
+Migrating from the former subset: `shared_ptr::unique()` is gone (use `use_count() == 1`), `reset(nullptr)` no longer compiles (use `reset()`), a `shared_ptr` built from a null raw pointer owns it (`use_count()` is 1), vector iterators are no longer raw pointers, growth copies the elements whose move may throw and starts at the needed size instead of `etl::Device::defaultBufferSize`, and `<vector>` no longer includes `<etl/ETLDevice.h>`.
+
+`<iterator>` follows C++23, without the stream iterators, which are not freestanding.
+
+`<ranges>` follows C++23, without the stream views, with these exceptions: `views::counted` of a contiguous iterator gives a `subrange` of pointers, since `<span>` is not provided (`views::slide` over a contiguous range gives such windows too, so `__cpp_lib_ranges_slide` is not defined); there are no integer-class types, so the difference type of `iota_view` over a 64-bit type and of `cartesian_product_view` is `long long`. `__cpp_lib_ranges` is not defined while `views::counted` gives no `std::span`; the ledger keeps the entities carrying it as `implemented`. The macros of the other individual views are defined; their entities stay `implemented` until audited against N4950.
+
+`<algorithm>` provides the C++23 `std` and `std::ranges` algorithms, without the execution policies. `ranges::fold_left_first`, `ranges::fold_left_first_with_iter` and `ranges::fold_right_last` are not provided, since `<optional>` is not (`__cpp_lib_ranges_fold` is not defined). Nothing allocates: `stable_sort` and `inplace_merge` merge in place (O(N log^2 N) and O(N log N) comparisons) and `stable_partition` partitions by rotations. `shuffle` and `sample` draw unbiased indices from the generator. `std::random_shuffle`, removed in C++17, is gone. `<numeric>` is not provided.
+
+`<atomic>` follows C++23. The `atomic_signed_lock_free` and `atomic_unsigned_lock_free` aliases, optional in a freestanding implementation, are not provided, and neither are the deprecated `atomic_init` and `ATOMIC_VAR_INIT`.
+
+* **AVR**: there is no `libatomic` and no object is lock-free (`ATOMIC_*_LOCK_FREE` is 0, `is_always_lock_free` and `is_lock_free()` are false). Loads and stores of one byte are single instructions; every other operation saves `SREG`, executes `cli`, operates and restores `SREG`, so that sections nest and interrupts stay masked if they already were. Interrupts are masked for a time proportional to the size of the object, and floating-point arithmetic runs inside the section. This protects the main program and its interrupt handlers from each other, nothing else (not a DMA controller). The memory orders only constrain the compiler.
+* **Other targets** use the compiler `__atomic_*` builtins. An object which is not lock-free there needs `libatomic` at link time.
+* **Waiting**: `wait()` polls the value on every target and `notify_one()` / `notify_all()` do nothing. On AVR, without threads, only an interrupt handler can change the value: `wait()` never returns if it is called with the interrupts masked, or from a handler that the writer cannot preempt. It does not sleep the CPU.
+* **Padding bits** take no part in `compare_exchange` and `wait` with GCC. Clang has no `__builtin_clear_padding`: there only the padding of the x87 `long double` is cleared, and for a class type with padding every byte is compared: `compare_exchange` may then fail, and `wait` return, although the value representation is unchanged. Give the padding a name and a value, or use GCC. The ledger therefore keeps `atomic`, `atomic_ref`, the non-member compare-exchange functions, `atomic_wait` and `atomic_wait_explicit` as `implemented`. `atomic_ref` also rejects a cv-qualified value type.
+
+`<new>`, `<typeinfo>` and `<exception>` follow the GCC C++ ABI: in the full profile, the exception propagation, the RTTI and the throwing language operations come from `libsupc++`. Without exceptions, a failing throwing `operator new` and `throw_with_nested` call `std::terminate`, and every `exception_ptr` is null. `std::exception` holds no message and has no constructor from a string: `logic_error`, `runtime_error` and their derived classes keep theirs, which is not copied. `<source_location>` strings occupy SRAM on AVR. The conformance ledger gives the status of each entity.
+
+`<charconv>` provides the integer `to_chars` / `from_chars` with their whole C++23 contract (`constexpr`, `__cpp_lib_constexpr_charconv`), `to_chars_result` and `from_chars_result`. The floating-point overloads and `chars_format` are not provided, and `__cpp_lib_to_chars` is not defined. `std::errc` is complete and declared by `<charconv>`; there is no `<system_error>` header. Enumerators whose POSIX macro avr-libc lacks have implementation values. `<charconv>` and the headers added with it or later have no deprecated `<libstd/include/...>` wrapper.
+
+There is no `<ostream>` nor `<iostream>`: a small subset would not meet the contract of the standard classes. Text output is the ETL facility [`etl::TextStream`](../README.md#text-output), in `namespace etl`.
 
 Any header not present in the classification table above should be treated as non-contractual until it is added and given a status.
 
@@ -57,22 +88,16 @@ This bundled library is intentionally partial. It primarily covers the following
 - `<array>`
 - `<exception>`
 - `<string_view>`
-- a deliberately small `<string>` subset for owning, NUL-terminated dynamic text buffers
+- `<string>`
 
-`<string>` support is intentionally embedded-oriented rather than a promise of full `std::basic_string` coverage. The maintained subset currently includes:
+`<array>`, `<bitset>`, `<string_view>` and `<string>` follow C++23. Their failed checks throw; without exceptions they call `std::terminate`. For `array<T, 0>`, `operator[]`, `front()` and `back()` report an out of range error. The hosted parts are absent: stream operators, `getline`, the numeric conversions (`stoi`, `to_string`...) and `std::pmr`.
 
-- construction from C strings, counted ranges, `string_view`, copies, and moves
-- contiguous mutable storage via `data()` / `c_str()`
-- iteration with pointer iterators
-- `size()`, `length()`, `empty()`, `capacity()`, `reserve()`, `resize()`, and `clear()`
-- `append(...)`, `push_back(...)`, `operator+=`, `copy(...)`, `compare(...)`, `substr(...)`, and `starts_with(...)`
-- cheap interop with `string_view`
+* `<queue>` has no default container, since there is no `<deque>`: name one, such as `etl::CircularBuffer<T, N>`. `priority_queue` is not provided.
+* `<string>` allocates (full profile use): there is no small-string optimization, an empty string owns no memory, and a failed allocation or an excessive length leaves the string unchanged. `max_size()` is 32766 `char` on AVR.
+* `char_traits` is defined for the five character types only; `off_type` and `pos_type` are `long long` and there is no `state_type`.
+* `<string_view>` and `<string>` no longer include `<etl/ioports.h>`: include it where `etl::Device` is used.
 
-The following are intentionally **not** part of the promised surface today:
-
-- small-string optimization or copy-on-write
-- the full search / replace / insert / erase family from hosted `std::basic_string`
-- allocator-heavy API parity work beyond ETL's current embedded needs
+Migrating from the former subset: `string::view()` is gone (the string converts to `string_view`), `array::elems` has a reserved name, `substr` and `copy` throw `out_of_range` for a position past the end, a default `string_view` has a null `data()`, and `bitset::set` / `reset` / `flip` check their position.
 
 `<thread>` is part of the evolving embedded subset: `this_thread::sleep_for` is supported as a timing helper when the target `Device` exposes `delayTicks`, and mock validation should treat it as a cycle-accounted delay rather than as a high-precision wall-clock guarantee.
 
@@ -94,6 +119,7 @@ The baseline is WG21 N4950 and P1642R11, with the C++23 defect reports accepted 
 | `feature_test_macro` | `{name, value}` with the N4950 value, or `null` with a `No feature-test macro:` justification in `notes`. |
 | `source_paths`, `test_paths` | Repository-relative files. Both must be non-empty for `verified`. |
 | `notes` | Free text, never empty. |
+| `api_matrix` | Optional: status of each group of members of a class. A `verified` record needs every group `verified`. |
 | `normative_reference` | Document, section and URL. |
 
 ```sh
@@ -118,12 +144,16 @@ What avr-libc does not provide stays absent: there is no floating-point environm
 Isolated test executables
 =========================
 
-Suites that exercise the canonical headers are built as standalone executables with `-std=c++23` (or `-std=c++26` with `-DETL_CXX_STANDARD=26`) `-ffreestanding -nostdinc++`, the canonical include root `libstd/include/c++/v1` and no Catch, Threads or host C++ headers. They are named `libstd-isolated-<name>` in CTest (`ctest -R libstd-isolated`).
+Suites that exercise the canonical headers are built as standalone executables with `-std=c++23` (or `-std=c++26` with `-DETL_CXX_STANDARD=26`) `-ffreestanding -nostdinc++`, the canonical include root `libstd/include/c++/v1` and no Threads or host C++ headers. `ctest -L libstd` runs every `libstd` test; the executables are named `libstd-isolated-<name>`.
 
 To add a suite:
 
-1. Write `test/libstd/<name>.cpp`. Include `"../libstd_harness/harness.h"`, then the standard headers by their standard names (`<array>`, ...), and use `using namespace std;`.
-2. Use `TEST_CASE("title")`, `CHECK(expr)`, `CHECK_EQ(a, b)` and `CHECK_THROWS_AS(expr, Type)`. Failures print `file:line` on stderr and the executable exits non-zero. An unexpected exception fails the current test case at its declaration location; the remaining test cases still run and the final summary is printed.
-3. Register it in `CMakeLists.txt` with `etl_add_libstd_isolated_test(<name> test/libstd/<name>.cpp)` and remove the former Catch file from `LIBSTD_TESTS`.
+1. Write `test/libstd/<name>.cpp`. Include `"../libstd_harness/bdd.h"` (BDD scenarios, see the repository README), then the standard headers by their standard names (`<array>`, ...), and use `using namespace std;`.
+2. Declare scenarios with `bdd::scenario` and check with `bdd::require`. The underlying `harness.h` also offers the flat `TEST_CASE("title")`, `CHECK(expr)`, `CHECK_EQ(a, b)` and `CHECK_THROWS_AS(expr, Type)`, which the suites shared with the AVR simulator use. Failures print `file:line` on stderr and the executable exits non-zero. An unexpected exception fails the current test at its declaration location; the remaining tests still run and the final summary is printed.
+3. Register it in `CMakeLists.txt` with `etl_add_libstd_isolated_test(<name> test/libstd/<name>.cpp)`.
 
-`libstd-isolated-failing-fixture` fails on purpose (`WILL_FAIL`) to check that failures reach the exit status. `test/libstd_harness/stubs/etl/ioports.h` replaces the Mock device for `<string_view>`; the executables still link the host runtime (exceptions) until runtime archives land separately.
+`harness.h` is the single test core of the repository: `TestsETL` uses it too, next to the host standard library.
+
+`libstd-isolated-failing-fixture` and `libstd-isolated-failing-scenarios` fail on purpose (`WILL_FAIL`) to check that failures reach the exit status; `bdd-diagnostic-*` check their diagnostics and `bdd-selftest` the isolation of sibling branches. `test/libstd_harness/stubs/etl/` replaces the Mock device for `<thread>` (delays are only logged); the executables still link the host runtime (exceptions) until runtime archives land separately.
+
+Some libstd gaps show in the suites, which work around them without dropping an assertion: there is no `std::to_string` (the tuple suite formats its integers); there is no `<cstring>` (`<string.h>` is used).

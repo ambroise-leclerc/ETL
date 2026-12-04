@@ -21,11 +21,7 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 # #includes of the isolated libstd suites into its own <bits/stdc++.h>, which -nostdinc++ hides.
 set(CMAKE_CXX_SCAN_FOR_MODULES OFF)
 
-option(ETL_BUILD_HOST_TESTS "Build the host-side Catch test suite" ON)
-# The libstd headers now declare their facilities in std, so they cannot be compiled next to the host
-# standard library that Catch loads. These Catch suites are disabled until they are converted to the
-# isolated harness (#128 and the libstd conformance issues).
-option(ETL_BUILD_LIBSTD_HOST_TESTS "Build the Catch suites that include libstd next to the host library (does not compile)" OFF)
+option(ETL_BUILD_HOST_TESTS "Build the host-side test suite" ON)
 option(ETL_BUILD_AVR_SMOKE "Build the AVR smoke example with avr-g++" OFF)
 
 if (ETL_BUILD_AVR_SMOKE AND NOT CMAKE_SYSTEM_PROCESSOR STREQUAL "avr")
@@ -47,12 +43,17 @@ if (ETL_BUILD_STD)
     include(cmake/ETLStd.cmake)
 endif()
 
-set(ETL_HEADERS include/etl/debug_policies.h include/etl/freestore.h include/etl/interrupts.h include/etl/ioports.h
-                include/etl/metautils.h include/etl/watchdog.h)
-                
-set(LIBSTD_HEADERS libstd/include/c++/v1/algorithm libstd/include/c++/v1/array libstd/include/c++/v1/bitset libstd/include/c++/v1/cassert
+set(ETL_HEADERS include/etl/adc.h include/etl/debug_policies.h include/etl/freestore.h include/etl/gpio.h
+                include/etl/interrupt.h include/etl/interrupts.h include/etl/ioports.h include/etl/metautils.h include/etl/pin_change.h
+                include/etl/spi.h include/etl/text_stream.h include/etl/timers.h include/etl/uart.h include/etl/watchdog.h)
+# Each of these headers is compiled alone, to check that it is self-contained
+set(ETL_HEADER_CHECKS test/headers/gpio.cpp test/headers/ioports.cpp test/headers/pin_change.cpp test/headers/spi.cpp
+                      test/headers/timers.cpp test/headers/uart.cpp)
+
+set(LIBSTD_HEADERS libstd/include/c++/v1/algorithm libstd/include/c++/v1/array libstd/include/c++/v1/atomic libstd/include/c++/v1/bitset libstd/include/c++/v1/cassert
         libstd/include/c++/v1/cctype libstd/include/c++/v1/cerrno libstd/include/c++/v1/cfenv libstd/include/c++/v1/cfloat
-        libstd/include/c++/v1/chrono libstd/include/c++/v1/climits libstd/include/c++/v1/clocale libstd/include/c++/v1/cstddef
+        libstd/include/c++/v1/coroutine libstd/include/c++/v1/source_location libstd/include/c++/v1/typeinfo
+        libstd/include/c++/v1/charconv libstd/include/c++/v1/chrono libstd/include/c++/v1/climits libstd/include/c++/v1/clocale libstd/include/c++/v1/cstddef
         libstd/include/c++/v1/cstdint libstd/include/c++/v1/exception libstd/include/c++/v1/functional libstd/include/c++/v1/initializer_list
         libstd/include/c++/v1/iterator libstd/include/c++/v1/limits libstd/include/c++/v1/memory libstd/include/c++/v1/new
         libstd/include/c++/v1/queue libstd/include/c++/v1/random libstd/include/c++/v1/ratio libstd/include/c++/v1/stdexcept
@@ -63,18 +64,15 @@ file(GLOB LIBSTD_IMPL_HEADERS CONFIGURE_DEPENDS libstd/include/c++/v1/__etl/*.h)
 file(GLOB LIBSTD_COMPAT_HEADERS CONFIGURE_DEPENDS libstd/include/*)
 list(FILTER LIBSTD_COMPAT_HEADERS EXCLUDE REGEX "/c\\+\\+$")
 list(APPEND LIBSTD_HEADERS ${LIBSTD_IMPL_HEADERS} ${LIBSTD_COMPAT_HEADERS})
-set(LIBSTD_TESTS test/libstd/bitset.cpp test/libstd/chrono.cpp test/libstd/exception.cpp test/libstd/functional.cpp
-                 test/libstd/limits.cpp test/libstd/memory.cpp test/libstd/random.cpp test/libstd/thread.cpp test/libstd/tuple.cpp
-                 test/libstd/queue.cpp test/libstd/string.cpp test/libstd/vector.cpp)
-                 
-set(ETL_TESTS test/test.cpp test/SetClearTest.cpp test/InterruptsTest.cpp test/InterruptVectorTest.cpp)
-if (ETL_BUILD_LIBSTD_HOST_TESTS)
-    list(APPEND ETL_TESTS test/CircularBuffer.cpp)
-else ()
-    set(LIBSTD_TESTS)
-endif ()
-set(ETL_ARCHITECTURE include/etl/architecture/MockCore.h)
-set(ETL_DRIVERS include/etl/drivers/hd44780.h include/etl/drivers/tm1638.h include/etl/drivers/gfx/win32gdi.hpp)
+# BDD scenarios of TestsETL, on the Mock architecture (test/libstd_harness/bdd.h, no external test framework).
+# The libstd suites are separate executables, registered with etl_add_libstd_isolated_test below.
+set(ETL_TESTS test/SetClearTest.cpp test/InterruptsTest.cpp test/InterruptVectorTest.cpp test/AdcTest.cpp
+              test/DisplayTest.cpp test/libstd_harness/main.cpp)
+set(ETL_ARCHITECTURE include/etl/architecture/MockCore.h include/etl/architecture/adc_Mock.h
+                     include/etl/architecture/gpio_Mock.h)
+set(ETL_DRIVERS include/etl/drivers/hd44780.h include/etl/drivers/tm1638.h include/etl/drivers/gfx/win32gdi.hpp
+                include/etl/drivers/gfx/bitmap.hpp include/etl/drivers/gfx/display.hpp
+                include/etl/drivers/gfx/font5x7.hpp include/etl/drivers/gfx/text_sink.hpp)
 
 set(HEADERS ${ETL_HEADERS} ${ETL_ARCHITECTURE} ${LIBSTD_HEADERS} ${ETL_DRIVERS} test/MockDevice.h)
 
@@ -129,16 +127,31 @@ if (ETL_ENABLE_HARDENING)
 endif()
 
 set(ETL_LIBSTD_C_HEADER_TESTS cassert cctype cerrno cfenv cfloat climits clocale cstddef cstdint order_c_first order_cpp_first)
+# Core-support headers: each alone and in both inclusion orders, then their suites (also compiled for AVR)
+set(ETL_LIBSTD_CORE_HEADER_TESTS bit cfloat climits compare concepts cstdarg cstddef cstdint cstdlib initializer_list limits
+                                 version order_forward order_reverse
+                                 coroutine exception new source_location typeinfo type_traits utility ratio iterator ranges
+                                 algorithm atomic)
+set(ETL_LIBSTD_CORE_SUITES core_bit core_compare core_concepts core_cstddef core_limits support_cstdlib support_version
+                           support_coroutine support_exception support_new support_source_location support_typeinfo
+                           traits_categories traits_operations traits_transformations traits_invocation
+                           utility_functions utility_pair utility_ratio
+                           tuple_protocol functional_objects functional_wrappers
+                           memory_facilities memory_unique_ptr memory_uninitialized
+                           iterator_concepts iterator_operations iterator_adaptors iterator_sentinels iterator_access
+                           ranges_access ranges_views ranges_adaptors ranges_combinations
+                           ranges_protocols
+                           algorithm_nonmodifying algorithm_modifying algorithm_sorting memory_ranges
+                           atomic_types atomic_integral atomic_ref atomic_flag)
 
 if (ETL_BUILD_HOST_TESTS)
     add_executable(TestsETL
         ${ETL_TESTS}
-        ${LIBSTD_TESTS}
         ${HEADERS}
     )
 
     target_link_libraries(TestsETL PRIVATE etl etl_host_instrumentation)
-    target_include_directories(TestsETL PRIVATE 3rdParty test)
+    target_include_directories(TestsETL PRIVATE test)
     
     set(THREADS_PREFER_PTHREAD_FLAG ON)
     find_package(Threads REQUIRED)
@@ -146,14 +159,19 @@ if (ETL_BUILD_HOST_TESTS)
 
     target_compile_options(TestsETL PRIVATE ${ETL_LIBSTD_WARNING_OPTIONS})
 
+    # Self-contained headers, on the Mock architecture: selected by default, then explicitly (uart.h needs it)
+    foreach (variant default mock)
+        add_library(etl_header_checks_${variant} OBJECT ${ETL_HEADER_CHECKS})
+        target_link_libraries(etl_header_checks_${variant} PRIVATE etl etl_host_instrumentation)
+        target_include_directories(etl_header_checks_${variant} PRIVATE test)
+    endforeach ()
+    target_compile_definitions(etl_header_checks_mock PRIVATE __Mock_Mock__)
+
     if (PROJECT_IS_TOP_LEVEL)
         include(CTest)
     endif()
     if (BUILD_TESTING)
-        add_test(NAME TestsETL COMMAND TestsETL ~[libstd])
-        if (ETL_BUILD_LIBSTD_HOST_TESTS)
-            add_test(NAME TestsETL-libstd COMMAND TestsETL [libstd])
-        endif ()
+        add_test(NAME TestsETL COMMAND TestsETL)
 
         find_package(Python3 COMPONENTS Interpreter)
         if (Python3_Interpreter_FOUND)
@@ -192,6 +210,36 @@ if (ETL_BUILD_HOST_TESTS)
                              -Wall -Werror -I${CMAKE_CURRENT_SOURCE_DIR}/libstd/include/c++/v1 -fsyntax-only
                              ${CMAKE_CURRENT_SOURCE_DIR}/test/libstd_headers/c/${header}.cpp)
         endforeach ()
+        foreach (header ${ETL_LIBSTD_CORE_HEADER_TESTS})
+            add_test(NAME libstd-support-header-${header}
+                     COMMAND ${CMAKE_CXX_COMPILER} ${CMAKE_CXX${ETL_CXX_STANDARD}_STANDARD_COMPILE_OPTION} -nostdinc++ ${ETL_LIBSTD_ISOLATED_OPTIONS}
+                             -Wall -Werror -I${CMAKE_CURRENT_SOURCE_DIR}/libstd/include/c++/v1 -fsyntax-only
+                             ${CMAKE_CURRENT_SOURCE_DIR}/test/libstd_headers/core/${header}.cpp)
+        endforeach ()
+        # Must not compile: an unrepresentable bit_ceil is not a constant expression
+        add_test(NAME libstd-core-bit-ceil-overflow
+                 COMMAND ${CMAKE_CXX_COMPILER} ${CMAKE_CXX${ETL_CXX_STANDARD}_STANDARD_COMPILE_OPTION} -nostdinc++ ${ETL_LIBSTD_ISOLATED_OPTIONS}
+                         -I${CMAKE_CURRENT_SOURCE_DIR}/libstd/include/c++/v1 -fsyntax-only
+                         ${CMAKE_CURRENT_SOURCE_DIR}/test/libstd_headers/core/bit_ceil_overflow.cpp)
+        set_tests_properties(libstd-core-bit-ceil-overflow PROPERTIES WILL_FAIL TRUE)
+        add_test(NAME libstd-utility-ratio-overflow
+                 COMMAND ${CMAKE_CXX_COMPILER} ${CMAKE_CXX${ETL_CXX_STANDARD}_STANDARD_COMPILE_OPTION} -nostdinc++ ${ETL_LIBSTD_ISOLATED_OPTIONS}
+                         -I${CMAKE_CURRENT_SOURCE_DIR}/libstd/include/c++/v1 -fsyntax-only
+                         ${CMAKE_CURRENT_SOURCE_DIR}/test/libstd_headers/ratio_overflow.cpp)
+        set_tests_properties(libstd-utility-ratio-overflow PROPERTIES PASS_REGULAR_EXPRESSION "the ratio is not representable")
+        # Constant evaluation of the containers and strings, also compiled for AVR (16-bit int and size_t)
+        add_test(NAME libstd-string-constexpr
+                 COMMAND ${CMAKE_CXX_COMPILER} ${CMAKE_CXX${ETL_CXX_STANDARD}_STANDARD_COMPILE_OPTION} -ffreestanding -nostdinc++
+                         ${ETL_LIBSTD_ISOLATED_OPTIONS} -Wall -Werror -I${CMAKE_CURRENT_SOURCE_DIR}/libstd/include/c++/v1
+                         -fsyntax-only ${CMAKE_CURRENT_SOURCE_DIR}/test/libstd_headers/containers.cpp)
+        # Entities that the standard puts in these headers and that are deliberately not provided
+        foreach (header queue string vector)
+            add_test(NAME libstd-${header}-availability
+                     COMMAND ${CMAKE_CXX_COMPILER} ${CMAKE_CXX${ETL_CXX_STANDARD}_STANDARD_COMPILE_OPTION} -ffreestanding -nostdinc++
+                             ${ETL_LIBSTD_ISOLATED_OPTIONS} -Wall -Werror -I${CMAKE_CURRENT_SOURCE_DIR}/libstd/include/c++/v1
+                             -I${CMAKE_CURRENT_SOURCE_DIR}/include -I${CMAKE_CURRENT_SOURCE_DIR}/test/libstd_harness/stubs
+                             -fsyntax-only ${CMAKE_CURRENT_SOURCE_DIR}/test/libstd_headers/${header}_availability.cpp)
+        endforeach ()
         foreach (header array memory tuple)
             add_test(NAME libstd-header-${header}
                      COMMAND ${CMAKE_CXX_COMPILER} ${CMAKE_CXX${ETL_CXX_STANDARD}_STANDARD_COMPILE_OPTION} -nostdinc++ ${ETL_LIBSTD_ISOLATED_OPTIONS}
@@ -200,7 +248,7 @@ if (ETL_BUILD_HOST_TESTS)
         endforeach ()
     endif()
 
-    # Isolated libstd suites: canonical ETLStd headers only, no host C++ headers, no Catch, no Threads.
+    # Isolated libstd suites: canonical ETLStd headers only, no host C++ headers, no Threads.
     # To add a suite: write test/libstd/<name>.cpp with test/libstd_harness/harness.h and register it below.
     # TEST_NAME overrides the CTest name, libstd-isolated-<name> by default.
     # The ETLStd runtime on the host, for the isolated suites: without and with exceptions
@@ -218,14 +266,19 @@ if (ETL_BUILD_HOST_TESTS)
     endforeach ()
 
     function(etl_add_libstd_isolated_test name)
-        cmake_parse_arguments(PARSE_ARGV 1 ARG "" "TEST_NAME" "")
+        # FULL: the runtime with exceptions, whose exception propagation is the one of the host
+        cmake_parse_arguments(PARSE_ARGV 1 ARG "FULL" "TEST_NAME" "")
+        set(variant minimal)
+        if (ARG_FULL)
+            set(variant full)
+        endif ()
         set(target libstd-isolated-${name})
         if (NOT ARG_TEST_NAME)
             set(ARG_TEST_NAME ${target})
         endif ()
         add_executable(${target} ${ARG_UNPARSED_ARGUMENTS} test/libstd_harness/main.cpp)
         target_compile_options(${target} PRIVATE -ffreestanding -nostdinc++ ${ETL_LIBSTD_WARNING_OPTIONS})
-        target_link_libraries(${target} PRIVATE etl_libstd_host_runtime_minimal etl_host_instrumentation)
+        target_link_libraries(${target} PRIVATE etl_libstd_host_runtime_${variant} etl_host_instrumentation)
         # stubs/etl/ioports.h replaces the Mock device, which needs the host C++ library
         target_include_directories(${target} SYSTEM BEFORE PRIVATE
             ${CMAKE_CURRENT_SOURCE_DIR}/libstd/include/c++/v1
@@ -235,9 +288,9 @@ if (ETL_BUILD_HOST_TESTS)
         endif ()
     endfunction()
 
-    etl_add_libstd_isolated_test(array test/libstd/array.cpp)
+    etl_add_libstd_isolated_test(array test/libstd/array.cpp TEST_NAME libstd-array FULL)
     etl_add_libstd_isolated_test(type_traits test/libstd/type_traits.cpp)
-    etl_add_libstd_isolated_test(string_view test/libstd/string_view.cpp)
+    etl_add_libstd_isolated_test(string_view test/libstd/string_view.cpp TEST_NAME libstd-string-view FULL)
     etl_add_libstd_isolated_test(integer-sequence test/libstd/integer_sequence.cpp TEST_NAME libstd-integer-sequence)
     if (BUILD_TESTING)
         # Must not compile: integer_sequence of a non-integral type
@@ -251,6 +304,45 @@ if (ETL_BUILD_HOST_TESTS)
     etl_add_libstd_isolated_test(logical-traits test/libstd/logical_traits.cpp TEST_NAME libstd-logical-traits)
 
     etl_add_libstd_isolated_test(size-data test/libstd/size_data.cpp TEST_NAME libstd-size-data)
+
+    foreach (suite ${ETL_LIBSTD_CORE_SUITES})
+        string(REPLACE "_" "-" name ${suite})
+        set(variant "")
+        if (suite MATCHES "^(support_(exception|new|typeinfo)|memory_uninitialized|memory_ranges)$")
+            set(variant FULL)
+        endif ()
+        etl_add_libstd_isolated_test(${name} test/libstd/${suite}.cpp TEST_NAME libstd-${name} ${variant})
+    endforeach ()
+    # Objects which are not lock-free on the host (odd sizes, long double) need libatomic, where it is a separate library
+    include(CheckCXXSourceCompiles)
+    include(CMakePushCheckState)
+    cmake_push_check_state(RESET)
+    set(CMAKE_REQUIRED_LIBRARIES atomic)
+    check_cxx_source_compiles("int main() { return 0; }" ETL_HAVE_LIBATOMIC)
+    cmake_pop_check_state()
+    if (ETL_HAVE_LIBATOMIC)
+        foreach (suite types integral ref)
+            target_link_libraries(libstd-isolated-atomic-${suite} PRIVATE atomic)
+        endforeach ()
+    endif ()
+    # The second execution agent of the atomic_flag suite is a POSIX thread
+    find_package(Threads REQUIRED)
+    target_link_libraries(libstd-isolated-atomic-flag PRIVATE Threads::Threads)
+    if (ETL_ENABLE_COVERAGE)
+        # Counters shared by two threads must be updated atomically, or gcov reports negative hits
+        target_compile_options(libstd-isolated-atomic-flag PRIVATE -fprofile-update=atomic)
+    endif ()
+    # The same suites for a program without exceptions nor RTTI
+    foreach (name exception new typeinfo)
+        etl_add_libstd_isolated_test(support-${name}-minimal test/libstd/support_${name}.cpp
+                                     TEST_NAME libstd-support-${name}-minimal)
+        target_compile_options(libstd-isolated-support-${name}-minimal PRIVATE -fno-exceptions -fno-rtti)
+    endforeach ()
+
+    etl_add_libstd_isolated_test(charconv test/libstd/charconv.cpp TEST_NAME libstd-charconv)
+    etl_add_libstd_isolated_test(text-stream test/libstd/text_stream.cpp TEST_NAME libstd-text-stream)
+    # ETL headers, searched after the stubs
+    target_include_directories(libstd-isolated-text-stream SYSTEM PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/include)
 
     # AddressSanitizer brings its own operator new / delete, which would be tested in place of the runtime's
     set(ETL_RUNTIME_TEST_VARIANTS minimal full)
@@ -337,10 +429,60 @@ if (ETL_BUILD_HOST_TESTS)
         endif ()
     endif ()
 
+    # The libstd suites with BDD scenarios (ctest -L libstd runs every libstd-* test)
+    foreach (name bitset chrono exception functional limits memory queue random string thread tuple vector)
+        set(variant "")
+        if (name MATCHES "^(bitset|queue|string|vector)$")
+            set(variant FULL)  # their failures are exceptions
+        endif ()
+        etl_add_libstd_isolated_test(${name} test/libstd/${name}.cpp TEST_NAME libstd-${name} ${variant})
+        # ETL headers, searched after the stubs
+        target_include_directories(libstd-isolated-${name} SYSTEM PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/include)
+    endforeach ()
+    # Shared ownership and allocator propagation; their failures are exceptions
+    etl_add_libstd_isolated_test(shared-ptr test/libstd/shared_ptr.cpp TEST_NAME libstd-shared-ptr FULL)
+    etl_add_libstd_isolated_test(weak-ptr test/libstd/weak_ptr.cpp TEST_NAME libstd-weak-ptr FULL)
+    etl_add_libstd_isolated_test(allocator-propagation test/libstd/allocator_propagation.cpp
+                                 TEST_NAME libstd-allocator-propagation FULL)
+    etl_add_libstd_isolated_test(shared-ptr-threads test/libstd/shared_ptr_threads.cpp TEST_NAME libstd-shared-ptr-threads FULL)
+    target_link_libraries(libstd-isolated-shared-ptr-threads PRIVATE Threads::Threads)
+    if (ETL_ENABLE_COVERAGE)
+        target_compile_options(libstd-isolated-shared-ptr-threads PRIVATE -fprofile-update=atomic)
+    endif ()
+    etl_add_libstd_isolated_test(circular-buffer test/CircularBuffer.cpp TEST_NAME libstd-circular-buffer)
+    target_include_directories(libstd-isolated-circular-buffer SYSTEM PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/include)
+
+    # The BDD runner: sibling branches start from a new state
+    etl_add_libstd_isolated_test(bdd-selftest test/libstd_harness/bdd_selftest.cpp TEST_NAME bdd-selftest)
+    # Intentional failures: their diagnostics give the file, the line and the BDD path, and they fail the process
+    etl_add_libstd_isolated_test(failing-scenarios test/libstd_harness/failing_scenarios.cpp)
+    if (BUILD_TESTING)
+        set_tests_properties(libstd-isolated-failing-scenarios PROPERTIES WILL_FAIL TRUE)
+        set(failing_at "failing_scenarios\\.cpp:[0-9]+: ")
+        set(failing_path "\n    SCENARIO: intentional failures\n    GIVEN: ")
+        add_test(NAME bdd-diagnostic-assertion COMMAND libstd-isolated-failing-scenarios)
+        set_tests_properties(bdd-diagnostic-assertion PROPERTIES PASS_REGULAR_EXPRESSION
+            "${failing_at}require\\(1 \\+ 1 == 3\\) failed${failing_path}a false assertion\n    THEN: it is reported")
+        add_test(NAME bdd-diagnostic-missing-exception COMMAND libstd-isolated-failing-scenarios)
+        set_tests_properties(bdd-diagnostic-missing-exception PROPERTIES PASS_REGULAR_EXPRESSION
+            "${failing_at}require_throws\\(no throw\\) failed${failing_path}a missing exception\n    WHEN: nothing is thrown")
+        add_test(NAME bdd-unknown-filter COMMAND TestsETL "no such test")
+        set_tests_properties(bdd-unknown-filter PROPERTIES WILL_FAIL TRUE)
+    endif ()
+
     # Intentional failures: the harness must turn them into a non-zero exit status
     etl_add_libstd_isolated_test(failing-fixture test/libstd_harness/failing_fixture.cpp)
     if (BUILD_TESTING)
         set_tests_properties(libstd-isolated-failing-fixture PROPERTIES WILL_FAIL TRUE)
+    endif ()
+
+    if (BUILD_TESTING)
+        get_property(etl_tests DIRECTORY PROPERTY TESTS)
+        foreach (test IN LISTS etl_tests)
+            if (test MATCHES "^libstd-" AND NOT test MATCHES "failing")
+                set_property(TEST ${test} APPEND PROPERTY LABELS libstd)
+            endif ()
+        endforeach ()
     endif ()
 
     set_property(DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR} PROPERTY VS_STARTUP_PROJECT TestsETL)
@@ -348,6 +490,7 @@ endif()
 
 if (ETL_BUILD_AVR_SMOKE)
     include(cmake/AVRProfileSmoke.cmake)
+    include(cmake/AVRProgramming.cmake)
 
     function(etl_add_avr_smoke_target target_name)
         add_executable(${target_name}
@@ -373,12 +516,23 @@ if (ETL_BUILD_AVR_SMOKE)
         endif()
     endfunction()
 
+    # Self-contained headers, on the selected MCU
+    add_library(etl_avr_header_checks OBJECT ${ETL_HEADER_CHECKS})
+    target_link_libraries(etl_avr_header_checks PRIVATE etl)
+    target_include_directories(etl_avr_header_checks SYSTEM BEFORE PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/libstd/include/c++/v1)
+    target_compile_definitions(etl_avr_header_checks PRIVATE F_CPU=${ETL_AVR_F_CPU})
+    target_compile_options(etl_avr_header_checks PRIVATE -Os -Wall -Werror ${ETL_LIBSTD_WARNING_OPTIONS})
+
     etl_add_avr_smoke_target(etl_avr_smoke examples/avr/smoke.cpp)
+    etl_avr_add_programming_targets(etl_avr_smoke)
     etl_add_avr_smoke_target(etl_avr_libstd_smoke examples/avr/libstd_smoke.cpp)
     etl_add_avr_smoke_target(etl_avr_user_isr_smoke examples/avr/user_isr_smoke.cpp)
     etl_add_avr_smoke_target(etl_avr_uart0_smoke examples/avr/uart0_smoke.cpp)
     etl_add_avr_smoke_target(etl_avr_multi_tu_smoke examples/avr/multi_tu_main.cpp examples/avr/multi_tu_other.cpp)
     etl_add_avr_smoke_target(etl_avr_interrupt_smoke examples/avr/interrupt_smoke.cpp)
+    etl_add_avr_smoke_target(etl_avr_adc_smoke examples/avr/adc_smoke.cpp)
+    etl_add_avr_smoke_target(etl_avr_display_smoke examples/avr/display_smoke.cpp)
+    etl_add_avr_smoke_target(etl_avr_text_smoke examples/avr/text_smoke.cpp)
     etl_add_avr_smoke_target(etl_avr_isr_equivalence_etl examples/avr/isr_equivalence_etl.cpp)
     etl_add_avr_smoke_target(etl_avr_isr_equivalence_libc examples/avr/isr_equivalence_libc.cpp)
     etl_add_avr_smoke_target(etl_avr_custom_new_smoke examples/avr/custom_new_main.cpp examples/avr/custom_new_allocator.cpp)

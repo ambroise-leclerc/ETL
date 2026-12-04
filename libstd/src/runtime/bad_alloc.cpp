@@ -36,6 +36,8 @@
 namespace std {
 
 [[gnu::weak]] bad_alloc::~bad_alloc() noexcept = default;
+[[gnu::weak]] const char* bad_alloc::what() const noexcept { return "bad_alloc"; }
 [[gnu::weak]] bad_array_new_length::~bad_array_new_length() noexcept = default;
+[[gnu::weak]] const char* bad_array_new_length::what() const noexcept { return "bad_array_new_length"; }
 
 } // namespace std

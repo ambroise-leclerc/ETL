@@ -1,0 +1,14 @@
+/// @file cstdarg
+/// @author Ambroise Leclerc
+/// @brief Variable arguments.
+//
+// Embedded Template Library
+// Copyright (c) 2026, Ambroise Leclerc
+//   All rights reserved. BSD license, see the LICENSE file of the repository.
+#pragma once
+
+#include <stdarg.h>
+
+namespace std {
+using ::va_list;
+} // namespace std

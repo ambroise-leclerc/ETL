@@ -32,381 +32,829 @@
 //  POSSIBILITY OF SUCH DAMAGE.
 #pragma once
 
-#include "__etl/char_traits.h"
-
 #include "algorithm"
-#include "cstddef"
-#include "functional"
+#include "compare"
+#include "initializer_list"
 #include "iterator"
 #include "memory"
 #include "string_view"
 #include "utility"
 
+#include "__etl/char_traits.h"
+#include "__etl/container.h"
+#include "__etl/from_range.h"
+#include "__etl/hash.h"
+#include "__etl/throw.h"
+#include "__etl/wrap_iterator.h"
+
+#define __cpp_lib_constexpr_string 201907L
+#define __cpp_lib_string_resize_and_overwrite 202110L
+
 namespace std {
 
+namespace __etl {
+template <typename T, typename View, typename CharT>
+concept string_view_like = is_convertible_v<const T &, View> && !is_convertible_v<const T &, const CharT *>;
+} // namespace __etl
+
+// No small-string optimization: an empty string owns no memory and points to its own terminator.
+// A failed allocation, or a length above max_size(), leaves the string unchanged.
 template <typename CharT, typename Traits = char_traits<CharT>, typename Allocator = allocator<CharT>> class basic_string {
-public:
-    using traits_type = Traits;
-    using value_type = typename Traits::char_type;
-    using allocator_type = Allocator;
-    using size_type = size_t;
-    using difference_type = ptrdiff_t;
-    using reference = value_type &;
-    using const_reference = const value_type &;
-    using pointer = typename allocator_traits<Allocator>::pointer;
-    using const_pointer = typename allocator_traits<Allocator>::const_pointer;
-    using iterator = pointer;
-    using const_iterator = const_pointer;
-    using const_reverse_iterator = std::reverse_iterator<const_iterator>;
-    using reverse_iterator = std::reverse_iterator<iterator>;
+    static_assert(is_same_v<CharT, typename Traits::char_type>, "Traits::char_type must be CharT");
+    static_assert(is_same_v<CharT, typename Allocator::value_type>, "Allocator::value_type must be CharT");
+    static_assert(!is_array_v<CharT> && is_trivially_copyable_v<CharT> && is_trivially_default_constructible_v<CharT> &&
+                      is_standard_layout_v<CharT>,
+                  "CharT must be a char-like type");
+
+    using alloc_traits = allocator_traits<Allocator>;
     using view_type = basic_string_view<CharT, Traits>;
 
-    inline static const size_type npos = size_type(-1);
+public:
+    using traits_type = Traits;
+    using value_type = CharT;
+    using allocator_type = Allocator;
+    using size_type = typename alloc_traits::size_type;
+    using difference_type = typename alloc_traits::difference_type;
+    using pointer = typename alloc_traits::pointer;
+    using const_pointer = typename alloc_traits::const_pointer;
+    using reference = value_type &;
+    using const_reference = const value_type &;
+    using iterator = __etl::wrap_iterator<CharT, basic_string>;
+    using const_iterator = __etl::wrap_iterator<const CharT, basic_string>;
+    using reverse_iterator = std::reverse_iterator<iterator>;
+    using const_reverse_iterator = std::reverse_iterator<const_iterator>;
 
-    basic_string() noexcept(noexcept(allocator_type())) : allocator_(), length_(0), capacity_(0), buffer_(nullptr) {}
+    static constexpr size_type npos = size_type(-1);
 
-    explicit basic_string(const allocator_type &alloc) noexcept
-        : allocator_(alloc), length_(0), capacity_(0), buffer_(nullptr) {}
-
-    basic_string(size_type count, value_type ch, const allocator_type &alloc = allocator_type()) : basic_string(alloc) {
-        assign(count, ch);
+    // [string.cons]
+    constexpr basic_string() noexcept(noexcept(Allocator())) : basic_string(Allocator()) {}
+    constexpr explicit basic_string(const Allocator &a) noexcept : alloc_(a) {}
+    constexpr basic_string(const basic_string &other)
+        : basic_string(alloc_traits::select_on_container_copy_construction(other.alloc_)) {
+        assign(other.data(), other.size_);
     }
-
-    basic_string(const value_type *s, const allocator_type &alloc = allocator_type()) : basic_string(alloc) { assign(s); }
-
-    basic_string(const value_type *s, size_type count, const allocator_type &alloc = allocator_type()) : basic_string(alloc) {
-        assign(s, count);
+    constexpr basic_string(basic_string &&other) noexcept : alloc_(std::move(other.alloc_)) { steal(other); }
+    constexpr basic_string(const basic_string &str, size_type pos, const Allocator &a = Allocator()) : basic_string(a) {
+        assign(str, pos);
     }
-
-    basic_string(view_type view, const allocator_type &alloc = allocator_type()) : basic_string(alloc) { assign(view); }
-
-    basic_string(const basic_string &other) : basic_string(other.allocator_) { assign(other.data(), other.size()); }
-
-    basic_string(basic_string &&other) noexcept
-        : allocator_(std::move(other.allocator_)), length_(other.length_), capacity_(other.capacity_),
-          buffer_(other.buffer_) {
-        other.length_ = 0;
-        other.capacity_ = 0;
-        other.buffer_ = nullptr;
+    constexpr basic_string(const basic_string &str, size_type pos, size_type n, const Allocator &a = Allocator())
+        : basic_string(a) {
+        assign(str, pos, n);
     }
-
-    ~basic_string() { release(); }
-
-    basic_string &operator=(const basic_string &other) {
-        if (this != &other)
-            assign(other.data(), other.size());
-        return *this;
-    }
-
-    basic_string &operator=(basic_string &&other) noexcept {
-        if (this != &other) {
-            release();
-            allocator_ = std::move(other.allocator_);
-            length_ = other.length_;
-            capacity_ = other.capacity_;
-            buffer_ = other.buffer_;
-            other.length_ = 0;
-            other.capacity_ = 0;
-            other.buffer_ = nullptr;
+    constexpr basic_string(basic_string &&str, size_type pos, const Allocator &a = Allocator())
+        : basic_string(std::move(str), pos, npos, a) {}
+    constexpr basic_string(basic_string &&str, size_type pos, size_type n, const Allocator &a = Allocator()) : basic_string(a) {
+        str.check(pos);
+        const size_type count = str.limit(pos, n);
+        if (alloc_ == str.alloc_) {
+            str.erase(pos + count);
+            str.erase(0, pos);
+            steal(str);
+        } else {
+            assign(str.data() + pos, count);
         }
-        return *this;
     }
-
-    basic_string &operator=(const value_type *s) {
+    template <typename T>
+        requires is_convertible_v<const T &, view_type>
+    constexpr basic_string(const T &t, size_type pos, size_type n, const Allocator &a = Allocator()) : basic_string(a) {
+        const view_type sv = t;
+        assign(sv.substr(pos, n));
+    }
+    template <__etl::string_view_like<view_type, CharT> T>
+    constexpr explicit basic_string(const T &t, const Allocator &a = Allocator()) : basic_string(a) {
+        assign(as_view(t));
+    }
+    constexpr basic_string(const CharT *s, size_type n, const Allocator &a = Allocator()) : basic_string(a) { assign(s, n); }
+    // Constrained so that class template argument deduction does not take a count for an allocator
+    template <__etl::allocator_like A = Allocator>
+    constexpr basic_string(const CharT *s, const Allocator &a = Allocator()) : basic_string(a) {
         assign(s);
-        return *this;
     }
-
-    basic_string &operator=(view_type view) {
-        assign(view);
-        return *this;
+    basic_string(nullptr_t) = delete;
+    constexpr basic_string(size_type n, CharT c, const Allocator &a = Allocator()) : basic_string(a) { assign(n, c); }
+    template <__etl::legacy_input_iterator InputIt>
+    constexpr basic_string(InputIt first, InputIt last, const Allocator &a = Allocator()) : basic_string(a) {
+        append_elements(std::move(first), std::move(last));
     }
-
-    iterator begin() noexcept { return mutable_data(); }
-
-    const_iterator begin() const noexcept { return data(); }
-
-    const_iterator cbegin() const noexcept { return data(); }
-
-    iterator end() noexcept { return mutable_data() + length_; }
-
-    const_iterator end() const noexcept { return data() + length_; }
-
-    const_iterator cend() const noexcept { return data() + length_; }
-
-    reverse_iterator rbegin() noexcept { return reverse_iterator(end()); }
-
-    const_reverse_iterator rbegin() const noexcept { return const_reverse_iterator(end()); }
-
-    const_reverse_iterator crbegin() const noexcept { return const_reverse_iterator(cend()); }
-
-    reverse_iterator rend() noexcept { return reverse_iterator(begin()); }
-
-    const_reverse_iterator rend() const noexcept { return const_reverse_iterator(begin()); }
-
-    const_reverse_iterator crend() const noexcept { return const_reverse_iterator(cbegin()); }
-
-    reference operator[](size_type pos) { return mutable_data()[pos]; }
-
-    const_reference operator[](size_type pos) const { return data()[pos]; }
-
-    reference front() { return mutable_data()[0]; }
-
-    const_reference front() const { return data()[0]; }
-
-    reference back() { return mutable_data()[length_ - 1]; }
-
-    const_reference back() const { return data()[length_ - 1]; }
-
-    [[nodiscard]] bool empty() const noexcept { return length_ == 0; }
-
-    size_type size() const noexcept { return length_; }
-
-    size_type length() const noexcept { return length_; }
-
-    size_type capacity() const noexcept { return capacity_; }
-
-    size_type max_size() const noexcept { return (npos / sizeof(value_type)) - 1; }
-
-    const_pointer data() const noexcept { return buffer_ ? buffer_ : empty_data(); }
-
-    pointer data() noexcept { return mutable_data(); }
-
-    const_pointer c_str() const noexcept { return data(); }
-
-    void clear() noexcept {
-        length_ = 0;
-        if (buffer_)
-            buffer_[0] = null_terminator();
+    template <__etl::container_compatible_range<CharT> R>
+    constexpr basic_string(from_range_t, R &&rg, const Allocator &a = Allocator()) : basic_string(a) {
+        if constexpr (ranges::forward_range<R> || ranges::sized_range<R>)
+            reserve(grown(0, ranges::distance(rg)));
+        append_elements(ranges::begin(rg), ranges::end(rg));
     }
-
-    void reserve(size_type newCapacity) {
-        if (newCapacity <= capacity_)
-            return;
-        reallocate(newCapacity);
+    constexpr basic_string(initializer_list<CharT> il, const Allocator &a = Allocator()) : basic_string(a) {
+        assign(il.begin(), static_cast<size_type>(il.size()));
     }
-
-    void resize(size_type count) { resize(count, value_type()); }
-
-    void resize(size_type count, value_type ch) {
-        if (count <= length_) {
-            length_ = count;
-            terminate();
-            return;
-        }
-
-        ensure_capacity(count);
-        traits_type::assign(buffer_ + length_, count - length_, ch);
-        length_ = count;
-        terminate();
+    constexpr basic_string(const basic_string &other, const type_identity_t<Allocator> &a) : basic_string(a) {
+        assign(other.data(), other.size_);
     }
-
-    void assign(size_type count, value_type ch) {
-        clear();
-        resize(count, ch);
-    }
-
-    void assign(const value_type *s) { assign(s, traits_type::length(s)); }
-
-    void assign(const value_type *s, size_type count) {
-        difference_type sourceOffset = 0;
-        constexpr std::less<const value_type *> less{};
-        const bool overlaps = buffer_ != nullptr && !less(s, buffer_) && less(s, buffer_ + capacity_ + 1);
-        if (overlaps)
-            sourceOffset = s - buffer_;
-
-        ensure_capacity(count);
-        if (count != 0) {
-            if (overlaps)
-                s = buffer_ + sourceOffset;
-            if (overlaps)
-                traits_type::move(buffer_, s, count);
-            else
-                traits_type::copy(buffer_, s, count);
-        }
-        length_ = count;
-        terminate();
-    }
-
-    void assign(view_type view) { assign(view.data(), view.size()); }
-
-    basic_string &append(size_type count, value_type ch) {
-        if (count == 0)
-            return *this;
-
-        ensure_capacity(length_ + count);
-        traits_type::assign(buffer_ + length_, count, ch);
-        length_ += count;
-        terminate();
-        return *this;
-    }
-
-    basic_string &append(const value_type *s) { return append(s, traits_type::length(s)); }
-
-    basic_string &append(const value_type *s, size_type count) {
-        if (count == 0)
-            return *this;
-
-        difference_type sourceOffset = 0;
-        constexpr std::less<const value_type *> less{};
-        const bool overlaps = buffer_ != nullptr && !less(s, buffer_) && less(s, buffer_ + capacity_ + 1);
-        if (overlaps)
-            sourceOffset = s - buffer_;
-
-        ensure_capacity(length_ + count);
-        if (overlaps)
-            s = buffer_ + sourceOffset;
-
-        if (overlaps)
-            traits_type::move(buffer_ + length_, s, count);
+    constexpr basic_string(basic_string &&other, const type_identity_t<Allocator> &a) : basic_string(a) {
+        if (alloc_ == other.alloc_)
+            steal(other);
         else
-            traits_type::copy(buffer_ + length_, s, count);
-        length_ += count;
-        terminate();
+            assign(other.data(), other.size_);
+    }
+
+    constexpr ~basic_string() { release(); }
+
+    constexpr basic_string &operator=(const basic_string &other) {
+        if (this == &other)
+            return *this;
+        if constexpr (alloc_traits::propagate_on_container_copy_assignment::value) {
+            if (!(alloc_ == other.alloc_)) {
+                basic_string copy(other, other.alloc_);
+                release();
+                alloc_ = other.alloc_;
+                steal(copy);
+                return *this;
+            }
+            alloc_ = other.alloc_;
+        }
+        return assign(other.data(), other.size_);
+    }
+    // NOLINTNEXTLINE(bugprone-exception-escape): copies, so may throw, with unequal allocators which do not propagate
+    constexpr basic_string &operator=(basic_string &&other) noexcept(
+        alloc_traits::propagate_on_container_move_assignment::value || alloc_traits::is_always_equal::value) {
+        if (this == &other)
+            return *this;
+        if constexpr (alloc_traits::propagate_on_container_move_assignment::value) {
+            release();
+            alloc_ = std::move(other.alloc_);
+            steal(other);
+        } else {
+            if (!alloc_traits::is_always_equal::value && !(alloc_ == other.alloc_))
+                return assign(other.data(), other.size_);
+            release();
+            steal(other);
+        }
         return *this;
     }
-
-    basic_string &append(view_type view) { return append(view.data(), view.size()); }
-
-    basic_string &push_back(value_type ch) { return append(1, ch); }
-
-    basic_string &operator+=(value_type ch) { return append(1, ch); }
-
-    basic_string &operator+=(const value_type *s) { return append(s); }
-
-    basic_string &operator+=(view_type view) { return append(view); }
-
-    size_type copy(value_type *dest, size_type count, size_type pos = 0) const {
-        if (pos >= length_)
-            return 0;
-
-        const auto copied = count < (length_ - pos) ? count : (length_ - pos);
-        traits_type::copy(dest, data() + pos, copied);
-        return copied;
+    template <__etl::string_view_like<view_type, CharT> T>
+        requires(!is_same_v<T, basic_string>)
+    constexpr basic_string &operator=(const T &t) {
+        return assign(as_view(t));
+    }
+    constexpr basic_string &operator=(const CharT *s) { return assign(s); }
+    basic_string &operator=(nullptr_t) = delete;
+    constexpr basic_string &operator=(CharT c) { return assign(size_type(1), c); }
+    constexpr basic_string &operator=(initializer_list<CharT> il) {
+        return assign(il.begin(), static_cast<size_type>(il.size()));
     }
 
-    int compare(view_type view) const noexcept { return this->view().compare(view); }
+    // [string.iterators]
+    constexpr iterator begin() noexcept { return iterator(raw()); }
+    constexpr const_iterator begin() const noexcept { return const_iterator(data()); }
+    constexpr iterator end() noexcept { return iterator(raw() + size_); }
+    constexpr const_iterator end() const noexcept { return const_iterator(data() + size_); }
+    constexpr reverse_iterator rbegin() noexcept { return reverse_iterator(end()); }
+    constexpr const_reverse_iterator rbegin() const noexcept { return const_reverse_iterator(end()); }
+    constexpr reverse_iterator rend() noexcept { return reverse_iterator(begin()); }
+    constexpr const_reverse_iterator rend() const noexcept { return const_reverse_iterator(begin()); }
+    constexpr const_iterator cbegin() const noexcept { return begin(); }
+    constexpr const_iterator cend() const noexcept { return end(); }
+    constexpr const_reverse_iterator crbegin() const noexcept { return rbegin(); }
+    constexpr const_reverse_iterator crend() const noexcept { return rend(); }
 
-    int compare(const value_type *s) const { return compare(view_type(s)); }
-
-    bool starts_with(view_type prefix) const noexcept { return view().starts_with(prefix); }
-
-    bool starts_with(value_type ch) const noexcept { return !empty() && traits_type::eq(front(), ch); }
-
-    bool starts_with(const value_type *s) const { return starts_with(view_type(s)); }
-
-    basic_string substr(size_type pos = 0, size_type count = npos) const {
-        if (pos >= length_)
-            return basic_string(allocator_);
-
-        const auto remaining = length_ - pos;
-        const auto copied = count < remaining ? count : remaining;
-        return basic_string(data() + pos, copied, allocator_);
+    // [string.capacity]
+    constexpr size_type size() const noexcept { return size_; }
+    constexpr size_type length() const noexcept { return size_; }
+    // One element is kept for the terminator; sizes fit in difference_type (32766 char on AVR)
+    constexpr size_type max_size() const noexcept {
+        const size_type allocatable = alloc_traits::max_size(alloc_);
+        const auto addressable = static_cast<size_type>(__etl::integer_max<difference_type>);
+        const size_type bound = allocatable < addressable ? allocatable : addressable;
+        return bound == 0 ? size_type(0) : static_cast<size_type>(bound - 1);
     }
-
-    view_type view() const noexcept { return view_type(data(), length_); }
-
-    operator view_type() const noexcept { return view(); }
-
-    void swap(basic_string &other) noexcept {
-        std::swap(allocator_, other.allocator_);
-        std::swap(length_, other.length_);
-        std::swap(capacity_, other.capacity_);
-        std::swap(buffer_, other.buffer_);
+    constexpr void resize(size_type n, CharT c) {
+        if (n <= size_)
+            set_size(n);
+        else
+            append(static_cast<size_type>(n - size_), c);
     }
-
-private:
-    static value_type null_terminator() noexcept { return value_type(); }
-
-    static const_pointer empty_data() noexcept {
-        static const value_type empty[1] = {value_type()};
-        return empty;
+    constexpr void resize(size_type n) { resize(n, CharT()); }
+    template <typename Operation> constexpr void resize_and_overwrite(size_type n, Operation op) {
+        reserve(n);
+        auto *p = raw();
+        auto count = n;
+        const auto result = std::move(op)(p, count);
+        set_size(static_cast<size_type>(result));
     }
-
-    pointer mutable_data() noexcept { return buffer_ ? buffer_ : const_cast<pointer>(empty_data()); }
-
-    void ensure_capacity(size_type required) {
-        if (required <= capacity_)
+    constexpr size_type capacity() const noexcept { return capacity_; }
+    constexpr void reserve(size_type n) {
+        if (n <= capacity_)
             return;
-
-        size_type newCapacity = capacity_ == 0 ? required : capacity_;
-        while (newCapacity < required) {
-            const auto doubled = newCapacity * 2;
-            if (doubled <= newCapacity) {
-                newCapacity = required;
-                break;
-            }
-            newCapacity = doubled;
+        if (n > max_size())
+            __etl::throw_length_error("basic_string::reserve");
+        reallocate(n);
+    }
+    constexpr void shrink_to_fit() {
+        if (size_ == 0) {
+            release();
+        } else if (size_ < capacity_) {
+#if defined(__cpp_exceptions)
+            try {
+                reallocate(size_);
+            } catch (...) {} // non-binding request: the string keeps its buffer
+#else
+            reallocate(size_);
+#endif
         }
-        reallocate(newCapacity);
+    }
+    constexpr void clear() noexcept { set_size(0); }
+    [[nodiscard]] constexpr bool empty() const noexcept { return size_ == 0; }
+
+    // [string.access]
+    constexpr const_reference operator[](size_type pos) const { return data()[pos]; }
+    constexpr reference operator[](size_type pos) { return raw()[pos]; }
+    constexpr const_reference at(size_type n) const {
+        if (n >= size_)
+            __etl::throw_out_of_range("basic_string::at");
+        return data()[n];
+    }
+    constexpr reference at(size_type n) {
+        if (n >= size_)
+            __etl::throw_out_of_range("basic_string::at");
+        return raw()[n];
+    }
+    constexpr const_reference front() const { return data()[0]; }
+    constexpr reference front() { return raw()[0]; }
+    constexpr const_reference back() const { return data()[size_ - 1]; }
+    constexpr reference back() { return raw()[size_ - 1]; }
+
+    // [string.op.append]
+    constexpr basic_string &operator+=(const basic_string &str) { return append(str); }
+    template <__etl::string_view_like<view_type, CharT> T> constexpr basic_string &operator+=(const T &t) { return append(t); }
+    constexpr basic_string &operator+=(const CharT *s) { return append(s); }
+    constexpr basic_string &operator+=(CharT c) {
+        push_back(c);
+        return *this;
+    }
+    constexpr basic_string &operator+=(initializer_list<CharT> il) { return append(il); }
+
+    // [string.append]
+    constexpr basic_string &append(const basic_string &str) { return append(str.data(), str.size_); }
+    constexpr basic_string &append(const basic_string &str, size_type pos, size_type n = npos) {
+        str.check(pos);
+        return append(str.data() + pos, str.limit(pos, n));
+    }
+    template <__etl::string_view_like<view_type, CharT> T> constexpr basic_string &append(const T &t) {
+        const view_type sv = t;
+        return append(sv.data(), narrow(sv.size()));
+    }
+    template <__etl::string_view_like<view_type, CharT> T>
+    constexpr basic_string &append(const T &t, size_type pos, size_type n = npos) {
+        const view_type sv = as_view(t).substr(pos, n);
+        return append(sv.data(), narrow(sv.size()));
+    }
+    constexpr basic_string &append(const CharT *s, size_type n) {
+        splice_chars(size_, 0, s, n);
+        return *this;
+    }
+    constexpr basic_string &append(const CharT *s) { return append(s, narrow(Traits::length(s))); }
+    constexpr basic_string &append(size_type n, CharT c) {
+        splice_fill(size_, 0, n, c);
+        return *this;
+    }
+    template <__etl::legacy_input_iterator InputIt> constexpr basic_string &append(InputIt first, InputIt last) {
+        splice_elements(size_, 0, std::move(first), std::move(last));
+        return *this;
+    }
+    template <__etl::container_compatible_range<CharT> R> constexpr basic_string &append_range(R &&rg) {
+        const basic_string other(from_range, std::forward<R>(rg), alloc_);
+        return append(other);
+    }
+    constexpr basic_string &append(initializer_list<CharT> il) { return append(il.begin(), static_cast<size_type>(il.size())); }
+    constexpr void push_back(CharT c) { splice_fill(size_, 0, 1, c); }
+
+    // [string.assign]
+    constexpr basic_string &assign(const basic_string &str) { return *this = str; }
+    constexpr basic_string &assign(basic_string &&str) noexcept(
+        alloc_traits::propagate_on_container_move_assignment::value || alloc_traits::is_always_equal::value) {
+        return *this = std::move(str);
+    }
+    constexpr basic_string &assign(const basic_string &str, size_type pos, size_type n = npos) {
+        str.check(pos);
+        return assign(str.data() + pos, str.limit(pos, n));
+    }
+    template <__etl::string_view_like<view_type, CharT> T> constexpr basic_string &assign(const T &t) {
+        const view_type sv = t;
+        return assign(sv.data(), narrow(sv.size()));
+    }
+    template <__etl::string_view_like<view_type, CharT> T>
+    constexpr basic_string &assign(const T &t, size_type pos, size_type n = npos) {
+        const view_type sv = as_view(t).substr(pos, n);
+        return assign(sv.data(), narrow(sv.size()));
+    }
+    constexpr basic_string &assign(const CharT *s, size_type n) {
+        splice_chars(0, size_, s, n);
+        return *this;
+    }
+    constexpr basic_string &assign(const CharT *s) { return assign(s, narrow(Traits::length(s))); }
+    constexpr basic_string &assign(size_type n, CharT c) {
+        splice_fill(0, size_, n, c);
+        return *this;
+    }
+    template <__etl::legacy_input_iterator InputIt> constexpr basic_string &assign(InputIt first, InputIt last) {
+        splice_elements(0, size_, std::move(first), std::move(last));
+        return *this;
+    }
+    template <__etl::container_compatible_range<CharT> R> constexpr basic_string &assign_range(R &&rg) {
+        const basic_string other(from_range, std::forward<R>(rg), alloc_);
+        return assign(other.data(), other.size_);
+    }
+    constexpr basic_string &assign(initializer_list<CharT> il) { return assign(il.begin(), static_cast<size_type>(il.size())); }
+
+    // [string.insert]
+    constexpr basic_string &insert(size_type pos, const basic_string &str) { return insert(pos, str.data(), str.size_); }
+    constexpr basic_string &insert(size_type pos1, const basic_string &str, size_type pos2, size_type n = npos) {
+        str.check(pos2);
+        return insert(pos1, str.data() + pos2, str.limit(pos2, n));
+    }
+    template <__etl::string_view_like<view_type, CharT> T> constexpr basic_string &insert(size_type pos, const T &t) {
+        const view_type sv = t;
+        return insert(pos, sv.data(), narrow(sv.size()));
+    }
+    template <__etl::string_view_like<view_type, CharT> T>
+    constexpr basic_string &insert(size_type pos1, const T &t, size_type pos2, size_type n = npos) {
+        const view_type sv = as_view(t).substr(pos2, n);
+        return insert(pos1, sv.data(), narrow(sv.size()));
+    }
+    constexpr basic_string &insert(size_type pos, const CharT *s, size_type n) {
+        check(pos);
+        splice_chars(pos, 0, s, n);
+        return *this;
+    }
+    constexpr basic_string &insert(size_type pos, const CharT *s) { return insert(pos, s, narrow(Traits::length(s))); }
+    constexpr basic_string &insert(size_type pos, size_type n, CharT c) {
+        check(pos);
+        splice_fill(pos, 0, n, c);
+        return *this;
+    }
+    constexpr iterator insert(const_iterator p, CharT c) { return insert(p, size_type(1), c); }
+    constexpr iterator insert(const_iterator p, size_type n, CharT c) {
+        const size_type pos = offset(p);
+        splice_fill(pos, 0, n, c);
+        return begin() + static_cast<difference_type>(pos);
+    }
+    template <__etl::legacy_input_iterator InputIt> constexpr iterator insert(const_iterator p, InputIt first, InputIt last) {
+        const size_type pos = offset(p);
+        splice_elements(pos, 0, std::move(first), std::move(last));
+        return begin() + static_cast<difference_type>(pos);
+    }
+    template <__etl::container_compatible_range<CharT> R> constexpr iterator insert_range(const_iterator p, R &&rg) {
+        const size_type pos = offset(p);
+        const basic_string other(from_range, std::forward<R>(rg), alloc_);
+        insert(pos, other);
+        return begin() + static_cast<difference_type>(pos);
+    }
+    constexpr iterator insert(const_iterator p, initializer_list<CharT> il) { return insert(p, il.begin(), il.end()); }
+
+    // [string.erase]
+    constexpr basic_string &erase(size_type pos = 0, size_type n = npos) {
+        check(pos);
+        splice_fill(pos, limit(pos, n), 0, CharT());
+        return *this;
+    }
+    constexpr iterator erase(const_iterator p) {
+        const size_type pos = offset(p);
+        erase(pos, 1);
+        return begin() + static_cast<difference_type>(pos);
+    }
+    constexpr iterator erase(const_iterator first, const_iterator last) {
+        const size_type pos = offset(first);
+        erase(pos, static_cast<size_type>(last - first));
+        return begin() + static_cast<difference_type>(pos);
+    }
+    constexpr void pop_back() { set_size(static_cast<size_type>(size_ - 1)); }
+
+    // [string.replace]
+    constexpr basic_string &replace(size_type pos1, size_type n1, const basic_string &str) {
+        return replace(pos1, n1, str.data(), str.size_);
+    }
+    constexpr basic_string &replace(size_type pos1, size_type n1, const basic_string &str, size_type pos2, size_type n2 = npos) {
+        str.check(pos2);
+        return replace(pos1, n1, str.data() + pos2, str.limit(pos2, n2));
+    }
+    template <__etl::string_view_like<view_type, CharT> T>
+    constexpr basic_string &replace(size_type pos1, size_type n1, const T &t) {
+        const view_type sv = t;
+        return replace(pos1, n1, sv.data(), narrow(sv.size()));
+    }
+    template <__etl::string_view_like<view_type, CharT> T>
+    constexpr basic_string &replace(size_type pos1, size_type n1, const T &t, size_type pos2, size_type n2 = npos) {
+        const view_type sv = as_view(t).substr(pos2, n2);
+        return replace(pos1, n1, sv.data(), narrow(sv.size()));
+    }
+    constexpr basic_string &replace(size_type pos, size_type n1, const CharT *s, size_type n2) {
+        check(pos);
+        splice_chars(pos, limit(pos, n1), s, n2);
+        return *this;
+    }
+    constexpr basic_string &replace(size_type pos, size_type n1, const CharT *s) {
+        return replace(pos, n1, s, narrow(Traits::length(s)));
+    }
+    constexpr basic_string &replace(size_type pos, size_type n1, size_type n2, CharT c) {
+        check(pos);
+        splice_fill(pos, limit(pos, n1), n2, c);
+        return *this;
+    }
+    constexpr basic_string &replace(const_iterator i1, const_iterator i2, const basic_string &str) {
+        return replace(offset(i1), static_cast<size_type>(i2 - i1), str.data(), str.size_);
+    }
+    template <__etl::string_view_like<view_type, CharT> T>
+    constexpr basic_string &replace(const_iterator i1, const_iterator i2, const T &t) {
+        const view_type sv = t;
+        return replace(offset(i1), static_cast<size_type>(i2 - i1), sv.data(), narrow(sv.size()));
+    }
+    constexpr basic_string &replace(const_iterator i1, const_iterator i2, const CharT *s, size_type n) {
+        return replace(offset(i1), static_cast<size_type>(i2 - i1), s, n);
+    }
+    constexpr basic_string &replace(const_iterator i1, const_iterator i2, const CharT *s) {
+        return replace(offset(i1), static_cast<size_type>(i2 - i1), s);
+    }
+    constexpr basic_string &replace(const_iterator i1, const_iterator i2, size_type n, CharT c) {
+        return replace(offset(i1), static_cast<size_type>(i2 - i1), n, c);
+    }
+    template <__etl::legacy_input_iterator InputIt>
+    constexpr basic_string &replace(const_iterator i1, const_iterator i2, InputIt j1, InputIt j2) {
+        splice_elements(offset(i1), static_cast<size_type>(i2 - i1), std::move(j1), std::move(j2));
+        return *this;
+    }
+    template <__etl::container_compatible_range<CharT> R>
+    constexpr basic_string &replace_with_range(const_iterator i1, const_iterator i2, R &&rg) {
+        const size_type pos = offset(i1);
+        const auto n1 = static_cast<size_type>(i2 - i1);
+        const basic_string other(from_range, std::forward<R>(rg), alloc_);
+        return replace(pos, n1, other);
+    }
+    constexpr basic_string &replace(const_iterator i1, const_iterator i2, initializer_list<CharT> il) {
+        return replace(i1, i2, il.begin(), static_cast<size_type>(il.size()));
     }
 
-    void reallocate(size_type newCapacity) {
-        auto *newBuffer = allocator_.allocate(newCapacity + 1);
-        // Copy the full old allocation, not just size(): a self-aliasing assign/append may read past length_.
-        if (buffer_)
-            traits_type::copy(newBuffer, buffer_, capacity_ + 1);
-        newBuffer[length_] = null_terminator();
-
-        if (buffer_)
-            allocator_.deallocate(buffer_, capacity_ + 1);
-
-        buffer_ = newBuffer;
-        capacity_ = newCapacity;
+    constexpr size_type copy(CharT *s, size_type n, size_type pos = 0) const {
+        return narrow(view().copy(s, n, pos));
     }
 
-    void terminate() noexcept {
-        if (buffer_)
-            buffer_[length_] = null_terminator();
+    constexpr void swap(basic_string &other) noexcept(alloc_traits::propagate_on_container_swap::value ||
+                                                      alloc_traits::is_always_equal::value) {
+        using std::swap;
+        if constexpr (alloc_traits::propagate_on_container_swap::value)
+            swap(alloc_, other.alloc_);
+        swap(data_, other.data_);
+        swap(size_, other.size_);
+        swap(capacity_, other.capacity_);
     }
 
-    void release() {
-        if (!buffer_)
-            return;
-
-        allocator_.deallocate(buffer_, capacity_ + 1);
-        buffer_ = nullptr;
-        length_ = 0;
-        capacity_ = 0;
+    // [string.ops]
+    constexpr const CharT *c_str() const noexcept { return data(); }
+    constexpr const CharT *data() const noexcept {
+        return capacity_ != 0 ? to_address(data_) : __builtin_addressof(terminator_);
     }
+    constexpr CharT *data() noexcept { return raw(); }
+    constexpr operator basic_string_view<CharT, Traits>() const noexcept { return view(); }
+    constexpr allocator_type get_allocator() const noexcept { return alloc_; }
+
+#define __ETL_STRING_SEARCH(NAME, DEFAULT)                                                                                     \
+    template <__etl::string_view_like<view_type, CharT> T>                                                                     \
+    constexpr size_type NAME(const T &t, size_type pos = DEFAULT) const noexcept(is_nothrow_convertible_v<const T &, view_type>) { \
+        return found(view().NAME(as_view(t), pos));                                                                          \
+    }                                                                                                                          \
+    constexpr size_type NAME(const basic_string &str, size_type pos = DEFAULT) const noexcept {                                \
+        return found(view().NAME(str.view(), pos));                                                                            \
+    }                                                                                                                          \
+    constexpr size_type NAME(const CharT *s, size_type pos, size_type n) const { return found(view().NAME(s, pos, n)); }       \
+    constexpr size_type NAME(const CharT *s, size_type pos = DEFAULT) const { return found(view().NAME(s, pos)); }             \
+    constexpr size_type NAME(CharT c, size_type pos = DEFAULT) const noexcept { return found(view().NAME(c, pos)); }
+    __ETL_STRING_SEARCH(find, 0)
+    __ETL_STRING_SEARCH(rfind, npos)
+    __ETL_STRING_SEARCH(find_first_of, 0)
+    __ETL_STRING_SEARCH(find_last_of, npos)
+    __ETL_STRING_SEARCH(find_first_not_of, 0)
+    __ETL_STRING_SEARCH(find_last_not_of, npos)
+#undef __ETL_STRING_SEARCH
+
+    constexpr basic_string substr(size_type pos = 0, size_type n = npos) const & { return basic_string(*this, pos, n); }
+    constexpr basic_string substr(size_type pos = 0, size_type n = npos) && { return basic_string(std::move(*this), pos, n); }
+
+    template <__etl::string_view_like<view_type, CharT> T>
+    constexpr int compare(const T &t) const noexcept(is_nothrow_convertible_v<const T &, view_type>) {
+        return view().compare(as_view(t));
+    }
+    template <__etl::string_view_like<view_type, CharT> T>
+    constexpr int compare(size_type pos1, size_type n1, const T &t) const {
+        return view().substr(pos1, n1).compare(as_view(t));
+    }
+    template <__etl::string_view_like<view_type, CharT> T>
+    constexpr int compare(size_type pos1, size_type n1, const T &t, size_type pos2, size_type n2 = npos) const {
+        return view().substr(pos1, n1).compare(as_view(t).substr(pos2, n2));
+    }
+    constexpr int compare(const basic_string &str) const noexcept { return view().compare(str.view()); }
+    constexpr int compare(size_type pos1, size_type n1, const basic_string &str) const {
+        return view().substr(pos1, n1).compare(str.view());
+    }
+    constexpr int compare(size_type pos1, size_type n1, const basic_string &str, size_type pos2, size_type n2 = npos) const {
+        return view().substr(pos1, n1).compare(str.view().substr(pos2, n2));
+    }
+    constexpr int compare(const CharT *s) const { return view().compare(s); }
+    constexpr int compare(size_type pos1, size_type n1, const CharT *s) const { return view().substr(pos1, n1).compare(s); }
+    constexpr int compare(size_type pos1, size_type n1, const CharT *s, size_type n2) const {
+        return view().substr(pos1, n1).compare(view_type(s, n2));
+    }
+
+    constexpr bool starts_with(view_type x) const noexcept { return view().starts_with(x); }
+    constexpr bool starts_with(CharT x) const noexcept { return view().starts_with(x); }
+    constexpr bool starts_with(const CharT *x) const { return view().starts_with(x); }
+    constexpr bool ends_with(view_type x) const noexcept { return view().ends_with(x); }
+    constexpr bool ends_with(CharT x) const noexcept { return view().ends_with(x); }
+    constexpr bool ends_with(const CharT *x) const { return view().ends_with(x); }
+    constexpr bool contains(view_type x) const noexcept { return view().contains(x); }
+    constexpr bool contains(CharT x) const noexcept { return view().contains(x); }
+    constexpr bool contains(const CharT *x) const { return view().contains(x); }
 
 private:
-    allocator_type allocator_;
-    size_type length_;
-    size_type capacity_;
-    pointer buffer_;
+    // The standard initializes the view by implicit conversion, which may differ from the range constructor
+    template <typename T> static constexpr view_type as_view(const T &t) noexcept(is_nothrow_convertible_v<const T &, view_type>) {
+        return t;
+    }
+    // used + n, checked before n is converted to size_type, which may be narrower
+    template <typename Distance> constexpr size_type grown(size_type used, Distance n) const {
+        if (static_cast<unsigned long long>(n) > static_cast<unsigned long long>(max_size() - used))
+            __etl::throw_length_error("basic_string");
+        return static_cast<size_type>(used + static_cast<size_type>(n));
+    }
+    constexpr view_type view() const noexcept { return view_type(data(), size_); }
+    static constexpr size_type narrow(size_t n) {
+        if (n > static_cast<size_t>(npos - 1))
+            __etl::throw_length_error("basic_string");
+        return static_cast<size_type>(n);
+    }
+    static constexpr size_type found(size_t position) noexcept {
+        return position == view_type::npos ? npos : static_cast<size_type>(position);
+    }
+    constexpr CharT *raw() noexcept { return capacity_ != 0 ? to_address(data_) : __builtin_addressof(terminator_); }
+    constexpr void check(size_type pos) const {
+        if (pos > size_)
+            __etl::throw_out_of_range("basic_string");
+    }
+    constexpr size_type limit(size_type pos, size_type n) const noexcept {
+        const auto rest = static_cast<size_type>(size_ - pos);
+        return n < rest ? n : rest;
+    }
+    constexpr size_type offset(const_iterator p) const noexcept { return static_cast<size_type>(p - cbegin()); }
+    constexpr void set_size(size_type n) noexcept {
+        size_ = n;
+        Traits::assign(raw()[n], CharT());
+    }
+    // Whether s points into the characters of this string; run time only
+    bool aliases(const CharT *s) const noexcept {
+        const CharT *first = data();
+        return !less<const CharT *>{}(s, first) && !less<const CharT *>{}(first + size_, s);
+    }
+    // A buffer for n characters and their terminator, whose elements have begun their lifetime
+    constexpr pointer allocate(size_type n) {
+        const pointer p = alloc_traits::allocate(alloc_, static_cast<size_type>(n + 1));
+        if consteval {
+            for (size_type i = 0; i <= n; ++i)
+                std::construct_at(to_address(p) + i);
+        }
+        return p;
+    }
+    constexpr void adopt(pointer p, size_type capacity, size_type size) noexcept {
+        deallocate();
+        data_ = p;
+        capacity_ = capacity;
+        set_size(size);
+    }
+    constexpr void deallocate() noexcept {
+        if (capacity_ != 0)
+            alloc_traits::deallocate(alloc_, data_, static_cast<size_type>(capacity_ + 1));
+    }
+    constexpr void release() noexcept {
+        deallocate();
+        data_ = pointer();
+        capacity_ = 0;
+        size_ = 0;
+        terminator_ = CharT();
+    }
+    constexpr void steal(basic_string &other) noexcept {
+        data_ = other.data_;
+        size_ = other.size_;
+        capacity_ = other.capacity_;
+        other.data_ = pointer();
+        other.size_ = 0;
+        other.capacity_ = 0;
+        other.terminator_ = CharT();
+    }
+    constexpr void reallocate(size_type capacity) {
+        const pointer p = allocate(capacity);
+        Traits::copy(to_address(p), data(), size_);
+        adopt(p, capacity, size_);
+    }
+    // Replaces [pos, pos + n1) by the n2 characters written by fill. in_place says that fill may
+    // write in the current buffer after the suffix has moved.
+    template <typename Fill>
+    constexpr void splice(size_type pos, size_type n1, size_type n2, bool in_place, Fill fill) {
+        const auto kept = static_cast<size_type>(size_ - n1);
+        const size_type maximum = max_size();
+        if (n2 > static_cast<size_type>(maximum - kept))
+            __etl::throw_length_error("basic_string");
+        const auto size = static_cast<size_type>(kept + n2);
+        const auto tail = static_cast<size_type>(size_ - pos - n1);
+        if (size <= capacity_ && in_place) {
+            CharT *p = raw();
+            if (n1 != n2 && tail != 0)
+                Traits::move(p + pos + n2, p + pos + n1, tail);
+            fill(p + pos);
+            set_size(size);
+            return;
+        }
+        size_type capacity = capacity_;
+        if (size > capacity) {
+            const size_type doubled = capacity > maximum / 2 ? maximum : static_cast<size_type>(capacity * 2);
+            capacity = size > doubled ? size : doubled;
+        }
+        const pointer buffer = allocate(capacity);
+        CharT *p = to_address(buffer);
+        Traits::copy(p, data(), pos);
+        fill(p + pos);
+        Traits::copy(p + pos + n2, data() + pos + n1, tail);
+        adopt(buffer, capacity, size);
+    }
+    // s may point into this string
+    constexpr void splice_chars(size_type pos, size_type n1, const CharT *s, size_type n2) {
+        if consteval {
+            // Comparing s with the addresses of this string is not a constant expression when s is a literal (Clang 18):
+            // always read from a copy, which behaves as the run time does
+            CharT *source = new CharT[n2];
+            Traits::copy(source, s, n2);
+            splice(pos, n1, n2, true, [source, n2](CharT *dest) { Traits::copy(dest, source, n2); });
+            delete[] source;
+        } else {
+            const bool in_place = n1 == n2 || pos + n1 == size_ || !aliases(s);
+            splice(pos, n1, n2, in_place, [s, n2](CharT *dest) { Traits::move(dest, s, n2); });
+        }
+    }
+    constexpr void splice_fill(size_type pos, size_type n1, size_type n2, CharT c) {
+        splice(pos, n1, n2, true, [n2, c](CharT *dest) { Traits::assign(dest, n2, c); });
+    }
+    template <typename It, typename Sentinel> constexpr void append_elements(It first, Sentinel last) {
+        if constexpr (requires(size_type n) { n = static_cast<size_type>(last - first); } && forward_iterator<It>)
+            reserve(grown(size_, last - first));
+        for (; first != last; ++first)
+            push_back(static_cast<CharT>(*first));
+    }
+    // The elements are copied first: they may belong to this string, and reading them may throw
+    template <typename It> constexpr void splice_elements(size_type pos, size_type n1, It first, It last) {
+        basic_string source(alloc_);
+        source.append_elements(std::move(first), std::move(last));
+        splice_chars(pos, n1, source.data(), source.size_);
+    }
+
+    [[no_unique_address]] Allocator alloc_;
+    pointer data_{};
+    size_type size_ = 0;
+    size_type capacity_ = 0;
+    CharT terminator_{};
 };
 
-template <typename CharT, typename Traits, typename Allocator>
-bool operator==(const basic_string<CharT, Traits, Allocator> &lhs, const basic_string<CharT, Traits, Allocator> &rhs) noexcept {
-    return lhs.compare(rhs.view()) == 0;
+// Deduction guides
+template <__etl::legacy_input_iterator InputIt,
+          __etl::allocator_like Allocator = allocator<typename iterator_traits<InputIt>::value_type>>
+basic_string(InputIt, InputIt, Allocator = Allocator())
+    -> basic_string<typename iterator_traits<InputIt>::value_type, char_traits<typename iterator_traits<InputIt>::value_type>,
+                    Allocator>;
+template <ranges::input_range R, __etl::allocator_like Allocator = allocator<ranges::range_value_t<R>>>
+basic_string(from_range_t, R &&, Allocator = Allocator())
+    -> basic_string<ranges::range_value_t<R>, char_traits<ranges::range_value_t<R>>, Allocator>;
+template <typename CharT, typename Traits, __etl::allocator_like Allocator = allocator<CharT>>
+explicit basic_string(basic_string_view<CharT, Traits>, const Allocator & = Allocator())
+    -> basic_string<CharT, Traits, Allocator>;
+template <typename CharT, typename Traits, __etl::allocator_like Allocator = allocator<CharT>>
+basic_string(basic_string_view<CharT, Traits>, typename allocator_traits<Allocator>::size_type,
+             typename allocator_traits<Allocator>::size_type, const Allocator & = Allocator())
+    -> basic_string<CharT, Traits, Allocator>;
+
+// [string.op.plus]
+namespace __etl {
+template <typename String, typename CharT>
+constexpr String concatenate(const CharT *a, size_t na, const CharT *b, size_t nb, const typename String::allocator_type &alloc) {
+    String result(allocator_traits<typename String::allocator_type>::select_on_container_copy_construction(alloc));
+    if (na > result.max_size() || nb > result.max_size() - na)
+        throw_length_error("basic_string");
+    result.reserve(static_cast<typename String::size_type>(na + nb));
+    result.append(a, static_cast<typename String::size_type>(na));
+    result.append(b, static_cast<typename String::size_type>(nb));
+    return result;
+}
+} // namespace __etl
+
+#define __ETL_STRING_TEMPLATE template <typename C, typename Tr, typename A>
+#define __ETL_STRING basic_string<C, Tr, A>
+__ETL_STRING_TEMPLATE constexpr __ETL_STRING operator+(const __ETL_STRING &x, const __ETL_STRING &y) {
+    return __etl::concatenate<__ETL_STRING>(x.data(), x.size(), y.data(), y.size(), x.get_allocator());
+}
+__ETL_STRING_TEMPLATE constexpr __ETL_STRING operator+(__ETL_STRING &&x, const __ETL_STRING &y) {
+    x.append(y);
+    return std::move(x);
+}
+__ETL_STRING_TEMPLATE constexpr __ETL_STRING operator+(const __ETL_STRING &x, __ETL_STRING &&y) {
+    y.insert(0, x);
+    return std::move(y);
+}
+__ETL_STRING_TEMPLATE constexpr __ETL_STRING operator+(__ETL_STRING &&x, __ETL_STRING &&y) {
+    x.append(y);
+    return std::move(x);
+}
+__ETL_STRING_TEMPLATE constexpr __ETL_STRING operator+(const C *x, const __ETL_STRING &y) {
+    return __etl::concatenate<__ETL_STRING>(x, Tr::length(x), y.data(), y.size(), y.get_allocator());
+}
+__ETL_STRING_TEMPLATE constexpr __ETL_STRING operator+(const C *x, __ETL_STRING &&y) {
+    y.insert(0, x);
+    return std::move(y);
+}
+__ETL_STRING_TEMPLATE constexpr __ETL_STRING operator+(C x, const __ETL_STRING &y) {
+    return __etl::concatenate<__ETL_STRING>(&x, 1, y.data(), y.size(), y.get_allocator());
+}
+__ETL_STRING_TEMPLATE constexpr __ETL_STRING operator+(C x, __ETL_STRING &&y) {
+    y.insert(y.begin(), x);
+    return std::move(y);
+}
+__ETL_STRING_TEMPLATE constexpr __ETL_STRING operator+(const __ETL_STRING &x, const C *y) {
+    return __etl::concatenate<__ETL_STRING>(x.data(), x.size(), y, Tr::length(y), x.get_allocator());
+}
+__ETL_STRING_TEMPLATE constexpr __ETL_STRING operator+(__ETL_STRING &&x, const C *y) {
+    x.append(y);
+    return std::move(x);
+}
+__ETL_STRING_TEMPLATE constexpr __ETL_STRING operator+(const __ETL_STRING &x, C y) {
+    return __etl::concatenate<__ETL_STRING>(x.data(), x.size(), &y, 1, x.get_allocator());
+}
+__ETL_STRING_TEMPLATE constexpr __ETL_STRING operator+(__ETL_STRING &&x, C y) {
+    x.push_back(y);
+    return std::move(x);
 }
 
-template <typename CharT, typename Traits, typename Allocator>
-bool operator==(const basic_string<CharT, Traits, Allocator> &lhs, basic_string_view<CharT, Traits> rhs) noexcept {
-    return lhs.compare(rhs) == 0;
+// [string.cmp]; comparisons with views come from <string_view>, through the conversion operator
+__ETL_STRING_TEMPLATE constexpr bool operator==(const __ETL_STRING &x, const __ETL_STRING &y) noexcept {
+    return basic_string_view<C, Tr>(x) == basic_string_view<C, Tr>(y);
+}
+__ETL_STRING_TEMPLATE constexpr bool operator==(const __ETL_STRING &x, const C *y) {
+    return basic_string_view<C, Tr>(x) == basic_string_view<C, Tr>(y);
+}
+__ETL_STRING_TEMPLATE constexpr auto operator<=>(const __ETL_STRING &x, const __ETL_STRING &y) noexcept {
+    return basic_string_view<C, Tr>(x) <=> basic_string_view<C, Tr>(y);
+}
+__ETL_STRING_TEMPLATE constexpr auto operator<=>(const __ETL_STRING &x, const C *y) {
+    return basic_string_view<C, Tr>(x) <=> basic_string_view<C, Tr>(y);
 }
 
-template <typename CharT, typename Traits, typename Allocator>
-bool operator==(basic_string_view<CharT, Traits> lhs, const basic_string<CharT, Traits, Allocator> &rhs) noexcept {
-    return rhs == lhs;
-}
+__ETL_STRING_TEMPLATE constexpr void swap(__ETL_STRING &x, __ETL_STRING &y) noexcept(noexcept(x.swap(y))) { x.swap(y); }
 
-template <typename CharT, typename Traits, typename Allocator>
-bool operator!=(const basic_string<CharT, Traits, Allocator> &lhs, const basic_string<CharT, Traits, Allocator> &rhs) noexcept {
-    return !(lhs == rhs);
+template <typename C, typename Tr, typename A, typename U = C>
+constexpr typename __ETL_STRING::size_type erase(__ETL_STRING &c, const U &value) {
+    const auto it = std::remove(c.begin(), c.end(), value);
+    const auto count = static_cast<typename __ETL_STRING::size_type>(c.end() - it);
+    c.erase(it, c.end());
+    return count;
 }
-
-template <typename CharT, typename Traits, typename Allocator>
-bool operator!=(const basic_string<CharT, Traits, Allocator> &lhs, basic_string_view<CharT, Traits> rhs) noexcept {
-    return !(lhs == rhs);
+template <typename C, typename Tr, typename A, typename Predicate>
+constexpr typename __ETL_STRING::size_type erase_if(__ETL_STRING &c, Predicate predicate) {
+    const auto it = std::remove_if(c.begin(), c.end(), predicate);
+    const auto count = static_cast<typename __ETL_STRING::size_type>(c.end() - it);
+    c.erase(it, c.end());
+    return count;
 }
-
-template <typename CharT, typename Traits, typename Allocator>
-bool operator!=(basic_string_view<CharT, Traits> lhs, const basic_string<CharT, Traits, Allocator> &rhs) noexcept {
-    return !(lhs == rhs);
-}
+#undef __ETL_STRING
+#undef __ETL_STRING_TEMPLATE
 
 using string = basic_string<char>;
+using u8string = basic_string<char8_t>;
+using u16string = basic_string<char16_t>;
+using u32string = basic_string<char32_t>;
+using wstring = basic_string<wchar_t>;
+
+// [basic.string.hash]: the hash of a string is the hash of its view
+namespace __etl {
+template <typename CharT, typename A> struct string_hash {
+    size_t operator()(const basic_string<CharT, char_traits<CharT>, A> &s) const noexcept {
+        return string_view_hash<CharT>{}(s);
+    }
+};
+} // namespace __etl
+template <typename A> struct hash<basic_string<char, char_traits<char>, A>> : __etl::string_hash<char, A> {};
+template <typename A> struct hash<basic_string<char8_t, char_traits<char8_t>, A>> : __etl::string_hash<char8_t, A> {};
+template <typename A> struct hash<basic_string<char16_t, char_traits<char16_t>, A>> : __etl::string_hash<char16_t, A> {};
+template <typename A> struct hash<basic_string<char32_t, char_traits<char32_t>, A>> : __etl::string_hash<char32_t, A> {};
+template <typename A> struct hash<basic_string<wchar_t, char_traits<wchar_t>, A>> : __etl::string_hash<wchar_t, A> {};
+
+inline namespace literals {
+inline namespace string_literals {
+constexpr string operator""s(const char *s, size_t n) { return string(s, n); }
+constexpr u8string operator""s(const char8_t *s, size_t n) { return u8string(s, n); }
+constexpr u16string operator""s(const char16_t *s, size_t n) { return u16string(s, n); }
+constexpr u32string operator""s(const char32_t *s, size_t n) { return u32string(s, n); }
+constexpr wstring operator""s(const wchar_t *s, size_t n) { return wstring(s, n); }
+} // namespace string_literals
+} // namespace literals
 
 } // namespace std

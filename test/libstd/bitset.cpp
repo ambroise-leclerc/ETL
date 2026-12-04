@@ -30,137 +30,192 @@
 //  CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
 //  ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
 //  POSSIBILITY OF SUCH DAMAGE.
-#include <catch.hpp>
+#include "../libstd_harness/bdd.h"
 
-#define ETLSTD etlstd
+#define __Mock_Mock__
+#include <bitset>
 
-#include <libstd/include/bitset>
+using namespace std;
 
-using namespace ETLSTD;
-
-SCENARIO("bitset", "[libstd][bitset]") {
-    
+const auto bitset_scenario = bdd::scenario("bitset", "[libstd][bitset]", [] {
     bitset<17> bits0;
-    REQUIRE(bits0.size() == 17);
-    REQUIRE(sizeof(bits0) == 3);    // 17 bits should not take more than 3 bytes
-    REQUIRE(bits0.to_ulong() == 0b0);
+    bdd::require(bits0.size() == 17);
+    bdd::require(sizeof(bits0) == 3); // 17 bits should not take more than 3 bytes
+    bdd::require(bits0.to_ulong() == 0b0);
 
     bits0.set(1);
-    REQUIRE(bits0.to_ulong() == 0b10);
+    bdd::require(bits0.to_ulong() == 0b10);
     bits0.set(3);
-    REQUIRE(bits0.to_ulong() == 0b1010);
+    bdd::require(bits0.to_ulong() == 0b1010);
     bits0.set(8);
-    REQUIRE(bits0.to_ulong() == 0b100001010);
+    bdd::require(bits0.to_ulong() == 0b100001010);
     bits0.set(16);
-    REQUIRE(bits0.to_ulong() == 0b10000000100001010);
+    bdd::require(bits0.to_ulong() == 0b10000000100001010);
     bits0.set(8, false);
-    REQUIRE(bits0.to_ulong() == 0b10000000000001010);
+    bdd::require(bits0.to_ulong() == 0b10000000000001010);
     bits0.reset(3);
-    REQUIRE(bits0.to_ulong() == 0b10000000000000010);
+    bdd::require(bits0.to_ulong() == 0b10000000000000010);
     bits0.set(0).reset(1);
-    REQUIRE(bits0.to_ulong() == 0b10000000000000001);
+    bdd::require(bits0.to_ulong() == 0b10000000000000001);
     bits0.set(2).set(13);
-    REQUIRE(bits0.test(2));
-    REQUIRE(bits0.test(13));
-
-
+    bdd::require(bits0.test(2));
+    bdd::require(bits0.test(13));
 
     bitset<23> bits1(0b00001111000011111111111);
-    REQUIRE(bits1.size() == 23);
-    REQUIRE(sizeof(bits1) == 3);    // 23 bits should not take more than 3 bytes
-    REQUIRE(bits1.count() == 15);
-    REQUIRE(bits1.to_ulong() == 0b00001111000011111111111);
+    bdd::require(bits1.size() == 23);
+    bdd::require(sizeof(bits1) == 3); // 23 bits should not take more than 3 bytes
+    bdd::require(bits1.count() == 15);
+    bdd::require(bits1.to_ulong() == 0b00001111000011111111111);
     bits1.set(22);
-    REQUIRE(bits1.to_ulong() == 0b10001111000011111111111);
-    REQUIRE(bits1.count() == 16);
+    bdd::require(bits1.to_ulong() == 0b10001111000011111111111);
+    bdd::require(bits1.count() == 16);
     bits1.reset().set(0).set(22);
-    REQUIRE(bits1.to_ulong() == 0b10000000000000000000001);
-    REQUIRE(bits1.count() == 2);
+    bdd::require(bits1.to_ulong() == 0b10000000000000000000001);
+    bdd::require(bits1.count() == 2);
     bits1.set().reset(21).set(1, false);
-    REQUIRE(bits1.to_ulong() == 0b10111111111111111111101);
-    REQUIRE(bits1.count() == 21);
+    bdd::require(bits1.to_ulong() == 0b10111111111111111111101);
+    bdd::require(bits1.count() == 21);
     bits1.flip().flip(22).flip(0);
-    REQUIRE(bits1.to_ulong() == 0b11000000000000000000011);
-    REQUIRE(bits1.count() == 4);
+    bdd::require(bits1.to_ulong() == 0b11000000000000000000011);
+    bdd::require(bits1.count() == 4);
     bits1.flip(3).flip(19);
-    REQUIRE(bits1[3]);
-    REQUIRE(bits1[19]);
-    REQUIRE(!bits1[12]);
+    bdd::require(bits1[3]);
+    bdd::require(bits1[19]);
+    bdd::require(!bits1[12]);
     bits1[4] = true;
     bits1[18] = true;
     bits1[1] = false;
     bits1[21] = false;
-    REQUIRE(bits1.to_ulong() == 0b10011000000000000011001);
-    REQUIRE(~bits1[2]);
-    REQUIRE(~bits1[20]);
+    bdd::require(bits1.to_ulong() == 0b10011000000000000011001);
+    bdd::require(~bits1[2]);
+    bdd::require(~bits1[20]);
     bits1[2].flip();
     bits1[20].flip();
-    REQUIRE(bits1.to_ulong() == 0b10111000000000000011101);
-    REQUIRE(!bits1.all());
+    bdd::require(bits1.to_ulong() == 0b10111000000000000011101);
+    bdd::require(!bits1.all());
     bits1.set();
-    REQUIRE(bits1.all());
-    
-    WHEN("bitset is one bit sized") {
+    bdd::require(bits1.all());
+
+    bdd::when("bitset is one bit sized", [&] {
         bitset<1> bits;
         bits.set();
-        REQUIRE(bits.all());
-        REQUIRE(!bits.none());
-        REQUIRE(bits.any());
+        bdd::require(bits.all());
+        bdd::require(!bits.none());
+        bdd::require(bits.any());
 
         bits[0].flip();
-        REQUIRE(!bits.all());
+        bdd::require(!bits.all());
 
         bits.reset();
-        REQUIRE(!bits.all());
-        REQUIRE(bits.none());
-        REQUIRE(!bits.any());
+        bdd::require(!bits.all());
+        bdd::require(bits.none());
+        bdd::require(!bits.any());
 
         bits[0].flip();
-        REQUIRE(bits.any());
-    }
+        bdd::require(bits.any());
+    });
 
-    WHEN("bitset is 8 bits sized") {
+    bdd::when("bitset is 8 bits sized", [&] {
         bitset<8> bits;
         bits.set();
-        REQUIRE(bits.all());
-        REQUIRE(!bits.none());
-        REQUIRE(bits.any());
+        bdd::require(bits.all());
+        bdd::require(!bits.none());
+        bdd::require(bits.any());
 
         bits[0].flip();
-        REQUIRE(!bits.all());
+        bdd::require(!bits.all());
 
         bits.reset();
-        REQUIRE(!bits.all());
-        REQUIRE(bits.none());
-        REQUIRE(!bits.any());
+        bdd::require(!bits.all());
+        bdd::require(bits.none());
+        bdd::require(!bits.any());
 
         bits[0].flip();
-        REQUIRE(bits.any());
-    }
+        bdd::require(bits.any());
+    });
 
-    WHEN("bitset is 27 bits sized") {
+    bdd::when("bitset is 27 bits sized", [&] {
         bitset<27> bits;
         bits.set();
-        REQUIRE(bits.all());
-        REQUIRE(!bits.none());
-        REQUIRE(bits.any());
-        REQUIRE(bits.count() == 27);
+        bdd::require(bits.all());
+        bdd::require(!bits.none());
+        bdd::require(bits.any());
+        bdd::require(bits.count() == 27);
 
         bits[0].flip();
-        REQUIRE(!bits.all());
-        REQUIRE(bits.count() == 26);
+        bdd::require(!bits.all());
+        bdd::require(bits.count() == 26);
 
         bits.reset();
-        REQUIRE(!bits.all());
-        REQUIRE(bits.none());
-        REQUIRE(!bits.any());
-        REQUIRE(bits.count() == 0);
+        bdd::require(!bits.all());
+        bdd::require(bits.none());
+        bdd::require(!bits.any());
+        bdd::require(bits.count() == 0);
 
         bits[0].flip();
-        REQUIRE(bits.any());
-    }
+        bdd::require(bits.any());
+    });
 
-    WHEN("constructing from a string") {
+    bdd::when("constructing from a string", [&] {
+        const bitset<8> bits("1010");
+        bdd::require(bits.to_ulong() == 10);
+        // Only the first N characters of the selected range are used
+        bdd::require(bitset<4>(string("xx110011"), 2).to_ulong() == 0b1100);
+        bdd::require(bitset<4>("abab", 3, 'a', 'b').to_ulong() == 0b010);
+        bdd::require_throws<invalid_argument>([] { bitset<4> invalid("012"); });
+        bdd::require_throws<invalid_argument>([] { bitset<2> invalid("112"); });
+        bdd::require_throws<out_of_range>([] { bitset<4> invalid(string("01"), 3); });
+        bdd::require(bits.to_string() == "00001010");
+        bdd::require(bits.to_string('.', '#') == "....#.#.");
+    });
 
-    }
+    bdd::when("a position is out of range", [&] {
+        bitset<17> bits;
+        bdd::require_throws<out_of_range>([&] { bits.set(17); });
+        bdd::require_throws<out_of_range>([&] { bits.reset(17); });
+        bdd::require_throws<out_of_range>([&] { bits.flip(17); });
+        bdd::require_throws<out_of_range>([&] { static_cast<void>(bits.test(17)); });
+        bdd::require(bits.none());
+    });
+
+    bdd::when("the value does not fit", [&] {
+        bitset<80> bits;
+        bits.set(40);
+#if __SIZEOF_LONG__ == 4
+        bdd::require_throws<overflow_error>([&] { static_cast<void>(bits.to_ulong()); });
+#endif
+        bdd::require(bits.to_ullong() == 1ULL << 40);
+        bits.set(64);
+        bdd::require_throws<overflow_error>([&] { static_cast<void>(bits.to_ullong()); });
+    });
+});
+
+constexpr bool bit_operations() {
+    bitset<12> a(0b110000111100ULL);
+    const bitset<12> b(0b101010101010ULL);
+    bool ok = (a & b).to_ulong() == 0b100000101000 && (a | b).to_ulong() == 0b111010111110;
+    ok = ok && (a ^ b).to_ulong() == 0b011010010110 && (~a).to_ulong() == 0b001111000011;
+    ok = ok && (a << 3).to_ulong() == 0b000111100000 && (a >> 3).to_ulong() == 0b000110000111;
+    ok = ok && (a << 12).none() && (a >> 12).none() && (a << static_cast<size_t>(-1)).none() && (a >> static_cast<size_t>(-1)).none();
+    a &= b;
+    a[0] = a[3];
+    a[1] = ~a[0];
+    return ok && a.test(0) && !a[1] && a != b && a == a && a.count() == 4;
 }
+static_assert(bit_operations());
+static_assert(bitset<0>().all() && bitset<0>().none() && bitset<0>().count() == 0 && bitset<0>(5).to_ulong() == 0);
+static_assert(bitset<80>(~0ULL).count() == 64);
+
+const auto bitset_hash_scenario = bdd::scenario("bitset hash", "[libstd][bitset]", [] {
+    const hash<bitset<20>> hasher;
+    bdd::require(hasher(bitset<20>(77)) == hasher(bitset<20>(77)));
+});
+// zero is tested first: with identical symbols, every bit is zero
+const auto bitset_identical_symbols_scenario = bdd::scenario("bitset with identical symbols", "[libstd][bitset]", [] {
+    bdd::require(bitset<3>("xx", 2, 'x', 'x').none());
+    bdd::require(bitset<3>(string("xxx"), 0, 3, 'x', 'x').none());
+});
+
+static_assert(bitset<0>().all() && bitset<0>().none());
+static_assert(bitset<8>(0xFF).all() && !bitset<8>(0x7F).all() && bitset<17>(0x1FFFF).all() && !bitset<17>(0x1FFFE).all());
+static_assert(!bitset<17>(0xFFFF).all() && bitset<17>(0x10000).any() && bitset<17>().none());

@@ -10,7 +10,7 @@ they declare standard entities, and the compiled runtime calls the hooks.
 | `etlstd_allocate`, `etlstd_deallocate` | avr-libc `malloc` / `free`, with over-alignment | `operator new` / `operator delete` (both profiles) |
 | `etlstd_panic` | `abort()` | `std::terminate` (both profiles) |
 | `etlstd_ticks_per_second`, `etlstd_ticks`, `etlstd_sleep_ticks` | no clock: 0, 0, `false` | time and thread extensions, once provided |
-| `etlstd_critical_enter`, `etlstd_critical_leave` | save `SREG` and `cli`; restore `SREG` | interrupt-backed atomics, once provided |
+| `etlstd_critical_enter`, `etlstd_critical_leave` | save `SREG` and `cli`; restore `SREG` | nothing in the standard headers: the AVR `<atomic>` is header-only and masks the interrupts inline |
 
 Every hook has a default, so none is mandatory to link. A program using a clock must define the three
 clock hooks.

@@ -1,0 +1,135 @@
+/// @file bit
+/// @author Ambroise Leclerc
+/// @brief Bit manipulation ([bit]).
+//
+// Embedded Template Library
+// Copyright (c) 2026, Ambroise Leclerc
+//   All rights reserved. BSD license, see the LICENSE file of the repository.
+#pragma once
+
+#if !defined(__has_builtin) || !__has_builtin(__builtin_bit_cast) || !__has_builtin(__builtin_bswap16) ||                      \
+    !__has_builtin(__builtin_popcountll) || !__has_builtin(__builtin_clzll) || !__has_builtin(__builtin_ctzll)
+#error                                                                                                                         \
+    "ETLStd <bit> needs the GCC builtins __builtin_bit_cast, __builtin_bswap*, __builtin_popcount*, __builtin_clz*, __builtin_ctz*"
+#endif
+
+#include "cstdint"
+#include "type_traits"
+
+#define __cpp_lib_bit_cast 201806L
+#define __cpp_lib_bitops 201907L
+#define __cpp_lib_byteswap 202110L
+#define __cpp_lib_endian 201907L
+#define __cpp_lib_int_pow2 202002L
+
+namespace std {
+
+namespace __etl {
+// Built-in traits cannot appear in the signature of a function template
+template <typename To, typename From>
+concept bit_castable = sizeof(To) == sizeof(From) && __is_trivially_copyable(To) && __is_trivially_copyable(From);
+} // namespace __etl
+
+template <typename To, typename From>
+    requires __etl::bit_castable<To, From>
+constexpr To bit_cast(const From &from) noexcept {
+    return __builtin_bit_cast(To, from);
+}
+
+enum class endian { little = __ORDER_LITTLE_ENDIAN__, big = __ORDER_BIG_ENDIAN__, native = __BYTE_ORDER__ };
+
+namespace __etl {
+template <typename T> inline constexpr bool is_unsigned_integer = false;
+template <> inline constexpr bool is_unsigned_integer<unsigned char> = true;
+template <> inline constexpr bool is_unsigned_integer<unsigned short> = true;
+template <> inline constexpr bool is_unsigned_integer<unsigned int> = true;
+template <> inline constexpr bool is_unsigned_integer<unsigned long> = true;
+template <> inline constexpr bool is_unsigned_integer<unsigned long long> = true;
+template <typename T>
+concept unsigned_integer = is_unsigned_integer<T>;
+template <typename T> inline constexpr int bit_count = static_cast<int>(sizeof(T) * __CHAR_BIT__);
+} // namespace __etl
+
+template <typename T>
+    requires is_integral_v<T>
+constexpr T byteswap(T value) noexcept {
+    static_assert(sizeof(T) == 1 || sizeof(T) == 2 || sizeof(T) == 4 || sizeof(T) == 8, "unsupported integer width");
+    if constexpr (sizeof(T) == 1) {
+        return value;
+    } else if constexpr (sizeof(T) == 2) {
+        return static_cast<T>(__builtin_bswap16(static_cast<uint16_t>(value)));
+    } else if constexpr (sizeof(T) == 4) {
+        return static_cast<T>(__builtin_bswap32(static_cast<uint32_t>(value)));
+    } else {
+        return static_cast<T>(__builtin_bswap64(static_cast<uint64_t>(value)));
+    }
+}
+
+template <__etl::unsigned_integer T> constexpr int countl_zero(T x) noexcept {
+    if (x == 0)
+        return __etl::bit_count<T>;
+    if constexpr (sizeof(T) <= sizeof(unsigned int)) {
+        return __builtin_clz(x) - (__etl::bit_count<unsigned int> - __etl::bit_count<T>);
+    } else if constexpr (sizeof(T) <= sizeof(unsigned long)) {
+        return __builtin_clzl(x) - (__etl::bit_count<unsigned long> - __etl::bit_count<T>);
+    } else {
+        return __builtin_clzll(x) - (__etl::bit_count<unsigned long long> - __etl::bit_count<T>);
+    }
+}
+
+template <__etl::unsigned_integer T> constexpr int countr_zero(T x) noexcept {
+    if (x == 0)
+        return __etl::bit_count<T>;
+    if constexpr (sizeof(T) <= sizeof(unsigned int)) {
+        return __builtin_ctz(x);
+    } else if constexpr (sizeof(T) <= sizeof(unsigned long)) {
+        return __builtin_ctzl(x);
+    } else {
+        return __builtin_ctzll(x);
+    }
+}
+
+template <__etl::unsigned_integer T> constexpr int countl_one(T x) noexcept { return countl_zero(static_cast<T>(~x)); }
+template <__etl::unsigned_integer T> constexpr int countr_one(T x) noexcept { return countr_zero(static_cast<T>(~x)); }
+
+template <__etl::unsigned_integer T> constexpr int popcount(T x) noexcept {
+    if constexpr (sizeof(T) <= sizeof(unsigned int)) {
+        return __builtin_popcount(x);
+    } else if constexpr (sizeof(T) <= sizeof(unsigned long)) {
+        return __builtin_popcountl(x);
+    } else {
+        return __builtin_popcountll(x);
+    }
+}
+
+template <__etl::unsigned_integer T> constexpr T rotl(T x, int s) noexcept {
+    // The width is a power of two: the conversion to unsigned reduces negative counts correctly
+    constexpr unsigned int mask = __etl::bit_count<T> - 1;
+    const unsigned int left = static_cast<unsigned int>(s) & mask;
+    return static_cast<T>((x << left) | (x >> ((0U - left) & mask)));
+}
+template <__etl::unsigned_integer T> constexpr T rotr(T x, int s) noexcept {
+    constexpr unsigned int mask = __etl::bit_count<T> - 1;
+    const unsigned int right = static_cast<unsigned int>(s) & mask;
+    return static_cast<T>((x >> right) | (x << ((0U - right) & mask)));
+}
+
+template <__etl::unsigned_integer T> constexpr bool has_single_bit(T x) noexcept { return x != 0 && (x & (x - 1U)) == 0; }
+
+template <__etl::unsigned_integer T> constexpr int bit_width(T x) noexcept { return __etl::bit_count<T> - countl_zero(x); }
+
+template <__etl::unsigned_integer T> constexpr T bit_floor(T x) noexcept {
+    return x == 0 ? T(0) : static_cast<T>(static_cast<T>(1) << (bit_width(x) - 1));
+}
+
+/// Precondition: the result is representable in T. A violation is not a constant expression.
+template <__etl::unsigned_integer T> constexpr T bit_ceil(T x) {
+    if (x <= 1U)
+        return T(1);
+    const int width = bit_width(static_cast<T>(x - 1U));
+    if (width == __etl::bit_count<T>)
+        __builtin_unreachable();
+    return static_cast<T>(static_cast<T>(1) << width);
+}
+
+} // namespace std

@@ -32,8 +32,15 @@
 //  POSSIBILITY OF SUCH DAMAGE.
 #pragma once
 
+#include "type_traits"
 #include "cstddef"
 #include "exception"
+
+#define __cpp_lib_launder 201606L
+#define __cpp_lib_hardware_interference_size 201703L
+#if defined(__cpp_impl_destroying_delete)
+#define __cpp_lib_destroying_delete 201806L
+#endif
 
 // Declarations only: the replaceable allocation functions are defined by the ETLStd runtime
 // (libstd/src/runtime). Only the placement forms, which cannot be replaced, are inline.
@@ -49,15 +56,47 @@ enum class align_val_t : size_t {};
 
 class bad_alloc : public exception {
 public:
-    bad_alloc() noexcept : exception("bad_alloc") {}
+    bad_alloc() noexcept = default;
+    bad_alloc(const bad_alloc&) noexcept = default;
+    bad_alloc& operator=(const bad_alloc&) noexcept = default;
     ~bad_alloc() noexcept override;
+    const char* what() const noexcept override;
 };
 
 class bad_array_new_length : public bad_alloc {
 public:
-    bad_array_new_length() noexcept { what_arg_ = "bad_array_new_length"; }
+    bad_array_new_length() noexcept = default;
+    bad_array_new_length(const bad_array_new_length&) noexcept = default;
+    bad_array_new_length& operator=(const bad_array_new_length&) noexcept = default;
     ~bad_array_new_length() noexcept override;
+    const char* what() const noexcept override;
 };
+
+#if defined(__cpp_impl_destroying_delete)
+struct destroying_delete_t {
+    explicit destroying_delete_t() = default;
+};
+inline constexpr destroying_delete_t destroying_delete{};
+#endif
+
+// Function types and void are rejected by the constraint, so that detection agrees with usability.
+template <typename T>
+    requires(!is_void<T>::value && !is_function<T>::value)
+[[nodiscard]] constexpr T* launder(T* pointer) noexcept {
+    return __builtin_launder(pointer);
+}
+
+// AVR has no cache. Elsewhere, the values of the compiler when it gives them (GCC 12, Clang 19).
+#if defined(__AVR__)
+inline constexpr size_t hardware_destructive_interference_size = 1;
+inline constexpr size_t hardware_constructive_interference_size = 1;
+#elif defined(__GCC_DESTRUCTIVE_SIZE)
+inline constexpr size_t hardware_destructive_interference_size = __GCC_DESTRUCTIVE_SIZE;
+inline constexpr size_t hardware_constructive_interference_size = __GCC_CONSTRUCTIVE_SIZE;
+#else
+inline constexpr size_t hardware_destructive_interference_size = 64;
+inline constexpr size_t hardware_constructive_interference_size = 64;
+#endif
 
 using new_handler = void (*)();
 new_handler set_new_handler(new_handler handler) noexcept;

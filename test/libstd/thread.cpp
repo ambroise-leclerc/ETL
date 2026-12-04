@@ -30,35 +30,35 @@
 //  CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
 //  ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
 //  POSSIBILITY OF SUCH DAMAGE.
-#include <catch.hpp>
+#include "../libstd_harness/bdd.h"
 
 #define __Mock_Mock__
-#define ETLSTD etlstd
-
 #include <etl/ioports.h>
-#include <libstd/include/thread>
+#include <thread>
 
-using namespace ETLSTD;
-using namespace ETLSTD::chrono_literals;
+using namespace std;
+using namespace std::chrono_literals;
 
-SCENARIO("std::this_thread::sleep_for constant-duration path", "[libstd][thread]") {
-    etl::Device::resetDelayTicksLog();
-    using clock_cycles = ETLSTD::chrono::duration<unsigned long, ETLSTD::ratio<1, etl::Device::McuFrequency>>;
+const auto std_this_thread_sleep_for_constant_duration_path_scenario =
+    bdd::scenario("std::this_thread::sleep_for constant-duration path", "[libstd][thread]", [] {
+        etl::Device::resetDelayTicksLog();
+        using clock_cycles = std::chrono::duration<unsigned long, std::ratio<1, etl::Device::McuFrequency>>;
 
-    ETLSTD::this_thread::sleep_for(3us);
+        std::this_thread::sleep_for(3us);
 
-    REQUIRE(etl::Device::lastDelayTicks() == chrono::duration_cast<clock_cycles>(3us).count());
-    REQUIRE(etl::Device::totalDelayTicks() == etl::Device::lastDelayTicks());
-}
+        bdd::require(etl::Device::lastDelayTicks() == chrono::duration_cast<clock_cycles>(3us).count());
+        bdd::require(etl::Device::totalDelayTicks() == etl::Device::lastDelayTicks());
+    });
 
-SCENARIO("std::this_thread::sleep_for millisecond runtime path", "[libstd][thread]") {
-    etl::Device::resetDelayTicksLog();
-    using clock_cycles = ETLSTD::chrono::duration<unsigned long, ETLSTD::ratio<1, etl::Device::McuFrequency>>;
+const auto std_this_thread_sleep_for_millisecond_runtime_path_scenario =
+    bdd::scenario("std::this_thread::sleep_for millisecond runtime path", "[libstd][thread]", [] {
+        etl::Device::resetDelayTicksLog();
+        using clock_cycles = std::chrono::duration<unsigned long, std::ratio<1, etl::Device::McuFrequency>>;
 
-    auto duration = 2ms;
-    ETLSTD::this_thread::sleep_for(duration);
+        auto duration = 2ms;
+        std::this_thread::sleep_for(duration);
 
-    const auto ticksPerMs = chrono::duration_cast<clock_cycles>(1ms).count() - (64 / etl::Device::architectureWidth);
-    REQUIRE(etl::Device::lastDelayTicks() == ticksPerMs);
-    REQUIRE(etl::Device::totalDelayTicks() == static_cast<uint64_t>(ticksPerMs) * 2);
-}
+        const auto ticksPerMs = chrono::duration_cast<clock_cycles>(1ms).count() - (64 / etl::Device::architectureWidth);
+        bdd::require(etl::Device::lastDelayTicks() == ticksPerMs);
+        bdd::require(etl::Device::totalDelayTicks() == static_cast<uint64_t>(ticksPerMs) * 2);
+    });

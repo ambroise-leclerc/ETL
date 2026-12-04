@@ -1,4 +1,4 @@
-#include <catch.hpp>
+#include "libstd_harness/bdd.h"
 
 #include <etl/interrupt.h>
 
@@ -12,43 +12,44 @@ void onOverflow() { ++overflows; }
 
 } // namespace
 
-SCENARIO("Interrupt handlers attached to vectors", "[interrupt]") {
-    GIVEN("vectors with no handler") {
-        etl::Interrupt<TimerOverflow>::detach();
-        etl::Interrupt<PinChange>::detach();
-        overflows = 0;
+const auto interrupt_handlers_attached_to_vectors_scenario =
+    bdd::scenario("Interrupt handlers attached to vectors", "[interrupt]", [] {
+        bdd::given("vectors with no handler", [&] {
+            etl::Interrupt<TimerOverflow>::detach();
+            etl::Interrupt<PinChange>::detach();
+            overflows = 0;
 
-        THEN("raising them does nothing") {
-            etl::Interrupt<TimerOverflow>::raise();
-            REQUIRE(overflows == 0);
-        }
-
-        WHEN("a function is attached to one vector and a lambda to another") {
-            static int changes = 0;
-            changes = 0;
-            etl::Interrupt<TimerOverflow>::attach<onOverflow>();
-            etl::Interrupt<PinChange>::attach<[] { ++changes; }, etl::IsrKind::NonBlocking>();
-
-            THEN("each vector runs its own handler") {
+            bdd::then("raising them does nothing", [&] {
                 etl::Interrupt<TimerOverflow>::raise();
-                etl::Interrupt<TimerOverflow>::raise();
-                etl::Interrupt<PinChange>::raise();
-                REQUIRE(overflows == 2);
-                REQUIRE(changes == 1);
-            }
+                bdd::require(overflows == 0);
+            });
 
-            AND_WHEN("the handler is detached") {
-                etl::Interrupt<TimerOverflow>::detach();
-                etl::Interrupt<TimerOverflow>::raise();
-                THEN("it no longer runs") { REQUIRE(overflows == 0); }
-            }
-        }
-    }
+            bdd::when("a function is attached to one vector and a lambda to another", [&] {
+                static int changes = 0;
+                changes = 0;
+                etl::Interrupt<TimerOverflow>::attach<onOverflow>();
+                etl::Interrupt<PinChange>::attach<[] { ++changes; }, etl::IsrKind::NonBlocking>();
 
-    GIVEN("a vector type") {
-        THEN("it exposes its number at compile time") {
-            static_assert(TimerOverflow::number == 16);
-            REQUIRE(PinChange::number == 3);
-        }
-    }
-}
+                bdd::then("each vector runs its own handler", [&] {
+                    etl::Interrupt<TimerOverflow>::raise();
+                    etl::Interrupt<TimerOverflow>::raise();
+                    etl::Interrupt<PinChange>::raise();
+                    bdd::require(overflows == 2);
+                    bdd::require(changes == 1);
+                });
+
+                bdd::and_when("the handler is detached", [&] {
+                    etl::Interrupt<TimerOverflow>::detach();
+                    etl::Interrupt<TimerOverflow>::raise();
+                    bdd::then("it no longer runs", [&] { bdd::require(overflows == 0); });
+                });
+            });
+        });
+
+        bdd::given("a vector type", [&] {
+            bdd::then("it exposes its number at compile time", [&] {
+                static_assert(TimerOverflow::number == 16);
+                bdd::require(PinChange::number == 3);
+            });
+        });
+    });

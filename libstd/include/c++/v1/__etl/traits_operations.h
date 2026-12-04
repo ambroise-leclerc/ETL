@@ -43,8 +43,8 @@ struct integral_constant {
     static constexpr T value = v;
     using value_type = T;
     using type = integral_constant;
-    constexpr operator value_type() const { return value; }
-    constexpr value_type operator()() const { return value; }
+    constexpr operator value_type() const noexcept { return value; }
+    constexpr value_type operator()() const noexcept { return value; }
 };
 
 template<bool B>
@@ -86,9 +86,10 @@ template<typename T> struct remove_volatile             { using type = T; };
 template<typename T> struct remove_volatile<volatile T> { using type = T; };
 template<typename T> using remove_volatile_t = typename remove_volatile<T>::type;
 
-template<typename T> struct remove_cv {
-    using type = typename remove_volatile<typename remove_const<T>::type>::type;
-};
+template<typename T> struct remove_cv                    { using type = T; };
+template<typename T> struct remove_cv<const T>           { using type = T; };
+template<typename T> struct remove_cv<volatile T>        { using type = T; };
+template<typename T> struct remove_cv<const volatile T>  { using type = T; };
 template<typename T> using remove_cv_t = typename remove_cv<T>::type;
 
 template<typename T> struct remove_reference      { using type = T; };

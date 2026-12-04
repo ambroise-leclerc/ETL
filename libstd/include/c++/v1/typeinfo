@@ -1,0 +1,76 @@
+/// @file typeinfo
+/// @author Ambroise Leclerc
+/// @brief Run-time type information ([support.rtti]), following the GCC C++ ABI.
+//
+// Embedded Template Library
+// Copyright (c) 2026, Ambroise Leclerc
+//   All rights reserved. BSD license, see the LICENSE file of the repository.
+#pragma once
+
+#include "cstddef"
+#include "exception"
+
+// Not on AVR: GCC does not fold there the comparison of two distinct type_info objects
+#if !defined(__AVR__)
+#define __cpp_lib_constexpr_typeinfo 202106L
+#endif
+
+namespace std {
+
+// The layout (virtual table pointer, name) is that of the objects the compiler and libsupc++ build.
+class type_info {
+public:
+    virtual ~type_info();
+
+    type_info(const type_info &) = delete;
+    type_info &operator=(const type_info &) = delete;
+
+    // A name starting with '*' is local to its translation unit: GCC compares it by address only
+    constexpr bool operator==(const type_info &other) const noexcept {
+        if consteval {
+            return this == &other;
+        }
+        return __name == other.__name || (__name[0] != '*' && __builtin_strcmp(__name, other.__name) == 0);
+    }
+    bool before(const type_info &other) const noexcept {
+        if (__name[0] != '*' || other.__name[0] != '*') {
+            return __builtin_strcmp(__name, other.__name) < 0;
+        }
+        return reinterpret_cast<__UINTPTR_TYPE__>(__name) < reinterpret_cast<__UINTPTR_TYPE__>(other.__name);
+    }
+    size_t hash_code() const noexcept {
+        if (__name[0] == '*') {
+            return static_cast<size_t>(reinterpret_cast<__UINTPTR_TYPE__>(__name));
+        }
+        __UINT32_TYPE__ hash = 2166136261u; // FNV-1a
+        for (const char *c = __name; *c != '\0'; ++c) {
+            hash = (hash ^ static_cast<unsigned char>(*c)) * 16777619u;
+        }
+        return static_cast<size_t>(hash);
+    }
+    const char *name() const noexcept { return __name[0] == '*' ? __name + 1 : __name; }
+
+protected:
+    const char *__name;
+    explicit type_info(const char *name) noexcept : __name(name) {}
+};
+
+class bad_cast : public exception {
+public:
+    bad_cast() noexcept = default;
+    bad_cast(const bad_cast &) noexcept = default;
+    bad_cast &operator=(const bad_cast &) noexcept = default;
+    ~bad_cast() noexcept override;
+    const char *what() const noexcept override;
+};
+
+class bad_typeid : public exception {
+public:
+    bad_typeid() noexcept = default;
+    bad_typeid(const bad_typeid &) noexcept = default;
+    bad_typeid &operator=(const bad_typeid &) noexcept = default;
+    ~bad_typeid() noexcept override;
+    const char *what() const noexcept override;
+};
+
+} // namespace std

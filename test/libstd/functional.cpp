@@ -31,13 +31,12 @@
 //  ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
 //  POSSIBILITY OF SUCH DAMAGE.
 
-#include <catch.hpp>
+#include "../libstd_harness/bdd.h"
 
 #define __Mock_Mock__
-#define ETLSTD etlstd
-#include <libstd/include/functional>
+#include <functional>
 
-using namespace ETLSTD;
+using namespace std;
 
 namespace {
 
@@ -64,37 +63,40 @@ static_assert(is_same<decltype(invoke(&Accumulator::bias, declval<Accumulator &>
 
 } // namespace
 
-SCENARIO("std::invoke supports direct callables", "[functional]") {
-    REQUIRE(invoke(add_pair, 2, 5) == 7);
-    REQUIRE(invoke(Callable{}, 3, 4) == 34);
+const auto std_invoke_supports_direct_callables_scenario =
+    bdd::scenario("std::invoke supports direct callables", "[functional]", [] {
+        bdd::require(invoke(add_pair, 2, 5) == 7);
+        bdd::require(invoke(Callable{}, 3, 4) == 34);
 
-    Callable callable;
-    auto wrapped = ref(callable);
-    REQUIRE(invoke(wrapped, 4, 2) == 42);
-    REQUIRE(wrapped(1, 9) == 19);
-}
+        Callable callable;
+        auto wrapped = ref(callable);
+        bdd::require(invoke(wrapped, 4, 2) == 42);
+        bdd::require(wrapped(1, 9) == 19);
+    });
 
-SCENARIO("std::invoke supports member pointers", "[functional]") {
-    Accumulator accumulator{3};
+const auto std_invoke_supports_member_pointers_scenario =
+    bdd::scenario("std::invoke supports member pointers", "[functional]", [] {
+        Accumulator accumulator{3};
 
-    REQUIRE(invoke(&Accumulator::bias, accumulator) == 3);
-    REQUIRE(invoke(&Accumulator::bias, &accumulator) == 3);
-    REQUIRE(invoke(&Accumulator::bias, ref(accumulator)) == 3);
+        bdd::require(invoke(&Accumulator::bias, accumulator) == 3);
+        bdd::require(invoke(&Accumulator::bias, &accumulator) == 3);
+        bdd::require(invoke(&Accumulator::bias, ref(accumulator)) == 3);
 
-    REQUIRE(invoke(&Accumulator::add, accumulator, 4) == 7);
-    REQUIRE(invoke(&Accumulator::add, &accumulator, 5) == 12);
-    REQUIRE(invoke(&Accumulator::add, ref(accumulator), 6) == 18);
-    REQUIRE(invoke(&Accumulator::add_const, cref(accumulator), 2) == 20);
-}
+        bdd::require(invoke(&Accumulator::add, accumulator, 4) == 7);
+        bdd::require(invoke(&Accumulator::add, &accumulator, 5) == 12);
+        bdd::require(invoke(&Accumulator::add, ref(accumulator), 6) == 18);
+        bdd::require(invoke(&Accumulator::add_const, cref(accumulator), 2) == 20);
+    });
 
-SCENARIO("std::reference_wrapper keeps referenced storage", "[functional]") {
-    int value = 4;
+const auto std_reference_wrapper_keeps_referenced_storage_scenario =
+    bdd::scenario("std::reference_wrapper keeps referenced storage", "[functional]", [] {
+        int value = 4;
 
-    auto wrapped = ref(value);
-    wrapped.get() = 9;
-    REQUIRE(value == 9);
+        auto wrapped = ref(value);
+        wrapped.get() = 9;
+        bdd::require(value == 9);
 
-    const int constant = 12;
-    auto const_wrapped = cref(constant);
-    REQUIRE(const_wrapped.get() == 12);
-}
+        const int constant = 12;
+        auto const_wrapped = cref(constant);
+        bdd::require(const_wrapped.get() == 12);
+    });

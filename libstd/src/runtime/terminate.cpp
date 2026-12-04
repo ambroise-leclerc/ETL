@@ -34,6 +34,8 @@
 #include <etlstd/platform.h>
 #include <exception>
 
+#include "handler.h"
+
 namespace {
 std::terminate_handler terminateHandler = nullptr;  // nullptr: panic
 }
@@ -41,16 +43,14 @@ std::terminate_handler terminateHandler = nullptr;  // nullptr: panic
 namespace std {
 
 [[gnu::weak]] terminate_handler set_terminate(terminate_handler handler) noexcept {
-    const auto previous = terminateHandler;
-    terminateHandler = handler;
-    return previous;
+    return exchangeHandler(terminateHandler, handler);
 }
 
-[[gnu::weak]] terminate_handler get_terminate() noexcept { return terminateHandler; }
+[[gnu::weak]] terminate_handler get_terminate() noexcept { return loadHandler(terminateHandler); }
 
 [[gnu::weak]] void terminate() noexcept {
-    if (terminateHandler != nullptr) {
-        terminateHandler();
+    if (const auto handler = loadHandler(terminateHandler)) {
+        handler();
     }
     etlstd_panic(ETLSTD_PANIC_TERMINATE);  // a terminate handler shall not return
 }

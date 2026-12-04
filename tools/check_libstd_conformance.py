@@ -100,7 +100,9 @@ def validate(data, root):
             label = f'{collection}[{index}]'
             if isinstance(item, dict) and nonempty(item.get('id')):
                 label = item['id']
-            if not keys(item, FIELDS, label):
+            # api_matrix is optional: the status of each group of members of a class
+            optional = {'api_matrix'} if isinstance(item, dict) and 'api_matrix' in item else set()
+            if not keys(item, FIELDS | optional, label):
                 continue
             records.append(item)
             ident = item.get('id')
@@ -122,6 +124,13 @@ def validate(data, root):
                 previous.update(covered)
             status = item.get('status')
             check(isinstance(status, str) and status in STATUSES, label, f'status must be one of {STATUSES}')
+            if optional:
+                matrix = item['api_matrix']
+                if check(isinstance(matrix, dict) and bool(matrix) and all(nonempty(k) for k in matrix)
+                         and all(isinstance(v, str) and v in STATUSES for v in matrix.values()),
+                         label, f'api_matrix must map member groups to one of {STATUSES}'):
+                    check(status != 'verified' or set(matrix.values()) == {'verified'},
+                          label, 'verified requires every api_matrix group to be verified')
             notes = item.get('notes')
             check(nonempty(notes), label, 'notes must be nonempty text')
             macro = item.get('feature_test_macro')

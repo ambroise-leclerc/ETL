@@ -92,3 +92,70 @@ TEST_CASE("std::array zero-sized specialization") {
     CHECK_THROWS_AS(values.back(), out_of_range);
     CHECK_THROWS_AS(constValues.back(), out_of_range);
 }
+
+namespace conformance {
+
+// Aggregate, constant evaluation, deduction, ordering and zero size
+constexpr array deduced{3, 1, 2};
+static_assert(std::is_same_v<decltype(deduced), const array<int, 3>>);
+static_assert(std::is_aggregate_v<array<int, 3>> && std::is_aggregate_v<array<int, 0>>);
+static_assert(sizeof(array<int, 3>) == 3 * sizeof(int));
+static_assert(deduced < array<int, 3>{3, 2, 0} && (deduced <=> deduced) == 0 && deduced != array<int, 3>{});
+constexpr bool mutates() {
+    array<int, 3> a{1, 2, 3};
+    array<int, 3> b{};
+    b.fill(7);
+    swap(a, b);
+    a.at(0) = 1;
+    b.back() = 9;
+    int sum = 0;
+    for (auto it = b.rbegin(); it != b.rend(); ++it)
+        sum = sum * 10 + *it;
+    return a == array<int, 3>{1, 7, 7} && sum == 921 && get<1>(b) == 2 && *b.data() == 1;
+}
+static_assert(mutates());
+
+constexpr array<int, 0> none{};
+static_assert(none.empty() && none.size() == 0 && none.begin() == none.end() && none == array<int, 0>{});
+struct NoDefault {
+    NoDefault() = delete;
+};
+static_assert(std::is_swappable_v<array<NoDefault, 0>>);
+
+struct MoveOnly {
+    int value;
+    constexpr explicit MoveOnly(int v) : value(v) {}
+    constexpr MoveOnly(MoveOnly &&other) noexcept : value(other.value) { other.value = -1; }
+};
+constexpr bool converts() {
+    const char text[] = "ab";
+    const auto copied = to_array(text);
+    const auto longs = to_array<long>({1, 2});
+    MoveOnly source[2]{MoveOnly(4), MoveOnly(5)};
+    const auto moved = to_array(std::move(source));
+    // NOLINTNEXTLINE(bugprone-use-after-move): the moved-from elements are checked
+    return copied.size() == 3 && copied[1] == 'b' && longs[1] == 2L && moved[1].value == 5 && source[1].value == -1;
+}
+static_assert(converts());
+
+} // namespace conformance
+
+TEST_CASE("std::array reports an out of range index") {
+    array<int, 2> a{1, 2};
+    CHECK_THROWS_AS(a.at(2), out_of_range);
+    array<int, 0> empty{};
+    CHECK_THROWS_AS(empty.at(0), out_of_range);
+}
+
+// Comparing arrays must not find, by argument dependent lookup, the algorithms of the namespace of the elements
+namespace lookup {
+struct Item {
+    int value;
+    friend constexpr auto operator<=>(const Item &, const Item &) = default;
+};
+template <typename Compare>
+void lexicographical_compare_three_way(const Item *, const Item *, const Item *, const Item *, Compare) = delete;
+void equal(const Item *, const Item *, const Item *) = delete;
+} // namespace lookup
+static_assert(std::array<lookup::Item, 1>{{{1}}} == std::array<lookup::Item, 1>{{{1}}});
+static_assert(std::array<lookup::Item, 1>{{{1}}} < std::array<lookup::Item, 1>{{{2}}});

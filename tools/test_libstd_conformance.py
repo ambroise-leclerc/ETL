@@ -126,6 +126,10 @@ class ConformanceTests(unittest.TestCase):
             ('future DR', lambda d: d['metadata']['defect_reports'][0].update(adopted='2026-07-23'), 'after freeze'),
             ('invalid DR date', lambda d: d['metadata']['defect_reports'][0].update(adopted='2023-02-30'), 'ISO date'),
             ('dangling DR', lambda d: d['metadata']['defect_reports'][0].update(affected_ids=['fs.absent']), 'unknown affected id'),
+            ('empty api matrix', lambda d: d['mandatory'][0].update(api_matrix={}), 'api_matrix must map'),
+            ('api matrix status', lambda d: d['mandatory'][0].update(api_matrix={'access': 'done'}), 'api_matrix must map'),
+            ('api matrix gap', lambda d: d['mandatory'][0].update(status='verified', api_matrix={'access': 'partial'}),
+             'every api_matrix group'),
             ('empty mandatory', lambda d: d.update(mandatory=[]), 'must not be empty'),
         ]
         for name, change, diagnostic in changes:

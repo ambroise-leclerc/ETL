@@ -32,68 +32,92 @@
 //  POSSIBILITY OF SUCH DAMAGE.
 #pragma once
 
-#include <string.h>
-
-#include <etl/ioports.h>
-#include "../algorithm"
+#include "../compare"
+#include "../cstddef"
+#include "../cstdint"
 
 namespace std {
 
-template <typename CharT> struct char_traits {
+// Only the specializations required by [char.traits.specializations] are defined.
+// off_type and pos_type are plain integers: there is no hosted fpos nor mbstate_t, and no state_type.
+template <typename CharT> struct char_traits;
+
+namespace __etl {
+template <typename CharT, typename IntType, typename Unsigned> struct char_traits_base {
     using char_type = CharT;
-    using int_type = CharT;
+    using int_type = IntType;
+    using off_type = long long;
+    using pos_type = long long;
+    using comparison_category = strong_ordering;
 
-    using off_type = etl::Device::OffType;
-    using pos_type = etl::Device::OffType;
+    static constexpr void assign(char_type &r, const char_type &a) noexcept { r = a; }
+    static constexpr bool eq(char_type a, char_type b) noexcept { return a == b; }
+    static constexpr bool lt(char_type a, char_type b) noexcept { return static_cast<Unsigned>(a) < static_cast<Unsigned>(b); }
 
-    using state_type = CharT;
-
-    static void assign(char_type &r, const char_type &a) noexcept { r = a; }
-    static char_type *assign(char_type *p, size_t count, char_type a) {
-        fill_n(p, count, a);
-        return p;
-    }
-    static constexpr bool eq(const char_type &c1, const char_type &c2) noexcept { return c1 == c2; }
-    static constexpr char_type to_char_type(const int_type &i) noexcept { return static_cast<char_type>(i); }
-    static constexpr int_type to_int_type(const char_type &c) noexcept { return static_cast<int_type>(c); }
-    static constexpr bool eq_int_type(const int_type &a, const int_type &b) noexcept { return a == b; }
-    static constexpr bool lt(const char_type &c1, const char_type &c2) noexcept { return c1 < c2; }
-
-    static char_type *move(char_type *s1, const char_type *s2, size_t n) {
-        memmove(s1, s2, n * sizeof(char_type));
-        return s1;
-    }
-    static char_type *copy(char_type *s1, const char_type *s2, size_t n) {
-        memcpy(s1, s2, n * sizeof(char_type));
-        return s1;
-    }
-
-    static int compare(const char_type *s1, const char_type *s2, size_t n) {
+    static constexpr int compare(const char_type *s1, const char_type *s2, size_t n) {
         for (size_t i = 0; i < n; ++i) {
             if (!eq(s1[i], s2[i]))
-                return s1[i] < s2[i] ? -1 : 1;
+                return lt(s1[i], s2[i]) ? -1 : 1;
         }
         return 0;
     }
-
     static constexpr size_t length(const char_type *s) {
-        const char_type null_char = char_type();
-        size_t nbChars = 0;
-        for (; !eq(s[nbChars], null_char); ++nbChars) {}
-        return nbChars;
+        size_t count = 0;
+        while (!eq(s[count], char_type()))
+            ++count;
+        return count;
     }
-
-    static const char_type *find(const char_type *s, int n, const char_type &c) {
-        for (; n > 0; ++s, --n) {
-            if (eq(*s, c))
-                return s;
+    static constexpr const char_type *find(const char_type *s, size_t n, const char_type &a) {
+        for (size_t i = 0; i < n; ++i) {
+            if (eq(s[i], a))
+                return s + i;
         }
-        return 0;
+        return nullptr;
+    }
+    static constexpr char_type *move(char_type *s1, const char_type *s2, size_t n) {
+        if consteval {
+            // Through a temporary: overlap cannot be detected by comparing addresses, which is not a constant expression
+            // for unrelated objects such as a literal (Clang 18)
+            char_type *buffer = new char_type[n];
+            for (size_t i = 0; i < n; ++i)
+                buffer[i] = s2[i];
+            for (size_t i = 0; i < n; ++i)
+                s1[i] = buffer[i];
+            delete[] buffer;
+        } else {
+            if (n != 0)
+                __builtin_memmove(s1, s2, n * sizeof(char_type));
+        }
+        return s1;
+    }
+    static constexpr char_type *copy(char_type *s1, const char_type *s2, size_t n) {
+        if consteval {
+            for (size_t i = 0; i < n; ++i)
+                s1[i] = s2[i];
+        } else {
+            if (n != 0)
+                __builtin_memcpy(s1, s2, n * sizeof(char_type));
+        }
+        return s1;
+    }
+    static constexpr char_type *assign(char_type *s, size_t n, char_type a) {
+        for (size_t i = 0; i < n; ++i)
+            s[i] = a;
+        return s;
     }
 
-    static char_type eos() { return static_cast<int_type>(0); }
     static constexpr int_type eof() noexcept { return static_cast<int_type>(-1); }
-    static constexpr int_type not_eof(const int_type &i) noexcept { return !eq_int_type(i, eof()) ? i : 0; }
+    static constexpr int_type not_eof(int_type c) noexcept { return c == eof() ? int_type(0) : c; }
+    static constexpr char_type to_char_type(int_type c) noexcept { return static_cast<char_type>(c); }
+    static constexpr int_type to_int_type(char_type c) noexcept { return static_cast<int_type>(static_cast<Unsigned>(c)); }
+    static constexpr bool eq_int_type(int_type a, int_type b) noexcept { return a == b; }
 };
+} // namespace __etl
+
+template <> struct char_traits<char> : __etl::char_traits_base<char, int, unsigned char> {};
+template <> struct char_traits<wchar_t> : __etl::char_traits_base<wchar_t, __WINT_TYPE__, wchar_t> {};
+template <> struct char_traits<char8_t> : __etl::char_traits_base<char8_t, unsigned int, char8_t> {};
+template <> struct char_traits<char16_t> : __etl::char_traits_base<char16_t, uint_least16_t, char16_t> {};
+template <> struct char_traits<char32_t> : __etl::char_traits_base<char32_t, uint_least32_t, char32_t> {};
 
 } // namespace std

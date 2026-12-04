@@ -36,7 +36,8 @@
 namespace std {
 
 [[gnu::weak]] exception::~exception() noexcept = default;
-[[gnu::weak]] const char* exception::what() const noexcept { return what_arg_; }
+[[gnu::weak]] const char* exception::what() const noexcept { return "std::exception"; }
 [[gnu::weak]] bad_exception::~bad_exception() noexcept = default;
+[[gnu::weak]] const char* bad_exception::what() const noexcept { return "bad_exception"; }
 
 } // namespace std

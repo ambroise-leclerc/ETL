@@ -107,7 +107,7 @@ Within `libstd`, ETL now distinguishes between **supported**, **experimental**, 
 Host-side build and tests
 =========================
 
-The repository is header-only, but it ships a host-side Catch test runner for validating the mock architecture and bundled `libstd` implementation.
+The repository is header-only, but it ships host-side tests for the mock architecture and the bundled `libstd` implementation, written as BDD scenarios on a small internal harness (`test/libstd_harness/`, no external test framework).
 
 ```sh
 cmake -S . -B build
@@ -150,12 +150,31 @@ run-clang-tidy -quiet -p build-host 'test/'
 Useful test runner commands:
 
 ```sh
-./build/TestsETL --list-tests
-./build/TestsETL '[GPIO]'
-./build/TestsETL '[libstd]'
-./build/TestsETL '[thread]'
-./build/TestsETL 'Scenario: std::tuple'
+./build/TestsETL --list-tests                    # titles and tags of the Mock architecture scenarios
+./build/TestsETL '[GPIO]'                        # by tag; '~[adc]' excludes one
+./build/TestsETL 'ADC conversions'               # by title; 'Interrupt*' matches a prefix
+ctest --test-dir build -R TestsETL               # the Mock architecture tests
+ctest --test-dir build -L libstd                 # every libstd test
+ctest --test-dir build -R libstd-thread -V       # one libstd suite, with its output
+./build/libstd-isolated-tuple 'std::tuple'       # one scenario of a libstd suite
 ```
+
+Each runner prints, per scenario, the number of BDD leaf paths and of checks it executed. It exits with 1 when a check fails, reporting the file, the line and the BDD path, and with 2 when no test matches the filters.
+
+Writing a test (`test/libstd_harness/bdd.h`): every `GIVEN` / `WHEN` / `THEN` path runs the scenario from the start, so that sibling branches never share state. There is no macro; `require` takes an optional label, shown in place of the expression.
+
+```cpp
+#include "libstd_harness/bdd.h"
+
+const auto vectors = bdd::scenario("interrupt vectors", "[interrupt]", [] {
+    int overflows = 0;
+    bdd::given("no handler", [&] {
+        bdd::then("raising does nothing", [&] { bdd::require(overflows == 0, "overflows == 0"); });
+    });
+});
+```
+
+`bdd::when`, `bdd::and_when`, `bdd::require_false` and `bdd::require_throws<Exception>(lambda)` complete the API. Add a new file to `ETL_TESTS` in `CMakeLists.txt`; for a `libstd` suite, see `libstd/readme.md`.
 
 Open AVR workflow
 =================
@@ -197,6 +216,7 @@ That produces:
 - `build-avr/etl_avr_multi_tu_smoke.elf` / `.hex` (ETL included from two translation units)
 - `build-avr/etl_avr_custom_new_smoke.elf` / `.hex` (user replacement of `operator new` / `operator delete`)
 - `build-avr/etl_avr_interrupt_smoke.elf` / `.hex` (handlers attached with `etl::Interrupt`)
+- `build-avr/etl_avr_display_smoke.elf` / `.hex` (display contract with a driver without framebuffer)
 - `build-avr/etl_avr_isr_equivalence_etl.elf` / `etl_avr_isr_equivalence_libc.elf` (same handlers with `etl::Interrupt` and avr-libc `ISR()`, compared by CI)
 
 You can override `ETL_AVR_MCU` to validate another supported MCU such as `attiny84`.
@@ -439,6 +459,102 @@ Using ETL in your own AVR project
 
 4. Add `#include <etl.h>` in your source file.
 
+Peripheral headers
+------------------
+
+`<etl.h>` and `<etl/ioports.h>` give access to everything below. Each function also has its own self-contained header, for the code which needs only one:
+
+| Header | Content |
+| --- | --- |
+| `<etl/gpio.h>` | `PortN` and `PinXn` classes |
+| `<etl/timers.h>` | `TimerN` classes and their interrupt vectors (AVR) |
+| `<etl/spi.h>` | `SpiSpcr`, `SpiSpdr`, `SpiSpsr` (AVR, except the ATtiny84) |
+| `<etl/pin_change.h>` | `PinChangeControlRegister`, and `PinChangeIRQn` on the devices where ETL provides them |
+| `<etl/uart.h>` | `FrameFormat`, UART pin traits (AVR and Mock), `Uart0` / `Uart1` on the devices where ETL provides them |
+
+A header is empty on a target where ETL provides nothing for its function. Interrupt handlers are attached with `<etl/interrupt.h>`.
+
+Analog to digital converter
+---------------------------
+
+`etl::Adc<Reference, Resolution, CpuFrequency>` drives the converter in single conversion mode. All its methods are static, and the settings are checked at compile time. By default it uses the AVcc reference, 10 bits and `F_CPU`.
+
+```cpp
+using Sensor = etl::Adc<>;
+using Thermometer = etl::Adc<etl::AdcReference::Internal1V1, etl::AdcResolution::Bits8>;
+
+Sensor::disableDigitalInput<etl::PinC0>();             // optional, saves power
+Sensor::enable();
+uint16_t value = Sensor::read<etl::PinC0>();           // blocking
+
+Sensor::select<etl::PinC1>();                          // non-blocking
+Sensor::start();
+while (!Sensor::ready()) { /* ... */ }
+value = Sensor::result();
+
+etl::Interrupt<Sensor::ConversionComplete>::attach<[] { /* Sensor::result() */ }>();
+Sensor::enableInterrupt();                             // then sei() and Sensor::start()
+Sensor::disable();
+```
+
+- Sources are the analog port pins, `AdcInput<N>` (ADCN, e.g. ADC6 and ADC7 of the 32-pin ATmega328P), `AdcBandgap`, `AdcGround` and `AdcTemperature` (not on the ATmega644). Differential inputs and auto triggering are not supported.
+- References: `Vcc` and `External` on all devices; `Internal1V1` on the ATmega48/88/168/328, ATmega644 and ATtiny84; `Internal2V56` on the ATmega644 and ATmega32U4. Never select another reference than `External` while a voltage drives the AREF pin.
+- The prescaler is the smallest one keeping the ADC clock at most at 200 kHz (10 bits) or 1 MHz (8 bits). A clock outside of the range from 50 kHz to this maximum does not compile.
+- `enable()` sets the prescaler: call it again when switching between configurations with different resolutions.
+- Discard the first conversion after a reference change, and let the bandgap or temperature sensor settle.
+
+Displays
+--------
+
+`<etl/drivers/gfx/display.hpp>` is the contract shared by display drivers: the `etl::gfx::Display` concept (`selectWindow`, `setPixel`, `fill`, 1 bit blit of a `Bitmask`), implemented by deriving from `etl::gfx::DisplayBase` (CRTP, no virtual call, no storage, drawing clipped to the screen). The origin is the top-left pixel. The color and bitmap types are in `<etl/drivers/gfx/bitmap.hpp>`.
+
+A driver only has to provide `writePixel`; `writeRect` and `writeWindow` are optional, for panel controllers which can do better. No framebuffer is needed:
+
+```cpp
+class Panel : public etl::gfx::DisplayBase<Panel, 128, 64> {
+public:
+    void writePixel(uint16_t x, uint16_t y, uint8_t r, uint8_t g, uint8_t b); // send to the panel
+};
+
+constexpr etl::gfx::Bitmask<5, 3> arrow{"  *  "
+                                        " *** "
+                                        "*****"};
+
+Panel panel;
+panel.fill(0, 0, 128, 64, etl::gfx::RGB24{0, 0, 0});
+panel.fill(10, 10, etl::gfx::RGB24{255, 0, 0}, arrow);
+```
+
+On AVR, a `constexpr` bitmask is still copied to SRAM. `<etl/drivers/gfx/win32gdi.hpp>` implements the same contract in a Windows window.
+
+Text output
+-----------
+
+`<charconv>` provides the C++23 integer `std::to_chars` and `std::from_chars` (no floating point). On top of it, `<etl/text_stream.h>` formats text into any type with a `put(char)` member, without heap, virtual call nor stream state:
+
+```cpp
+#include <etl/drivers/gfx/text_sink.hpp>
+#include <etl/text_stream.h>
+
+using Serial = etl::Uart0<9600, etl::FrameFormat::_8N1, char>;
+etl::TextStream<etl::UartSink<Serial>> log;                // diagnostics, in the role of std::clog
+
+Panel panel;                                               // any etl::gfx::Display, see above
+etl::TextStream screen{etl::gfx::DisplayTextSink<Panel>{panel}};
+
+Serial::start();
+sei();                                                     // Uart0::write waits for its interrupt
+log << "ADC " << value << " 0x" << etl::hex(value) << '\n';
+screen.sink().moveTo(0, 8);
+screen << "ready";
+```
+
+- This is deliberately not `std::ostream` / `std::cout`. Those names carry a large contract (`ios_base` state, locales, `streambuf`, manipulators) that this facility does not meet, and a partial class under a standard name would break code expecting it. The stream and its sinks are therefore in `namespace etl`, no `<ostream>` nor `<iostream>` header is provided, and only `<charconv>` adds to `std`. There are no global stream objects: the program declares the ones it needs, with its own USART settings.
+- As with `std::ostream` defaults, `char`, `signed char` and `unsigned char` (so `uint8_t`) are printed as characters: write `+value` for a number. `bool` prints `0` or `1`. `etl::hex` and `etl::bin` select the base of one value. Floating point and non-text pointers do not compile.
+- To print your own type, write `template <typename Sink> etl::TextStream<Sink> &operator<<(etl::TextStream<Sink> &, const Type &)`.
+- `UartSink` works with `Uart0` / `Uart1`, which exist on the ATmega328P and ATmega644. `write` blocks while the queue is full, so do not use it with interrupts disabled or from an interrupt handler.
+- `DisplayTextSink` draws 6x8 opaque cells with a 5x7 ASCII font (475 bytes, kept in flash on AVR). Lines wrap; there is no scrolling, text returns to the top after the last line.
+
 Interrupts
 ----------
 
@@ -508,4 +624,8 @@ Once you have built a `.hex` file, a typical flashing command looks like:
 ```sh
 avrdude -c <programmer> -p <mcu> -U flash:w:build-avr/etl_avr_smoke.hex:i
 ```
+
+[docs/programming.md](docs/programming.md) covers production flows: programming interfaces and tools,
+fuses and lock bits kept in the ELF, traceability, debugging, and the `flash` / `verify` / `production`
+CMake targets of [cmake/AVRProgramming.cmake](cmake/AVRProgramming.cmake).
   

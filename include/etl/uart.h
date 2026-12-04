@@ -1,9 +1,9 @@
 /// @file uart.h
-/// @date 03/06/2016 09:34:16
-/// @author Ambroise Leclerc and Cécile Gomes
-/// @brief Microcontrollers peripherals handling classes
+/// @date 04/12/2026
+/// @author Ambroise Leclerc
+/// @brief USART of the target. Empty if ETL models none for it
 //
-// Copyright (c) 2016, Ambroise Leclerc and Cécile Gomes
+// Copyright (c) 2018, Ambroise Leclerc and Cecile Thiebaut
 //   All rights reserved.
 //
 //   Redistribution and use in source and binary forms, with or without
@@ -32,8 +32,34 @@
 //  POSSIBILITY OF SUCH DAMAGE.
 #pragma once
 
-
-#if defined(__Mock_Mock__)
+#if defined(__AVR_Dummy__)
+#elif defined(__Mock_Mock__)
+#include "gpio.h" // Pins of the traits of uart_Mock.h
 #include "architecture/uart_Mock.h"
+#elif defined(__AVR_ATmega32U4__)
+#include "architecture/uart_ATmega32U4.h"
+#elif defined(__AVR_ATmega48A__)
+#include "architecture/uart_ATmega48A.h"
+#elif defined(__AVR_ATmega48PA__)
+#include "architecture/uart_ATmega48PA.h"
+#elif defined(__AVR_ATmega88A__)
+#include "architecture/uart_ATmega88A.h"
+#elif defined(__AVR_ATmega88PA__)
+#include "architecture/uart_ATmega88PA.h"
+#elif defined(__AVR_ATmega168A__)
+#include "architecture/uart_ATmega168A.h"
+#elif defined(__AVR_ATmega168PA__)
+#include "architecture/uart_ATmega168PA.h"
+#elif defined(__AVR_ATmega168P__)
+#include "architecture/uart_ATmega168P.h"
+#elif defined(__AVR_ATmega328__)
+#include "architecture/uart_ATmega328.h"
+#elif defined(__AVR_ATmega328P__)
+#include "architecture/uart_ATmega328P.h"
+#elif defined(__AVR_ATmega644P__)
+#include "architecture/uart_ATmega644P.h"
+#elif defined(__AVR_ATmega644A__)
+#include "architecture/uart_ATmega644A.h"
+#elif defined(__AVR_ATtiny84__)
+#include "architecture/uart_ATtiny84.h"
 #endif
-

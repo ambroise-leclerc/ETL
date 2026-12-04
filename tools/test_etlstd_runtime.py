@@ -12,7 +12,8 @@ ROOT = Path(__file__).resolve().parents[1]
 REQUIRED = ("operator new(unsigned int)", "operator new[](unsigned int)", "operator delete(void*)",
             "operator delete[](void*, unsigned int)", "std::terminate()", "std::set_new_handler(void (*)())",
             "std::exception::~exception()")
-PROGRAM = """#include <exception>
+PROGRAM = """#include <cstdlib>
+#include <exception>
 #include <new>
 #include <stdexcept>
 int* volatile value;
@@ -25,6 +26,8 @@ int main() {
     const std::logic_error error("x");
     message = error.what();
     if (value == nullptr) std::terminate();
+    if (std::at_quick_exit([] {}) != 0 || std::atexit([] {}) != 0) std::abort();
+    if (value != nullptr) std::quick_exit(0);
     return 0;
 }
 """

@@ -29,83 +29,45 @@
 //  INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
 //  CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
 //  ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
-//  POSSIBILITY OF SUCH DAMAGE./*
+//  POSSIBILITY OF SUCH DAMAGE.
 #pragma once
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 
-#include <atomic>
 #include <array>
-#include <bitset>
+#include <atomic>
+#include <cstddef>
 #include <cstdint>
-#include <iostream>
 #include <map>
 #include <mutex>
-#include <string>
 #include <thread>
 
+#include <etl/drivers/gfx/display.hpp>
 
-namespace etl {
-namespace gfx {
+namespace etl::gfx {
 
+namespace detail {
+/// Bytes in a row of a 24 bits DIB, which is padded to a multiple of 4
+constexpr size_t dibStride(uint16_t width) { return (size_t{width} * 3 + 3) / 4 * 4; }
+} // namespace detail
 
+template <uint16_t w, uint16_t h>
+class Gdi : public std::array<uint8_t, detail::dibStride(w) * h>, public DisplayBase<Gdi<w, h>, w, h> {
+    using Base = DisplayBase<Gdi<w, h>, w, h>;
 
-class RGB24 {
 public:
-    using DataType = uint8_t;
+    // std::array also has a fill
+    using Base::fill;
+    using Base::height;
+    using Base::width;
 
-    uint8_t red() const { return redValue; }
-    uint8_t green() const { return greenValue; }
-    uint8_t blue() const { return blueValue; }
-    void set(uint8_t red, uint8_t green, uint8_t blue) { 
-        redValue = red;
-        greenValue = green;
-        blueValue = blue;
-    }
-
-    uint8_t redValue, greenValue, blueValue;
-};
-
-class RGB15 {
-public:
-    RGB15(uint8_t red, uint8_t green, uint8_t blue) : value((red & 0xF8) << 7 | (green & 0xF8) << 2 | blue >> 3) {}
-    RGB15(uint16_t value) : value(value) {}
-
-    uint8_t red() const { return (value & 0b111110000000000) >> 7; }
-    uint8_t green() const { return (value & 0b1111100000) >> 2; }
-    uint8_t blue() const { return (value & 0b11111) << 3; }
-    
-    uint16_t value;
-};
-
-
-template<uint16_t w, uint16_t h, typename RgbColor>
-class RGBBitmap {
-public:
-    static constexpr uint16_t width() { return w; }
-    static constexpr uint16_t height() { return h; }
-
-    std::array<RgbColor, w*h> buffer;
-};
-
-template<uint16_t w, uint16_t h>
-class Bitmask : public std::bitset<w*h> {
-public:
-	Bitmask(const char* str) : std::bitset<16>(str, 16, ' ', '*') {}
-    static constexpr uint16_t width() { return w; }
-    static constexpr uint16_t height() { return h; }
-};
-
-template<uint16_t w, uint16_t h>
-class Gdi: public std::array<uint8_t, w * h * 3> {
-public:
     Gdi(HINSTANCE hInstance, int32_t nCmdShow) : active(false) {
         loopThread = std::thread(&Gdi::messageLoop, this, hInstance, nCmdShow);
     }
     Gdi() = delete;
-    Gdi(const Gdi&) = delete;
-    Gdi(Gdi&&) = delete;
+    Gdi(const Gdi &) = delete;
+    Gdi(Gdi &&) = delete;
     ~Gdi() {
         DestroyWindow(windowHandle);
         loopThread.join();
@@ -114,71 +76,46 @@ public:
     }
 
     bool isActive() const { return active; }
-    static constexpr uint16_t width() { return w; }
-    static constexpr uint16_t height() { return h; }
 
-    void selectWindow(uint16_t x, uint16_t y, uint16_t width, uint16_t height) {
+    // DisplayBase hooks
+    void writeWindow(uint16_t x, uint16_t y, uint16_t width, uint16_t height) {
         windowX = x;
         windowY = y;
         windowWidth = width;
         windowHeight = height;
     }
 
-    void setPixel(uint16_t x, uint16_t y, uint8_t r, uint8_t g, uint8_t b) {
-        auto pixel = 3 * (x + y * w);
+    void writePixel(uint16_t x, uint16_t y, uint8_t r, uint8_t g, uint8_t b) {
+        const auto pixel = size_t{x} * 3 + y * detail::dibStride(w);
         (*this)[pixel] = b;
         (*this)[pixel + 1] = g;
         (*this)[pixel + 2] = r;
     }
 
-    template<typename RgbColor>
-    void setPixel(uint16_t x, uint16_t y, RgbColor color) {
-        setPixel(x, y, color.red(), color.green(), color.blue());
-    }
-
-    void fill(uint16_t x, uint16_t y, uint16_t width, uint16_t height, uint8_t r, uint8_t g, uint8_t b) {
-        for (auto line = y; line < y + height; ++line) {
-            for (auto pixel = 3 * (x + line * w); pixel <= 3 * (x + width + line * w); pixel += 3) {
-                (*this)[pixel] = b;
-                (*this)[pixel + 1] = g;
-                (*this)[pixel + 2] = r;
-            }
-        }
-    }
-
-    template<typename RgbColor>
-    void fill(uint16_t x, uint16_t y, uint16_t width, uint16_t height, RgbColor color) {
-        fill(x, y, width, height, color.red(), color.green(), color.blue());
-    }
-    
-    template<typename RgbColor, typename Bitmask>
-    void fill(uint16_t x, uint16_t y, RgbColor foreground/*, RgbColor background*/, const Bitmask& bitmask) {
-		uint16_t bitCounter = 0;
-		for (auto h = y; h < min(y + bitmask.height(), height()); ++h)
-			for (auto w = x; w < min(x + bitmask.width(), width()); ++w) {
-				if (bitmask.test(bitCounter))
-					setPixel(w, h, foreground);
-			//	else
-			//		setPixel(h, w, background);
-				++bitCounter;
-			}
-    }
-    
 private:
     std::atomic<bool> active;
     std::thread loopThread;
     HWND windowHandle;
-    static std::map<HWND, Gdi<w, h>*> gdiWindow;
+    static std::map<HWND, Gdi<w, h> *> gdiWindow;
     static std::mutex gdiWindowMutex;
     uint16_t windowX, windowY, windowWidth, windowHeight;
 
     void messageLoop(HINSTANCE hInstance, int32_t nCmdShow) {
-        WNDCLASS wc = { CS_HREDRAW | CS_VREDRAW, messageHandler, 0, 0, hInstance, nullptr, LoadCursor(nullptr, IDC_ARROW),
-                        reinterpret_cast<HBRUSH>(COLOR_WINDOW + 1), nullptr, TEXT("ETLGdiWindow") };
+        WNDCLASS wc = {CS_HREDRAW | CS_VREDRAW,
+                       messageHandler,
+                       0,
+                       0,
+                       hInstance,
+                       nullptr,
+                       LoadCursor(nullptr, IDC_ARROW),
+                       reinterpret_cast<HBRUSH>(COLOR_WINDOW + 1),
+                       nullptr,
+                       TEXT("ETLGdiWindow")};
         RegisterClass(&wc);
-        RECT rect{ 0, 0, width(), height()};
+        RECT rect{0, 0, width(), height()};
         AdjustWindowRect(&rect, WS_OVERLAPPEDWINDOW, false);
-        windowHandle = CreateWindow(TEXT("ETLGdiWindow"), TEXT("ETL"), WS_OVERLAPPEDWINDOW, CW_USEDEFAULT, 0, rect.right - rect.left, rect.bottom - rect.top, 0, 0, hInstance, 0);
+        windowHandle = CreateWindow(TEXT("ETLGdiWindow"), TEXT("ETL"), WS_OVERLAPPEDWINDOW, CW_USEDEFAULT, 0,
+                                    rect.right - rect.left, rect.bottom - rect.top, 0, 0, hInstance, 0);
         if (windowHandle) {
             {
                 std::lock_guard<std::mutex> lock(gdiWindowMutex);
@@ -198,31 +135,26 @@ private:
 
     static LRESULT CALLBACK messageHandler(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam) {
         switch (message) {
-            case WM_PAINT: {
-                PAINTSTRUCT ps;
-                HDC hdc = BeginPaint(hWnd, &ps);
-                RECT clientRect;
-                GetClientRect(hWnd, &clientRect);
-                BITMAPINFO bitmapInfo = { { sizeof(BITMAPINFO), width(), height(), 1, 24 } };
-                std::lock_guard<std::mutex> lock(gdiWindowMutex);
-                StretchDIBits(hdc, clientRect.left, clientRect.top, clientRect.right, clientRect.bottom, 0, 0, width(), height(), gdiWindow[hWnd]->data(), &bitmapInfo, DIB_RGB_COLORS, SRCCOPY);
-                EndPaint(hWnd, &ps);
-            } break;
-            case WM_DESTROY:
-                PostQuitMessage(0);
-                break;
-            default:
-                return DefWindowProc(hWnd, message, wParam, lParam);
+        case WM_PAINT: {
+            PAINTSTRUCT ps;
+            HDC hdc = BeginPaint(hWnd, &ps);
+            RECT clientRect;
+            GetClientRect(hWnd, &clientRect);
+            // A negative height makes the first row of the buffer the top one
+            BITMAPINFO bitmapInfo = {{sizeof(BITMAPINFOHEADER), width(), -static_cast<LONG>(height()), 1, 24}};
+            std::lock_guard<std::mutex> lock(gdiWindowMutex);
+            StretchDIBits(hdc, clientRect.left, clientRect.top, clientRect.right, clientRect.bottom, 0, 0, width(), height(),
+                          gdiWindow[hWnd]->data(), &bitmapInfo, DIB_RGB_COLORS, SRCCOPY);
+            EndPaint(hWnd, &ps);
+        } break;
+        case WM_DESTROY: PostQuitMessage(0); break;
+        default: return DefWindowProc(hWnd, message, wParam, lParam);
         }
         return 0;
     }
-
 };
 
-template<uint16_t width, uint16_t height> std::map<HWND, Gdi<width, height>*> Gdi<width, height>::gdiWindow;
-template<uint16_t width, uint16_t height> std::mutex Gdi<width, height>::gdiWindowMutex;
+template <uint16_t width, uint16_t height> std::map<HWND, Gdi<width, height> *> Gdi<width, height>::gdiWindow;
+template <uint16_t width, uint16_t height> std::mutex Gdi<width, height>::gdiWindowMutex;
 
-
-} // namespace gfx
-} // namespace etl
-
+} // namespace etl::gfx

@@ -30,30 +30,28 @@
 //  CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
 //  ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
 //  POSSIBILITY OF SUCH DAMAGE.
-#include <catch.hpp>
-#include <cstring>
+#include "../libstd_harness/bdd.h"
+#include <string.h>
 
 #define __Mock_Mock__
-#define ETLSTD etlstd
+#include <stdexcept>
 
-#include <libstd/include/stdexcept>
+using namespace std;
 
-using namespace ETLSTD;
-
-SCENARIO("std::exception diagnostics", "[libstd][exception]") {
+const auto std_exception_diagnostics_scenario = bdd::scenario("std::exception diagnostics", "[libstd][exception]", [] {
     exception base;
-    REQUIRE(base.what() != nullptr);
-    REQUIRE(base.what()[0] == '\0');
+    bdd::require(base.what() != nullptr);
+    bdd::require(base.what()[0] != '\0');
 
     bad_exception bad;
-    REQUIRE(bad.what() != nullptr);
+    bdd::require(bad.what() != nullptr);
 
     logic_error logic("logic");
-    REQUIRE(std::strcmp(logic.what(), "logic") == 0);
+    bdd::require(strcmp(logic.what(), "logic") == 0);
 
     out_of_range range("range");
-    REQUIRE(std::strcmp(range.what(), "range") == 0);
+    bdd::require(strcmp(range.what(), "range") == 0);
 
     runtime_error runtime("runtime");
-    REQUIRE(std::strcmp(runtime.what(), "runtime") == 0);
-}
+    bdd::require(strcmp(runtime.what(), "runtime") == 0);
+});
