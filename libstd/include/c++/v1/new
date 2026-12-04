@@ -78,9 +78,10 @@ struct destroying_delete_t {
 inline constexpr destroying_delete_t destroying_delete{};
 #endif
 
+// Function types and void are rejected by the constraint, so that detection agrees with usability.
 template <typename T>
+    requires(__is_object(T))
 [[nodiscard]] constexpr T* launder(T* pointer) noexcept {
-    // The builtin rejects function types and void
     return __builtin_launder(pointer);
 }
 

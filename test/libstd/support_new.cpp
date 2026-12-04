@@ -24,6 +24,11 @@ template <typename T>
 concept implicitly_default = requires { take<T>({}); };
 static_assert(!implicitly_default<std::nothrow_t> && !implicitly_default<std::destroying_delete_t>);
 
+template <typename T>
+concept launderable = requires(T *pointer) { std::launder(pointer); };
+static_assert(launderable<int> && launderable<const int> && launderable<int[2]>);
+static_assert(!launderable<void> && !launderable<const void> && !launderable<void()>);
+
 static_assert(std::hardware_destructive_interference_size >= alignof(max_align_t));
 static_assert(std::hardware_constructive_interference_size >= alignof(max_align_t));
 alignas(std::hardware_destructive_interference_size) static char separated;
