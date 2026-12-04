@@ -98,6 +98,10 @@ struct AdcHardware {
 inline MockAdcControl &MockAdcControl::operator=(uint8_t written) {
     const uint8_t flag = (written & AdcControl::interruptFlag) != 0 ? 0 : (value & AdcControl::interruptFlag);
     value = static_cast<uint8_t>((written & ~AdcControl::interruptFlag) | flag);
+    if ((value & AdcControl::enable) == 0) {
+        // No conversion starts, or goes on, while the converter is off
+        value &= static_cast<uint8_t>(~AdcControl::startConversion);
+    }
     MockAdc::deliver();
     return *this;
 }

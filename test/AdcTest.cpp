@@ -130,6 +130,18 @@ SCENARIO("ADC conversions", "[adc]") {
         }
     }
 
+    GIVEN("a converter which has not been enabled") {
+        MockAdc::reset();
+        MockAdc::inputs[3] = 0x2a5;
+        THEN("no conversion takes place") {
+            Adc10::select<etl::Pin3>();
+            Adc10::start();
+            REQUIRE(Adc10::ready());
+            MockAdc::complete();
+            REQUIRE(Adc10::result() == 0);
+        }
+    }
+
     GIVEN("analog pins") {
         MockAdc::reset();
         Adc10::disableDigitalInput<etl::Pin0, etl::Pin5>();
