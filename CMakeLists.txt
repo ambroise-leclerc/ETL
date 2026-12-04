@@ -111,6 +111,8 @@ if (ETL_ENABLE_HARDENING)
     target_compile_options(etl_host_instrumentation INTERFACE -ftrivial-auto-var-init=pattern)
 endif()
 
+set(ETL_LIBSTD_C_HEADER_TESTS cassert cctype cerrno cfenv cfloat climits clocale cstddef cstdint order_c_first order_cpp_first)
+
 if (ETL_BUILD_HOST_TESTS)
     add_executable(TestsETL
         ${ETL_TESTS}
@@ -166,6 +168,13 @@ if (ETL_BUILD_HOST_TESTS)
         elseif (CMAKE_CXX_COMPILER_ID MATCHES "Clang")
             set(ETL_LIBSTD_ISOLATED_OPTIONS -Wno-user-defined-literals)
         endif ()
+        # One isolated translation unit per C compatibility header, and both C / C++ inclusion orders
+        foreach (header ${ETL_LIBSTD_C_HEADER_TESTS})
+            add_test(NAME libstd-c-header-${header}
+                     COMMAND ${CMAKE_CXX_COMPILER} ${CMAKE_CXX${ETL_CXX_STANDARD}_STANDARD_COMPILE_OPTION} -nostdinc++ ${ETL_LIBSTD_ISOLATED_OPTIONS}
+                             -Wall -Werror -I${CMAKE_CURRENT_SOURCE_DIR}/libstd/include/c++/v1 -fsyntax-only
+                             ${CMAKE_CURRENT_SOURCE_DIR}/test/libstd_headers/c/${header}.cpp)
+        endforeach ()
         foreach (header array memory tuple)
             add_test(NAME libstd-header-${header}
                      COMMAND ${CMAKE_CXX_COMPILER} ${CMAKE_CXX${ETL_CXX_STANDARD}_STANDARD_COMPILE_OPTION} -nostdinc++ ${ETL_LIBSTD_ISOLATED_OPTIONS}

@@ -64,7 +64,8 @@ def check():
             errors.append(f"stale wrapper {path.relative_to(ROOT)}")
     for path in sorted(legacy_files() - set(wrappers)):
         errors.append(f"extra file {path.relative_to(ROOT)}")
-    for path in sorted(p for p in CANONICAL_DIR.iterdir() if p.is_file() and p.name not in MANIFEST):
+    # .h files wrap C headers: they never had a legacy path.
+    for path in sorted(p for p in CANONICAL_DIR.iterdir() if p.is_file() and p.suffix != ".h" and p.name not in MANIFEST):
         errors.append(f"canonical header {path.relative_to(ROOT)} is not in the manifest")
     for error in errors:
         print(error, file=sys.stderr)
