@@ -21,6 +21,7 @@ TEST_CASE("allocation forwards to the free store") {
     CHECK_EQ(Heap::deallocations, 1u);
 }
 
+// NOLINTBEGIN(clang-analyzer-cplusplus.NewDeleteLeaks): these allocations fail
 TEST_CASE("failures follow the profile policy") {
     CHECK(::operator new(4, std::align_val_t{256}, std::nothrow) == nullptr);
     Heap::full = true;
@@ -28,6 +29,7 @@ TEST_CASE("failures follow the profile policy") {
     Heap::full = false;
     CHECK_EQ(Heap::allocations, 1u);
 }
+// NOLINTEND(clang-analyzer-cplusplus.NewDeleteLeaks)
 
 extern "C" void* __wrap_malloc(size_t size) noexcept;
 extern "C" void* __wrap_realloc(void* ptr, size_t size) noexcept;
