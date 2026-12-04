@@ -637,4 +637,7 @@ CMake targets of [cmake/AVRProgramming.cmake](cmake/AVRProgramming.cmake).
 
 Modern AVR devices (tinyAVR 0/1/2, AVR Dx/Ex) are not supported yet:
 [docs/modern-avr.md](docs/modern-avr.md) studies how they could be.
+
+There is no network support yet: [docs/network.md](docs/network.md) scopes an ENC28J60 driver, a minimal
+IPv6 stack and an AVR profile of stdnet ([#153](https://github.com/ambroise-leclerc/ETL/issues/153)).
   
