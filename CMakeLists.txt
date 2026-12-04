@@ -250,8 +250,14 @@ if (ETL_BUILD_HOST_TESTS)
 
     etl_add_libstd_isolated_test(size-data test/libstd/size_data.cpp TEST_NAME libstd-size-data)
 
+    # AddressSanitizer brings its own operator new / delete, which would be tested in place of the runtime's
+    set(ETL_RUNTIME_TEST_VARIANTS minimal full)
+    if (ETL_SANITIZERS MATCHES "address")
+        set(ETL_RUNTIME_TEST_VARIANTS "")
+    endif ()
+
     # The runtime from three translation units, for both failure policies
-    foreach(variant minimal full)
+    foreach(variant IN LISTS ETL_RUNTIME_TEST_VARIANTS)
         set(target etlstd-runtime-${variant})
         add_executable(${target} test/libstd_runtime/runtime.cpp test/libstd_runtime/second.cpp
                        test/libstd_runtime/third.cpp test/libstd_harness/main.cpp)
@@ -268,7 +274,7 @@ if (ETL_BUILD_HOST_TESTS)
     endforeach ()
 
     # A program replacing the scalar allocation functions
-    foreach(variant minimal full)
+    foreach(variant IN LISTS ETL_RUNTIME_TEST_VARIANTS)
         set(target etlstd-runtime-replaced-${variant})
         add_executable(${target} test/libstd_runtime/replaced.cpp test/libstd_harness/main.cpp)
         target_compile_options(${target} PRIVATE -ffreestanding -nostdinc++ ${ETL_LIBSTD_WARNING_OPTIONS})

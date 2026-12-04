@@ -82,10 +82,12 @@ TEST_CASE("the new-handler is called until memory is available") {
 
 TEST_CASE("allocation failure") {
     exhausted = true;
+    // NOLINTBEGIN(clang-analyzer-cplusplus.NewDeleteLeaks): these allocations fail
     // Direct calls: a compiler may elide the allocation of a new-expression, hence its failure
     CHECK(::operator new(2, std::nothrow) == nullptr);
     CHECK(::operator new[](6, std::nothrow) == nullptr);
     CHECK(::operator new(64, std::align_val_t{64}, std::nothrow) == nullptr);
+    // NOLINTEND(clang-analyzer-cplusplus.NewDeleteLeaks)
 #if defined(__EXCEPTIONS)
     bool thrown = false;
     try {

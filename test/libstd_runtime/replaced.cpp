@@ -14,7 +14,7 @@ void* operator new(std::size_t size) {
 }
 void operator delete(void* ptr) noexcept {
     ++deallocations;
-    ::free(ptr);
+    ::free(ptr);  // NOLINT(clang-analyzer-unix.MismatchedDeallocator): pairs with the replaced operator new
 }
 void operator delete(void* ptr, std::size_t) noexcept { ::operator delete(ptr); }
 
