@@ -10,8 +10,8 @@
 #if !defined(__cpp_impl_three_way_comparison) || __cpp_impl_three_way_comparison < 201907L
 #error "ETLStd <compare> needs the compiler support of operator<=>"
 #endif
-#if !__has_builtin(__builtin_bit_cast) || !__has_builtin(__builtin_isnan) || !__has_builtin(__builtin_signbit)
-#error "ETLStd <compare> needs the GCC builtins __builtin_bit_cast, __builtin_isnan and __builtin_signbit"
+#if !__has_builtin(__builtin_bit_cast) || !__has_builtin(__builtin_isnan)
+#error "ETLStd <compare> needs the GCC builtins __builtin_bit_cast and __builtin_isnan"
 #endif
 
 #include "concepts"
@@ -281,7 +281,8 @@ template <typename T> constexpr strong_ordering total_order(T x, T y) noexcept {
 
 /// -NaN < numbers (with -0 equivalent to +0) < +NaN
 template <typename T> constexpr weak_ordering weak_float_order(T x, T y) noexcept {
-    const auto position = [](T v) { return !__builtin_isnan(v) ? 0 : __builtin_signbit(v) ? -1 : 1; };
+    // The sign of a NaN comes from total_order: __builtin_signbit is not constexpr with Clang 18
+    const auto position = [](T v) { return !__builtin_isnan(v) ? 0 : total_order(v, T(0)) < 0 ? -1 : 1; };
     const int a = position(x);
     const int b = position(y);
     if (a != b)

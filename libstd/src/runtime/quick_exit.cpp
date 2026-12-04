@@ -9,23 +9,38 @@
 #if defined(__AVR__)
 #include <stdlib.h>
 
+#include <etlstd/platform.h>
+
 namespace {
 constexpr unsigned char capacity = 32; // the minimum number of registrations C++ requires
 void (*handlers[capacity])();
 unsigned char count = 0;
 } // namespace
 
+// Interrupts may register handlers: the registry is only touched in a critical section, which is left
+// before a handler runs
 extern "C" int at_quick_exit(void (*handler)()) noexcept {
-    if (count == capacity)
-        return 1;
-    handlers[count++] = handler;
-    return 0;
+    const auto state = etlstd_critical_enter();
+    const bool full = count == capacity;
+    if (!full)
+        handlers[count++] = handler;
+    etlstd_critical_leave(state);
+    return full ? 1 : 0;
 }
+
+namespace {
+void (*takeHandler())() {
+    const auto state = etlstd_critical_enter();
+    void (*handler)() = count != 0 ? handlers[--count] : nullptr;
+    etlstd_critical_leave(state);
+    return handler;
+}
+} // namespace
 
 // Reverse order of registration; an exception leaving a handler calls std::terminate (noexcept)
 extern "C" void quick_exit(int status) noexcept {
-    while (count != 0)
-        handlers[--count]();
+    while (void (*handler)() = takeHandler())
+        handler();
     _Exit(status);
 }
 #endif

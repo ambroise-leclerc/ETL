@@ -20,10 +20,11 @@ static_assert(equal(source_location().file_name(), "") && equal(source_location(
 
 constexpr source_location caller(source_location location = source_location::current()) { return location; }
 
-#line 100 "located.cpp"
+// The line only: gcov cannot report code attributed to a file which does not exist
+#line 100
 constexpr source_location here() { return caller(); }
 static_assert(here().line() == 100 && here().column() > 0);
-static_assert(equal(here().file_name(), "located.cpp"));
+static_assert(equal(here().file_name(), __FILE__));
 constexpr bool contains(const char *text, const char *part) {
     const auto length = __builtin_strlen(part);
     for (; *text != '\0'; ++text) {
@@ -39,5 +40,5 @@ TEST_CASE("a default argument locates the caller", "[libstd][support]") {
     const unsigned line = __LINE__ + 1;
     const source_location location = caller();
     CHECK_EQ(location.line(), line);
-    CHECK(equal(location.file_name(), "located.cpp"));
+    CHECK(equal(location.file_name(), __FILE__));
 }
