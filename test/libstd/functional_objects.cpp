@@ -65,8 +65,9 @@ static_assert(nothrow_comparison<std::ranges::less, int> && nothrow_comparison<s
 
 constexpr bool constant_pointer_order() {
     const int values[2] = {};
-    return std::ranges::less()(values, values + 1) && std::ranges::greater()(values + 1, values) &&
-           std::ranges::less_equal()(values, values) && !std::ranges::greater_equal()(values, values + 1);
+    const int *first = values; // C++26 no longer compares arrays
+    return std::ranges::less()(first, first + 1) && std::ranges::greater()(first + 1, first) &&
+           std::ranges::less_equal()(first, first) && !std::ranges::greater_equal()(first, first + 1);
 }
 static_assert(constant_pointer_order());
 
