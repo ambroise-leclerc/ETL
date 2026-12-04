@@ -44,7 +44,16 @@ int main(int argc, char** argv) {
                 printf("step %llu pc 0x%04x sp 0x%04x %s\n", steps, pc, sp, names[pc]);
             hits[pc]++;
         }
+        static unsigned ring[64];
+        ring[steps % 64] = pc;
         state = avr_run(avr);
+        if (state == cpu_Crashed || state == cpu_Done) {
+            for (int back = 63; back >= 0 && state == cpu_Crashed; --back) {
+                unsigned p = ring[(steps - back) % 64], s = p < MAXPC ? p : 0;
+                while (s && !names[s]) --s;
+                printf("last 0x%04x %s+0x%x\n", p, names[s] ? names[s] : "?", p - s);
+            }
+        }
     }
     printf("stopped: steps %llu state %d pc 0x%x resets %d min sp 0x%x\n", steps, state, avr->pc, resets, minsp);
     for (int n = 0; n < 40; ++n) {

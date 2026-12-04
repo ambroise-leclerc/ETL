@@ -12,3 +12,5 @@ for t in allocation_minimal allocation_full ownership_full exception_rtti_full; 
     grep -E ' (__data_|__bss_|__ctors|__dtors|__init|__do_|__stack|__heap|_etext|__trampolines)' syms.txt || true
     timeout 120 ./trace $elf syms.txt image.bin || echo "trace exit $?"
 done
+avr-objdump -d -C build-sim/etlstd_sim_exception_rtti_full.elf > dis.txt
+echo '===== disassembly'; grep -E -B40 -A12 '^ +526:' dis.txt
