@@ -27,7 +27,7 @@ public:
         if consteval {
             return this == &other;
         }
-        return __name == other.__name || (__name[0] != '*' && __builtin_strcmp(__name, other.name()) == 0);
+        return __name == other.__name || (__name[0] != '*' && __builtin_strcmp(__name, other.__name) == 0);
     }
     bool before(const type_info &other) const noexcept {
         if (__name[0] != '*' || other.__name[0] != '*') {
