@@ -18,6 +18,7 @@
 #include "__etl/pointer.h"
 #include "__etl/shared_ptr.h"
 #include "__etl/uninitialized.h"
+#include "__etl/uninitialized_ranges.h"
 #include "__etl/unique_ptr.h"
 
 #define __cpp_lib_addressof_constexpr 201603L

@@ -1,7 +1,7 @@
 /// @file algorithm
 /// @data 18/04/2014 14:11:53
 /// @author Ambroise Leclerc
-/// @brief A collection of functions especially designed to be used on ranges of elements.
+/// @brief Algorithms ([algorithms]), without the parallel ones.
 //
 // Copyright (c) 2014, Ambroise Leclerc
 //   All rights reserved.
@@ -33,12 +33,24 @@
 
 #pragma once
 
-#include "__etl/algorithm_sequence.h"
-#include "__etl/algorithm_modifying.h"
-#include "__etl/algorithm_partitions.h"
-#include "__etl/algorithm_sorting.h"
+#include "compare"
+#include "initializer_list"
+
 #include "__etl/algorithm_binary.h"
-#include "__etl/algorithm_merge.h"
 #include "__etl/algorithm_heap.h"
+#include "__etl/algorithm_merge.h"
 #include "__etl/algorithm_minmax.h"
+#include "__etl/algorithm_modifying.h"
 #include "__etl/algorithm_other.h"
+#include "__etl/algorithm_partitions.h"
+#include "__etl/algorithm_sequence.h"
+#include "__etl/algorithm_sorting.h"
+
+#define __cpp_lib_clamp 201603L
+#define __cpp_lib_constexpr_algorithms 201806L
+#define __cpp_lib_ranges_contains 202207L
+#define __cpp_lib_ranges_find_last 202207L
+#define __cpp_lib_ranges_starts_ends_with 202106L
+#define __cpp_lib_robust_nonmodifying_seq_ops 201304L
+#define __cpp_lib_sample 201603L
+#define __cpp_lib_shift 202202L

@@ -3,6 +3,7 @@
 // Range adaptor closures and the exposition-only helpers of the views ([range.adaptor.object], [range.move.wrap],
 // [range.nonprop.cache])
 
+#include "algorithm_core.h"
 #include "../concepts"
 #include "../functional"
 #include "../utility"
@@ -318,14 +319,6 @@ public:
     constexpr T &operator*() noexcept { return value; }
     constexpr const T &operator*() const noexcept { return value; }
 };
-
-// Hidden kernels: the ranges algorithms are not part of <ranges>
-template <typename I, typename S, typename Pred> constexpr I find_first(I first, S last, Pred &pred) {
-    for (; first != last; ++first)
-        if (std::invoke(pred, *first))
-            break;
-    return first;
-}
 } // namespace __etl
 
 } // namespace std

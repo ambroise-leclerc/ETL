@@ -19,7 +19,7 @@ static_assert(__cpp_lib_ranges_stride == 202207L);
 static_assert(__cpp_lib_ranges_to_container == 202202L);
 static_assert(__cpp_lib_ranges_zip == 202110L);
 #if defined(__cpp_lib_ranges)
-#error "the ranges algorithms are not provided yet"
+#error "views::counted does not give a std::span yet"
 #endif
 
 namespace {

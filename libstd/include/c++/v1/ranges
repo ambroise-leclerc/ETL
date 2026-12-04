@@ -24,7 +24,7 @@
 #include "__etl/ranges_view.h"
 #include "__etl/ranges_zip.h"
 
-// __cpp_lib_ranges also covers the ranges algorithms of <algorithm> and <memory>, which do not exist yet
+// __cpp_lib_ranges is not defined: views::counted gives no std::span, since <span> is not provided
 #define __cpp_lib_ranges_as_const 202207L
 #define __cpp_lib_ranges_as_rvalue 202207L
 #define __cpp_lib_ranges_cartesian_product 202207L

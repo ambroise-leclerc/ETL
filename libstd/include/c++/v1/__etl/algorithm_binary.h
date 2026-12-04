@@ -1,37 +1,116 @@
-/// @file algorithm_binary.h
-/// @data 18/04/2014 14:24:53
-/// @author Ambroise Leclerc
-/// @brief A collection of functions especially designed to be used on ranges of elements.
+/// @file __etl/algorithm_binary.h
+/// @brief Binary searches on partitioned sequences ([alg.binary.search]).
 //
-// Copyright (c) 2014, Ambroise Leclerc
-//   All rights reserved.
-//
-//   Redistribution and use in source and binary forms, with or without
-//   modification, are permitted provided that the following conditions are met:
-//
-//   * Redistributions of source code must retain the above copyright
-//     notice, this list of conditions and the following disclaimer.
-//   * Redistributions in binary form must reproduce the above copyright
-//     notice, this list of conditions and the following disclaimer in
-//     the documentation and/or other materials provided with the
-//     distribution.
-//   * Neither the name of the copyright holders nor the names of
-//     contributors may be used to endorse or promote products derived
-//     from this software without specific prior written permission.
-//
-//  THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS 'AS IS'
-//  AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
-//  IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
-//  ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS BE
-//  LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
-//  CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
-//  SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
-//  INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
-//  CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
-//  ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
-//  POSSIBILITY OF SUCH DAMAGE.
+// Embedded Template Library
+// Copyright (c) 2014-2026, Ambroise Leclerc
+//   All rights reserved. BSD license, see the LICENSE file of the repository.
+#pragma once
 
-#ifndef ETL_LIBSTD_ALGORITHM_BINARY_H_
-#define ETL_LIBSTD_ALGORITHM_BINARY_H_
+#include "algorithm_sequence.h"
 
-#endif // ETL_LIBSTD_ALGORITHM_BINARY_H_
+namespace std {
+
+// [lower.bound]
+template <typename ForwardIt, typename T, typename Compare>
+constexpr ForwardIt lower_bound(ForwardIt first, ForwardIt last, const T &value, Compare comp) {
+    return __etl::lower_bound_n<__etl::classic_ops>(first, std::distance(first, last), value, comp);
+}
+template <typename ForwardIt, typename T> constexpr ForwardIt lower_bound(ForwardIt first, ForwardIt last, const T &value) {
+    return std::lower_bound(first, last, value, __etl::less_operator{});
+}
+// [upper.bound]
+template <typename ForwardIt, typename T, typename Compare>
+constexpr ForwardIt upper_bound(ForwardIt first, ForwardIt last, const T &value, Compare comp) {
+    return __etl::upper_bound_n<__etl::classic_ops>(first, std::distance(first, last), value, comp);
+}
+template <typename ForwardIt, typename T> constexpr ForwardIt upper_bound(ForwardIt first, ForwardIt last, const T &value) {
+    return std::upper_bound(first, last, value, __etl::less_operator{});
+}
+// [equal.range]
+template <typename ForwardIt, typename T, typename Compare>
+constexpr pair<ForwardIt, ForwardIt> equal_range(ForwardIt first, ForwardIt last, const T &value, Compare comp) {
+    ForwardIt lower = std::lower_bound(first, last, value, comp);
+    return {lower, std::upper_bound(lower, last, value, comp)};
+}
+template <typename ForwardIt, typename T>
+constexpr pair<ForwardIt, ForwardIt> equal_range(ForwardIt first, ForwardIt last, const T &value) {
+    return std::equal_range(first, last, value, __etl::less_operator{});
+}
+// [binary.search]
+template <typename ForwardIt, typename T, typename Compare>
+constexpr bool binary_search(ForwardIt first, ForwardIt last, const T &value, Compare comp) {
+    first = std::lower_bound(first, last, value, comp);
+    return first != last && !comp(value, *first);
+}
+template <typename ForwardIt, typename T> constexpr bool binary_search(ForwardIt first, ForwardIt last, const T &value) {
+    return std::binary_search(first, last, value, __etl::less_operator{});
+}
+
+namespace __etl {
+struct lower_bound_fn {
+    template <forward_iterator I, sentinel_for<I> S, typename T, typename Proj = identity,
+              indirect_strict_weak_order<const T *, projected<I, Proj>> Comp = ranges::less>
+    constexpr I operator()(I first, S last, const T &value, Comp comp = {}, Proj proj = {}) const {
+        const auto n = ranges::distance(first, last);
+        return __etl::partition_point_n<range_ops>(std::move(first), n, [&](auto &&e) -> bool {
+            return __etl::invoke(comp, __etl::invoke(proj, std::forward<decltype(e)>(e)), value);
+        });
+    }
+    template <ranges::forward_range R, typename T, typename Proj = identity,
+              indirect_strict_weak_order<const T *, projected<ranges::iterator_t<R>, Proj>> Comp = ranges::less>
+    constexpr ranges::borrowed_iterator_t<R> operator()(R &&r, const T &value, Comp comp = {}, Proj proj = {}) const {
+        return (*this)(ranges::begin(r), ranges::end(r), value, std::move(comp), std::move(proj));
+    }
+};
+struct upper_bound_fn {
+    template <forward_iterator I, sentinel_for<I> S, typename T, typename Proj = identity,
+              indirect_strict_weak_order<const T *, projected<I, Proj>> Comp = ranges::less>
+    constexpr I operator()(I first, S last, const T &value, Comp comp = {}, Proj proj = {}) const {
+        const auto n = ranges::distance(first, last);
+        return __etl::partition_point_n<range_ops>(std::move(first), n, [&](auto &&e) -> bool {
+            return !__etl::invoke(comp, value, __etl::invoke(proj, std::forward<decltype(e)>(e)));
+        });
+    }
+    template <ranges::forward_range R, typename T, typename Proj = identity,
+              indirect_strict_weak_order<const T *, projected<ranges::iterator_t<R>, Proj>> Comp = ranges::less>
+    constexpr ranges::borrowed_iterator_t<R> operator()(R &&r, const T &value, Comp comp = {}, Proj proj = {}) const {
+        return (*this)(ranges::begin(r), ranges::end(r), value, std::move(comp), std::move(proj));
+    }
+};
+struct equal_range_fn {
+    template <forward_iterator I, sentinel_for<I> S, typename T, typename Proj = identity,
+              indirect_strict_weak_order<const T *, projected<I, Proj>> Comp = ranges::less>
+    constexpr ranges::subrange<I> operator()(I first, S last, const T &value, Comp comp = {}, Proj proj = {}) const {
+        I lower = lower_bound_fn{}(std::move(first), last, value, comp, proj);
+        I upper = upper_bound_fn{}(lower, std::move(last), value, comp, proj);
+        return {std::move(lower), std::move(upper)};
+    }
+    template <ranges::forward_range R, typename T, typename Proj = identity,
+              indirect_strict_weak_order<const T *, projected<ranges::iterator_t<R>, Proj>> Comp = ranges::less>
+    constexpr ranges::borrowed_subrange_t<R> operator()(R &&r, const T &value, Comp comp = {}, Proj proj = {}) const {
+        return (*this)(ranges::begin(r), ranges::end(r), value, std::move(comp), std::move(proj));
+    }
+};
+struct binary_search_fn {
+    template <forward_iterator I, sentinel_for<I> S, typename T, typename Proj = identity,
+              indirect_strict_weak_order<const T *, projected<I, Proj>> Comp = ranges::less>
+    constexpr bool operator()(I first, S last, const T &value, Comp comp = {}, Proj proj = {}) const {
+        I found = lower_bound_fn{}(std::move(first), last, value, comp, proj);
+        return found != last && !__etl::invoke(comp, value, __etl::invoke(proj, *found));
+    }
+    template <ranges::forward_range R, typename T, typename Proj = identity,
+              indirect_strict_weak_order<const T *, projected<ranges::iterator_t<R>, Proj>> Comp = ranges::less>
+    constexpr bool operator()(R &&r, const T &value, Comp comp = {}, Proj proj = {}) const {
+        return (*this)(ranges::begin(r), ranges::end(r), value, std::move(comp), std::move(proj));
+    }
+};
+} // namespace __etl
+
+namespace ranges {
+inline constexpr __etl::lower_bound_fn lower_bound{};
+inline constexpr __etl::upper_bound_fn upper_bound{};
+inline constexpr __etl::equal_range_fn equal_range{};
+inline constexpr __etl::binary_search_fn binary_search{};
+} // namespace ranges
+
+} // namespace std

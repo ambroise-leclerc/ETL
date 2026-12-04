@@ -12,24 +12,6 @@ template <typename R>
 concept tiny_range = ranges::sized_range<R> && requires { typename require_constant<remove_reference_t<R>::size()>; } &&
                      (remove_reference_t<R>::size() <= 1);
 
-// Hidden kernel: the first occurrence of [pattern, pattern_end) in [first, last), or the empty range at the end
-template <typename I, typename S, typename P, typename PS>
-constexpr ranges::subrange<I> search_pattern(I first, S last, P pattern, PS pattern_end) {
-    if (pattern == pattern_end)
-        return {first, first};
-    for (;; ++first) {
-        auto it = first;
-        for (auto p = pattern;; ++it, ++p) {
-            if (p == pattern_end)
-                return {first, it};
-            if (it == last)
-                return {it, it};
-            if (!(*it == *p))
-                break;
-        }
-    }
-}
-
 // iterator_category only over a forward base
 template <typename Base, bool = ranges::forward_range<Base>> struct lazy_split_outer_category {};
 template <typename Base> struct lazy_split_outer_category<Base, true> {

@@ -16342,12 +16342,17 @@
       "id": "fs.memory.ranges-uninitialized-default-construct",
       "header": "<memory>",
       "entity": "ranges::uninitialized_default_construct",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not provided: needs the iterator, sentinel and range concepts of the iterator/ranges work (#138). No feature-test macro: N4950 defines no dedicated macro for this entry.",
+      "source_paths": [
+        "libstd/include/c++/v1/memory",
+        "libstd/include/c++/v1/__etl/uninitialized_ranges.h"
+      ],
+      "test_paths": [
+        "test/libstd/memory_ranges.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "memory.syn",
@@ -16379,12 +16384,17 @@
       "id": "fs.memory.ranges-uninitialized-default-construct-n",
       "header": "<memory>",
       "entity": "ranges::uninitialized_default_construct_n",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not provided: needs the iterator, sentinel and range concepts of the iterator/ranges work (#138). No feature-test macro: N4950 defines no dedicated macro for this entry.",
+      "source_paths": [
+        "libstd/include/c++/v1/memory",
+        "libstd/include/c++/v1/__etl/uninitialized_ranges.h"
+      ],
+      "test_paths": [
+        "test/libstd/memory_ranges.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "memory.syn",
@@ -16416,12 +16426,17 @@
       "id": "fs.memory.ranges-uninitialized-value-construct",
       "header": "<memory>",
       "entity": "ranges::uninitialized_value_construct",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not provided: needs the iterator, sentinel and range concepts of the iterator/ranges work (#138). No feature-test macro: N4950 defines no dedicated macro for this entry.",
+      "source_paths": [
+        "libstd/include/c++/v1/memory",
+        "libstd/include/c++/v1/__etl/uninitialized_ranges.h"
+      ],
+      "test_paths": [
+        "test/libstd/memory_ranges.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "memory.syn",
@@ -16453,12 +16468,17 @@
       "id": "fs.memory.ranges-uninitialized-value-construct-n",
       "header": "<memory>",
       "entity": "ranges::uninitialized_value_construct_n",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not provided: needs the iterator, sentinel and range concepts of the iterator/ranges work (#138). No feature-test macro: N4950 defines no dedicated macro for this entry.",
+      "source_paths": [
+        "libstd/include/c++/v1/memory",
+        "libstd/include/c++/v1/__etl/uninitialized_ranges.h"
+      ],
+      "test_paths": [
+        "test/libstd/memory_ranges.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "memory.syn",
@@ -16490,12 +16510,17 @@
       "id": "fs.memory.ranges-uninitialized-copy",
       "header": "<memory>",
       "entity": "ranges::uninitialized_copy",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not provided: needs the iterator, sentinel and range concepts of the iterator/ranges work (#138). No feature-test macro: N4950 defines no dedicated macro for this entry.",
+      "source_paths": [
+        "libstd/include/c++/v1/memory",
+        "libstd/include/c++/v1/__etl/uninitialized_ranges.h"
+      ],
+      "test_paths": [
+        "test/libstd/memory_ranges.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "memory.syn",
@@ -16527,12 +16552,17 @@
       "id": "fs.memory.ranges-uninitialized-copy-n",
       "header": "<memory>",
       "entity": "ranges::uninitialized_copy_n",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not provided: needs the iterator, sentinel and range concepts of the iterator/ranges work (#138). No feature-test macro: N4950 defines no dedicated macro for this entry.",
+      "source_paths": [
+        "libstd/include/c++/v1/memory",
+        "libstd/include/c++/v1/__etl/uninitialized_ranges.h"
+      ],
+      "test_paths": [
+        "test/libstd/memory_ranges.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "memory.syn",
@@ -16564,12 +16594,17 @@
       "id": "fs.memory.ranges-uninitialized-move",
       "header": "<memory>",
       "entity": "ranges::uninitialized_move",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not provided: needs the iterator, sentinel and range concepts of the iterator/ranges work (#138). No feature-test macro: N4950 defines no dedicated macro for this entry.",
+      "source_paths": [
+        "libstd/include/c++/v1/memory",
+        "libstd/include/c++/v1/__etl/uninitialized_ranges.h"
+      ],
+      "test_paths": [
+        "test/libstd/memory_ranges.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "memory.syn",
@@ -16601,12 +16636,17 @@
       "id": "fs.memory.ranges-uninitialized-move-n",
       "header": "<memory>",
       "entity": "ranges::uninitialized_move_n",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not provided: needs the iterator, sentinel and range concepts of the iterator/ranges work (#138). No feature-test macro: N4950 defines no dedicated macro for this entry.",
+      "source_paths": [
+        "libstd/include/c++/v1/memory",
+        "libstd/include/c++/v1/__etl/uninitialized_ranges.h"
+      ],
+      "test_paths": [
+        "test/libstd/memory_ranges.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "memory.syn",
@@ -16638,12 +16678,17 @@
       "id": "fs.memory.ranges-uninitialized-fill",
       "header": "<memory>",
       "entity": "ranges::uninitialized_fill",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not provided: needs the iterator, sentinel and range concepts of the iterator/ranges work (#138). No feature-test macro: N4950 defines no dedicated macro for this entry.",
+      "source_paths": [
+        "libstd/include/c++/v1/memory",
+        "libstd/include/c++/v1/__etl/uninitialized_ranges.h"
+      ],
+      "test_paths": [
+        "test/libstd/memory_ranges.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "memory.syn",
@@ -16675,12 +16720,17 @@
       "id": "fs.memory.ranges-uninitialized-fill-n",
       "header": "<memory>",
       "entity": "ranges::uninitialized_fill_n",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not provided: needs the iterator, sentinel and range concepts of the iterator/ranges work (#138). No feature-test macro: N4950 defines no dedicated macro for this entry.",
+      "source_paths": [
+        "libstd/include/c++/v1/memory",
+        "libstd/include/c++/v1/__etl/uninitialized_ranges.h"
+      ],
+      "test_paths": [
+        "test/libstd/memory_ranges.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "memory.syn",
@@ -16810,12 +16860,17 @@
       "id": "fs.memory.ranges-destroy",
       "header": "<memory>",
       "entity": "ranges::destroy",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not provided: needs the iterator, sentinel and range concepts of the iterator/ranges work (#138). No feature-test macro: N4950 defines no dedicated macro for this entry.",
+      "source_paths": [
+        "libstd/include/c++/v1/memory",
+        "libstd/include/c++/v1/__etl/uninitialized_ranges.h"
+      ],
+      "test_paths": [
+        "test/libstd/memory_ranges.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "memory.syn",
@@ -16851,12 +16906,17 @@
       "id": "fs.memory.ranges-destroy-n",
       "header": "<memory>",
       "entity": "ranges::destroy_n",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not provided: needs the iterator, sentinel and range concepts of the iterator/ranges work (#138). No feature-test macro: N4950 defines no dedicated macro for this entry.",
+      "source_paths": [
+        "libstd/include/c++/v1/memory",
+        "libstd/include/c++/v1/__etl/uninitialized_ranges.h"
+      ],
+      "test_paths": [
+        "test/libstd/memory_ranges.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "memory.syn",
@@ -16867,12 +16927,18 @@
       "id": "fs.memory.ranges-uninitialized-copy-result",
       "header": "<memory>",
       "entity": "ranges::uninitialized_copy_result",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not provided: needs the iterator, sentinel and range concepts of the iterator/ranges work (#138). No feature-test macro: N4950 defines no dedicated macro for this entry.",
+      "source_paths": [
+        "libstd/include/c++/v1/memory",
+        "libstd/include/c++/v1/__etl/uninitialized_ranges.h",
+        "libstd/include/c++/v1/__etl/algorithm_results.h"
+      ],
+      "test_paths": [
+        "test/libstd/memory_ranges.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "memory.syn",
@@ -16883,12 +16949,18 @@
       "id": "fs.memory.ranges-uninitialized-copy-n-result",
       "header": "<memory>",
       "entity": "ranges::uninitialized_copy_n_result",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not provided: needs the iterator, sentinel and range concepts of the iterator/ranges work (#138). No feature-test macro: N4950 defines no dedicated macro for this entry.",
+      "source_paths": [
+        "libstd/include/c++/v1/memory",
+        "libstd/include/c++/v1/__etl/uninitialized_ranges.h",
+        "libstd/include/c++/v1/__etl/algorithm_results.h"
+      ],
+      "test_paths": [
+        "test/libstd/memory_ranges.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "memory.syn",
@@ -16899,12 +16971,18 @@
       "id": "fs.memory.ranges-uninitialized-move-result",
       "header": "<memory>",
       "entity": "ranges::uninitialized_move_result",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not provided: needs the iterator, sentinel and range concepts of the iterator/ranges work (#138). No feature-test macro: N4950 defines no dedicated macro for this entry.",
+      "source_paths": [
+        "libstd/include/c++/v1/memory",
+        "libstd/include/c++/v1/__etl/uninitialized_ranges.h",
+        "libstd/include/c++/v1/__etl/algorithm_results.h"
+      ],
+      "test_paths": [
+        "test/libstd/memory_ranges.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "memory.syn",
@@ -16915,12 +16993,18 @@
       "id": "fs.memory.ranges-uninitialized-move-n-result",
       "header": "<memory>",
       "entity": "ranges::uninitialized_move_n_result",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not provided: needs the iterator, sentinel and range concepts of the iterator/ranges work (#138). No feature-test macro: N4950 defines no dedicated macro for this entry.",
+      "source_paths": [
+        "libstd/include/c++/v1/memory",
+        "libstd/include/c++/v1/__etl/uninitialized_ranges.h",
+        "libstd/include/c++/v1/__etl/algorithm_results.h"
+      ],
+      "test_paths": [
+        "test/libstd/memory_ranges.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "memory.syn",
@@ -16931,12 +17015,17 @@
       "id": "fs.algorithm.ranges-in-out-result",
       "header": "<algorithm>",
       "entity": "ranges::in_out_result",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Indirect mandatory alias target of <memory> result aliases, including all members/conversions; the remainder of <algorithm> is hosted in N4950. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/algorithm",
+        "libstd/include/c++/v1/__etl/algorithm_results.h"
+      ],
+      "test_paths": [
+        "test/libstd/memory_ranges.cpp"
+      ],
+      "notes": "Indirect mandatory alias target of <memory> result aliases, including all members/conversions; the remainder of <algorithm> is hosted in N4950. Complete and tested. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "freestanding.item; alg.results",
@@ -17255,7 +17344,7 @@
       "test_paths": [
         "test/libstd/functional_objects.cpp"
       ],
-      "notes": "Complete and tested. __cpp_lib_ranges is not defined until the ranges library exists (#138).",
+      "notes": "Complete and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "functional.syn",
@@ -19471,7 +19560,7 @@
       "test_paths": [
         "test/libstd/iterator_concepts.cpp"
       ],
-      "notes": "Complete and tested. __cpp_lib_ranges is not defined until the ranges library is complete (#138).",
+      "notes": "Complete and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -19496,7 +19585,7 @@
       "test_paths": [
         "test/libstd/iterator_concepts.cpp"
       ],
-      "notes": "Complete and tested. __cpp_lib_ranges is not defined until the ranges library is complete (#138).",
+      "notes": "Complete and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -19543,7 +19632,7 @@
       "test_paths": [
         "test/libstd/iterator_concepts.cpp"
       ],
-      "notes": "Complete and tested. __cpp_lib_ranges is not defined until the ranges library is complete (#138).",
+      "notes": "Complete and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -19590,7 +19679,7 @@
       "test_paths": [
         "test/libstd/iterator_concepts.cpp"
       ],
-      "notes": "Complete and tested. __cpp_lib_ranges is not defined until the ranges library is complete (#138).",
+      "notes": "Complete and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -19615,7 +19704,7 @@
       "test_paths": [
         "test/libstd/iterator_concepts.cpp"
       ],
-      "notes": "Complete and tested. __cpp_lib_ranges is not defined until the ranges library is complete (#138).",
+      "notes": "Complete and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -19640,7 +19729,7 @@
       "test_paths": [
         "test/libstd/iterator_concepts.cpp"
       ],
-      "notes": "Complete and tested. __cpp_lib_ranges is not defined until the ranges library is complete (#138).",
+      "notes": "Complete and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -19665,7 +19754,7 @@
       "test_paths": [
         "test/libstd/iterator_concepts.cpp"
       ],
-      "notes": "Complete and tested. __cpp_lib_ranges is not defined until the ranges library is complete (#138).",
+      "notes": "Complete and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -19690,7 +19779,7 @@
       "test_paths": [
         "test/libstd/iterator_concepts.cpp"
       ],
-      "notes": "Complete and tested. __cpp_lib_ranges is not defined until the ranges library is complete (#138).",
+      "notes": "Complete and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -19737,7 +19826,7 @@
       "test_paths": [
         "test/libstd/iterator_concepts.cpp"
       ],
-      "notes": "Complete and tested. __cpp_lib_ranges is not defined until the ranges library is complete (#138).",
+      "notes": "Complete and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -19762,7 +19851,7 @@
       "test_paths": [
         "test/libstd/iterator_concepts.cpp"
       ],
-      "notes": "Complete and tested. __cpp_lib_ranges is not defined until the ranges library is complete (#138).",
+      "notes": "Complete and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -19787,7 +19876,7 @@
       "test_paths": [
         "test/libstd/iterator_concepts.cpp"
       ],
-      "notes": "Complete and tested. __cpp_lib_ranges is not defined until the ranges library is complete (#138).",
+      "notes": "Complete and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -19812,7 +19901,7 @@
       "test_paths": [
         "test/libstd/iterator_concepts.cpp"
       ],
-      "notes": "Complete and tested. __cpp_lib_ranges is not defined until the ranges library is complete (#138).",
+      "notes": "Complete and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -19837,7 +19926,7 @@
       "test_paths": [
         "test/libstd/iterator_concepts.cpp"
       ],
-      "notes": "Complete and tested. __cpp_lib_ranges is not defined until the ranges library is complete (#138).",
+      "notes": "Complete and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -19862,7 +19951,7 @@
       "test_paths": [
         "test/libstd/iterator_concepts.cpp"
       ],
-      "notes": "Complete and tested. __cpp_lib_ranges is not defined until the ranges library is complete (#138).",
+      "notes": "Complete and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -19887,7 +19976,7 @@
       "test_paths": [
         "test/libstd/iterator_concepts.cpp"
       ],
-      "notes": "Complete and tested. __cpp_lib_ranges is not defined until the ranges library is complete (#138).",
+      "notes": "Complete and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -19912,7 +20001,7 @@
       "test_paths": [
         "test/libstd/iterator_concepts.cpp"
       ],
-      "notes": "Complete and tested. __cpp_lib_ranges is not defined until the ranges library is complete (#138).",
+      "notes": "Complete and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -19937,7 +20026,7 @@
       "test_paths": [
         "test/libstd/iterator_concepts.cpp"
       ],
-      "notes": "Complete and tested. __cpp_lib_ranges is not defined until the ranges library is complete (#138).",
+      "notes": "Complete and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -19962,7 +20051,7 @@
       "test_paths": [
         "test/libstd/iterator_concepts.cpp"
       ],
-      "notes": "Complete and tested. __cpp_lib_ranges is not defined until the ranges library is complete (#138).",
+      "notes": "Complete and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -19987,7 +20076,7 @@
       "test_paths": [
         "test/libstd/iterator_concepts.cpp"
       ],
-      "notes": "Complete and tested. __cpp_lib_ranges is not defined until the ranges library is complete (#138).",
+      "notes": "Complete and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -20012,7 +20101,7 @@
       "test_paths": [
         "test/libstd/iterator_concepts.cpp"
       ],
-      "notes": "Complete and tested. __cpp_lib_ranges is not defined until the ranges library is complete (#138).",
+      "notes": "Complete and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -20037,7 +20126,7 @@
       "test_paths": [
         "test/libstd/iterator_concepts.cpp"
       ],
-      "notes": "Complete and tested. __cpp_lib_ranges is not defined until the ranges library is complete (#138).",
+      "notes": "Complete and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -20084,7 +20173,7 @@
       "test_paths": [
         "test/libstd/iterator_concepts.cpp"
       ],
-      "notes": "Complete and tested. __cpp_lib_ranges is not defined until the ranges library is complete (#138).",
+      "notes": "Complete and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -20131,7 +20220,7 @@
       "test_paths": [
         "test/libstd/iterator_concepts.cpp"
       ],
-      "notes": "Complete and tested. __cpp_lib_ranges is not defined until the ranges library is complete (#138).",
+      "notes": "Complete and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -20156,7 +20245,7 @@
       "test_paths": [
         "test/libstd/iterator_concepts.cpp"
       ],
-      "notes": "Complete and tested. __cpp_lib_ranges is not defined until the ranges library is complete (#138).",
+      "notes": "Complete and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -20181,7 +20270,7 @@
       "test_paths": [
         "test/libstd/iterator_concepts.cpp"
       ],
-      "notes": "Complete and tested. __cpp_lib_ranges is not defined until the ranges library is complete (#138).",
+      "notes": "Complete and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -20206,7 +20295,7 @@
       "test_paths": [
         "test/libstd/iterator_concepts.cpp"
       ],
-      "notes": "Complete and tested. __cpp_lib_ranges is not defined until the ranges library is complete (#138).",
+      "notes": "Complete and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -20231,7 +20320,7 @@
       "test_paths": [
         "test/libstd/iterator_concepts.cpp"
       ],
-      "notes": "Complete and tested. __cpp_lib_ranges is not defined until the ranges library is complete (#138).",
+      "notes": "Complete and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -20256,7 +20345,7 @@
       "test_paths": [
         "test/libstd/iterator_concepts.cpp"
       ],
-      "notes": "Complete and tested. __cpp_lib_ranges is not defined until the ranges library is complete (#138).",
+      "notes": "Complete and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -20281,7 +20370,7 @@
       "test_paths": [
         "test/libstd/iterator_concepts.cpp"
       ],
-      "notes": "Complete and tested. __cpp_lib_ranges is not defined until the ranges library is complete (#138).",
+      "notes": "Complete and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -20306,7 +20395,7 @@
       "test_paths": [
         "test/libstd/iterator_concepts.cpp"
       ],
-      "notes": "Complete and tested. __cpp_lib_ranges is not defined until the ranges library is complete (#138).",
+      "notes": "Complete and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -20331,7 +20420,7 @@
       "test_paths": [
         "test/libstd/iterator_concepts.cpp"
       ],
-      "notes": "Complete and tested. __cpp_lib_ranges is not defined until the ranges library is complete (#138).",
+      "notes": "Complete and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -20571,7 +20660,7 @@
       "test_paths": [
         "test/libstd/iterator_operations.cpp"
       ],
-      "notes": "Complete and tested. __cpp_lib_ranges is not defined until the ranges library is complete (#138).",
+      "notes": "Complete and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -20595,7 +20684,7 @@
       "test_paths": [
         "test/libstd/iterator_operations.cpp"
       ],
-      "notes": "Complete and tested. __cpp_lib_ranges is not defined until the ranges library is complete (#138).",
+      "notes": "Complete and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -20619,7 +20708,7 @@
       "test_paths": [
         "test/libstd/iterator_operations.cpp"
       ],
-      "notes": "Complete and tested. __cpp_lib_ranges is not defined until the ranges library is complete (#138).",
+      "notes": "Complete and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -20643,7 +20732,7 @@
       "test_paths": [
         "test/libstd/iterator_operations.cpp"
       ],
-      "notes": "Complete and tested. __cpp_lib_ranges is not defined until the ranges library is complete (#138).",
+      "notes": "Complete and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -22456,7 +22545,7 @@
       "test_paths": [
         "test/libstd/ranges_access.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -22480,7 +22569,7 @@
       "test_paths": [
         "test/libstd/ranges_access.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -22504,7 +22593,7 @@
       "test_paths": [
         "test/libstd/ranges_access.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -22528,7 +22617,7 @@
       "test_paths": [
         "test/libstd/ranges_access.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -22552,7 +22641,7 @@
       "test_paths": [
         "test/libstd/ranges_access.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -22576,7 +22665,7 @@
       "test_paths": [
         "test/libstd/ranges_access.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -22600,7 +22689,7 @@
       "test_paths": [
         "test/libstd/ranges_access.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -22624,7 +22713,7 @@
       "test_paths": [
         "test/libstd/ranges_access.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -22648,7 +22737,7 @@
       "test_paths": [
         "test/libstd/ranges_access.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -22672,7 +22761,7 @@
       "test_paths": [
         "test/libstd/ranges_access.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -22696,7 +22785,7 @@
       "test_paths": [
         "test/libstd/ranges_access.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -22720,7 +22809,7 @@
       "test_paths": [
         "test/libstd/ranges_access.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -22744,7 +22833,7 @@
       "test_paths": [
         "test/libstd/ranges_access.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -22768,7 +22857,7 @@
       "test_paths": [
         "test/libstd/ranges_access.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -22792,7 +22881,7 @@
       "test_paths": [
         "test/libstd/ranges_access.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -22816,7 +22905,7 @@
       "test_paths": [
         "test/libstd/ranges_access.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -22840,7 +22929,7 @@
       "test_paths": [
         "test/libstd/ranges_access.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -22864,7 +22953,7 @@
       "test_paths": [
         "test/libstd/ranges_access.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -22888,7 +22977,7 @@
       "test_paths": [
         "test/libstd/ranges_access.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -22912,7 +23001,7 @@
       "test_paths": [
         "test/libstd/ranges_access.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -22936,7 +23025,7 @@
       "test_paths": [
         "test/libstd/ranges_access.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -22960,7 +23049,7 @@
       "test_paths": [
         "test/libstd/ranges_access.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -22984,7 +23073,7 @@
       "test_paths": [
         "test/libstd/ranges_access.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -23008,7 +23097,7 @@
       "test_paths": [
         "test/libstd/ranges_access.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -23032,7 +23121,7 @@
       "test_paths": [
         "test/libstd/ranges_access.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -23056,7 +23145,7 @@
       "test_paths": [
         "test/libstd/ranges_access.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -23080,7 +23169,7 @@
       "test_paths": [
         "test/libstd/ranges_access.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -23104,7 +23193,7 @@
       "test_paths": [
         "test/libstd/ranges_access.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -23128,7 +23217,7 @@
       "test_paths": [
         "test/libstd/ranges_access.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -23152,7 +23241,7 @@
       "test_paths": [
         "test/libstd/ranges_access.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -23176,7 +23265,7 @@
       "test_paths": [
         "test/libstd/ranges_access.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -23200,7 +23289,7 @@
       "test_paths": [
         "test/libstd/ranges_access.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -23224,7 +23313,7 @@
       "test_paths": [
         "test/libstd/ranges_access.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -23248,7 +23337,7 @@
       "test_paths": [
         "test/libstd/ranges_access.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -23272,7 +23361,7 @@
       "test_paths": [
         "test/libstd/ranges_access.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -23296,7 +23385,7 @@
       "test_paths": [
         "test/libstd/ranges_access.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -23320,7 +23409,7 @@
       "test_paths": [
         "test/libstd/ranges_access.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -23344,7 +23433,7 @@
       "test_paths": [
         "test/libstd/ranges_access.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -23368,7 +23457,7 @@
       "test_paths": [
         "test/libstd/ranges_access.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -23392,7 +23481,7 @@
       "test_paths": [
         "test/libstd/ranges_access.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -23416,7 +23505,7 @@
       "test_paths": [
         "test/libstd/ranges_access.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -23440,7 +23529,7 @@
       "test_paths": [
         "test/libstd/ranges_access.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -23464,7 +23553,7 @@
       "test_paths": [
         "test/libstd/ranges_access.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -23488,7 +23577,7 @@
       "test_paths": [
         "test/libstd/ranges_access.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -23512,7 +23601,7 @@
       "test_paths": [
         "test/libstd/ranges_access.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -23536,7 +23625,7 @@
       "test_paths": [
         "test/libstd/ranges_access.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -23560,7 +23649,7 @@
       "test_paths": [
         "test/libstd/ranges_access.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -23584,7 +23673,7 @@
       "test_paths": [
         "test/libstd/ranges_access.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -23608,7 +23697,7 @@
       "test_paths": [
         "test/libstd/ranges_access.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -23657,7 +23746,7 @@
         "test/libstd/ranges_views.cpp",
         "test/libstd/ranges_combinations.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -23681,7 +23770,7 @@
       "test_paths": [
         "test/libstd/ranges_views.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -23705,7 +23794,7 @@
       "test_paths": [
         "test/libstd/ranges_views.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -23729,7 +23818,7 @@
       "test_paths": [
         "test/libstd/ranges_views.cpp"
       ],
-      "notes": "A contiguous iterator gives a subrange of pointers instead of the std::span of N4950: <span> is not provided. __cpp_lib_ranges is not defined until the ranges algorithms exist (#138).",
+      "notes": "A contiguous iterator gives a subrange of pointers instead of the std::span of N4950: <span> is not provided. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -23752,7 +23841,7 @@
       "test_paths": [
         "test/libstd/ranges_views.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -23776,7 +23865,7 @@
       "test_paths": [
         "test/libstd/ranges_access.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -23800,7 +23889,7 @@
       "test_paths": [
         "test/libstd/ranges_access.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -23824,7 +23913,7 @@
       "test_paths": [
         "test/libstd/ranges_access.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -23848,7 +23937,7 @@
       "test_paths": [
         "test/libstd/ranges_access.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -23872,7 +23961,7 @@
       "test_paths": [
         "test/libstd/ranges_access.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -23896,7 +23985,7 @@
       "test_paths": [
         "test/libstd/ranges_access.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -23920,7 +24009,7 @@
       "test_paths": [
         "test/libstd/ranges_access.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -23986,7 +24075,7 @@
       "test_paths": [
         "test/libstd/ranges_views.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -24010,7 +24099,7 @@
       "test_paths": [
         "test/libstd/ranges_views.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -24034,7 +24123,7 @@
       "test_paths": [
         "test/libstd/ranges_views.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -24058,7 +24147,7 @@
       "test_paths": [
         "test/libstd/ranges_views.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -24082,7 +24171,7 @@
       "test_paths": [
         "test/libstd/ranges_views.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -24106,7 +24195,7 @@
       "test_paths": [
         "test/libstd/ranges_views.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -24230,7 +24319,7 @@
       "test_paths": [
         "test/libstd/ranges_views.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -24254,7 +24343,7 @@
       "test_paths": [
         "test/libstd/ranges_views.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -24332,7 +24421,7 @@
         "test/libstd/ranges_views.cpp",
         "test/libstd/ranges_protocols.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -24358,7 +24447,7 @@
         "test/libstd/ranges_views.cpp",
         "test/libstd/ranges_protocols.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -24384,7 +24473,7 @@
         "test/libstd/ranges_views.cpp",
         "test/libstd/ranges_protocols.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -24410,7 +24499,7 @@
         "test/libstd/ranges_views.cpp",
         "test/libstd/ranges_protocols.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -24435,7 +24524,7 @@
         "test/libstd/ranges_views.cpp",
         "test/libstd/ranges_protocols.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -24460,7 +24549,7 @@
         "test/libstd/ranges_views.cpp",
         "test/libstd/ranges_protocols.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -24485,7 +24574,7 @@
         "test/libstd/ranges_views.cpp",
         "test/libstd/ranges_protocols.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -24510,7 +24599,7 @@
         "test/libstd/ranges_views.cpp",
         "test/libstd/ranges_protocols.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -24535,7 +24624,7 @@
         "test/libstd/ranges_views.cpp",
         "test/libstd/ranges_protocols.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -24560,7 +24649,7 @@
         "test/libstd/ranges_views.cpp",
         "test/libstd/ranges_protocols.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -24585,7 +24674,7 @@
         "test/libstd/ranges_views.cpp",
         "test/libstd/ranges_protocols.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -24610,7 +24699,7 @@
         "test/libstd/ranges_views.cpp",
         "test/libstd/ranges_protocols.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -24635,7 +24724,7 @@
         "test/libstd/ranges_adaptors.cpp",
         "test/libstd/ranges_protocols.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -24660,7 +24749,7 @@
         "test/libstd/ranges_adaptors.cpp",
         "test/libstd/ranges_protocols.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -24735,7 +24824,7 @@
         "test/libstd/ranges_adaptors.cpp",
         "test/libstd/ranges_protocols.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -24760,7 +24849,7 @@
         "test/libstd/ranges_adaptors.cpp",
         "test/libstd/ranges_protocols.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -24785,7 +24874,7 @@
         "test/libstd/ranges_adaptors.cpp",
         "test/libstd/ranges_protocols.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -24810,7 +24899,7 @@
         "test/libstd/ranges_adaptors.cpp",
         "test/libstd/ranges_protocols.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -24835,7 +24924,7 @@
         "test/libstd/ranges_views.cpp",
         "test/libstd/ranges_protocols.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -24860,7 +24949,7 @@
         "test/libstd/ranges_views.cpp",
         "test/libstd/ranges_protocols.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -24885,7 +24974,7 @@
         "test/libstd/ranges_views.cpp",
         "test/libstd/ranges_protocols.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -24910,7 +24999,7 @@
         "test/libstd/ranges_views.cpp",
         "test/libstd/ranges_protocols.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -24988,7 +25077,7 @@
         "test/libstd/ranges_views.cpp",
         "test/libstd/ranges_protocols.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -25014,7 +25103,7 @@
         "test/libstd/ranges_views.cpp",
         "test/libstd/ranges_protocols.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -25490,7 +25579,7 @@
         "test/libstd/ranges_views.cpp",
         "test/libstd/ranges_protocols.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -25516,7 +25605,7 @@
         "test/libstd/ranges_views.cpp",
         "test/libstd/ranges_protocols.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -25567,7 +25656,7 @@
         "test/libstd/ranges_views.cpp",
         "test/libstd/ranges_protocols.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -25593,7 +25682,7 @@
         "test/libstd/ranges_views.cpp",
         "test/libstd/ranges_protocols.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -25667,7 +25756,7 @@
       "test_paths": [
         "test/libstd/ranges_access.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -25691,7 +25780,7 @@
       "test_paths": [
         "test/libstd/ranges_views.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -25715,7 +25804,7 @@
       "test_paths": [
         "test/libstd/ranges_views.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -25765,7 +25854,7 @@
       "test_paths": [
         "test/libstd/ranges_views.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -25789,7 +25878,7 @@
       "test_paths": [
         "test/libstd/ranges_views.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -25840,7 +25929,7 @@
         "test/libstd/ranges_views.cpp",
         "test/libstd/ranges_protocols.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -25865,7 +25954,7 @@
         "test/libstd/ranges_views.cpp",
         "test/libstd/ranges_protocols.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -25890,7 +25979,7 @@
         "test/libstd/ranges_views.cpp",
         "test/libstd/ranges_protocols.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -25915,7 +26004,7 @@
         "test/libstd/ranges_views.cpp",
         "test/libstd/ranges_protocols.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -25940,7 +26029,7 @@
         "test/libstd/ranges_views.cpp",
         "test/libstd/ranges_protocols.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -25992,7 +26081,7 @@
         "test/libstd/ranges_views.cpp",
         "test/libstd/ranges_protocols.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -26141,7 +26230,7 @@
       "test_paths": [
         "test/libstd/ranges_views.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "freestanding.item; ranges.syn; range.iota",
@@ -26165,7 +26254,7 @@
       "test_paths": [
         "test/libstd/ranges_views.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "freestanding.item; ranges.syn; range.iota",
@@ -26189,7 +26278,7 @@
       "test_paths": [
         "test/libstd/ranges_views.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "freestanding.item; ranges.syn; range.iota",
@@ -26213,7 +26302,7 @@
       "test_paths": [
         "test/libstd/ranges_views.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "freestanding.item; ranges.syn; range.iota",
@@ -26237,7 +26326,7 @@
       "test_paths": [
         "test/libstd/ranges_views.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "freestanding.item; ranges.syn; range.iota",
@@ -26261,7 +26350,7 @@
       "test_paths": [
         "test/libstd/ranges_views.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "freestanding.item; ranges.syn; range.iota",
@@ -26285,7 +26374,7 @@
       "test_paths": [
         "test/libstd/ranges_views.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "freestanding.item; ranges.syn; range.iota",
@@ -26309,7 +26398,7 @@
       "test_paths": [
         "test/libstd/ranges_views.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "freestanding.item; ranges.syn; range.iota",
@@ -26561,7 +26650,7 @@
         "test/libstd/ranges_views.cpp",
         "test/libstd/ranges_protocols.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "freestanding.item; ranges.syn; range.filter",
@@ -26587,7 +26676,7 @@
         "test/libstd/ranges_views.cpp",
         "test/libstd/ranges_protocols.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "freestanding.item; ranges.syn; range.filter",
@@ -26613,7 +26702,7 @@
         "test/libstd/ranges_views.cpp",
         "test/libstd/ranges_protocols.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "freestanding.item; ranges.syn; range.filter",
@@ -26639,7 +26728,7 @@
         "test/libstd/ranges_views.cpp",
         "test/libstd/ranges_protocols.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "freestanding.item; ranges.syn; range.transform",
@@ -26665,7 +26754,7 @@
         "test/libstd/ranges_views.cpp",
         "test/libstd/ranges_protocols.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "freestanding.item; ranges.syn; range.transform",
@@ -26691,7 +26780,7 @@
         "test/libstd/ranges_views.cpp",
         "test/libstd/ranges_protocols.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "freestanding.item; ranges.syn; range.transform",
@@ -26717,7 +26806,7 @@
         "test/libstd/ranges_views.cpp",
         "test/libstd/ranges_protocols.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "freestanding.item; ranges.syn; range.transform",
@@ -26743,7 +26832,7 @@
         "test/libstd/ranges_views.cpp",
         "test/libstd/ranges_protocols.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "freestanding.item; ranges.syn; range.transform",
@@ -26769,7 +26858,7 @@
         "test/libstd/ranges_views.cpp",
         "test/libstd/ranges_protocols.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "freestanding.item; ranges.syn; range.transform",
@@ -26795,7 +26884,7 @@
         "test/libstd/ranges_views.cpp",
         "test/libstd/ranges_protocols.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "freestanding.item; ranges.syn; range.transform",
@@ -26821,7 +26910,7 @@
         "test/libstd/ranges_views.cpp",
         "test/libstd/ranges_protocols.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "freestanding.item; ranges.syn; range.transform",
@@ -26847,7 +26936,7 @@
         "test/libstd/ranges_views.cpp",
         "test/libstd/ranges_protocols.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "freestanding.item; ranges.syn; range.transform",
@@ -26872,7 +26961,7 @@
         "test/libstd/ranges_views.cpp",
         "test/libstd/ranges_protocols.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "freestanding.item; ranges.syn; range.take",
@@ -26897,7 +26986,7 @@
         "test/libstd/ranges_views.cpp",
         "test/libstd/ranges_protocols.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "freestanding.item; ranges.syn; range.take.while",
@@ -26922,7 +27011,7 @@
         "test/libstd/ranges_adaptors.cpp",
         "test/libstd/ranges_protocols.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "freestanding.item; ranges.syn; range.join",
@@ -26947,7 +27036,7 @@
         "test/libstd/ranges_adaptors.cpp",
         "test/libstd/ranges_protocols.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "freestanding.item; ranges.syn; range.join",
@@ -26972,7 +27061,7 @@
         "test/libstd/ranges_adaptors.cpp",
         "test/libstd/ranges_protocols.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "freestanding.item; ranges.syn; range.join",
@@ -27072,7 +27161,7 @@
         "test/libstd/ranges_adaptors.cpp",
         "test/libstd/ranges_protocols.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "freestanding.item; ranges.syn; range.lazy.split",
@@ -27097,7 +27186,7 @@
         "test/libstd/ranges_adaptors.cpp",
         "test/libstd/ranges_protocols.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "freestanding.item; ranges.syn; range.lazy.split",
@@ -27122,7 +27211,7 @@
         "test/libstd/ranges_adaptors.cpp",
         "test/libstd/ranges_protocols.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "freestanding.item; ranges.syn; range.lazy.split",
@@ -27147,7 +27236,7 @@
         "test/libstd/ranges_adaptors.cpp",
         "test/libstd/ranges_protocols.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "freestanding.item; ranges.syn; range.split",
@@ -27173,7 +27262,7 @@
         "test/libstd/ranges_views.cpp",
         "test/libstd/ranges_protocols.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "freestanding.item; ranges.syn; range.elements",
@@ -27199,7 +27288,7 @@
         "test/libstd/ranges_views.cpp",
         "test/libstd/ranges_protocols.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "freestanding.item; ranges.syn; range.elements",
@@ -27225,7 +27314,7 @@
         "test/libstd/ranges_views.cpp",
         "test/libstd/ranges_protocols.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "freestanding.item; ranges.syn; range.elements",
@@ -27251,7 +27340,7 @@
         "test/libstd/ranges_views.cpp",
         "test/libstd/ranges_protocols.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "freestanding.item; ranges.syn; range.elements",
@@ -27277,7 +27366,7 @@
         "test/libstd/ranges_views.cpp",
         "test/libstd/ranges_protocols.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "freestanding.item; ranges.syn; range.elements",
@@ -27303,7 +27392,7 @@
         "test/libstd/ranges_views.cpp",
         "test/libstd/ranges_protocols.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "freestanding.item; ranges.syn; range.elements",
@@ -27329,7 +27418,7 @@
         "test/libstd/ranges_views.cpp",
         "test/libstd/ranges_protocols.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "freestanding.item; ranges.syn; range.elements",
@@ -27355,7 +27444,7 @@
         "test/libstd/ranges_views.cpp",
         "test/libstd/ranges_protocols.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "freestanding.item; ranges.syn; range.elements",
@@ -28955,7 +29044,7 @@
         "test/libstd/ranges_views.cpp",
         "test/libstd/ranges_combinations.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined until the ranges algorithms of <algorithm> and <memory> exist (#138).",
+      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "freestanding.item; ranges.syn; range.range.adaptor.closure",
@@ -31497,14 +31586,17 @@
       "id": "ext.algorithm.sort",
       "header": "<algorithm>",
       "entity": "sort",
-      "status": "partial",
+      "status": "implemented",
       "profile": "both",
       "feature_test_macro": null,
       "source_paths": [
-        "libstd/include/c++/v1/algorithm"
+        "libstd/include/c++/v1/algorithm",
+        "libstd/include/c++/v1/__etl/algorithm_sorting.h"
       ],
-      "test_paths": [],
-      "notes": "ETL extension beyond the N4950 freestanding subset; current support classification is not a conformance claim. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract. Existing subset requires full contract and feature-macro audit.",
+      "test_paths": [
+        "test/libstd/algorithm_sorting.cpp"
+      ],
+      "notes": "ETL extension beyond the N4950 freestanding subset; current support classification is not a conformance claim. Implemented, std and ranges, without execution policies, and tested; not audited clause by clause. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "ETL extension",
         "section": "algorithm.syn",
@@ -31515,14 +31607,17 @@
       "id": "ext.algorithm.find",
       "header": "<algorithm>",
       "entity": "find",
-      "status": "partial",
+      "status": "implemented",
       "profile": "both",
       "feature_test_macro": null,
       "source_paths": [
-        "libstd/include/c++/v1/algorithm"
+        "libstd/include/c++/v1/algorithm",
+        "libstd/include/c++/v1/__etl/algorithm_sequence.h"
       ],
-      "test_paths": [],
-      "notes": "ETL extension beyond the N4950 freestanding subset; current support classification is not a conformance claim. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract. Existing subset requires full contract and feature-macro audit.",
+      "test_paths": [
+        "test/libstd/algorithm_nonmodifying.cpp"
+      ],
+      "notes": "ETL extension beyond the N4950 freestanding subset; current support classification is not a conformance claim. Implemented, std and ranges, without execution policies, and tested; not audited clause by clause. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "ETL extension",
         "section": "algorithm.syn",
@@ -31533,14 +31628,17 @@
       "id": "ext.algorithm.copy",
       "header": "<algorithm>",
       "entity": "copy",
-      "status": "partial",
+      "status": "implemented",
       "profile": "both",
       "feature_test_macro": null,
       "source_paths": [
-        "libstd/include/c++/v1/algorithm"
+        "libstd/include/c++/v1/algorithm",
+        "libstd/include/c++/v1/__etl/algorithm_modifying.h"
       ],
-      "test_paths": [],
-      "notes": "ETL extension beyond the N4950 freestanding subset; current support classification is not a conformance claim. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract. Existing subset requires full contract and feature-macro audit.",
+      "test_paths": [
+        "test/libstd/algorithm_modifying.cpp"
+      ],
+      "notes": "ETL extension beyond the N4950 freestanding subset; current support classification is not a conformance claim. Implemented, std and ranges, without execution policies, and tested; not audited clause by clause. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "ETL extension",
         "section": "algorithm.syn",
