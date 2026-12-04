@@ -33,6 +33,11 @@ extern "C" void __wrap_free(void* ptr) noexcept { etlstd_deallocate(ptr, alignof
 
 // avr-libc realloc() works on the internals of its own heap: it has to be replaced too
 extern "C" void* __wrap_realloc(void* ptr, size_t size) noexcept {
+    // Releasing must not depend on a free block being available
+    if (size == 0 && ptr != nullptr) {
+        __wrap_free(ptr);
+        return nullptr;
+    }
     void* const block = __wrap_malloc(size);
     if (block != nullptr && ptr != nullptr) {
         const size_t previous = etlstd_adapter::blockSize(ptr);

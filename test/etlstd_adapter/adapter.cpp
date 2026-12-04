@@ -45,6 +45,8 @@ TEST_CASE("the C heap forwards to the free store") {
     Heap::full = true;
     CHECK(__wrap_realloc(block, 32) == nullptr);  // the block is kept
     CHECK_EQ(Heap::deallocations - deallocations, 1u);
+    CHECK(__wrap_realloc(block, 0) == nullptr);  // released, even with a full heap
+    CHECK_EQ(Heap::deallocations - deallocations, 2u);
     Heap::full = false;
 }
 
