@@ -15883,7 +15883,7 @@
       "id": "fs.memory.start-lifetime-as",
       "header": "<memory>",
       "entity": "start_lifetime_as",
-      "status": "verified",
+      "status": "implemented",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_start_lifetime_as",
@@ -15896,7 +15896,7 @@
       "test_paths": [
         "test/libstd/memory_facilities.cpp"
       ],
-      "notes": "Complete N4950 contract, tested.",
+      "notes": "Complete N4950 contract, tested. No compiler offers a primitive that starts a lifetime: the storage goes through an opaque asm barrier with a memory clobber, an assumption about the optimizer which the abstract machine does not guarantee.",
       "normative_reference": {
         "document": "N4950",
         "section": "memory.syn",
@@ -15907,7 +15907,7 @@
       "id": "fs.memory.start-lifetime-as-array",
       "header": "<memory>",
       "entity": "start_lifetime_as_array",
-      "status": "verified",
+      "status": "implemented",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_start_lifetime_as",
@@ -15920,7 +15920,7 @@
       "test_paths": [
         "test/libstd/memory_facilities.cpp"
       ],
-      "notes": "Complete N4950 contract, tested.",
+      "notes": "Complete N4950 contract, tested. No compiler offers a primitive that starts a lifetime: the storage goes through an opaque asm barrier with a memory clobber, an assumption about the optimizer which the abstract machine does not guarantee.",
       "normative_reference": {
         "document": "N4950",
         "section": "memory.syn",
