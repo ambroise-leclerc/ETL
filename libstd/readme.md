@@ -104,8 +104,13 @@ Migrating from the former subset: `string::view()` is gone (the string converts 
 
 `<random>` provides `uniform_int_distribution` only, unbiased (rejection sampling), usable with any uniform random bit generator. No standard engine is provided, hence no `default_random_engine`. The xorshift generator is the ETL facility `etl::xorshift32_engine` of `<etl/random.h>`.
 
+`floor`, `ceil` and `round` give the nearest bound of an integral destination for a count beyond it (`floor` of a value below every destination value, and `ceil` above, have no exact answer and give the bound too). `floor` and `ceil` to `float` or `double` give the adjacent representable value.
+
+The integer duration literals diverge from N4950: they are literal operator templates (`template <char...>`), as in libstdc++, so that a literal which does not fit is rejected. The declared `operator""s(unsigned long long)` and its five siblings do not exist: a direct call such as `operator""s(1ULL)` does not compile. Write `seconds(n)` for a computed count.
+
 Migrating from the former subset:
 
+* Direct calls of the integer literal operators become constructions: `operator""ms(n)` is `milliseconds(n)`.
 * `std::xorshift32_engine` and `std::default_random_engine` become `etl::xorshift32_engine` (`#include <etl/random.h>`); there is no `std` alias. `uniform_int_distribution` draws other sequences than before.
 * The predefined durations are signed (`seconds::rep` was `uint32_t`) and `duration` is no longer implicitly constructible from a count: write `milliseconds(n)`.
 * `sleep_for` no longer calls `etl::Device::delayTicks` and `std::this_thread::clock_cycles` is gone: either configure the clock, or use `etl::delayMicroseconds<N>()` of `<etl/delay.h>` for a fixed busy wait, as the ETL drivers do.

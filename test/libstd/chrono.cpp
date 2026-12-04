@@ -109,6 +109,34 @@ static_assert(abs(-3s) == 3s && abs(3s) == 3s);
 // The conversion is computed in a type wider than the representations
 static_assert(duration_cast<duration<int32_t, milli>>(duration<int16_t>(30000)).count() == 30000000);
 
+// A count beyond the destination gives its nearest representable value
+using tiny = duration<signed char>;
+static_assert(floor<tiny>(300s) == tiny(127) && ceil<tiny>(-300s) == tiny(-128) && round<tiny>(300s) == tiny(127));
+static_assert(ceil<tiny>(300s) == tiny(127) && floor<tiny>(-300s) == tiny(-128) && round<tiny>(-300s) == tiny(-128));
+static_assert(round<tiny>(127500ms) == tiny(127) && round<tiny>(-128500ms) == tiny(-128) && round<tiny>(126500ms) == tiny(126));
+static_assert(ceil<tiny>(127500ms) == tiny(127) && floor<tiny>(-128500ms) == tiny(-128));
+static_assert(floor<tiny>(duration<double>(1e30)) == tiny(127) && ceil<tiny>(duration<double>(-1e30)) == tiny(-128));
+static_assert(floor<duration<unsigned char>>(-1500ms).count() == 0 && floor<duration<unsigned char>>(300s).count() == 255);
+
+// A floating destination: the adjacent value, not one tick away
+using float_seconds = duration<float>;
+static_assert(floor<float_seconds>(duration<double>(1.0 - 0x1p-26)).count() == 1.0F - 0x1p-24F);
+static_assert(ceil<float_seconds>(duration<double>(1.0 + 0x1p-26)).count() == 1.0F + 0x1p-23F);
+static_assert(floor<float_seconds>(duration<double>(-1.0 - 0x1p-26)).count() == -1.0F - 0x1p-23F);
+static_assert(ceil<float_seconds>(duration<double>(-1.0 + 0x1p-26)).count() == -1.0F + 0x1p-24F);
+static_assert(ceil<float_seconds>(duration<double>(1e-60)).count() == __FLT_DENORM_MIN__);
+static_assert(floor<float_seconds>(duration<double>(-1e-60)).count() == -__FLT_DENORM_MIN__);
+
+// A scalar operand reaches the operator of the representation with its own type
+struct scalar {
+    constexpr operator int() const { return 2; }
+};
+constexpr int operator*(int, const scalar &) { return 15; }
+constexpr int operator/(int, const scalar &) { return 16; }
+constexpr int operator%(int, const scalar &) { return 17; }
+static_assert((duration<int>(5) * scalar{}).count() == 15 && (scalar{} * duration<int>(5)).count() == 15);
+static_assert((duration<int>(5) / scalar{}).count() == 16 && (duration<int>(5) % scalar{}).count() == 17);
+
 // time_point
 struct test_clock {
     using rep = long;

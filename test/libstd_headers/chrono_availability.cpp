@@ -4,7 +4,8 @@
 #include <thread>
 
 namespace std::this_thread {}
-namespace probe {
+// An expected-absent name is ambiguous if a header declares it: a declaration in probe itself would hide it
+namespace fallback {
 struct steady_clock {};
 struct system_clock {};
 struct high_resolution_clock {};
@@ -19,6 +20,10 @@ struct sleep_until {};
 struct yield {};
 struct thread {};
 struct jthread {};
+} // namespace fallback
+
+namespace probe {
+using namespace fallback;
 using namespace std;
 using namespace std::chrono;
 using namespace std::this_thread;

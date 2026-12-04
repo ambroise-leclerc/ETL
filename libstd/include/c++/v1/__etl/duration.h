@@ -160,7 +160,7 @@ template <typename Rep1, typename Period, typename Rep2>
     requires is_convertible_v<const Rep2 &, common_type_t<Rep1, Rep2>>
 constexpr duration<common_type_t<Rep1, Rep2>, Period> operator*(const duration<Rep1, Period> &d, const Rep2 &s) {
     using CD = duration<common_type_t<Rep1, Rep2>, Period>;
-    return CD(CD(d).count() * static_cast<typename CD::rep>(s));
+    return CD(CD(d).count() * s);
 }
 template <typename Rep1, typename Rep2, typename Period>
     requires is_convertible_v<const Rep1 &, common_type_t<Rep1, Rep2>>
@@ -171,7 +171,7 @@ template <typename Rep1, typename Period, typename Rep2>
     requires(!std::__etl::is_duration_v<Rep2>) && is_convertible_v<const Rep2 &, common_type_t<Rep1, Rep2>>
 constexpr duration<common_type_t<Rep1, Rep2>, Period> operator/(const duration<Rep1, Period> &d, const Rep2 &s) {
     using CD = duration<common_type_t<Rep1, Rep2>, Period>;
-    return CD(CD(d).count() / static_cast<typename CD::rep>(s));
+    return CD(CD(d).count() / s);
 }
 template <typename Rep1, typename Period1, typename Rep2, typename Period2>
 constexpr common_type_t<Rep1, Rep2> operator/(const duration<Rep1, Period1> &a, const duration<Rep2, Period2> &b) {
@@ -182,7 +182,7 @@ template <typename Rep1, typename Period, typename Rep2>
     requires(!std::__etl::is_duration_v<Rep2>) && is_convertible_v<const Rep2 &, common_type_t<Rep1, Rep2>>
 constexpr duration<common_type_t<Rep1, Rep2>, Period> operator%(const duration<Rep1, Period> &d, const Rep2 &s) {
     using CD = duration<common_type_t<Rep1, Rep2>, Period>;
-    return CD(CD(d).count() % static_cast<typename CD::rep>(s));
+    return CD(CD(d).count() % s);
 }
 template <typename Rep1, typename Period1, typename Rep2, typename Period2>
 constexpr common_type_t<duration<Rep1, Period1>, duration<Rep2, Period2>> operator%(const duration<Rep1, Period1> &a,
@@ -220,30 +220,83 @@ constexpr auto operator<=>(const duration<Rep1, Period1> &a, const duration<Rep2
     return CD(a).count() <=> CD(b).count();
 }
 
+} // namespace chrono
+
+namespace __etl {
+// duration_cast, except that a count beyond an integral destination gives its nearest bound instead of wrapping
+template <typename To, typename Rep, typename Period>
+constexpr To saturating_duration_cast(const chrono::duration<Rep, Period> &d) {
+    using ToRep = typename To::rep;
+    if constexpr (is_integral_v<ToRep> && is_arithmetic_v<Rep>) {
+        using CR = common_type_t<ToRep, Rep, intmax_t>;
+        const CR wide = std::chrono::duration_cast<chrono::duration<CR, typename To::period>>(d).count();
+        if (wide > static_cast<CR>(numeric_limits<ToRep>::max()))
+            return To::max();
+        if constexpr (is_signed_v<CR>) {
+            if (wide < static_cast<CR>(numeric_limits<ToRep>::min()))
+                return To::min();
+        }
+        return To(static_cast<ToRep>(wide));
+    } else {
+        return std::chrono::duration_cast<To>(d);
+    }
+}
+
+// The representable value just below value, for the IEEE binary32 and binary64 formats
+template <typename T>
+inline constexpr bool has_adjacent_value_v = is_floating_point_v<T> && ((sizeof(T) == 4 && numeric_limits<T>::digits == 24) ||
+                                                                        (sizeof(T) == 8 && numeric_limits<T>::digits == 53));
+template <typename T> constexpr T next_below(T value) {
+    using Bits = conditional_t<sizeof(T) == 4, uint32_t, uint64_t>;
+    constexpr Bits sign = static_cast<Bits>(Bits{1} << (sizeof(T) * __CHAR_BIT__ - 1));
+    Bits bits = __builtin_bit_cast(Bits, value);
+    if (value == T(0))
+        bits = static_cast<Bits>(sign | 1U);
+    else
+        bits = static_cast<Bits>((bits & sign) != 0 ? bits + 1U : bits - 1U);
+    return __builtin_bit_cast(T, bits);
+}
+
+// One step down, or up, from a conversion which went past the source: the adjacent value of a floating
+// representation, one tick otherwise. An integral count never steps beyond its bounds
+template <bool Up, typename To> constexpr To step_duration(const To &d) {
+    using ToRep = typename To::rep;
+    if constexpr (has_adjacent_value_v<ToRep>) {
+        return To(Up ? -next_below(-d.count()) : next_below(d.count()));
+    } else {
+        if constexpr (is_integral_v<ToRep>) {
+            if (d.count() == (Up ? numeric_limits<ToRep>::max() : numeric_limits<ToRep>::min()))
+                return d;
+        }
+        return To(static_cast<ToRep>(Up ? d.count() + ToRep(1) : d.count() - ToRep(1)));
+    }
+}
+} // namespace __etl
+
+namespace chrono {
+
 template <typename To, typename Rep, typename Period>
     requires std::__etl::is_duration_v<To>
 constexpr To floor(const duration<Rep, Period> &d) {
-    To result = std::chrono::duration_cast<To>(d);
-    if (result > d)
-        result = To(static_cast<typename To::rep>(result.count() - typename To::rep(1)));
-    return result;
+    const To result = std::__etl::saturating_duration_cast<To>(d);
+    return result > d ? std::__etl::step_duration<false>(result) : result;
 }
 template <typename To, typename Rep, typename Period>
     requires std::__etl::is_duration_v<To>
 constexpr To ceil(const duration<Rep, Period> &d) {
-    To result = std::chrono::duration_cast<To>(d);
-    if (result < d)
-        result = To(static_cast<typename To::rep>(result.count() + typename To::rep(1)));
-    return result;
+    const To result = std::__etl::saturating_duration_cast<To>(d);
+    return result < d ? std::__etl::step_duration<true>(result) : result;
 }
 // To the nearest value, to the even one on a tie
 template <typename To, typename Rep, typename Period>
     requires std::__etl::is_duration_v<To> && (!treat_as_floating_point_v<typename To::rep>)
 constexpr To round(const duration<Rep, Period> &d) {
     const To low = std::chrono::floor<To>(d);
-    if (low == d)
-        return low; // low + 1 may not be representable
-    const To high = To(static_cast<typename To::rep>(low.count() + typename To::rep(1)));
+    if (low >= d)
+        return low; // exact, or d is below every value of To
+    const To high = std::__etl::step_duration<true>(low);
+    if (high == low)
+        return low; // d is above every value of To
     const auto below = d - low;
     const auto above = high - d;
     if (below == above)

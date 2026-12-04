@@ -255,6 +255,19 @@ if (ETL_BUILD_HOST_TESTS)
                              -I${CMAKE_CURRENT_SOURCE_DIR}/include -I${CMAKE_CURRENT_SOURCE_DIR}/test/libstd_harness/stubs
                              -fsyntax-only ${CMAKE_CURRENT_SOURCE_DIR}/test/libstd_headers/${header}_availability.cpp)
         endforeach ()
+        # The availability probe must see what a configured clock declares
+        add_test(NAME libstd-chrono-availability-detects
+                 COMMAND ${CMAKE_CXX_COMPILER} ${CMAKE_CXX${ETL_CXX_STANDARD}_STANDARD_COMPILE_OPTION} -ffreestanding -nostdinc++
+                         ${ETL_LIBSTD_ISOLATED_OPTIONS} -DETLSTD_CLOCK_FREQUENCY=1000000
+                         -I${CMAKE_CURRENT_SOURCE_DIR}/libstd/include/c++/v1 -I${CMAKE_CURRENT_SOURCE_DIR}/include
+                         -fsyntax-only ${CMAKE_CURRENT_SOURCE_DIR}/test/libstd_headers/chrono_availability.cpp)
+        set_tests_properties(libstd-chrono-availability-detects PROPERTIES
+                             PASS_REGULAR_EXPRESSION "steady_clock[^\n]*ambiguous|ambiguous[^\n]*steady_clock")
+        # The drivers need nothing but the public include paths of the etl target
+        add_test(NAME drivers-public-include-paths
+                 COMMAND ${CMAKE_CXX_COMPILER} ${CMAKE_CXX${ETL_CXX_STANDARD}_STANDARD_COMPILE_OPTION} -Wall -fsyntax-only
+                         -I${CMAKE_CURRENT_SOURCE_DIR}/include -I${CMAKE_CURRENT_SOURCE_DIR}
+                         ${CMAKE_CURRENT_SOURCE_DIR}/test/headers/drivers_public_paths.cpp)
         foreach (header array memory tuple)
             add_test(NAME libstd-header-${header}
                      COMMAND ${CMAKE_CXX_COMPILER} ${CMAKE_CXX${ETL_CXX_STANDARD}_STANDARD_COMPILE_OPTION} -nostdinc++ ${ETL_LIBSTD_ISOLATED_OPTIONS}
