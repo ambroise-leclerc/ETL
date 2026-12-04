@@ -30,7 +30,7 @@
 //  POSSIBILITY OF SUCH DAMAGE.
 #pragma once
 
-#include "allocation.h"
+#include <etlstd/platform.h>
 
 #include <new>
 
@@ -39,7 +39,7 @@ namespace {
 /// Allocates, giving the new-handler a chance to free memory. Returns nullptr when there is no handler left.
 inline void* allocateOrNull(std::size_t size, std::size_t alignment) {
     for (;;) {
-        void* const ptr = __etl_platform_allocate(size != 0 ? size : 1, alignment);
+        void* const ptr = etlstd_allocate(size != 0 ? size : 1, alignment);
         if (ptr != nullptr) {
             return ptr;
         }

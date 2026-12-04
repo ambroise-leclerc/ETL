@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 # One of each replaceable family: they must all come from the archive
 REQUIRED = ("operator new(unsigned int)", "operator new[](unsigned int)", "operator delete(void*)",
             "operator delete[](void*, unsigned int)", "std::terminate()", "std::set_new_handler(void (*)())",
-            "std::exception::~exception()", "__etl_platform_allocate")
+            "std::exception::~exception()")
 PROGRAM = """#include <exception>
 #include <new>
 #include <stdexcept>
@@ -73,7 +73,8 @@ def main():
             compile_command = [args.compiler, args.standard, f"-mmcu={args.mcu}", "-Os", "-ffreestanding", *flags,
                                "-nostdinc++", "-isystem", args.build / "etlstd" / profile,
                                "-isystem", ROOT / "libstd/include/c++/v1", "-include", "__etl/config"]
-            link = ["-nostdlib++", f"-Wl,-T,{ROOT / 'cmake/etlstd/profile.ld'}", archive]
+            link = ["-nostdlib++", f"-Wl,-T,{ROOT / 'cmake/etlstd/profile.ld'}", archive,
+                    args.build / "libetlstd_platform_avr.a"]
             empty = temp / "empty.cpp"
             empty.write_text("int main() { return 0; }\n")
             link_map = temp / f"empty-{profile}.map"

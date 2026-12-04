@@ -31,7 +31,7 @@
 // Every definition of the runtime is weak: a program may replace it, and libsupc++ takes precedence over it
 // when the full profile pulls in one of its objects defining the same symbol.
 
-#include "allocation.h"
+#include <etlstd/platform.h>
 
 // freestore.h expects the C headers to come first
 #include <stdint.h>
@@ -40,7 +40,7 @@
 #include <etl/debug_policies.h>
 #include <etl/freestore.h>
 
-extern "C" [[gnu::weak]] void* __etl_platform_allocate(size_t size, size_t alignment) noexcept {
+extern "C" [[gnu::weak]] void* etlstd_allocate(size_t size, size_t alignment) noexcept {
     // The free store does not over-align
     if (alignment > alignof(max_align_t)) {
         return nullptr;
@@ -51,7 +51,7 @@ extern "C" [[gnu::weak]] void* __etl_platform_allocate(size_t size, size_t align
     return etl::FreeStore::CanAllocate(size, limit) ? etl::FreeStore::Allocate(size) : nullptr;
 }
 
-extern "C" [[gnu::weak]] void __etl_platform_deallocate(void* ptr, size_t) noexcept {
+extern "C" [[gnu::weak]] void etlstd_deallocate(void* ptr, size_t) noexcept {
     if (ptr != nullptr) {
         etl::FreeStore::Deallocate(ptr);
     }

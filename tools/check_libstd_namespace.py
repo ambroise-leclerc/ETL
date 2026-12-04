@@ -2,7 +2,8 @@
 """Source policy: canonical code uses std directly, never ETLSTD or repository-qualified standard includes.
 
 Rules (every violation is reported as `path:line: [rule] message`, paths relative to the repository root):
-  etlstd-token          ETLSTD / etlstd token; only allowlisted 0.2 compatibility files may keep it.
+  etlstd-token          ETLSTD / etlstd token; only allowlisted 0.2 compatibility files may keep it. The path of
+                        the public platform ABI header, etlstd/platform.h, is not a use of the token.
   libstd-include-path   #include <libstd/include/...> or <../libstd/include/...> (angle or quote form).
   etlstd-namespace-decl `namespace etlstd` declaration; never allowlistable.
 
@@ -26,7 +27,7 @@ SCANNED_DIRS = ("libstd/include/c++", "include", "examples", "test")
 # (pattern, message, preprocessed): token rules match raw lines (comments included); the others match the text
 # after line splicing and comment removal, so that `namespace /* c */ etlstd` or a `\`-continued include is caught.
 RULES = {
-    "etlstd-token": (re.compile(r"\b(?:ETLSTD|etlstd)\b"), "ETLSTD/etlstd is forbidden, use std directly", False),
+    "etlstd-token": (re.compile(r"\b(?:ETLSTD\b|etlstd\b(?!/platform\.h\b))"), "ETLSTD/etlstd is forbidden, use std directly", False),
     "libstd-include-path": (
         re.compile(r"^[ \t]*#[ \t]*include[ \t]*[<\"](?:\.\./)*libstd/include/", re.MULTILINE),
         "repository-qualified standard include, include the standard name (e.g. <memory>)",

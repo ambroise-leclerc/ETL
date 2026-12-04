@@ -89,7 +89,8 @@ target_compile_features(etl INTERFACE cxx_std_23)
 # On AVR, the header-only library allocates from etl::FreeStore through the ETLStd runtime
 if (CMAKE_SYSTEM_PROCESSOR STREQUAL "avr")
     include(cmake/ETLStdRuntimeSources.cmake)
-    add_library(etl_runtime STATIC ${ETLSTD_RUNTIME_SOURCES} libstd/src/runtime/allocation_freestore.cpp)
+    add_library(etl_runtime STATIC ${ETLSTD_RUNTIME_SOURCES} ${ETLSTD_PLATFORM_COMMON_SOURCES}
+                libstd/src/runtime/allocation_freestore.cpp)
     target_include_directories(etl_runtime SYSTEM PRIVATE libstd/include/c++/v1)
     target_include_directories(etl_runtime PRIVATE include ${CMAKE_CURRENT_SOURCE_DIR})
     target_compile_features(etl_runtime PRIVATE cxx_std_23)
@@ -206,13 +207,14 @@ if (ETL_BUILD_HOST_TESTS)
     include(cmake/ETLStdRuntimeSources.cmake)
     foreach(variant minimal full)
         set(target etl_libstd_host_runtime_${variant})
-        add_library(${target} STATIC ${ETLSTD_RUNTIME_SOURCES} libstd/src/runtime/allocation_malloc.cpp)
+        add_library(${target} STATIC ${ETLSTD_RUNTIME_SOURCES} ${ETLSTD_PLATFORM_SOURCES})
         target_compile_options(${target} PRIVATE -ffreestanding -nostdinc++ ${ETL_LIBSTD_WARNING_OPTIONS})
         if (variant STREQUAL "minimal")
             target_compile_options(${target} PRIVATE -fno-exceptions)
         endif ()
         target_link_libraries(${target} PUBLIC etl_host_instrumentation)
         target_include_directories(${target} SYSTEM BEFORE PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/libstd/include/c++/v1)
+        target_include_directories(${target} PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/include)
     endforeach ()
 
     function(etl_add_libstd_isolated_test name)
@@ -267,7 +269,7 @@ if (ETL_BUILD_HOST_TESTS)
         endif ()
         target_link_libraries(${target} PRIVATE etl_libstd_host_runtime_${variant} etl_host_instrumentation)
         target_include_directories(${target} SYSTEM BEFORE PRIVATE
-            ${CMAKE_CURRENT_SOURCE_DIR}/libstd/include/c++/v1 ${CMAKE_CURRENT_SOURCE_DIR}/libstd/src/runtime)
+            ${CMAKE_CURRENT_SOURCE_DIR}/libstd/include/c++/v1 ${CMAKE_CURRENT_SOURCE_DIR}/include)
         if (BUILD_TESTING)
             add_test(NAME ${target} COMMAND ${target})
         endif ()
@@ -287,6 +289,35 @@ if (ETL_BUILD_HOST_TESTS)
             add_test(NAME ${target} COMMAND ${target})
         endif ()
     endforeach ()
+
+    # The platform ABI: a mock backend replacing every hook, then the default hooks
+    set(ETL_PLATFORM_TEST_BACKENDS mock default)
+    if (ETL_SANITIZERS MATCHES "address")
+        set(ETL_PLATFORM_TEST_BACKENDS default)  # the mock observes the allocations of operator new
+    endif ()
+    foreach(backend IN LISTS ETL_PLATFORM_TEST_BACKENDS)
+        set(target etlstd-platform-${backend})
+        add_executable(${target} test/etlstd_platform/${backend}.cpp test/libstd_harness/main.cpp)
+        if (backend STREQUAL "mock")
+            target_sources(${target} PRIVATE test/etlstd_platform/mock_platform.cpp)
+        endif ()
+        target_compile_options(${target} PRIVATE -ffreestanding -nostdinc++ -fno-exceptions ${ETL_LIBSTD_WARNING_OPTIONS})
+        target_link_libraries(${target} PRIVATE etl_libstd_host_runtime_minimal etl_host_instrumentation)
+        target_include_directories(${target} SYSTEM BEFORE PRIVATE
+            ${CMAKE_CURRENT_SOURCE_DIR}/libstd/include/c++/v1 ${CMAKE_CURRENT_SOURCE_DIR}/include)
+        if (BUILD_TESTING)
+            add_test(NAME ${target} COMMAND ${target})
+        endif ()
+    endforeach ()
+    if (BUILD_TESTING)
+        # The public header compiles as C
+        add_test(NAME etlstd-platform-c-header
+                 COMMAND ${CMAKE_CXX_COMPILER} -x c -std=c11 -Wall -Wextra -Werror -pedantic -fsyntax-only
+                         -I${CMAKE_CURRENT_SOURCE_DIR}/include ${CMAKE_CURRENT_SOURCE_DIR}/test/etlstd_platform/header.c)
+        find_package(Python3 REQUIRED COMPONENTS Interpreter)
+        add_test(NAME etlstd-platform-abi
+                 COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tools/check_etlstd_platform_abi.py)
+    endif ()
 
     # Intentional failures: the harness must turn them into a non-zero exit status
     etl_add_libstd_isolated_test(failing-fixture test/libstd_harness/failing_fixture.cpp)

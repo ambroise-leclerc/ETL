@@ -39,6 +39,16 @@ target_include_directories(etlstd_headers SYSTEM INTERFACE
     $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}/ETLStd/c++/v1>
     $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}/ETLStd/vendor>)
 
+# The default platform hooks, shared by both profiles: they depend on neither exceptions nor RTTI
+add_library(etlstd_platform_avr STATIC ${ETLSTD_PLATFORM_SOURCES})
+add_library(ETL::StdPlatformAvr ALIAS etlstd_platform_avr)
+set_target_properties(etlstd_platform_avr PROPERTIES EXPORT_NAME StdPlatformAvr)
+target_include_directories(etlstd_platform_avr PRIVATE ${PROJECT_SOURCE_DIR}/include)
+target_compile_options(etlstd_platform_avr PRIVATE ${ETLSTD_CXX_STANDARD_OPTION} -ffreestanding -fno-exceptions
+    -fno-rtti -Os -ffunction-sections -fdata-sections)
+install(TARGETS etlstd_platform_avr EXPORT ETLStdTargets
+    ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR}/ETLStd/${ETLSTD_MULTILIB} COMPONENT ETLStd)
+
 foreach(ETL_PROFILE minimal full)
     if (ETL_PROFILE STREQUAL "minimal")
         set(export_name StdMinimal)
@@ -54,8 +64,7 @@ foreach(ETL_PROFILE minimal full)
     set(config_dir "${PROJECT_BINARY_DIR}/etlstd/${ETL_PROFILE}")
     configure_file(${CMAKE_CURRENT_LIST_DIR}/etlstd/config.in ${config_dir}/__etl/config @ONLY)
     configure_file(${PROJECT_SOURCE_DIR}/libstd/runtime/profile.cpp.in ${config_dir}/profile.cpp @ONLY)
-    add_library(etlstd_${ETL_PROFILE} STATIC ${config_dir}/profile.cpp ${ETLSTD_RUNTIME_SOURCES}
-        ${PROJECT_SOURCE_DIR}/libstd/src/runtime/allocation_malloc.cpp)
+    add_library(etlstd_${ETL_PROFILE} STATIC ${config_dir}/profile.cpp ${ETLSTD_RUNTIME_SOURCES})
     target_compile_options(etlstd_${ETL_PROFILE} PRIVATE -Os -ffunction-sections -fdata-sections -Wno-literal-suffix)
     if (ETL_PROFILE STREQUAL "full")
         if (IS_ABSOLUTE "${ETLSTD_LIBSUPCXX}")
@@ -67,7 +76,7 @@ foreach(ETL_PROFILE minimal full)
     add_library(ETL::${export_name} ALIAS etlstd_${ETL_PROFILE})
     set_target_properties(etlstd_${ETL_PROFILE} PROPERTIES
         EXPORT_NAME ${export_name} OUTPUT_NAME etlstd_${ETL_PROFILE})
-    target_link_libraries(etlstd_${ETL_PROFILE} PUBLIC etlstd_headers)
+    target_link_libraries(etlstd_${ETL_PROFILE} PUBLIC etlstd_headers etlstd_platform_avr)
     target_include_directories(etlstd_${ETL_PROFILE} SYSTEM BEFORE PUBLIC
         $<BUILD_INTERFACE:${config_dir}>
         $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}/ETLStd/${ETL_PROFILE}>)
@@ -107,7 +116,7 @@ configure_package_config_file(${CMAKE_CURRENT_LIST_DIR}/ETLStdConfig.cmake.in
 # Keep 0.x package compatibility within a minor release.
 write_basic_package_version_file(${PROJECT_BINARY_DIR}/ETLStdConfigVersion.cmake
     VERSION ${PROJECT_VERSION} COMPATIBILITY SameMinorVersion)
-export(TARGETS etlstd_headers etlstd_minimal etlstd_full
+export(TARGETS etlstd_headers etlstd_platform_avr etlstd_minimal etlstd_full
     NAMESPACE ETL:: FILE ${PROJECT_BINARY_DIR}/ETLStdTargets.cmake)
 install(EXPORT ETLStdTargets NAMESPACE ETL:: DESTINATION ${package_dir} COMPONENT ETLStd)
 install(FILES ${PROJECT_BINARY_DIR}/install/ETLStdConfig.cmake ${PROJECT_BINARY_DIR}/ETLStdConfigVersion.cmake
@@ -125,4 +134,7 @@ if (PROJECT_IS_TOP_LEVEL AND BUILD_TESTING)
         COMMAND ${Python3_EXECUTABLE} ${PROJECT_SOURCE_DIR}/tools/test_etlstd_runtime.py
             --build ${PROJECT_BINARY_DIR} --compiler ${CMAKE_CXX_COMPILER} --nm ${CMAKE_NM}
             --mcu ${ETL_AVR_MCU} --standard=${ETLSTD_CXX_STANDARD_OPTION})
+    add_test(NAME etlstd-platform-symbols
+        COMMAND ${Python3_EXECUTABLE} ${PROJECT_SOURCE_DIR}/tools/check_etlstd_platform_abi.py
+            --nm ${CMAKE_NM} --archive $<TARGET_FILE:etlstd_platform_avr>)
 endif()

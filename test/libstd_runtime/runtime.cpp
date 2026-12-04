@@ -1,7 +1,7 @@
 /// @file test/libstd_runtime/runtime.cpp
 /// @brief ETLStd runtime: allocation forms, failure policy, termination, definitions shared by three units
 #include "../libstd_harness/harness.h"
-#include "allocation.h"
+#include <etlstd/platform.h>
 #include "shared.h"
 
 #include <exception>
@@ -28,7 +28,7 @@ struct alignas(64) Aligned {
 } // namespace
 
 // Replaces the weak default hooks of the runtime
-extern "C" void* __etl_platform_allocate(size_t size, size_t alignment) noexcept {
+extern "C" void* etlstd_allocate(size_t size, size_t alignment) noexcept {
     if (exhausted) {
         return nullptr;
     }
@@ -37,7 +37,7 @@ extern "C" void* __etl_platform_allocate(size_t size, size_t alignment) noexcept
     return ::aligned_alloc(alignment, (size + alignment - 1) / alignment * alignment);
 }
 
-extern "C" void __etl_platform_deallocate(void* ptr, size_t alignment) noexcept {
+extern "C" void etlstd_deallocate(void* ptr, size_t alignment) noexcept {
     if (ptr != nullptr) {
         ++deallocations;
         lastAlignment = alignment;
