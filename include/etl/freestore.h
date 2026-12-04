@@ -93,6 +93,8 @@ class FreeStore : public FreeStoreTracePolicy {
       }
       chunk_parser = chunk_parser->NextChunk();
     }
+    // The last chunk describes what is left of the free store. It must keep some of it, to stay free and last.
+    if (size >= chunk_parser->ChunkSize()) return false;
     const auto begin = reinterpret_cast<uintptr_t>(&chunk_parser->data);
     const auto end = reinterpret_cast<uintptr_t>(limit);
     // the descriptor of the next chunk follows the data
