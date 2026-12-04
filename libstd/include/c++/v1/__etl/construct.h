@@ -21,7 +21,13 @@ template <typename T, typename... Args>
     requires requires { ::new (static_cast<void *>(nullptr)) T(std::declval<Args>()...); }
 constexpr T *construct_at(T *location,
                           Args &&...args) noexcept(noexcept(::new (static_cast<void *>(nullptr)) T(std::declval<Args>()...))) {
-    return ::new (__etl::voidify(*location)) T(std::forward<Args>(args)...);
+    if constexpr (is_array_v<T>) {
+        // An array can only be value-initialized (LWG 3436): new T[1] yields the T* to return
+        static_assert(sizeof...(Args) == 0, "construct_at takes no argument for an array");
+        return ::new (__etl::voidify(*location)) T[1]();
+    } else {
+        return ::new (__etl::voidify(*location)) T(std::forward<Args>(args)...);
+    }
 }
 
 template <typename T> constexpr void destroy_at(T *location) {

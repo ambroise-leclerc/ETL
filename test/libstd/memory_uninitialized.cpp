@@ -166,3 +166,41 @@ TEST_CASE("trivial, move-only and empty elements; arrays are destroyed element-w
     std::destroy_at(array);
     CHECK_EQ(alive, 0);
 }
+
+#if defined(__cpp_exceptions)
+namespace {
+/// Input iterator whose increment throws once it has reached the second element
+struct failing_increment {
+    const tracked *current;
+    const tracked *origin;
+    const tracked &operator*() const { return *current; }
+    failing_increment &operator++() {
+        if (current != origin)
+            throw 1;
+        ++current;
+        return *this;
+    }
+    bool operator!=(const failing_increment &other) const { return current != other.current; }
+};
+} // namespace
+
+TEST_CASE("a throwing input increment destroys the elements already built, the last one included") {
+    const tracked source[3]{};
+    const int before = alive;
+    constructions = 0;
+    buffer<tracked> storage;
+    bool thrown = false;
+    try {
+        std::uninitialized_copy(failing_increment{source, source}, failing_increment{source + 3, source}, storage.data());
+    } catch (int) { thrown = true; }
+    CHECK(thrown);
+    CHECK_EQ(alive, before);
+}
+#endif
+
+TEST_CASE("construct_at value-initializes an array and returns it") {
+    int values[3]{1, 2, 3};
+    int(*constructed)[3] = std::construct_at(&values);
+    CHECK(constructed == &values);
+    CHECK_EQ(values[2], 0);
+}

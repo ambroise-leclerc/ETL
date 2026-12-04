@@ -25,31 +25,36 @@ template <typename ForwardIt> struct constructed_range {
 
 template <typename ForwardIt> using iterated = typename iterator_traits<ForwardIt>::value_type;
 
-template <typename ForwardIt, typename Done, typename Construct>
-ForwardIt construct_while(ForwardIt first, Done done, Construct construct) {
+/// advance steps the input, if any, once the new element is part of the range to destroy on failure
+template <typename ForwardIt, typename Done, typename Construct, typename Advance>
+ForwardIt construct_while(ForwardIt first, Done done, Construct construct, Advance advance) {
     ForwardIt current = first;
     constructed_range<ForwardIt> built{first, current};
-    for (; !done(current); static_cast<void>(++current))
+    while (!done(current)) {
         construct(voidify(*current));
+        ++current;
+        advance();
+    }
     built.complete = true;
     return current;
 }
 
-template <typename ForwardIt, typename Size, typename Construct>
-ForwardIt construct_count(ForwardIt first, Size n, Construct construct) {
+template <typename ForwardIt, typename Size, typename Construct, typename Advance = void (*)()>
+ForwardIt construct_count(ForwardIt first, Size n, Construct construct, Advance advance = [] {}) {
     return construct_while(
         first, [&n](const ForwardIt &) { return !(n > 0); },
         [&](void *storage) {
             construct(storage);
             --n;
-        });
+        },
+        advance);
 }
 } // namespace __etl
 
 template <typename ForwardIt> void uninitialized_default_construct(ForwardIt first, ForwardIt last) {
     __etl::construct_while(
         first, [&](const ForwardIt &it) { return !(it != last); },
-        [](void *storage) { ::new (storage) __etl::iterated<ForwardIt>; });
+        [](void *storage) { ::new (storage) __etl::iterated<ForwardIt>; }, [] {});
 }
 template <typename ForwardIt, typename Size> ForwardIt uninitialized_default_construct_n(ForwardIt first, Size n) {
     return __etl::construct_count(first, n, [](void *storage) { ::new (storage) __etl::iterated<ForwardIt>; });
@@ -57,7 +62,7 @@ template <typename ForwardIt, typename Size> ForwardIt uninitialized_default_con
 template <typename ForwardIt> void uninitialized_value_construct(ForwardIt first, ForwardIt last) {
     __etl::construct_while(
         first, [&](const ForwardIt &it) { return !(it != last); },
-        [](void *storage) { ::new (storage) __etl::iterated<ForwardIt>(); });
+        [](void *storage) { ::new (storage) __etl::iterated<ForwardIt>(); }, [] {});
 }
 template <typename ForwardIt, typename Size> ForwardIt uninitialized_value_construct_n(ForwardIt first, Size n) {
     return __etl::construct_count(first, n, [](void *storage) { ::new (storage) __etl::iterated<ForwardIt>(); });
@@ -66,39 +71,29 @@ template <typename ForwardIt, typename Size> ForwardIt uninitialized_value_const
 template <typename InputIt, typename ForwardIt> ForwardIt uninitialized_copy(InputIt first, InputIt last, ForwardIt result) {
     return __etl::construct_while(
         result, [&](const ForwardIt &) { return !(first != last); },
-        [&](void *storage) {
-            ::new (storage) __etl::iterated<ForwardIt>(*first);
-            ++first;
-        });
+        [&](void *storage) { ::new (storage) __etl::iterated<ForwardIt>(*first); }, [&] { ++first; });
 }
 template <typename InputIt, typename Size, typename ForwardIt>
 ForwardIt uninitialized_copy_n(InputIt first, Size n, ForwardIt result) {
-    return __etl::construct_count(result, n, [&](void *storage) {
-        ::new (storage) __etl::iterated<ForwardIt>(*first);
-        ++first;
-    });
+    return __etl::construct_count(
+        result, n, [&](void *storage) { ::new (storage) __etl::iterated<ForwardIt>(*first); }, [&] { ++first; });
 }
 template <typename InputIt, typename ForwardIt> ForwardIt uninitialized_move(InputIt first, InputIt last, ForwardIt result) {
     return __etl::construct_while(
         result, [&](const ForwardIt &) { return !(first != last); },
-        [&](void *storage) {
-            ::new (storage) __etl::iterated<ForwardIt>(std::move(*first));
-            ++first;
-        });
+        [&](void *storage) { ::new (storage) __etl::iterated<ForwardIt>(std::move(*first)); }, [&] { ++first; });
 }
 template <typename InputIt, typename Size, typename ForwardIt>
 pair<InputIt, ForwardIt> uninitialized_move_n(InputIt first, Size n, ForwardIt result) {
-    ForwardIt end = __etl::construct_count(result, n, [&](void *storage) {
-        ::new (storage) __etl::iterated<ForwardIt>(std::move(*first));
-        ++first;
-    });
+    ForwardIt end = __etl::construct_count(
+        result, n, [&](void *storage) { ::new (storage) __etl::iterated<ForwardIt>(std::move(*first)); }, [&] { ++first; });
     return {first, end};
 }
 
 template <typename ForwardIt, typename T> void uninitialized_fill(ForwardIt first, ForwardIt last, const T &value) {
     __etl::construct_while(
         first, [&](const ForwardIt &it) { return !(it != last); },
-        [&](void *storage) { ::new (storage) __etl::iterated<ForwardIt>(value); });
+        [&](void *storage) { ::new (storage) __etl::iterated<ForwardIt>(value); }, [] {});
 }
 template <typename ForwardIt, typename Size, typename T>
 ForwardIt uninitialized_fill_n(ForwardIt first, Size n, const T &value) {
