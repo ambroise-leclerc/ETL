@@ -24,7 +24,7 @@ struct explicit_from_int {
     explicit explicit_from_int(int) {}
 };
 struct throwing_destructor {
-    ~throwing_destructor() noexcept(false) {}
+    ~throwing_destructor() noexcept(false) {} // NOLINT(bugprone-unsafe-to-allow-exceptions): the case under test
 };
 class private_destructor {
     ~private_destructor() = default;
