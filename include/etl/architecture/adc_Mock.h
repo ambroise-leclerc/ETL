@@ -131,7 +131,7 @@ inline void MockAdc::deliver() {
 
 template <uint8_t N>
     requires(N < 8)
-struct AdcTraits<AdcInput<N>> : AdcMux<N, N> {};
+struct AdcTraits<AdcInput<N>> : AdcMux<N, (N < 6 ? N : -1)> {}; // ADC6 and ADC7 have no digital input
 template <> struct AdcTraits<Pin0> : AdcTraits<AdcInput<0>> {};
 template <> struct AdcTraits<Pin1> : AdcTraits<AdcInput<1>> {};
 template <> struct AdcTraits<Pin2> : AdcTraits<AdcInput<2>> {};
