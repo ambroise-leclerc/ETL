@@ -319,6 +319,24 @@ if (ETL_BUILD_HOST_TESTS)
                  COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tools/check_etlstd_platform_abi.py)
     endif ()
 
+    # The FreeStore platform adapter, over a fake free store and device
+    if (NOT ETL_SANITIZERS MATCHES "address")
+        # The copy is compiled next to the fake backend.h instead of the real one
+        set(adapter_dir ${CMAKE_CURRENT_BINARY_DIR}/etlstd-adapter)
+        configure_file(libstd/src/adapters/freestore/hooks.cpp ${adapter_dir}/hooks.cpp COPYONLY)
+        configure_file(test/etlstd_adapter/fake/backend.h ${adapter_dir}/backend.h COPYONLY)
+        add_executable(etlstd-freestore-adapter test/etlstd_adapter/adapter.cpp ${adapter_dir}/hooks.cpp
+                       test/libstd_harness/main.cpp)
+        target_compile_options(etlstd-freestore-adapter PRIVATE -ffreestanding -nostdinc++ -fno-exceptions
+                               ${ETL_LIBSTD_WARNING_OPTIONS})
+        target_link_libraries(etlstd-freestore-adapter PRIVATE etl_libstd_host_runtime_minimal etl_host_instrumentation)
+        target_include_directories(etlstd-freestore-adapter SYSTEM BEFORE PRIVATE
+            ${CMAKE_CURRENT_SOURCE_DIR}/libstd/include/c++/v1 ${CMAKE_CURRENT_SOURCE_DIR}/include ${adapter_dir})
+        if (BUILD_TESTING)
+            add_test(NAME etlstd-freestore-adapter COMMAND etlstd-freestore-adapter)
+        endif ()
+    endif ()
+
     # Intentional failures: the harness must turn them into a non-zero exit status
     etl_add_libstd_isolated_test(failing-fixture test/libstd_harness/failing_fixture.cpp)
     if (BUILD_TESTING)

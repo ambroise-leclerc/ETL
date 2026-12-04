@@ -24,6 +24,26 @@ the ETLStd archives is not guaranteed to be picked up.
 
 Replace `etlstd_allocate` and `etlstd_deallocate` together.
 
+ETL FreeStore adapter
+---------------------
+
+`ETL::StdPlatformFreeStore` is an opt-in target: neither ETLStd nor ETL links it by itself.
+
+```cmake
+target_link_libraries(app PRIVATE ETL::StdMinimal ETL::StdPlatformFreeStore)
+```
+
+It replaces `etlstd_allocate` / `etlstd_deallocate` with `etl::FreeStore`, bounded like avr-libc `malloc`.
+An over-aligned request fails, and the profile's failure policy applies. The program then has one heap,
+which it may also inspect with the `etl::FreeStore` functions.
+
+When ETLStd was configured with a CPU frequency (`ETL_AVR_F_CPU`), it also provides
+`etlstd_ticks_per_second` (1000) and `etlstd_sleep_ticks`, which busy-waits with the ETL device. The
+device counts no time: `etlstd_ticks` keeps its default.
+
+Without CMake, add the installed object file (`lib/ETLStd/<multilib>/objects*/etlstd_platform_freestore/`) to
+the link line: it must not go through a static library.
+
 ABI versioning
 --------------
 
