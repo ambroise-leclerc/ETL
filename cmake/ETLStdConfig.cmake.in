@@ -25,6 +25,15 @@ if (NOT built_with STREQUAL used_with)
 endif()
 set(ETLStd_Minimal_FOUND TRUE)
 set(ETLStd_Full_FOUND ${ETLStd_HAS_FULL})
+if (ETLStd_Full_FOUND)
+    # The package has the profile, the consumer's toolchain must still provide its C++ ABI
+    execute_process(COMMAND "${CMAKE_CXX_COMPILER}" "-mmcu=${ETL_AVR_MCU}" -print-file-name=libsupc++.a
+                    OUTPUT_VARIABLE libsupcxx OUTPUT_STRIP_TRAILING_WHITESPACE)
+    if (NOT IS_ABSOLUTE "${libsupcxx}")
+        set(ETLStd_Full_FOUND FALSE)
+        message(STATUS "ETLStd: the full profile needs libsupc++.a, which ${CMAKE_CXX_COMPILER} does not provide.")
+    endif()
+endif()
 # The language standard option the profile targets carry, for code built next to them without a profile
 set(ETLStd_CXX_STANDARD_OPTION "@ETLSTD_CXX_STANDARD_OPTION@")
 include("${CMAKE_CURRENT_LIST_DIR}/ETLStdTargets.cmake")

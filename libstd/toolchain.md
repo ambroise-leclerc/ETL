@@ -23,7 +23,8 @@ profile.
 
 `ETL_STD_FULL` selects the full profile: `AUTO` (default) builds it when `libsupc++` is found, `ON`
 requires it and stops the configuration otherwise, `OFF` leaves it out. A package consumer can require
-it with `find_package(ETLStd 0.2 CONFIG REQUIRED COMPONENTS Full)`.
+it with `find_package(ETLStd 0.2 CONFIG REQUIRED COMPONENTS Full)`: the component is reported found only
+when the package has it and the consumer's toolchain provides `libsupc++`.
 
 ABI assumptions
 ---------------
