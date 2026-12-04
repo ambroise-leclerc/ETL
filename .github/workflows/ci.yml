@@ -299,6 +299,11 @@ jobs:
             echo "::group::${mcu}"
             avr-g++ -std=c++${{ matrix.std }} -mmcu=${mcu} -DF_CPU=${f_cpu} -Os -Wall -Werror -Wno-literal-suffix \
               -isystem libstd/include/c++/v1 -I. -Iinclude examples/avr/device_smoke.cpp -o device_smoke_${mcu}.elf
+            # Each peripheral header compiles on its own
+            for header in test/headers/*.cpp; do
+              avr-g++ -std=c++${{ matrix.std }} -mmcu=${mcu} -DF_CPU=${f_cpu} -Os -Wall -Werror -Wno-literal-suffix \
+                -isystem libstd/include/c++/v1 -I. -Iinclude -fsyntax-only "${header}"
+            done
             echo "::endgroup::"
           done < "$RUNNER_TEMP/avr-devices"
 

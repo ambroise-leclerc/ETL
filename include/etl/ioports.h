@@ -1,7 +1,7 @@
-/// @file ioports_ATtiny84.h
+/// @file ioports.h
 /// @date 21/09/2016 21:17:16
 /// @author Ambroise Leclerc and Cecile Thiebaut
-/// @brief Microcontrollers peripherals handling classes
+/// @brief Umbrella of the peripheral headers: gpio.h, spi.h, timers.h, pin_change.h and, on AVR, uart.h
 //
 // Copyright (c) 2018, Ambroise Leclerc and Cecile Thiebaut
 //   All rights reserved.
@@ -31,9 +31,6 @@
 //  ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
 //  POSSIBILITY OF SUCH DAMAGE.
 #pragma once
-
-
-
 
 #if defined (__AVR_Dummy__)
 #elif defined (__ESP_ESP8266__)

@@ -440,6 +440,21 @@ Using ETL in your own AVR project
 
 4. Add `#include <etl.h>` in your source file.
 
+Peripheral headers
+------------------
+
+`<etl.h>` and `<etl/ioports.h>` give access to everything below. Each function also has its own self-contained header, for the code which needs only one:
+
+| Header | Content |
+| --- | --- |
+| `<etl/gpio.h>` | `PortN` and `PinXn` classes |
+| `<etl/timers.h>` | `TimerN` classes and their interrupt vectors (AVR) |
+| `<etl/spi.h>` | `SpiSpcr`, `SpiSpdr`, `SpiSpsr` (AVR, except the ATtiny84) |
+| `<etl/pin_change.h>` | `PinChangeControlRegister`, and `PinChangeIRQn` on the devices where ETL provides them |
+| `<etl/uart.h>` | `FrameFormat`, UART pin traits (AVR and Mock), `Uart0` / `Uart1` on the devices where ETL provides them |
+
+A header is empty on a target where ETL provides nothing for its function. Interrupt handlers are attached with `<etl/interrupt.h>`.
+
 Analog to digital converter
 ---------------------------
 

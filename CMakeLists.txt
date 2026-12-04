@@ -47,9 +47,13 @@ if (ETL_BUILD_STD)
     include(cmake/ETLStd.cmake)
 endif()
 
-set(ETL_HEADERS include/etl/adc.h include/etl/debug_policies.h include/etl/freestore.h include/etl/interrupts.h include/etl/ioports.h
-                include/etl/metautils.h include/etl/text_stream.h include/etl/watchdog.h)
-                
+set(ETL_HEADERS include/etl/adc.h include/etl/debug_policies.h include/etl/freestore.h include/etl/gpio.h
+                include/etl/interrupt.h include/etl/interrupts.h include/etl/ioports.h include/etl/metautils.h include/etl/pin_change.h
+                include/etl/spi.h include/etl/text_stream.h include/etl/timers.h include/etl/uart.h include/etl/watchdog.h)
+# Each of these headers is compiled alone, to check that it is self-contained
+set(ETL_HEADER_CHECKS test/headers/gpio.cpp test/headers/ioports.cpp test/headers/pin_change.cpp test/headers/spi.cpp
+                      test/headers/timers.cpp test/headers/uart.cpp)
+
 set(LIBSTD_HEADERS libstd/include/c++/v1/algorithm libstd/include/c++/v1/array libstd/include/c++/v1/bitset libstd/include/c++/v1/cassert
         libstd/include/c++/v1/cctype libstd/include/c++/v1/cerrno libstd/include/c++/v1/cfenv libstd/include/c++/v1/cfloat
         libstd/include/c++/v1/charconv libstd/include/c++/v1/chrono libstd/include/c++/v1/climits libstd/include/c++/v1/clocale libstd/include/c++/v1/cstddef
@@ -74,7 +78,8 @@ if (ETL_BUILD_LIBSTD_HOST_TESTS)
 else ()
     set(LIBSTD_TESTS)
 endif ()
-set(ETL_ARCHITECTURE include/etl/architecture/MockCore.h include/etl/architecture/adc_Mock.h)
+set(ETL_ARCHITECTURE include/etl/architecture/MockCore.h include/etl/architecture/adc_Mock.h
+                     include/etl/architecture/gpio_Mock.h)
 set(ETL_DRIVERS include/etl/drivers/hd44780.h include/etl/drivers/tm1638.h include/etl/drivers/gfx/win32gdi.hpp
                 include/etl/drivers/gfx/bitmap.hpp include/etl/drivers/gfx/display.hpp
                 include/etl/drivers/gfx/font5x7.hpp include/etl/drivers/gfx/text_sink.hpp)
@@ -148,6 +153,14 @@ if (ETL_BUILD_HOST_TESTS)
     target_link_libraries(TestsETL PRIVATE Threads::Threads)
 
     target_compile_options(TestsETL PRIVATE ${ETL_LIBSTD_WARNING_OPTIONS})
+
+    # Self-contained headers, on the Mock architecture: selected by default, then explicitly (uart.h needs it)
+    foreach (variant default mock)
+        add_library(etl_header_checks_${variant} OBJECT ${ETL_HEADER_CHECKS})
+        target_link_libraries(etl_header_checks_${variant} PRIVATE etl etl_host_instrumentation)
+        target_include_directories(etl_header_checks_${variant} PRIVATE test)
+    endforeach ()
+    target_compile_definitions(etl_header_checks_mock PRIVATE __Mock_Mock__)
 
     if (PROJECT_IS_TOP_LEVEL)
         include(CTest)
@@ -381,6 +394,13 @@ if (ETL_BUILD_AVR_SMOKE)
             )
         endif()
     endfunction()
+
+    # Self-contained headers, on the selected MCU
+    add_library(etl_avr_header_checks OBJECT ${ETL_HEADER_CHECKS})
+    target_link_libraries(etl_avr_header_checks PRIVATE etl)
+    target_include_directories(etl_avr_header_checks SYSTEM BEFORE PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/libstd/include/c++/v1)
+    target_compile_definitions(etl_avr_header_checks PRIVATE F_CPU=${ETL_AVR_F_CPU})
+    target_compile_options(etl_avr_header_checks PRIVATE -Os -Wall -Werror ${ETL_LIBSTD_WARNING_OPTIONS})
 
     etl_add_avr_smoke_target(etl_avr_smoke examples/avr/smoke.cpp)
     etl_avr_add_programming_targets(etl_avr_smoke)
