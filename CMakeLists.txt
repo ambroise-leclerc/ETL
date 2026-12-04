@@ -50,7 +50,7 @@ set(ETL_HEADERS include/etl/adc.h include/etl/debug_policies.h include/etl/frees
 set(ETL_HEADER_CHECKS test/headers/gpio.cpp test/headers/ioports.cpp test/headers/pin_change.cpp test/headers/spi.cpp
                       test/headers/timers.cpp test/headers/uart.cpp)
 
-set(LIBSTD_HEADERS libstd/include/c++/v1/algorithm libstd/include/c++/v1/array libstd/include/c++/v1/bitset libstd/include/c++/v1/cassert
+set(LIBSTD_HEADERS libstd/include/c++/v1/algorithm libstd/include/c++/v1/array libstd/include/c++/v1/atomic libstd/include/c++/v1/bitset libstd/include/c++/v1/cassert
         libstd/include/c++/v1/cctype libstd/include/c++/v1/cerrno libstd/include/c++/v1/cfenv libstd/include/c++/v1/cfloat
         libstd/include/c++/v1/coroutine libstd/include/c++/v1/source_location libstd/include/c++/v1/typeinfo
         libstd/include/c++/v1/charconv libstd/include/c++/v1/chrono libstd/include/c++/v1/climits libstd/include/c++/v1/clocale libstd/include/c++/v1/cstddef
@@ -131,7 +131,7 @@ set(ETL_LIBSTD_C_HEADER_TESTS cassert cctype cerrno cfenv cfloat climits clocale
 set(ETL_LIBSTD_CORE_HEADER_TESTS bit cfloat climits compare concepts cstdarg cstddef cstdint cstdlib initializer_list limits
                                  version order_forward order_reverse
                                  coroutine exception new source_location typeinfo type_traits utility ratio iterator ranges
-                                 algorithm)
+                                 algorithm atomic)
 set(ETL_LIBSTD_CORE_SUITES core_bit core_compare core_concepts core_cstddef core_limits support_cstdlib support_version
                            support_coroutine support_exception support_new support_source_location support_typeinfo
                            traits_categories traits_operations traits_transformations traits_invocation
@@ -141,7 +141,8 @@ set(ETL_LIBSTD_CORE_SUITES core_bit core_compare core_concepts core_cstddef core
                            iterator_concepts iterator_operations iterator_adaptors iterator_sentinels iterator_access
                            ranges_access ranges_views ranges_adaptors ranges_combinations
                            ranges_protocols
-                           algorithm_nonmodifying algorithm_modifying algorithm_sorting memory_ranges)
+                           algorithm_nonmodifying algorithm_modifying algorithm_sorting memory_ranges
+                           atomic_types atomic_integral atomic_ref atomic_flag)
 
 if (ETL_BUILD_HOST_TESTS)
     add_executable(TestsETL
@@ -299,6 +300,13 @@ if (ETL_BUILD_HOST_TESTS)
         endif ()
         etl_add_libstd_isolated_test(${name} test/libstd/${suite}.cpp TEST_NAME libstd-${name} ${variant})
     endforeach ()
+    # Objects which are not lock-free on the host (odd sizes, long double) need libatomic
+    foreach (suite types integral ref)
+        target_link_libraries(libstd-isolated-atomic-${suite} PRIVATE atomic)
+    endforeach ()
+    # The second execution agent of the atomic_flag suite is a POSIX thread
+    find_package(Threads REQUIRED)
+    target_link_libraries(libstd-isolated-atomic-flag PRIVATE Threads::Threads)
     # The same suites for a program without exceptions nor RTTI
     foreach (name exception new typeinfo)
         etl_add_libstd_isolated_test(support-${name}-minimal test/libstd/support_${name}.cpp

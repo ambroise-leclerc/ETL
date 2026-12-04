@@ -3,6 +3,8 @@
 
 #include <version>
 
+static_assert(__cpp_lib_atomic_ref == 201806L);
+static_assert(__cpp_lib_atomic_wait == 201907L);
 static_assert(__cpp_lib_bit_cast == 201806L);
 static_assert(__cpp_lib_bitops == 201907L);
 static_assert(__cpp_lib_byte == 201603L);
@@ -29,6 +31,7 @@ static_assert(__cpp_lib_three_way_comparison == 201907L);
 static_assert(__cpp_lib_uncaught_exceptions == 201411L);
 
 // The headers redefine them identically, which the compiler checks
+#include <atomic>
 #include <bit>
 #include <charconv>
 #include <compare>

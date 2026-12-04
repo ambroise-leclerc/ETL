@@ -29055,12 +29055,17 @@
       "id": "fs.atomic.memory-order",
       "header": "<atomic>",
       "entity": "memory_order",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/atomic",
+        "libstd/include/c++/v1/__etl/atomic_core.h"
+      ],
+      "test_paths": [
+        "test/libstd/atomic_types.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 13, 15 and 16, Clang 20 and 21, C++23 and C++26) and avr-g++ 14.3 compile for atmega328p and attiny84. The AVR code is checked by compilation and disassembly, not executed on a target or simulator. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -29071,12 +29076,17 @@
       "id": "fs.atomic.memory-order-relaxed",
       "header": "<atomic>",
       "entity": "memory_order_relaxed",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/atomic",
+        "libstd/include/c++/v1/__etl/atomic_core.h"
+      ],
+      "test_paths": [
+        "test/libstd/atomic_types.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 13, 15 and 16, Clang 20 and 21, C++23 and C++26) and avr-g++ 14.3 compile for atmega328p and attiny84. The AVR code is checked by compilation and disassembly, not executed on a target or simulator. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -29087,12 +29097,17 @@
       "id": "fs.atomic.memory-order-consume",
       "header": "<atomic>",
       "entity": "memory_order_consume",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/atomic",
+        "libstd/include/c++/v1/__etl/atomic_core.h"
+      ],
+      "test_paths": [
+        "test/libstd/atomic_types.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 13, 15 and 16, Clang 20 and 21, C++23 and C++26) and avr-g++ 14.3 compile for atmega328p and attiny84. The AVR code is checked by compilation and disassembly, not executed on a target or simulator. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -29103,12 +29118,17 @@
       "id": "fs.atomic.memory-order-acquire",
       "header": "<atomic>",
       "entity": "memory_order_acquire",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/atomic",
+        "libstd/include/c++/v1/__etl/atomic_core.h"
+      ],
+      "test_paths": [
+        "test/libstd/atomic_types.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 13, 15 and 16, Clang 20 and 21, C++23 and C++26) and avr-g++ 14.3 compile for atmega328p and attiny84. The AVR code is checked by compilation and disassembly, not executed on a target or simulator. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -29119,12 +29139,17 @@
       "id": "fs.atomic.memory-order-release",
       "header": "<atomic>",
       "entity": "memory_order_release",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/atomic",
+        "libstd/include/c++/v1/__etl/atomic_core.h"
+      ],
+      "test_paths": [
+        "test/libstd/atomic_types.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 13, 15 and 16, Clang 20 and 21, C++23 and C++26) and avr-g++ 14.3 compile for atmega328p and attiny84. The AVR code is checked by compilation and disassembly, not executed on a target or simulator. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -29135,12 +29160,17 @@
       "id": "fs.atomic.memory-order-acq-rel",
       "header": "<atomic>",
       "entity": "memory_order_acq_rel",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/atomic",
+        "libstd/include/c++/v1/__etl/atomic_core.h"
+      ],
+      "test_paths": [
+        "test/libstd/atomic_types.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 13, 15 and 16, Clang 20 and 21, C++23 and C++26) and avr-g++ 14.3 compile for atmega328p and attiny84. The AVR code is checked by compilation and disassembly, not executed on a target or simulator. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -29151,12 +29181,17 @@
       "id": "fs.atomic.memory-order-seq-cst",
       "header": "<atomic>",
       "entity": "memory_order_seq_cst",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/atomic",
+        "libstd/include/c++/v1/__etl/atomic_core.h"
+      ],
+      "test_paths": [
+        "test/libstd/atomic_types.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 13, 15 and 16, Clang 20 and 21, C++23 and C++26) and avr-g++ 14.3 compile for atmega328p and attiny84. The AVR code is checked by compilation and disassembly, not executed on a target or simulator. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -29167,12 +29202,17 @@
       "id": "fs.atomic.kill-dependency",
       "header": "<atomic>",
       "entity": "kill_dependency",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/atomic",
+        "libstd/include/c++/v1/__etl/atomic_core.h"
+      ],
+      "test_paths": [
+        "test/libstd/atomic_types.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 13, 15 and 16, Clang 20 and 21, C++23 and C++26) and avr-g++ 14.3 compile for atmega328p and attiny84. The AVR code is checked by compilation and disassembly, not executed on a target or simulator. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -29183,15 +29223,20 @@
       "id": "fs.atomic.atomic-ref",
       "header": "<atomic>",
       "entity": "atomic_ref",
-      "status": "missing",
+      "status": "implemented",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_atomic_ref",
         "value": 201806
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/atomic",
+        "libstd/include/c++/v1/__etl/atomic_core.h"
+      ],
+      "test_paths": [
+        "test/libstd/atomic_ref.cpp"
+      ],
+      "notes": "Complete with GCC. Not verified: Clang has no __builtin_clear_padding, so there compare-exchange and wait compare the padding bits of class types (only the x87 long double padding is cleared). A cv-qualified value type is rejected.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -29202,15 +29247,20 @@
       "id": "fs.atomic.atomic-ref-of-t-pointer-end",
       "header": "<atomic>",
       "entity": "atomic_ref<T*>",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_atomic_ref",
         "value": 201806
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/atomic",
+        "libstd/include/c++/v1/__etl/atomic_core.h"
+      ],
+      "test_paths": [
+        "test/libstd/atomic_ref.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 13, 15 and 16, Clang 20 and 21, C++23 and C++26) and avr-g++ 14.3 compile for atmega328p and attiny84. The AVR code is checked by compilation and disassembly, not executed on a target or simulator.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -29221,12 +29271,17 @@
       "id": "fs.atomic.atomic",
       "header": "<atomic>",
       "entity": "atomic",
-      "status": "missing",
+      "status": "implemented",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/atomic",
+        "libstd/include/c++/v1/__etl/atomic_core.h"
+      ],
+      "test_paths": [
+        "test/libstd/atomic_types.cpp"
+      ],
+      "notes": "Complete with GCC. Not verified: Clang has no __builtin_clear_padding, so there compare-exchange and wait compare the padding bits of class types (only the x87 long double padding is cleared). No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -29237,12 +29292,17 @@
       "id": "fs.atomic.atomic-of-t-pointer-end",
       "header": "<atomic>",
       "entity": "atomic<T*>",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/atomic",
+        "libstd/include/c++/v1/__etl/atomic_core.h"
+      ],
+      "test_paths": [
+        "test/libstd/atomic_integral.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 13, 15 and 16, Clang 20 and 21, C++23 and C++26) and avr-g++ 14.3 compile for atmega328p and attiny84. The AVR code is checked by compilation and disassembly, not executed on a target or simulator. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -29253,12 +29313,17 @@
       "id": "fs.atomic.atomic-flag",
       "header": "<atomic>",
       "entity": "atomic_flag",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/atomic",
+        "libstd/include/c++/v1/__etl/atomic_core.h"
+      ],
+      "test_paths": [
+        "test/libstd/atomic_flag.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 13, 15 and 16, Clang 20 and 21, C++23 and C++26) and avr-g++ 14.3 compile for atmega328p and attiny84. The AVR code is checked by compilation and disassembly, not executed on a target or simulator. On AVR test_and_set masks the interrupts, which cannot block another execution agent holding the section. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -29269,12 +29334,17 @@
       "id": "fs.atomic.atomic-flag-init",
       "header": "<atomic>",
       "entity": "ATOMIC_FLAG_INIT",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/atomic",
+        "libstd/include/c++/v1/__etl/atomic_core.h"
+      ],
+      "test_paths": [
+        "test/libstd/atomic_flag.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 13, 15 and 16, Clang 20 and 21, C++23 and C++26) and avr-g++ 14.3 compile for atmega328p and attiny84. The AVR code is checked by compilation and disassembly, not executed on a target or simulator. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -29285,12 +29355,17 @@
       "id": "fs.atomic.atomic-thread-fence",
       "header": "<atomic>",
       "entity": "atomic_thread_fence",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/atomic",
+        "libstd/include/c++/v1/__etl/atomic_core.h"
+      ],
+      "test_paths": [
+        "test/libstd/atomic_types.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 13, 15 and 16, Clang 20 and 21, C++23 and C++26) and avr-g++ 14.3 compile for atmega328p and attiny84. The AVR code is checked by compilation and disassembly, not executed on a target or simulator. The tests only execute the fences: their ordering effect follows from the compiler builtin (AVR: compiler barrier). No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -29301,12 +29376,17 @@
       "id": "fs.atomic.atomic-signal-fence",
       "header": "<atomic>",
       "entity": "atomic_signal_fence",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/atomic",
+        "libstd/include/c++/v1/__etl/atomic_core.h"
+      ],
+      "test_paths": [
+        "test/libstd/atomic_types.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 13, 15 and 16, Clang 20 and 21, C++23 and C++26) and avr-g++ 14.3 compile for atmega328p and attiny84. The AVR code is checked by compilation and disassembly, not executed on a target or simulator. The tests only execute the fences: their ordering effect follows from the compiler builtin (AVR: compiler barrier). No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -29317,12 +29397,17 @@
       "id": "fs.atomic.atomic-bool-lock-free",
       "header": "<atomic>",
       "entity": "ATOMIC_BOOL_LOCK_FREE",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/atomic",
+        "libstd/include/c++/v1/__etl/atomic_core.h"
+      ],
+      "test_paths": [
+        "test/libstd/atomic_types.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 13, 15 and 16, Clang 20 and 21, C++23 and C++26) and avr-g++ 14.3 compile for atmega328p and attiny84. The AVR code is checked by compilation and disassembly, not executed on a target or simulator. On AVR nothing is lock-free (value 0): the operations mask the interrupts. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -29333,12 +29418,17 @@
       "id": "fs.atomic.atomic-char-lock-free",
       "header": "<atomic>",
       "entity": "ATOMIC_CHAR_LOCK_FREE",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/atomic",
+        "libstd/include/c++/v1/__etl/atomic_core.h"
+      ],
+      "test_paths": [
+        "test/libstd/atomic_types.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 13, 15 and 16, Clang 20 and 21, C++23 and C++26) and avr-g++ 14.3 compile for atmega328p and attiny84. The AVR code is checked by compilation and disassembly, not executed on a target or simulator. On AVR nothing is lock-free (value 0): the operations mask the interrupts. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -29349,12 +29439,17 @@
       "id": "fs.atomic.atomic-char8-t-lock-free",
       "header": "<atomic>",
       "entity": "ATOMIC_CHAR8_T_LOCK_FREE",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/atomic",
+        "libstd/include/c++/v1/__etl/atomic_core.h"
+      ],
+      "test_paths": [
+        "test/libstd/atomic_types.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 13, 15 and 16, Clang 20 and 21, C++23 and C++26) and avr-g++ 14.3 compile for atmega328p and attiny84. The AVR code is checked by compilation and disassembly, not executed on a target or simulator. On AVR nothing is lock-free (value 0): the operations mask the interrupts. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -29365,12 +29460,17 @@
       "id": "fs.atomic.atomic-char16-t-lock-free",
       "header": "<atomic>",
       "entity": "ATOMIC_CHAR16_T_LOCK_FREE",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/atomic",
+        "libstd/include/c++/v1/__etl/atomic_core.h"
+      ],
+      "test_paths": [
+        "test/libstd/atomic_types.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 13, 15 and 16, Clang 20 and 21, C++23 and C++26) and avr-g++ 14.3 compile for atmega328p and attiny84. The AVR code is checked by compilation and disassembly, not executed on a target or simulator. On AVR nothing is lock-free (value 0): the operations mask the interrupts. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -29381,12 +29481,17 @@
       "id": "fs.atomic.atomic-char32-t-lock-free",
       "header": "<atomic>",
       "entity": "ATOMIC_CHAR32_T_LOCK_FREE",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/atomic",
+        "libstd/include/c++/v1/__etl/atomic_core.h"
+      ],
+      "test_paths": [
+        "test/libstd/atomic_types.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 13, 15 and 16, Clang 20 and 21, C++23 and C++26) and avr-g++ 14.3 compile for atmega328p and attiny84. The AVR code is checked by compilation and disassembly, not executed on a target or simulator. On AVR nothing is lock-free (value 0): the operations mask the interrupts. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -29397,12 +29502,17 @@
       "id": "fs.atomic.atomic-wchar-t-lock-free",
       "header": "<atomic>",
       "entity": "ATOMIC_WCHAR_T_LOCK_FREE",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/atomic",
+        "libstd/include/c++/v1/__etl/atomic_core.h"
+      ],
+      "test_paths": [
+        "test/libstd/atomic_types.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 13, 15 and 16, Clang 20 and 21, C++23 and C++26) and avr-g++ 14.3 compile for atmega328p and attiny84. The AVR code is checked by compilation and disassembly, not executed on a target or simulator. On AVR nothing is lock-free (value 0): the operations mask the interrupts. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -29413,12 +29523,17 @@
       "id": "fs.atomic.atomic-short-lock-free",
       "header": "<atomic>",
       "entity": "ATOMIC_SHORT_LOCK_FREE",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/atomic",
+        "libstd/include/c++/v1/__etl/atomic_core.h"
+      ],
+      "test_paths": [
+        "test/libstd/atomic_types.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 13, 15 and 16, Clang 20 and 21, C++23 and C++26) and avr-g++ 14.3 compile for atmega328p and attiny84. The AVR code is checked by compilation and disassembly, not executed on a target or simulator. On AVR nothing is lock-free (value 0): the operations mask the interrupts. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -29429,12 +29544,17 @@
       "id": "fs.atomic.atomic-int-lock-free",
       "header": "<atomic>",
       "entity": "ATOMIC_INT_LOCK_FREE",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/atomic",
+        "libstd/include/c++/v1/__etl/atomic_core.h"
+      ],
+      "test_paths": [
+        "test/libstd/atomic_types.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 13, 15 and 16, Clang 20 and 21, C++23 and C++26) and avr-g++ 14.3 compile for atmega328p and attiny84. The AVR code is checked by compilation and disassembly, not executed on a target or simulator. On AVR nothing is lock-free (value 0): the operations mask the interrupts. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -29445,12 +29565,17 @@
       "id": "fs.atomic.atomic-long-lock-free",
       "header": "<atomic>",
       "entity": "ATOMIC_LONG_LOCK_FREE",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/atomic",
+        "libstd/include/c++/v1/__etl/atomic_core.h"
+      ],
+      "test_paths": [
+        "test/libstd/atomic_types.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 13, 15 and 16, Clang 20 and 21, C++23 and C++26) and avr-g++ 14.3 compile for atmega328p and attiny84. The AVR code is checked by compilation and disassembly, not executed on a target or simulator. On AVR nothing is lock-free (value 0): the operations mask the interrupts. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -29461,12 +29586,17 @@
       "id": "fs.atomic.atomic-llong-lock-free",
       "header": "<atomic>",
       "entity": "ATOMIC_LLONG_LOCK_FREE",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/atomic",
+        "libstd/include/c++/v1/__etl/atomic_core.h"
+      ],
+      "test_paths": [
+        "test/libstd/atomic_types.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 13, 15 and 16, Clang 20 and 21, C++23 and C++26) and avr-g++ 14.3 compile for atmega328p and attiny84. The AVR code is checked by compilation and disassembly, not executed on a target or simulator. On AVR nothing is lock-free (value 0): the operations mask the interrupts. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -29477,12 +29607,17 @@
       "id": "fs.atomic.atomic-pointer-lock-free",
       "header": "<atomic>",
       "entity": "ATOMIC_POINTER_LOCK_FREE",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/atomic",
+        "libstd/include/c++/v1/__etl/atomic_core.h"
+      ],
+      "test_paths": [
+        "test/libstd/atomic_types.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 13, 15 and 16, Clang 20 and 21, C++23 and C++26) and avr-g++ 14.3 compile for atmega328p and attiny84. The AVR code is checked by compilation and disassembly, not executed on a target or simulator. On AVR nothing is lock-free (value 0): the operations mask the interrupts. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -29493,12 +29628,17 @@
       "id": "fs.atomic.atomic-is-lock-free",
       "header": "<atomic>",
       "entity": "atomic_is_lock_free",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "All non-volatile and volatile overloads with their lock-free constraints; waiting/notifying is not exempted by a profile. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/atomic",
+        "libstd/include/c++/v1/__etl/atomic_core.h"
+      ],
+      "test_paths": [
+        "test/libstd/atomic_integral.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 13, 15 and 16, Clang 20 and 21, C++23 and C++26) and avr-g++ 14.3 compile for atmega328p and attiny84. The AVR code is checked by compilation and disassembly, not executed on a target or simulator. On AVR nothing is lock-free (value 0): the operations mask the interrupts. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -29509,12 +29649,17 @@
       "id": "fs.atomic.atomic-store",
       "header": "<atomic>",
       "entity": "atomic_store",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "All non-volatile and volatile overloads with their lock-free constraints; waiting/notifying is not exempted by a profile. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/atomic",
+        "libstd/include/c++/v1/__etl/atomic_core.h"
+      ],
+      "test_paths": [
+        "test/libstd/atomic_integral.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 13, 15 and 16, Clang 20 and 21, C++23 and C++26) and avr-g++ 14.3 compile for atmega328p and attiny84. The AVR code is checked by compilation and disassembly, not executed on a target or simulator. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -29525,12 +29670,17 @@
       "id": "fs.atomic.atomic-store-explicit",
       "header": "<atomic>",
       "entity": "atomic_store_explicit",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "All non-volatile and volatile overloads with their lock-free constraints; waiting/notifying is not exempted by a profile. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/atomic",
+        "libstd/include/c++/v1/__etl/atomic_core.h"
+      ],
+      "test_paths": [
+        "test/libstd/atomic_integral.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 13, 15 and 16, Clang 20 and 21, C++23 and C++26) and avr-g++ 14.3 compile for atmega328p and attiny84. The AVR code is checked by compilation and disassembly, not executed on a target or simulator. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -29541,12 +29691,17 @@
       "id": "fs.atomic.atomic-load",
       "header": "<atomic>",
       "entity": "atomic_load",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "All non-volatile and volatile overloads with their lock-free constraints; waiting/notifying is not exempted by a profile. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/atomic",
+        "libstd/include/c++/v1/__etl/atomic_core.h"
+      ],
+      "test_paths": [
+        "test/libstd/atomic_integral.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 13, 15 and 16, Clang 20 and 21, C++23 and C++26) and avr-g++ 14.3 compile for atmega328p and attiny84. The AVR code is checked by compilation and disassembly, not executed on a target or simulator. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -29557,12 +29712,17 @@
       "id": "fs.atomic.atomic-load-explicit",
       "header": "<atomic>",
       "entity": "atomic_load_explicit",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "All non-volatile and volatile overloads with their lock-free constraints; waiting/notifying is not exempted by a profile. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/atomic",
+        "libstd/include/c++/v1/__etl/atomic_core.h"
+      ],
+      "test_paths": [
+        "test/libstd/atomic_integral.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 13, 15 and 16, Clang 20 and 21, C++23 and C++26) and avr-g++ 14.3 compile for atmega328p and attiny84. The AVR code is checked by compilation and disassembly, not executed on a target or simulator. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -29573,12 +29733,17 @@
       "id": "fs.atomic.atomic-exchange",
       "header": "<atomic>",
       "entity": "atomic_exchange",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "All non-volatile and volatile overloads with their lock-free constraints; waiting/notifying is not exempted by a profile. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/atomic",
+        "libstd/include/c++/v1/__etl/atomic_core.h"
+      ],
+      "test_paths": [
+        "test/libstd/atomic_integral.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 13, 15 and 16, Clang 20 and 21, C++23 and C++26) and avr-g++ 14.3 compile for atmega328p and attiny84. The AVR code is checked by compilation and disassembly, not executed on a target or simulator. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -29589,12 +29754,17 @@
       "id": "fs.atomic.atomic-exchange-explicit",
       "header": "<atomic>",
       "entity": "atomic_exchange_explicit",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "All non-volatile and volatile overloads with their lock-free constraints; waiting/notifying is not exempted by a profile. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/atomic",
+        "libstd/include/c++/v1/__etl/atomic_core.h"
+      ],
+      "test_paths": [
+        "test/libstd/atomic_integral.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 13, 15 and 16, Clang 20 and 21, C++23 and C++26) and avr-g++ 14.3 compile for atmega328p and attiny84. The AVR code is checked by compilation and disassembly, not executed on a target or simulator. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -29605,12 +29775,17 @@
       "id": "fs.atomic.atomic-compare-exchange-weak",
       "header": "<atomic>",
       "entity": "atomic_compare_exchange_weak",
-      "status": "missing",
+      "status": "implemented",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "All non-volatile and volatile overloads with their lock-free constraints; waiting/notifying is not exempted by a profile. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/atomic",
+        "libstd/include/c++/v1/__etl/atomic_core.h"
+      ],
+      "test_paths": [
+        "test/libstd/atomic_integral.cpp"
+      ],
+      "notes": "Complete with GCC. Not verified: Clang has no __builtin_clear_padding, so there compare-exchange and wait compare the padding bits of class types (only the x87 long double padding is cleared). No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -29621,12 +29796,17 @@
       "id": "fs.atomic.atomic-compare-exchange-strong",
       "header": "<atomic>",
       "entity": "atomic_compare_exchange_strong",
-      "status": "missing",
+      "status": "implemented",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "All non-volatile and volatile overloads with their lock-free constraints; waiting/notifying is not exempted by a profile. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/atomic",
+        "libstd/include/c++/v1/__etl/atomic_core.h"
+      ],
+      "test_paths": [
+        "test/libstd/atomic_integral.cpp"
+      ],
+      "notes": "Complete with GCC. Not verified: Clang has no __builtin_clear_padding, so there compare-exchange and wait compare the padding bits of class types (only the x87 long double padding is cleared). No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -29637,12 +29817,17 @@
       "id": "fs.atomic.atomic-compare-exchange-weak-explicit",
       "header": "<atomic>",
       "entity": "atomic_compare_exchange_weak_explicit",
-      "status": "missing",
+      "status": "implemented",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "All non-volatile and volatile overloads with their lock-free constraints; waiting/notifying is not exempted by a profile. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/atomic",
+        "libstd/include/c++/v1/__etl/atomic_core.h"
+      ],
+      "test_paths": [
+        "test/libstd/atomic_integral.cpp"
+      ],
+      "notes": "Complete with GCC. Not verified: Clang has no __builtin_clear_padding, so there compare-exchange and wait compare the padding bits of class types (only the x87 long double padding is cleared). No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -29653,12 +29838,17 @@
       "id": "fs.atomic.atomic-compare-exchange-strong-explicit",
       "header": "<atomic>",
       "entity": "atomic_compare_exchange_strong_explicit",
-      "status": "missing",
+      "status": "implemented",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "All non-volatile and volatile overloads with their lock-free constraints; waiting/notifying is not exempted by a profile. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/atomic",
+        "libstd/include/c++/v1/__etl/atomic_core.h"
+      ],
+      "test_paths": [
+        "test/libstd/atomic_integral.cpp"
+      ],
+      "notes": "Complete with GCC. Not verified: Clang has no __builtin_clear_padding, so there compare-exchange and wait compare the padding bits of class types (only the x87 long double padding is cleared). No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -29669,12 +29859,17 @@
       "id": "fs.atomic.atomic-fetch-add",
       "header": "<atomic>",
       "entity": "atomic_fetch_add",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "All non-volatile and volatile overloads with their lock-free constraints; waiting/notifying is not exempted by a profile. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/atomic",
+        "libstd/include/c++/v1/__etl/atomic_core.h"
+      ],
+      "test_paths": [
+        "test/libstd/atomic_integral.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 13, 15 and 16, Clang 20 and 21, C++23 and C++26) and avr-g++ 14.3 compile for atmega328p and attiny84. The AVR code is checked by compilation and disassembly, not executed on a target or simulator. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -29685,12 +29880,17 @@
       "id": "fs.atomic.atomic-fetch-add-explicit",
       "header": "<atomic>",
       "entity": "atomic_fetch_add_explicit",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "All non-volatile and volatile overloads with their lock-free constraints; waiting/notifying is not exempted by a profile. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/atomic",
+        "libstd/include/c++/v1/__etl/atomic_core.h"
+      ],
+      "test_paths": [
+        "test/libstd/atomic_integral.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 13, 15 and 16, Clang 20 and 21, C++23 and C++26) and avr-g++ 14.3 compile for atmega328p and attiny84. The AVR code is checked by compilation and disassembly, not executed on a target or simulator. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -29701,12 +29901,17 @@
       "id": "fs.atomic.atomic-fetch-sub",
       "header": "<atomic>",
       "entity": "atomic_fetch_sub",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "All non-volatile and volatile overloads with their lock-free constraints; waiting/notifying is not exempted by a profile. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/atomic",
+        "libstd/include/c++/v1/__etl/atomic_core.h"
+      ],
+      "test_paths": [
+        "test/libstd/atomic_integral.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 13, 15 and 16, Clang 20 and 21, C++23 and C++26) and avr-g++ 14.3 compile for atmega328p and attiny84. The AVR code is checked by compilation and disassembly, not executed on a target or simulator. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -29717,12 +29922,17 @@
       "id": "fs.atomic.atomic-fetch-sub-explicit",
       "header": "<atomic>",
       "entity": "atomic_fetch_sub_explicit",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "All non-volatile and volatile overloads with their lock-free constraints; waiting/notifying is not exempted by a profile. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/atomic",
+        "libstd/include/c++/v1/__etl/atomic_core.h"
+      ],
+      "test_paths": [
+        "test/libstd/atomic_integral.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 13, 15 and 16, Clang 20 and 21, C++23 and C++26) and avr-g++ 14.3 compile for atmega328p and attiny84. The AVR code is checked by compilation and disassembly, not executed on a target or simulator. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -29733,12 +29943,17 @@
       "id": "fs.atomic.atomic-fetch-and",
       "header": "<atomic>",
       "entity": "atomic_fetch_and",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "All non-volatile and volatile overloads with their lock-free constraints; waiting/notifying is not exempted by a profile. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/atomic",
+        "libstd/include/c++/v1/__etl/atomic_core.h"
+      ],
+      "test_paths": [
+        "test/libstd/atomic_integral.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 13, 15 and 16, Clang 20 and 21, C++23 and C++26) and avr-g++ 14.3 compile for atmega328p and attiny84. The AVR code is checked by compilation and disassembly, not executed on a target or simulator. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -29749,12 +29964,17 @@
       "id": "fs.atomic.atomic-fetch-and-explicit",
       "header": "<atomic>",
       "entity": "atomic_fetch_and_explicit",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "All non-volatile and volatile overloads with their lock-free constraints; waiting/notifying is not exempted by a profile. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/atomic",
+        "libstd/include/c++/v1/__etl/atomic_core.h"
+      ],
+      "test_paths": [
+        "test/libstd/atomic_integral.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 13, 15 and 16, Clang 20 and 21, C++23 and C++26) and avr-g++ 14.3 compile for atmega328p and attiny84. The AVR code is checked by compilation and disassembly, not executed on a target or simulator. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -29765,12 +29985,17 @@
       "id": "fs.atomic.atomic-fetch-or",
       "header": "<atomic>",
       "entity": "atomic_fetch_or",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "All non-volatile and volatile overloads with their lock-free constraints; waiting/notifying is not exempted by a profile. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/atomic",
+        "libstd/include/c++/v1/__etl/atomic_core.h"
+      ],
+      "test_paths": [
+        "test/libstd/atomic_integral.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 13, 15 and 16, Clang 20 and 21, C++23 and C++26) and avr-g++ 14.3 compile for atmega328p and attiny84. The AVR code is checked by compilation and disassembly, not executed on a target or simulator. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -29781,12 +30006,17 @@
       "id": "fs.atomic.atomic-fetch-or-explicit",
       "header": "<atomic>",
       "entity": "atomic_fetch_or_explicit",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "All non-volatile and volatile overloads with their lock-free constraints; waiting/notifying is not exempted by a profile. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/atomic",
+        "libstd/include/c++/v1/__etl/atomic_core.h"
+      ],
+      "test_paths": [
+        "test/libstd/atomic_integral.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 13, 15 and 16, Clang 20 and 21, C++23 and C++26) and avr-g++ 14.3 compile for atmega328p and attiny84. The AVR code is checked by compilation and disassembly, not executed on a target or simulator. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -29797,12 +30027,17 @@
       "id": "fs.atomic.atomic-fetch-xor",
       "header": "<atomic>",
       "entity": "atomic_fetch_xor",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "All non-volatile and volatile overloads with their lock-free constraints; waiting/notifying is not exempted by a profile. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/atomic",
+        "libstd/include/c++/v1/__etl/atomic_core.h"
+      ],
+      "test_paths": [
+        "test/libstd/atomic_integral.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 13, 15 and 16, Clang 20 and 21, C++23 and C++26) and avr-g++ 14.3 compile for atmega328p and attiny84. The AVR code is checked by compilation and disassembly, not executed on a target or simulator. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -29813,12 +30048,17 @@
       "id": "fs.atomic.atomic-fetch-xor-explicit",
       "header": "<atomic>",
       "entity": "atomic_fetch_xor_explicit",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "All non-volatile and volatile overloads with their lock-free constraints; waiting/notifying is not exempted by a profile. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/atomic",
+        "libstd/include/c++/v1/__etl/atomic_core.h"
+      ],
+      "test_paths": [
+        "test/libstd/atomic_integral.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 13, 15 and 16, Clang 20 and 21, C++23 and C++26) and avr-g++ 14.3 compile for atmega328p and attiny84. The AVR code is checked by compilation and disassembly, not executed on a target or simulator. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -29829,15 +30069,20 @@
       "id": "fs.atomic.atomic-wait",
       "header": "<atomic>",
       "entity": "atomic_wait",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_atomic_wait",
         "value": 201907
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "All non-volatile and volatile overloads with their lock-free constraints; waiting/notifying is not exempted by a profile.",
+      "source_paths": [
+        "libstd/include/c++/v1/atomic",
+        "libstd/include/c++/v1/__etl/atomic_core.h"
+      ],
+      "test_paths": [
+        "test/libstd/atomic_integral.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 13, 15 and 16, Clang 20 and 21, C++23 and C++26) and avr-g++ 14.3 compile for atmega328p and attiny84. The AVR code is checked by compilation and disassembly, not executed on a target or simulator. wait polls the value and notify does nothing; without threads, on AVR only an interrupt handler can end a wait.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -29848,15 +30093,20 @@
       "id": "fs.atomic.atomic-wait-explicit",
       "header": "<atomic>",
       "entity": "atomic_wait_explicit",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_atomic_wait",
         "value": 201907
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "All non-volatile and volatile overloads with their lock-free constraints; waiting/notifying is not exempted by a profile.",
+      "source_paths": [
+        "libstd/include/c++/v1/atomic",
+        "libstd/include/c++/v1/__etl/atomic_core.h"
+      ],
+      "test_paths": [
+        "test/libstd/atomic_integral.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 13, 15 and 16, Clang 20 and 21, C++23 and C++26) and avr-g++ 14.3 compile for atmega328p and attiny84. The AVR code is checked by compilation and disassembly, not executed on a target or simulator. wait polls the value and notify does nothing; without threads, on AVR only an interrupt handler can end a wait.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -29867,15 +30117,20 @@
       "id": "fs.atomic.atomic-notify-one",
       "header": "<atomic>",
       "entity": "atomic_notify_one",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_atomic_wait",
         "value": 201907
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "All non-volatile and volatile overloads with their lock-free constraints; waiting/notifying is not exempted by a profile.",
+      "source_paths": [
+        "libstd/include/c++/v1/atomic",
+        "libstd/include/c++/v1/__etl/atomic_core.h"
+      ],
+      "test_paths": [
+        "test/libstd/atomic_integral.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 13, 15 and 16, Clang 20 and 21, C++23 and C++26) and avr-g++ 14.3 compile for atmega328p and attiny84. The AVR code is checked by compilation and disassembly, not executed on a target or simulator. wait polls the value and notify does nothing; without threads, on AVR only an interrupt handler can end a wait.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -29886,15 +30141,20 @@
       "id": "fs.atomic.atomic-notify-all",
       "header": "<atomic>",
       "entity": "atomic_notify_all",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_atomic_wait",
         "value": 201907
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "All non-volatile and volatile overloads with their lock-free constraints; waiting/notifying is not exempted by a profile.",
+      "source_paths": [
+        "libstd/include/c++/v1/atomic",
+        "libstd/include/c++/v1/__etl/atomic_core.h"
+      ],
+      "test_paths": [
+        "test/libstd/atomic_integral.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 13, 15 and 16, Clang 20 and 21, C++23 and C++26) and avr-g++ 14.3 compile for atmega328p and attiny84. The AVR code is checked by compilation and disassembly, not executed on a target or simulator. wait polls the value and notify does nothing; without threads, on AVR only an interrupt handler can end a wait.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -29905,15 +30165,20 @@
       "id": "fs.atomic.atomic-flag-test",
       "header": "<atomic>",
       "entity": "atomic_flag_test",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_atomic_flag_test",
         "value": 201907
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "All non-volatile and volatile overloads with their lock-free constraints; waiting/notifying is not exempted by a profile.",
+      "source_paths": [
+        "libstd/include/c++/v1/atomic",
+        "libstd/include/c++/v1/__etl/atomic_core.h"
+      ],
+      "test_paths": [
+        "test/libstd/atomic_flag.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 13, 15 and 16, Clang 20 and 21, C++23 and C++26) and avr-g++ 14.3 compile for atmega328p and attiny84. The AVR code is checked by compilation and disassembly, not executed on a target or simulator.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -29924,15 +30189,20 @@
       "id": "fs.atomic.atomic-flag-test-explicit",
       "header": "<atomic>",
       "entity": "atomic_flag_test_explicit",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_atomic_flag_test",
         "value": 201907
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "All non-volatile and volatile overloads with their lock-free constraints; waiting/notifying is not exempted by a profile.",
+      "source_paths": [
+        "libstd/include/c++/v1/atomic",
+        "libstd/include/c++/v1/__etl/atomic_core.h"
+      ],
+      "test_paths": [
+        "test/libstd/atomic_flag.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 13, 15 and 16, Clang 20 and 21, C++23 and C++26) and avr-g++ 14.3 compile for atmega328p and attiny84. The AVR code is checked by compilation and disassembly, not executed on a target or simulator.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -29943,12 +30213,17 @@
       "id": "fs.atomic.atomic-flag-test-and-set",
       "header": "<atomic>",
       "entity": "atomic_flag_test_and_set",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "All non-volatile and volatile overloads with their lock-free constraints; waiting/notifying is not exempted by a profile. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/atomic",
+        "libstd/include/c++/v1/__etl/atomic_core.h"
+      ],
+      "test_paths": [
+        "test/libstd/atomic_flag.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 13, 15 and 16, Clang 20 and 21, C++23 and C++26) and avr-g++ 14.3 compile for atmega328p and attiny84. The AVR code is checked by compilation and disassembly, not executed on a target or simulator. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -29959,12 +30234,17 @@
       "id": "fs.atomic.atomic-flag-test-and-set-explicit",
       "header": "<atomic>",
       "entity": "atomic_flag_test_and_set_explicit",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "All non-volatile and volatile overloads with their lock-free constraints; waiting/notifying is not exempted by a profile. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/atomic",
+        "libstd/include/c++/v1/__etl/atomic_core.h"
+      ],
+      "test_paths": [
+        "test/libstd/atomic_flag.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 13, 15 and 16, Clang 20 and 21, C++23 and C++26) and avr-g++ 14.3 compile for atmega328p and attiny84. The AVR code is checked by compilation and disassembly, not executed on a target or simulator. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -29975,12 +30255,17 @@
       "id": "fs.atomic.atomic-flag-clear",
       "header": "<atomic>",
       "entity": "atomic_flag_clear",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "All non-volatile and volatile overloads with their lock-free constraints; waiting/notifying is not exempted by a profile. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/atomic",
+        "libstd/include/c++/v1/__etl/atomic_core.h"
+      ],
+      "test_paths": [
+        "test/libstd/atomic_flag.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 13, 15 and 16, Clang 20 and 21, C++23 and C++26) and avr-g++ 14.3 compile for atmega328p and attiny84. The AVR code is checked by compilation and disassembly, not executed on a target or simulator. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -29991,12 +30276,17 @@
       "id": "fs.atomic.atomic-flag-clear-explicit",
       "header": "<atomic>",
       "entity": "atomic_flag_clear_explicit",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "All non-volatile and volatile overloads with their lock-free constraints; waiting/notifying is not exempted by a profile. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/atomic",
+        "libstd/include/c++/v1/__etl/atomic_core.h"
+      ],
+      "test_paths": [
+        "test/libstd/atomic_flag.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 13, 15 and 16, Clang 20 and 21, C++23 and C++26) and avr-g++ 14.3 compile for atmega328p and attiny84. The AVR code is checked by compilation and disassembly, not executed on a target or simulator. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -30007,15 +30297,20 @@
       "id": "fs.atomic.atomic-flag-wait",
       "header": "<atomic>",
       "entity": "atomic_flag_wait",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_atomic_wait",
         "value": 201907
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "All non-volatile and volatile overloads with their lock-free constraints; waiting/notifying is not exempted by a profile.",
+      "source_paths": [
+        "libstd/include/c++/v1/atomic",
+        "libstd/include/c++/v1/__etl/atomic_core.h"
+      ],
+      "test_paths": [
+        "test/libstd/atomic_flag.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 13, 15 and 16, Clang 20 and 21, C++23 and C++26) and avr-g++ 14.3 compile for atmega328p and attiny84. The AVR code is checked by compilation and disassembly, not executed on a target or simulator. wait polls the value and notify does nothing; without threads, on AVR only an interrupt handler can end a wait.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -30026,15 +30321,20 @@
       "id": "fs.atomic.atomic-flag-wait-explicit",
       "header": "<atomic>",
       "entity": "atomic_flag_wait_explicit",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_atomic_wait",
         "value": 201907
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "All non-volatile and volatile overloads with their lock-free constraints; waiting/notifying is not exempted by a profile.",
+      "source_paths": [
+        "libstd/include/c++/v1/atomic",
+        "libstd/include/c++/v1/__etl/atomic_core.h"
+      ],
+      "test_paths": [
+        "test/libstd/atomic_flag.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 13, 15 and 16, Clang 20 and 21, C++23 and C++26) and avr-g++ 14.3 compile for atmega328p and attiny84. The AVR code is checked by compilation and disassembly, not executed on a target or simulator. wait polls the value and notify does nothing; without threads, on AVR only an interrupt handler can end a wait.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -30045,15 +30345,20 @@
       "id": "fs.atomic.atomic-flag-notify-one",
       "header": "<atomic>",
       "entity": "atomic_flag_notify_one",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_atomic_wait",
         "value": 201907
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "All non-volatile and volatile overloads with their lock-free constraints; waiting/notifying is not exempted by a profile.",
+      "source_paths": [
+        "libstd/include/c++/v1/atomic",
+        "libstd/include/c++/v1/__etl/atomic_core.h"
+      ],
+      "test_paths": [
+        "test/libstd/atomic_flag.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 13, 15 and 16, Clang 20 and 21, C++23 and C++26) and avr-g++ 14.3 compile for atmega328p and attiny84. The AVR code is checked by compilation and disassembly, not executed on a target or simulator. wait polls the value and notify does nothing; without threads, on AVR only an interrupt handler can end a wait.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -30064,15 +30369,20 @@
       "id": "fs.atomic.atomic-flag-notify-all",
       "header": "<atomic>",
       "entity": "atomic_flag_notify_all",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_atomic_wait",
         "value": 201907
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "All non-volatile and volatile overloads with their lock-free constraints; waiting/notifying is not exempted by a profile.",
+      "source_paths": [
+        "libstd/include/c++/v1/atomic",
+        "libstd/include/c++/v1/__etl/atomic_core.h"
+      ],
+      "test_paths": [
+        "test/libstd/atomic_flag.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 13, 15 and 16, Clang 20 and 21, C++23 and C++26) and avr-g++ 14.3 compile for atmega328p and attiny84. The AVR code is checked by compilation and disassembly, not executed on a target or simulator. wait polls the value and notify does nothing; without threads, on AVR only an interrupt handler can end a wait.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -30083,12 +30393,17 @@
       "id": "fs.atomic.atomic-bool",
       "header": "<atomic>",
       "entity": "atomic_bool",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/atomic",
+        "libstd/include/c++/v1/__etl/atomic_core.h"
+      ],
+      "test_paths": [
+        "test/libstd/atomic_types.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 13, 15 and 16, Clang 20 and 21, C++23 and C++26) and avr-g++ 14.3 compile for atmega328p and attiny84. The AVR code is checked by compilation and disassembly, not executed on a target or simulator. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -30099,12 +30414,17 @@
       "id": "fs.atomic.atomic-char",
       "header": "<atomic>",
       "entity": "atomic_char",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/atomic",
+        "libstd/include/c++/v1/__etl/atomic_core.h"
+      ],
+      "test_paths": [
+        "test/libstd/atomic_types.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 13, 15 and 16, Clang 20 and 21, C++23 and C++26) and avr-g++ 14.3 compile for atmega328p and attiny84. The AVR code is checked by compilation and disassembly, not executed on a target or simulator. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -30115,12 +30435,17 @@
       "id": "fs.atomic.atomic-schar",
       "header": "<atomic>",
       "entity": "atomic_schar",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/atomic",
+        "libstd/include/c++/v1/__etl/atomic_core.h"
+      ],
+      "test_paths": [
+        "test/libstd/atomic_types.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 13, 15 and 16, Clang 20 and 21, C++23 and C++26) and avr-g++ 14.3 compile for atmega328p and attiny84. The AVR code is checked by compilation and disassembly, not executed on a target or simulator. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -30131,12 +30456,17 @@
       "id": "fs.atomic.atomic-uchar",
       "header": "<atomic>",
       "entity": "atomic_uchar",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/atomic",
+        "libstd/include/c++/v1/__etl/atomic_core.h"
+      ],
+      "test_paths": [
+        "test/libstd/atomic_types.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 13, 15 and 16, Clang 20 and 21, C++23 and C++26) and avr-g++ 14.3 compile for atmega328p and attiny84. The AVR code is checked by compilation and disassembly, not executed on a target or simulator. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -30147,12 +30477,17 @@
       "id": "fs.atomic.atomic-short",
       "header": "<atomic>",
       "entity": "atomic_short",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/atomic",
+        "libstd/include/c++/v1/__etl/atomic_core.h"
+      ],
+      "test_paths": [
+        "test/libstd/atomic_types.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 13, 15 and 16, Clang 20 and 21, C++23 and C++26) and avr-g++ 14.3 compile for atmega328p and attiny84. The AVR code is checked by compilation and disassembly, not executed on a target or simulator. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -30163,12 +30498,17 @@
       "id": "fs.atomic.atomic-ushort",
       "header": "<atomic>",
       "entity": "atomic_ushort",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/atomic",
+        "libstd/include/c++/v1/__etl/atomic_core.h"
+      ],
+      "test_paths": [
+        "test/libstd/atomic_types.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 13, 15 and 16, Clang 20 and 21, C++23 and C++26) and avr-g++ 14.3 compile for atmega328p and attiny84. The AVR code is checked by compilation and disassembly, not executed on a target or simulator. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -30179,12 +30519,17 @@
       "id": "fs.atomic.atomic-int",
       "header": "<atomic>",
       "entity": "atomic_int",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/atomic",
+        "libstd/include/c++/v1/__etl/atomic_core.h"
+      ],
+      "test_paths": [
+        "test/libstd/atomic_types.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 13, 15 and 16, Clang 20 and 21, C++23 and C++26) and avr-g++ 14.3 compile for atmega328p and attiny84. The AVR code is checked by compilation and disassembly, not executed on a target or simulator. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -30195,12 +30540,17 @@
       "id": "fs.atomic.atomic-uint",
       "header": "<atomic>",
       "entity": "atomic_uint",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/atomic",
+        "libstd/include/c++/v1/__etl/atomic_core.h"
+      ],
+      "test_paths": [
+        "test/libstd/atomic_types.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 13, 15 and 16, Clang 20 and 21, C++23 and C++26) and avr-g++ 14.3 compile for atmega328p and attiny84. The AVR code is checked by compilation and disassembly, not executed on a target or simulator. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -30211,12 +30561,17 @@
       "id": "fs.atomic.atomic-long",
       "header": "<atomic>",
       "entity": "atomic_long",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/atomic",
+        "libstd/include/c++/v1/__etl/atomic_core.h"
+      ],
+      "test_paths": [
+        "test/libstd/atomic_types.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 13, 15 and 16, Clang 20 and 21, C++23 and C++26) and avr-g++ 14.3 compile for atmega328p and attiny84. The AVR code is checked by compilation and disassembly, not executed on a target or simulator. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -30227,12 +30582,17 @@
       "id": "fs.atomic.atomic-ulong",
       "header": "<atomic>",
       "entity": "atomic_ulong",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/atomic",
+        "libstd/include/c++/v1/__etl/atomic_core.h"
+      ],
+      "test_paths": [
+        "test/libstd/atomic_types.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 13, 15 and 16, Clang 20 and 21, C++23 and C++26) and avr-g++ 14.3 compile for atmega328p and attiny84. The AVR code is checked by compilation and disassembly, not executed on a target or simulator. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -30243,12 +30603,17 @@
       "id": "fs.atomic.atomic-llong",
       "header": "<atomic>",
       "entity": "atomic_llong",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/atomic",
+        "libstd/include/c++/v1/__etl/atomic_core.h"
+      ],
+      "test_paths": [
+        "test/libstd/atomic_types.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 13, 15 and 16, Clang 20 and 21, C++23 and C++26) and avr-g++ 14.3 compile for atmega328p and attiny84. The AVR code is checked by compilation and disassembly, not executed on a target or simulator. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -30259,12 +30624,17 @@
       "id": "fs.atomic.atomic-ullong",
       "header": "<atomic>",
       "entity": "atomic_ullong",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/atomic",
+        "libstd/include/c++/v1/__etl/atomic_core.h"
+      ],
+      "test_paths": [
+        "test/libstd/atomic_types.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 13, 15 and 16, Clang 20 and 21, C++23 and C++26) and avr-g++ 14.3 compile for atmega328p and attiny84. The AVR code is checked by compilation and disassembly, not executed on a target or simulator. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -30275,12 +30645,17 @@
       "id": "fs.atomic.atomic-char8-t",
       "header": "<atomic>",
       "entity": "atomic_char8_t",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/atomic",
+        "libstd/include/c++/v1/__etl/atomic_core.h"
+      ],
+      "test_paths": [
+        "test/libstd/atomic_types.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 13, 15 and 16, Clang 20 and 21, C++23 and C++26) and avr-g++ 14.3 compile for atmega328p and attiny84. The AVR code is checked by compilation and disassembly, not executed on a target or simulator. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -30291,12 +30666,17 @@
       "id": "fs.atomic.atomic-char16-t",
       "header": "<atomic>",
       "entity": "atomic_char16_t",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/atomic",
+        "libstd/include/c++/v1/__etl/atomic_core.h"
+      ],
+      "test_paths": [
+        "test/libstd/atomic_types.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 13, 15 and 16, Clang 20 and 21, C++23 and C++26) and avr-g++ 14.3 compile for atmega328p and attiny84. The AVR code is checked by compilation and disassembly, not executed on a target or simulator. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -30307,12 +30687,17 @@
       "id": "fs.atomic.atomic-char32-t",
       "header": "<atomic>",
       "entity": "atomic_char32_t",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/atomic",
+        "libstd/include/c++/v1/__etl/atomic_core.h"
+      ],
+      "test_paths": [
+        "test/libstd/atomic_types.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 13, 15 and 16, Clang 20 and 21, C++23 and C++26) and avr-g++ 14.3 compile for atmega328p and attiny84. The AVR code is checked by compilation and disassembly, not executed on a target or simulator. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -30323,12 +30708,17 @@
       "id": "fs.atomic.atomic-wchar-t",
       "header": "<atomic>",
       "entity": "atomic_wchar_t",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/atomic",
+        "libstd/include/c++/v1/__etl/atomic_core.h"
+      ],
+      "test_paths": [
+        "test/libstd/atomic_types.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 13, 15 and 16, Clang 20 and 21, C++23 and C++26) and avr-g++ 14.3 compile for atmega328p and attiny84. The AVR code is checked by compilation and disassembly, not executed on a target or simulator. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -30339,12 +30729,17 @@
       "id": "fs.atomic.atomic-size-t",
       "header": "<atomic>",
       "entity": "atomic_size_t",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/atomic",
+        "libstd/include/c++/v1/__etl/atomic_core.h"
+      ],
+      "test_paths": [
+        "test/libstd/atomic_types.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 13, 15 and 16, Clang 20 and 21, C++23 and C++26) and avr-g++ 14.3 compile for atmega328p and attiny84. The AVR code is checked by compilation and disassembly, not executed on a target or simulator. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -30355,12 +30750,17 @@
       "id": "fs.atomic.atomic-ptrdiff-t",
       "header": "<atomic>",
       "entity": "atomic_ptrdiff_t",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/atomic",
+        "libstd/include/c++/v1/__etl/atomic_core.h"
+      ],
+      "test_paths": [
+        "test/libstd/atomic_types.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 13, 15 and 16, Clang 20 and 21, C++23 and C++26) and avr-g++ 14.3 compile for atmega328p and attiny84. The AVR code is checked by compilation and disassembly, not executed on a target or simulator. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -30371,12 +30771,17 @@
       "id": "fs.atomic.atomic-intmax-t",
       "header": "<atomic>",
       "entity": "atomic_intmax_t",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/atomic",
+        "libstd/include/c++/v1/__etl/atomic_core.h"
+      ],
+      "test_paths": [
+        "test/libstd/atomic_types.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 13, 15 and 16, Clang 20 and 21, C++23 and C++26) and avr-g++ 14.3 compile for atmega328p and attiny84. The AVR code is checked by compilation and disassembly, not executed on a target or simulator. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -30387,12 +30792,17 @@
       "id": "fs.atomic.atomic-uintmax-t",
       "header": "<atomic>",
       "entity": "atomic_uintmax_t",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/atomic",
+        "libstd/include/c++/v1/__etl/atomic_core.h"
+      ],
+      "test_paths": [
+        "test/libstd/atomic_types.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 13, 15 and 16, Clang 20 and 21, C++23 and C++26) and avr-g++ 14.3 compile for atmega328p and attiny84. The AVR code is checked by compilation and disassembly, not executed on a target or simulator. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -30403,12 +30813,17 @@
       "id": "fs.atomic.atomic-intptr-t",
       "header": "<atomic>",
       "entity": "atomic_intptr_t",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/atomic",
+        "libstd/include/c++/v1/__etl/atomic_core.h"
+      ],
+      "test_paths": [
+        "test/libstd/atomic_types.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 13, 15 and 16, Clang 20 and 21, C++23 and C++26) and avr-g++ 14.3 compile for atmega328p and attiny84. The AVR code is checked by compilation and disassembly, not executed on a target or simulator. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -30419,12 +30834,17 @@
       "id": "fs.atomic.atomic-uintptr-t",
       "header": "<atomic>",
       "entity": "atomic_uintptr_t",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/atomic",
+        "libstd/include/c++/v1/__etl/atomic_core.h"
+      ],
+      "test_paths": [
+        "test/libstd/atomic_types.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 13, 15 and 16, Clang 20 and 21, C++23 and C++26) and avr-g++ 14.3 compile for atmega328p and attiny84. The AVR code is checked by compilation and disassembly, not executed on a target or simulator. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -30435,12 +30855,17 @@
       "id": "fs.atomic.atomic-int8-t",
       "header": "<atomic>",
       "entity": "atomic_int8_t",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Aliases are required iff the corresponding integer typedef exists, per [atomics.alias]. Their atomic specializations are indirect obligations. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/atomic",
+        "libstd/include/c++/v1/__etl/atomic_core.h"
+      ],
+      "test_paths": [
+        "test/libstd/atomic_types.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 13, 15 and 16, Clang 20 and 21, C++23 and C++26) and avr-g++ 14.3 compile for atmega328p and attiny84. The AVR code is checked by compilation and disassembly, not executed on a target or simulator. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -30451,12 +30876,17 @@
       "id": "fs.atomic.atomic-int-least8-t",
       "header": "<atomic>",
       "entity": "atomic_int_least8_t",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Aliases are required iff the corresponding integer typedef exists, per [atomics.alias]. Their atomic specializations are indirect obligations. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/atomic",
+        "libstd/include/c++/v1/__etl/atomic_core.h"
+      ],
+      "test_paths": [
+        "test/libstd/atomic_types.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 13, 15 and 16, Clang 20 and 21, C++23 and C++26) and avr-g++ 14.3 compile for atmega328p and attiny84. The AVR code is checked by compilation and disassembly, not executed on a target or simulator. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -30467,12 +30897,17 @@
       "id": "fs.atomic.atomic-int-fast8-t",
       "header": "<atomic>",
       "entity": "atomic_int_fast8_t",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Aliases are required iff the corresponding integer typedef exists, per [atomics.alias]. Their atomic specializations are indirect obligations. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/atomic",
+        "libstd/include/c++/v1/__etl/atomic_core.h"
+      ],
+      "test_paths": [
+        "test/libstd/atomic_types.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 13, 15 and 16, Clang 20 and 21, C++23 and C++26) and avr-g++ 14.3 compile for atmega328p and attiny84. The AVR code is checked by compilation and disassembly, not executed on a target or simulator. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -30483,12 +30918,17 @@
       "id": "fs.atomic.atomic-int16-t",
       "header": "<atomic>",
       "entity": "atomic_int16_t",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Aliases are required iff the corresponding integer typedef exists, per [atomics.alias]. Their atomic specializations are indirect obligations. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/atomic",
+        "libstd/include/c++/v1/__etl/atomic_core.h"
+      ],
+      "test_paths": [
+        "test/libstd/atomic_types.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 13, 15 and 16, Clang 20 and 21, C++23 and C++26) and avr-g++ 14.3 compile for atmega328p and attiny84. The AVR code is checked by compilation and disassembly, not executed on a target or simulator. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -30499,12 +30939,17 @@
       "id": "fs.atomic.atomic-int-least16-t",
       "header": "<atomic>",
       "entity": "atomic_int_least16_t",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Aliases are required iff the corresponding integer typedef exists, per [atomics.alias]. Their atomic specializations are indirect obligations. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/atomic",
+        "libstd/include/c++/v1/__etl/atomic_core.h"
+      ],
+      "test_paths": [
+        "test/libstd/atomic_types.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 13, 15 and 16, Clang 20 and 21, C++23 and C++26) and avr-g++ 14.3 compile for atmega328p and attiny84. The AVR code is checked by compilation and disassembly, not executed on a target or simulator. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -30515,12 +30960,17 @@
       "id": "fs.atomic.atomic-int-fast16-t",
       "header": "<atomic>",
       "entity": "atomic_int_fast16_t",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Aliases are required iff the corresponding integer typedef exists, per [atomics.alias]. Their atomic specializations are indirect obligations. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/atomic",
+        "libstd/include/c++/v1/__etl/atomic_core.h"
+      ],
+      "test_paths": [
+        "test/libstd/atomic_types.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 13, 15 and 16, Clang 20 and 21, C++23 and C++26) and avr-g++ 14.3 compile for atmega328p and attiny84. The AVR code is checked by compilation and disassembly, not executed on a target or simulator. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -30531,12 +30981,17 @@
       "id": "fs.atomic.atomic-int32-t",
       "header": "<atomic>",
       "entity": "atomic_int32_t",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Aliases are required iff the corresponding integer typedef exists, per [atomics.alias]. Their atomic specializations are indirect obligations. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/atomic",
+        "libstd/include/c++/v1/__etl/atomic_core.h"
+      ],
+      "test_paths": [
+        "test/libstd/atomic_types.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 13, 15 and 16, Clang 20 and 21, C++23 and C++26) and avr-g++ 14.3 compile for atmega328p and attiny84. The AVR code is checked by compilation and disassembly, not executed on a target or simulator. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -30547,12 +31002,17 @@
       "id": "fs.atomic.atomic-int-least32-t",
       "header": "<atomic>",
       "entity": "atomic_int_least32_t",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Aliases are required iff the corresponding integer typedef exists, per [atomics.alias]. Their atomic specializations are indirect obligations. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/atomic",
+        "libstd/include/c++/v1/__etl/atomic_core.h"
+      ],
+      "test_paths": [
+        "test/libstd/atomic_types.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 13, 15 and 16, Clang 20 and 21, C++23 and C++26) and avr-g++ 14.3 compile for atmega328p and attiny84. The AVR code is checked by compilation and disassembly, not executed on a target or simulator. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -30563,12 +31023,17 @@
       "id": "fs.atomic.atomic-int-fast32-t",
       "header": "<atomic>",
       "entity": "atomic_int_fast32_t",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Aliases are required iff the corresponding integer typedef exists, per [atomics.alias]. Their atomic specializations are indirect obligations. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/atomic",
+        "libstd/include/c++/v1/__etl/atomic_core.h"
+      ],
+      "test_paths": [
+        "test/libstd/atomic_types.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 13, 15 and 16, Clang 20 and 21, C++23 and C++26) and avr-g++ 14.3 compile for atmega328p and attiny84. The AVR code is checked by compilation and disassembly, not executed on a target or simulator. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -30579,12 +31044,17 @@
       "id": "fs.atomic.atomic-int64-t",
       "header": "<atomic>",
       "entity": "atomic_int64_t",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Aliases are required iff the corresponding integer typedef exists, per [atomics.alias]. Their atomic specializations are indirect obligations. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/atomic",
+        "libstd/include/c++/v1/__etl/atomic_core.h"
+      ],
+      "test_paths": [
+        "test/libstd/atomic_types.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 13, 15 and 16, Clang 20 and 21, C++23 and C++26) and avr-g++ 14.3 compile for atmega328p and attiny84. The AVR code is checked by compilation and disassembly, not executed on a target or simulator. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -30595,12 +31065,17 @@
       "id": "fs.atomic.atomic-int-least64-t",
       "header": "<atomic>",
       "entity": "atomic_int_least64_t",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Aliases are required iff the corresponding integer typedef exists, per [atomics.alias]. Their atomic specializations are indirect obligations. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/atomic",
+        "libstd/include/c++/v1/__etl/atomic_core.h"
+      ],
+      "test_paths": [
+        "test/libstd/atomic_types.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 13, 15 and 16, Clang 20 and 21, C++23 and C++26) and avr-g++ 14.3 compile for atmega328p and attiny84. The AVR code is checked by compilation and disassembly, not executed on a target or simulator. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -30611,12 +31086,17 @@
       "id": "fs.atomic.atomic-int-fast64-t",
       "header": "<atomic>",
       "entity": "atomic_int_fast64_t",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Aliases are required iff the corresponding integer typedef exists, per [atomics.alias]. Their atomic specializations are indirect obligations. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/atomic",
+        "libstd/include/c++/v1/__etl/atomic_core.h"
+      ],
+      "test_paths": [
+        "test/libstd/atomic_types.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 13, 15 and 16, Clang 20 and 21, C++23 and C++26) and avr-g++ 14.3 compile for atmega328p and attiny84. The AVR code is checked by compilation and disassembly, not executed on a target or simulator. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -30627,12 +31107,17 @@
       "id": "fs.atomic.atomic-uint8-t",
       "header": "<atomic>",
       "entity": "atomic_uint8_t",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Aliases are required iff the corresponding integer typedef exists, per [atomics.alias]. Their atomic specializations are indirect obligations. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/atomic",
+        "libstd/include/c++/v1/__etl/atomic_core.h"
+      ],
+      "test_paths": [
+        "test/libstd/atomic_types.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 13, 15 and 16, Clang 20 and 21, C++23 and C++26) and avr-g++ 14.3 compile for atmega328p and attiny84. The AVR code is checked by compilation and disassembly, not executed on a target or simulator. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -30643,12 +31128,17 @@
       "id": "fs.atomic.atomic-uint-least8-t",
       "header": "<atomic>",
       "entity": "atomic_uint_least8_t",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Aliases are required iff the corresponding integer typedef exists, per [atomics.alias]. Their atomic specializations are indirect obligations. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/atomic",
+        "libstd/include/c++/v1/__etl/atomic_core.h"
+      ],
+      "test_paths": [
+        "test/libstd/atomic_types.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 13, 15 and 16, Clang 20 and 21, C++23 and C++26) and avr-g++ 14.3 compile for atmega328p and attiny84. The AVR code is checked by compilation and disassembly, not executed on a target or simulator. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -30659,12 +31149,17 @@
       "id": "fs.atomic.atomic-uint-fast8-t",
       "header": "<atomic>",
       "entity": "atomic_uint_fast8_t",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Aliases are required iff the corresponding integer typedef exists, per [atomics.alias]. Their atomic specializations are indirect obligations. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/atomic",
+        "libstd/include/c++/v1/__etl/atomic_core.h"
+      ],
+      "test_paths": [
+        "test/libstd/atomic_types.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 13, 15 and 16, Clang 20 and 21, C++23 and C++26) and avr-g++ 14.3 compile for atmega328p and attiny84. The AVR code is checked by compilation and disassembly, not executed on a target or simulator. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -30675,12 +31170,17 @@
       "id": "fs.atomic.atomic-uint16-t",
       "header": "<atomic>",
       "entity": "atomic_uint16_t",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Aliases are required iff the corresponding integer typedef exists, per [atomics.alias]. Their atomic specializations are indirect obligations. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/atomic",
+        "libstd/include/c++/v1/__etl/atomic_core.h"
+      ],
+      "test_paths": [
+        "test/libstd/atomic_types.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 13, 15 and 16, Clang 20 and 21, C++23 and C++26) and avr-g++ 14.3 compile for atmega328p and attiny84. The AVR code is checked by compilation and disassembly, not executed on a target or simulator. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -30691,12 +31191,17 @@
       "id": "fs.atomic.atomic-uint-least16-t",
       "header": "<atomic>",
       "entity": "atomic_uint_least16_t",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Aliases are required iff the corresponding integer typedef exists, per [atomics.alias]. Their atomic specializations are indirect obligations. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/atomic",
+        "libstd/include/c++/v1/__etl/atomic_core.h"
+      ],
+      "test_paths": [
+        "test/libstd/atomic_types.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 13, 15 and 16, Clang 20 and 21, C++23 and C++26) and avr-g++ 14.3 compile for atmega328p and attiny84. The AVR code is checked by compilation and disassembly, not executed on a target or simulator. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -30707,12 +31212,17 @@
       "id": "fs.atomic.atomic-uint-fast16-t",
       "header": "<atomic>",
       "entity": "atomic_uint_fast16_t",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Aliases are required iff the corresponding integer typedef exists, per [atomics.alias]. Their atomic specializations are indirect obligations. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/atomic",
+        "libstd/include/c++/v1/__etl/atomic_core.h"
+      ],
+      "test_paths": [
+        "test/libstd/atomic_types.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 13, 15 and 16, Clang 20 and 21, C++23 and C++26) and avr-g++ 14.3 compile for atmega328p and attiny84. The AVR code is checked by compilation and disassembly, not executed on a target or simulator. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -30723,12 +31233,17 @@
       "id": "fs.atomic.atomic-uint32-t",
       "header": "<atomic>",
       "entity": "atomic_uint32_t",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Aliases are required iff the corresponding integer typedef exists, per [atomics.alias]. Their atomic specializations are indirect obligations. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/atomic",
+        "libstd/include/c++/v1/__etl/atomic_core.h"
+      ],
+      "test_paths": [
+        "test/libstd/atomic_types.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 13, 15 and 16, Clang 20 and 21, C++23 and C++26) and avr-g++ 14.3 compile for atmega328p and attiny84. The AVR code is checked by compilation and disassembly, not executed on a target or simulator. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -30739,12 +31254,17 @@
       "id": "fs.atomic.atomic-uint-least32-t",
       "header": "<atomic>",
       "entity": "atomic_uint_least32_t",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Aliases are required iff the corresponding integer typedef exists, per [atomics.alias]. Their atomic specializations are indirect obligations. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/atomic",
+        "libstd/include/c++/v1/__etl/atomic_core.h"
+      ],
+      "test_paths": [
+        "test/libstd/atomic_types.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 13, 15 and 16, Clang 20 and 21, C++23 and C++26) and avr-g++ 14.3 compile for atmega328p and attiny84. The AVR code is checked by compilation and disassembly, not executed on a target or simulator. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -30755,12 +31275,17 @@
       "id": "fs.atomic.atomic-uint-fast32-t",
       "header": "<atomic>",
       "entity": "atomic_uint_fast32_t",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Aliases are required iff the corresponding integer typedef exists, per [atomics.alias]. Their atomic specializations are indirect obligations. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/atomic",
+        "libstd/include/c++/v1/__etl/atomic_core.h"
+      ],
+      "test_paths": [
+        "test/libstd/atomic_types.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 13, 15 and 16, Clang 20 and 21, C++23 and C++26) and avr-g++ 14.3 compile for atmega328p and attiny84. The AVR code is checked by compilation and disassembly, not executed on a target or simulator. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -30771,12 +31296,17 @@
       "id": "fs.atomic.atomic-uint64-t",
       "header": "<atomic>",
       "entity": "atomic_uint64_t",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Aliases are required iff the corresponding integer typedef exists, per [atomics.alias]. Their atomic specializations are indirect obligations. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/atomic",
+        "libstd/include/c++/v1/__etl/atomic_core.h"
+      ],
+      "test_paths": [
+        "test/libstd/atomic_types.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 13, 15 and 16, Clang 20 and 21, C++23 and C++26) and avr-g++ 14.3 compile for atmega328p and attiny84. The AVR code is checked by compilation and disassembly, not executed on a target or simulator. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -30787,12 +31317,17 @@
       "id": "fs.atomic.atomic-uint-least64-t",
       "header": "<atomic>",
       "entity": "atomic_uint_least64_t",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Aliases are required iff the corresponding integer typedef exists, per [atomics.alias]. Their atomic specializations are indirect obligations. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/atomic",
+        "libstd/include/c++/v1/__etl/atomic_core.h"
+      ],
+      "test_paths": [
+        "test/libstd/atomic_types.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 13, 15 and 16, Clang 20 and 21, C++23 and C++26) and avr-g++ 14.3 compile for atmega328p and attiny84. The AVR code is checked by compilation and disassembly, not executed on a target or simulator. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -30803,12 +31338,17 @@
       "id": "fs.atomic.atomic-uint-fast64-t",
       "header": "<atomic>",
       "entity": "atomic_uint_fast64_t",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Aliases are required iff the corresponding integer typedef exists, per [atomics.alias]. Their atomic specializations are indirect obligations. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/atomic",
+        "libstd/include/c++/v1/__etl/atomic_core.h"
+      ],
+      "test_paths": [
+        "test/libstd/atomic_types.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 13, 15 and 16, Clang 20 and 21, C++23 and C++26) and avr-g++ 14.3 compile for atmega328p and attiny84. The AVR code is checked by compilation and disassembly, not executed on a target or simulator. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -30819,12 +31359,17 @@
       "id": "fs.atomic.atomic-of-bool-end",
       "header": "<atomic>",
       "entity": "atomic<bool>",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Required as the target of a freestanding atomic alias by [freestanding.item]; all members of the primary template [atomics.types.generic] are covered. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/atomic",
+        "libstd/include/c++/v1/__etl/atomic_core.h"
+      ],
+      "test_paths": [
+        "test/libstd/atomic_types.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 13, 15 and 16, Clang 20 and 21, C++23 and C++26) and avr-g++ 14.3 compile for atmega328p and attiny84. The AVR code is checked by compilation and disassembly, not executed on a target or simulator. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -30835,12 +31380,17 @@
       "id": "fs.atomic.atomic-of-char-end",
       "header": "<atomic>",
       "entity": "atomic<char>",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Required as the target of a freestanding atomic alias by [freestanding.item]; all members, including integral operations, are covered. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/atomic",
+        "libstd/include/c++/v1/__etl/atomic_core.h"
+      ],
+      "test_paths": [
+        "test/libstd/atomic_integral.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 13, 15 and 16, Clang 20 and 21, C++23 and C++26) and avr-g++ 14.3 compile for atmega328p and attiny84. The AVR code is checked by compilation and disassembly, not executed on a target or simulator. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -30851,12 +31401,17 @@
       "id": "fs.atomic.atomic-of-signed-char-end",
       "header": "<atomic>",
       "entity": "atomic<signed char>",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Required as the target of a freestanding atomic alias by [freestanding.item]; all members, including integral operations, are covered. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/atomic",
+        "libstd/include/c++/v1/__etl/atomic_core.h"
+      ],
+      "test_paths": [
+        "test/libstd/atomic_integral.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 13, 15 and 16, Clang 20 and 21, C++23 and C++26) and avr-g++ 14.3 compile for atmega328p and attiny84. The AVR code is checked by compilation and disassembly, not executed on a target or simulator. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -30867,12 +31422,17 @@
       "id": "fs.atomic.atomic-of-unsigned-char-end",
       "header": "<atomic>",
       "entity": "atomic<unsigned char>",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Required as the target of a freestanding atomic alias by [freestanding.item]; all members, including integral operations, are covered. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/atomic",
+        "libstd/include/c++/v1/__etl/atomic_core.h"
+      ],
+      "test_paths": [
+        "test/libstd/atomic_integral.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 13, 15 and 16, Clang 20 and 21, C++23 and C++26) and avr-g++ 14.3 compile for atmega328p and attiny84. The AVR code is checked by compilation and disassembly, not executed on a target or simulator. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -30883,12 +31443,17 @@
       "id": "fs.atomic.atomic-of-short-end",
       "header": "<atomic>",
       "entity": "atomic<short>",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Required as the target of a freestanding atomic alias by [freestanding.item]; all members, including integral operations, are covered. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/atomic",
+        "libstd/include/c++/v1/__etl/atomic_core.h"
+      ],
+      "test_paths": [
+        "test/libstd/atomic_integral.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 13, 15 and 16, Clang 20 and 21, C++23 and C++26) and avr-g++ 14.3 compile for atmega328p and attiny84. The AVR code is checked by compilation and disassembly, not executed on a target or simulator. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -30899,12 +31464,17 @@
       "id": "fs.atomic.atomic-of-unsigned-short-end",
       "header": "<atomic>",
       "entity": "atomic<unsigned short>",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Required as the target of a freestanding atomic alias by [freestanding.item]; all members, including integral operations, are covered. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/atomic",
+        "libstd/include/c++/v1/__etl/atomic_core.h"
+      ],
+      "test_paths": [
+        "test/libstd/atomic_integral.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 13, 15 and 16, Clang 20 and 21, C++23 and C++26) and avr-g++ 14.3 compile for atmega328p and attiny84. The AVR code is checked by compilation and disassembly, not executed on a target or simulator. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -30915,12 +31485,17 @@
       "id": "fs.atomic.atomic-of-int-end",
       "header": "<atomic>",
       "entity": "atomic<int>",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Required as the target of a freestanding atomic alias by [freestanding.item]; all members, including integral operations, are covered. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/atomic",
+        "libstd/include/c++/v1/__etl/atomic_core.h"
+      ],
+      "test_paths": [
+        "test/libstd/atomic_integral.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 13, 15 and 16, Clang 20 and 21, C++23 and C++26) and avr-g++ 14.3 compile for atmega328p and attiny84. The AVR code is checked by compilation and disassembly, not executed on a target or simulator. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -30931,12 +31506,17 @@
       "id": "fs.atomic.atomic-of-unsigned-int-end",
       "header": "<atomic>",
       "entity": "atomic<unsigned int>",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Required as the target of a freestanding atomic alias by [freestanding.item]; all members, including integral operations, are covered. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/atomic",
+        "libstd/include/c++/v1/__etl/atomic_core.h"
+      ],
+      "test_paths": [
+        "test/libstd/atomic_integral.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 13, 15 and 16, Clang 20 and 21, C++23 and C++26) and avr-g++ 14.3 compile for atmega328p and attiny84. The AVR code is checked by compilation and disassembly, not executed on a target or simulator. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -30947,12 +31527,17 @@
       "id": "fs.atomic.atomic-of-long-end",
       "header": "<atomic>",
       "entity": "atomic<long>",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Required as the target of a freestanding atomic alias by [freestanding.item]; all members, including integral operations, are covered. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/atomic",
+        "libstd/include/c++/v1/__etl/atomic_core.h"
+      ],
+      "test_paths": [
+        "test/libstd/atomic_integral.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 13, 15 and 16, Clang 20 and 21, C++23 and C++26) and avr-g++ 14.3 compile for atmega328p and attiny84. The AVR code is checked by compilation and disassembly, not executed on a target or simulator. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -30963,12 +31548,17 @@
       "id": "fs.atomic.atomic-of-unsigned-long-end",
       "header": "<atomic>",
       "entity": "atomic<unsigned long>",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Required as the target of a freestanding atomic alias by [freestanding.item]; all members, including integral operations, are covered. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/atomic",
+        "libstd/include/c++/v1/__etl/atomic_core.h"
+      ],
+      "test_paths": [
+        "test/libstd/atomic_integral.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 13, 15 and 16, Clang 20 and 21, C++23 and C++26) and avr-g++ 14.3 compile for atmega328p and attiny84. The AVR code is checked by compilation and disassembly, not executed on a target or simulator. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -30979,12 +31569,17 @@
       "id": "fs.atomic.atomic-of-long-long-end",
       "header": "<atomic>",
       "entity": "atomic<long long>",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Required as the target of a freestanding atomic alias by [freestanding.item]; all members, including integral operations, are covered. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/atomic",
+        "libstd/include/c++/v1/__etl/atomic_core.h"
+      ],
+      "test_paths": [
+        "test/libstd/atomic_integral.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 13, 15 and 16, Clang 20 and 21, C++23 and C++26) and avr-g++ 14.3 compile for atmega328p and attiny84. The AVR code is checked by compilation and disassembly, not executed on a target or simulator. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -30995,12 +31590,17 @@
       "id": "fs.atomic.atomic-of-unsigned-long-long-end",
       "header": "<atomic>",
       "entity": "atomic<unsigned long long>",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Required as the target of a freestanding atomic alias by [freestanding.item]; all members, including integral operations, are covered. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/atomic",
+        "libstd/include/c++/v1/__etl/atomic_core.h"
+      ],
+      "test_paths": [
+        "test/libstd/atomic_integral.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 13, 15 and 16, Clang 20 and 21, C++23 and C++26) and avr-g++ 14.3 compile for atmega328p and attiny84. The AVR code is checked by compilation and disassembly, not executed on a target or simulator. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -31011,12 +31611,17 @@
       "id": "fs.atomic.atomic-of-char8-t-end",
       "header": "<atomic>",
       "entity": "atomic<char8_t>",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Required as the target of a freestanding atomic alias by [freestanding.item]; all members, including integral operations, are covered. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/atomic",
+        "libstd/include/c++/v1/__etl/atomic_core.h"
+      ],
+      "test_paths": [
+        "test/libstd/atomic_integral.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 13, 15 and 16, Clang 20 and 21, C++23 and C++26) and avr-g++ 14.3 compile for atmega328p and attiny84. The AVR code is checked by compilation and disassembly, not executed on a target or simulator. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -31027,12 +31632,17 @@
       "id": "fs.atomic.atomic-of-char16-t-end",
       "header": "<atomic>",
       "entity": "atomic<char16_t>",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Required as the target of a freestanding atomic alias by [freestanding.item]; all members, including integral operations, are covered. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/atomic",
+        "libstd/include/c++/v1/__etl/atomic_core.h"
+      ],
+      "test_paths": [
+        "test/libstd/atomic_integral.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 13, 15 and 16, Clang 20 and 21, C++23 and C++26) and avr-g++ 14.3 compile for atmega328p and attiny84. The AVR code is checked by compilation and disassembly, not executed on a target or simulator. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -31043,12 +31653,17 @@
       "id": "fs.atomic.atomic-of-char32-t-end",
       "header": "<atomic>",
       "entity": "atomic<char32_t>",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Required as the target of a freestanding atomic alias by [freestanding.item]; all members, including integral operations, are covered. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/atomic",
+        "libstd/include/c++/v1/__etl/atomic_core.h"
+      ],
+      "test_paths": [
+        "test/libstd/atomic_integral.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 13, 15 and 16, Clang 20 and 21, C++23 and C++26) and avr-g++ 14.3 compile for atmega328p and attiny84. The AVR code is checked by compilation and disassembly, not executed on a target or simulator. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -31059,12 +31674,17 @@
       "id": "fs.atomic.atomic-of-wchar-t-end",
       "header": "<atomic>",
       "entity": "atomic<wchar_t>",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Required as the target of a freestanding atomic alias by [freestanding.item]; all members, including integral operations, are covered. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/atomic",
+        "libstd/include/c++/v1/__etl/atomic_core.h"
+      ],
+      "test_paths": [
+        "test/libstd/atomic_integral.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 13, 15 and 16, Clang 20 and 21, C++23 and C++26) and avr-g++ 14.3 compile for atmega328p and attiny84. The AVR code is checked by compilation and disassembly, not executed on a target or simulator. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -31119,12 +31739,17 @@
       "id": "fs.atomic.atomic-of-floating-point-end",
       "header": "<atomic>",
       "entity": "atomic<floating-point>",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Entire specialized atomic/atomic_ref contract, including arithmetic operations, for all corresponding supported types. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/atomic",
+        "libstd/include/c++/v1/__etl/atomic_core.h"
+      ],
+      "test_paths": [
+        "test/libstd/atomic_integral.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 13, 15 and 16, Clang 20 and 21, C++23 and C++26) and avr-g++ 14.3 compile for atmega328p and attiny84. The AVR code is checked by compilation and disassembly, not executed on a target or simulator. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn; atomics.types.float; atomics.ref.int; atomics.ref.float",
@@ -31135,15 +31760,20 @@
       "id": "fs.atomic.atomic-ref-of-integral-end",
       "header": "<atomic>",
       "entity": "atomic_ref<integral>",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_atomic_ref",
         "value": 201806
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Entire specialized atomic/atomic_ref contract, including arithmetic operations, for all corresponding supported types.",
+      "source_paths": [
+        "libstd/include/c++/v1/atomic",
+        "libstd/include/c++/v1/__etl/atomic_core.h"
+      ],
+      "test_paths": [
+        "test/libstd/atomic_ref.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 13, 15 and 16, Clang 20 and 21, C++23 and C++26) and avr-g++ 14.3 compile for atmega328p and attiny84. The AVR code is checked by compilation and disassembly, not executed on a target or simulator.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn; atomics.types.float; atomics.ref.int; atomics.ref.float",
@@ -31154,15 +31784,20 @@
       "id": "fs.atomic.atomic-ref-of-floating-point-end",
       "header": "<atomic>",
       "entity": "atomic_ref<floating-point>",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_atomic_ref",
         "value": 201806
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Entire specialized atomic/atomic_ref contract, including arithmetic operations, for all corresponding supported types.",
+      "source_paths": [
+        "libstd/include/c++/v1/atomic",
+        "libstd/include/c++/v1/__etl/atomic_core.h"
+      ],
+      "test_paths": [
+        "test/libstd/atomic_ref.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 13, 15 and 16, Clang 20 and 21, C++23 and C++26) and avr-g++ 14.3 compile for atmega328p and attiny84. The AVR code is checked by compilation and disassembly, not executed on a target or simulator.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn; atomics.types.float; atomics.ref.int; atomics.ref.float",
