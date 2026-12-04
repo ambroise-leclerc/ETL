@@ -22,6 +22,11 @@ static_assert(is<std::ratio_add<ratio<1, 6>, ratio<1, 3>>, 1, 2>);
 static_assert(is<std::ratio_add<ratio<-1, 2>, ratio<1, 2>>, 0>);
 static_assert(is<std::ratio_add<ratio<1, max>, ratio<1, max>>, 2, max>);
 static_assert(is<std::ratio_subtract<ratio<1, 2>, ratio<1, 3>>, 1, 6>);
+// Cross products overflowing intmax_t, with a representable result
+static_assert(is<std::ratio_add<ratio<max, 2>, ratio<-max, 3>>, max, 6>);
+static_assert(is<std::ratio_subtract<ratio<-max, 2>, ratio<-max, 3>>, -max, 6>);
+static_assert(is<std::ratio_subtract<ratio<max, 3>, ratio<max, 3>>, 0>);
+static_assert(is<std::ratio_add<ratio<max, 4>, ratio<max, 4>>, max, 2>);
 static_assert(is<std::ratio_subtract<ratio<1, 3>, ratio<1, 2>>, -1, 6>);
 static_assert(is<std::ratio_multiply<ratio<2, 3>, ratio<3, 4>>, 1, 2>);
 static_assert(is<std::ratio_multiply<ratio<max, 3>, ratio<3, max>>, 1>);

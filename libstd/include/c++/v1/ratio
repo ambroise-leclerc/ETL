@@ -66,10 +66,55 @@ consteval ratio_value ratio_checked_mul(intmax_t a, intmax_t b) {
     return {overflow ? 0 : result, overflow};
 }
 
-consteval ratio_value ratio_checked_add(intmax_t a, intmax_t b) {
-    intmax_t result = 0;
-    const bool overflow = __builtin_add_overflow(a, b, &result) || result < -ratio_max;
-    return {overflow ? 0 : result, overflow};
+// Sign and 128-bit magnitude, for the intermediate results of ratio_add and ratio_subtract
+struct ratio_wide {
+    bool negative;
+    uintmax_t high;
+    uintmax_t low;
+};
+
+consteval ratio_wide ratio_wide_mul(intmax_t a, intmax_t b) {
+    const uintmax_t x = static_cast<uintmax_t>(ratio_abs(a));
+    const uintmax_t y = static_cast<uintmax_t>(ratio_abs(b));
+    const uintmax_t mask = 0xffffffffu;
+    const uintmax_t low = (x & mask) * (y & mask);
+    const uintmax_t middle = (x >> 32) * (y & mask) + (low >> 32);
+    const uintmax_t cross = (x & mask) * (y >> 32) + (middle & mask);
+    return {(a < 0) != (b < 0), (x >> 32) * (y >> 32) + (middle >> 32) + (cross >> 32), (cross << 32) | (low & mask)};
+}
+
+// The magnitudes are below 2^126, so their sum cannot overflow
+consteval ratio_wide ratio_wide_add(ratio_wide a, ratio_wide b) {
+    if (a.negative == b.negative) {
+        const uintmax_t low = a.low + b.low;
+        return {a.negative, a.high + b.high + (low < a.low ? 1 : 0), low};
+    }
+    if (a.high < b.high || (a.high == b.high && a.low < b.low)) {
+        const ratio_wide swapped = a;
+        a = b;
+        b = swapped;
+    }
+    const ratio_wide result{a.negative, a.high - b.high - (a.low < b.low ? 1 : 0), a.low - b.low};
+    return {result.negative && (result.high != 0 || result.low != 0), result.high, result.low};
+}
+
+struct ratio_division {
+    ratio_wide quotient;
+    uintmax_t remainder;
+};
+
+// Long division by a positive intmax_t: twice the remainder fits in uintmax_t
+consteval ratio_division ratio_wide_divide(ratio_wide value, intmax_t divisor) {
+    ratio_division result{{value.negative, 0, 0}, 0};
+    for (int bit = 127; bit >= 0; --bit) {
+        const uintmax_t word = bit >= 64 ? value.high : value.low;
+        result.remainder = (result.remainder << 1) | ((word >> (bit % 64)) & 1);
+        if (result.remainder >= static_cast<uintmax_t>(divisor)) {
+            result.remainder -= static_cast<uintmax_t>(divisor);
+            (bit >= 64 ? result.quotient.high : result.quotient.low) |= uintmax_t(1) << (bit % 64);
+        }
+    }
+    return result;
 }
 
 // Continued fraction comparison of two non-negative fractions: no product, so no overflow
@@ -138,14 +183,16 @@ template <typename R1, typename R2> struct ratio_quotient {
 
 template <typename R1, typename R2, intmax_t Sign> struct ratio_sum {
     static constexpr intmax_t g = ratio_gcd(R1::den, R2::den);
-    static constexpr ratio_value left = ratio_checked_mul(R1::num, R2::den / g);
-    static constexpr ratio_value right = ratio_checked_mul(Sign * R2::num, R1::den / g);
-    static constexpr ratio_value sum = ratio_checked_add(left.value, right.value);
+    // The cross products are computed on 128 bits: their sum may cancel into a representable ratio
+    static constexpr ratio_wide sum =
+        ratio_wide_add(ratio_wide_mul(R1::num, R2::den / g), ratio_wide_mul(Sign * R2::num, R1::den / g));
     // The sum and the common factor of the denominators may still share a factor
-    static constexpr intmax_t g2 = ratio_gcd(sum.value, g);
+    static constexpr intmax_t g2 = ratio_gcd(static_cast<intmax_t>(ratio_wide_divide(sum, g).remainder), g);
+    static constexpr ratio_wide reduced = ratio_wide_divide(sum, g2).quotient;
     static constexpr ratio_value den = ratio_checked_mul(R1::den / g2, R2::den / g);
-    static_assert(!left.overflow && !right.overflow && !sum.overflow && !den.overflow, "the ratio is not representable");
-    using type = typename std::ratio<sum.value / g2, den.value>::type;
+    static_assert(reduced.high == 0 && reduced.low <= static_cast<uintmax_t>(ratio_max) && !den.overflow,
+                  "the ratio is not representable");
+    using type = typename std::ratio<(sum.negative ? -1 : 1) * static_cast<intmax_t>(reduced.low), den.value>::type;
 };
 
 // The greatest common measure of two periods, for the common_type of durations
