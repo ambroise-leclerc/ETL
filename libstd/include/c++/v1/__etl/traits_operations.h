@@ -34,6 +34,8 @@
 #pragma once
 #include "../cstddef"
 
+#define __cpp_lib_logical_traits 201510L
+
 namespace std {
 
 template<typename T, T v>
@@ -57,6 +59,24 @@ template<typename T, typename U> constexpr bool is_same_v = is_same<T, U>::value
 template<bool, typename T, typename F>    struct conditional { using type = T; };
 template<typename T, typename F>          struct conditional<false, T, F> { using type = F; };
 template<bool B, typename T, typename F > using conditional_t = typename conditional<B, T, F>::type;
+
+// Logical operator traits [meta.logical]. The result derives from the first decisive operand, or from the
+// last one, and the operands that follow it are never instantiated.
+template<typename... B> struct conjunction : true_type {};
+template<typename B1> struct conjunction<B1> : B1 {};
+template<typename B1, typename B2, typename... Bn>
+struct conjunction<B1, B2, Bn...> : conditional_t<bool(B1::value), conjunction<B2, Bn...>, B1> {};
+
+template<typename... B> struct disjunction : false_type {};
+template<typename B1> struct disjunction<B1> : B1 {};
+template<typename B1, typename B2, typename... Bn>
+struct disjunction<B1, B2, Bn...> : conditional_t<bool(B1::value), B1, disjunction<B2, Bn...>> {};
+
+template<typename B> struct negation : bool_constant<!bool(B::value)> {};
+
+template<typename... B> inline constexpr bool conjunction_v = conjunction<B...>::value;
+template<typename... B> inline constexpr bool disjunction_v = disjunction<B...>::value;
+template<typename B> inline constexpr bool negation_v = negation<B>::value;
 
 template<typename T> struct remove_const          { using type = T; };
 template<typename T> struct remove_const<const T> { using type = T; };

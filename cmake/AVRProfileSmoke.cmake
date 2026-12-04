@@ -26,6 +26,7 @@ function(etl_add_libstd_avr_compile_test name source)
     endforeach()
 endfunction()
 etl_add_libstd_avr_compile_test(integer_sequence test/libstd/integer_sequence.cpp)
+etl_add_libstd_avr_compile_test(logical_traits test/libstd/logical_traits.cpp)
 
 foreach(profile minimal full)
     if (profile STREQUAL "minimal")

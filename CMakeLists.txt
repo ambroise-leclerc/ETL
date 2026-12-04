@@ -208,6 +208,8 @@ if (ETL_BUILD_HOST_TESTS)
         set_tests_properties(libstd-integer-sequence-non-integral PROPERTIES PASS_REGULAR_EXPRESSION "not an integral type")
     endif ()
 
+    etl_add_libstd_isolated_test(logical-traits test/libstd/logical_traits.cpp TEST_NAME libstd-logical-traits)
+
     # Intentional failures: the harness must turn them into a non-zero exit status
     etl_add_libstd_isolated_test(failing-fixture test/libstd_harness/failing_fixture.cpp)
     if (BUILD_TESTING)

@@ -10255,15 +10255,19 @@
       "id": "fs.type-traits.conjunction",
       "header": "<type_traits>",
       "entity": "conjunction",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_logical_traits",
         "value": 201510
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/__etl/traits_operations.h"
+      ],
+      "test_paths": [
+        "test/libstd/logical_traits.cpp"
+      ],
+      "notes": "Checked against [meta.logical]: base selection and short circuit.",
       "normative_reference": {
         "document": "N4950",
         "section": "meta.type.synop",
@@ -10274,15 +10278,19 @@
       "id": "fs.type-traits.conjunction-v",
       "header": "<type_traits>",
       "entity": "conjunction_v",
-      "status": "missing",
+      "status": "implemented",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_type_trait_variable_templates",
         "value": 201510
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/__etl/traits_operations.h"
+      ],
+      "test_paths": [
+        "test/libstd/logical_traits.cpp"
+      ],
+      "notes": "Implemented and tested; the shared variable-template feature macro is not defined until all <type_traits> variable templates exist.",
       "normative_reference": {
         "document": "N4950",
         "section": "meta.type.synop",
@@ -10293,15 +10301,19 @@
       "id": "fs.type-traits.disjunction",
       "header": "<type_traits>",
       "entity": "disjunction",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_logical_traits",
         "value": 201510
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/__etl/traits_operations.h"
+      ],
+      "test_paths": [
+        "test/libstd/logical_traits.cpp"
+      ],
+      "notes": "Checked against [meta.logical]: base selection and short circuit.",
       "normative_reference": {
         "document": "N4950",
         "section": "meta.type.synop",
@@ -10312,15 +10324,19 @@
       "id": "fs.type-traits.disjunction-v",
       "header": "<type_traits>",
       "entity": "disjunction_v",
-      "status": "missing",
+      "status": "implemented",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_type_trait_variable_templates",
         "value": 201510
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/__etl/traits_operations.h"
+      ],
+      "test_paths": [
+        "test/libstd/logical_traits.cpp"
+      ],
+      "notes": "Implemented and tested; the shared variable-template feature macro is not defined until all <type_traits> variable templates exist.",
       "normative_reference": {
         "document": "N4950",
         "section": "meta.type.synop",
@@ -10331,15 +10347,19 @@
       "id": "fs.type-traits.negation",
       "header": "<type_traits>",
       "entity": "negation",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_logical_traits",
         "value": 201510
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/__etl/traits_operations.h"
+      ],
+      "test_paths": [
+        "test/libstd/logical_traits.cpp"
+      ],
+      "notes": "Checked against [meta.logical]: base selection and short circuit.",
       "normative_reference": {
         "document": "N4950",
         "section": "meta.type.synop",
@@ -10350,15 +10370,19 @@
       "id": "fs.type-traits.negation-v",
       "header": "<type_traits>",
       "entity": "negation_v",
-      "status": "missing",
+      "status": "implemented",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_type_trait_variable_templates",
         "value": 201510
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/__etl/traits_operations.h"
+      ],
+      "test_paths": [
+        "test/libstd/logical_traits.cpp"
+      ],
+      "notes": "Implemented and tested; the shared variable-template feature macro is not defined until all <type_traits> variable templates exist.",
       "normative_reference": {
         "document": "N4950",
         "section": "meta.type.synop",
