@@ -97,6 +97,76 @@ TEST_CASE("atomic_ref of pointers and floating-point values") {
     CHECK(flag);
 }
 
+// Trivially copyable but not assignable
+struct constant {
+    const int n;
+};
+// Its address is only given by __builtin_addressof
+struct no_address {
+    int n;
+    void operator&() const = delete;
+};
+
+TEST_CASE("atomic_ref of a type which cannot be assigned") {
+    alignas(atomic_ref<constant>::required_alignment) constant object{3};
+    const atomic_ref<constant> a(object);
+    CHECK_EQ(a.load().n, 3);
+    a.store(constant{4});
+    CHECK_EQ(a.exchange(constant{5}).n, 4);
+    constant expected{5};
+    CHECK(a.compare_exchange_strong(expected, constant{6}));
+    CHECK_EQ(object.n, 6);
+}
+
+TEST_CASE("atomics of a type which deletes operator&") {
+    atomic<no_address> a(no_address{1});
+    CHECK_EQ(a.load().n, 1);
+    a.store(no_address{2});
+    CHECK_EQ(a.exchange(no_address{3}).n, 2);
+    no_address expected{0};
+    CHECK(!a.compare_exchange_strong(expected, no_address{4}));
+    CHECK(a.compare_exchange_strong(expected, no_address{4}));
+    a.wait(no_address{0});
+    alignas(atomic_ref<no_address>::required_alignment) no_address object{7};
+    CHECK_EQ(atomic_ref<no_address>(object).load().n, 7);
+}
+
+// No overflow of a signed type in the byte offset, even for addresses which are meaningless
+TEST_CASE("atomic pointer arithmetic does not overflow") {
+    short values[4] = {};
+    atomic<short *> a(values);
+    const ptrdiff_t largest = __PTRDIFF_MAX__;
+    const ptrdiff_t smallest = -__PTRDIFF_MAX__ - 1;
+    a.fetch_add(largest);
+    a.fetch_sub(largest);
+    CHECK(a.load() == values);
+    a.fetch_sub(smallest);
+    a.fetch_sub(smallest);
+    a += largest;
+    a -= largest;
+    CHECK(a.load() == values);
+    alignas(atomic_ref<short *>::required_alignment) short *pointer = values;
+    const atomic_ref<short *> r(pointer);
+    r.fetch_sub(smallest);
+    r.fetch_sub(smallest);
+    r += largest;
+    r -= largest;
+    CHECK(++r == values + 1);
+    CHECK(r.fetch_sub(1) == values + 1);
+    CHECK(pointer == values);
+}
+
+#if !defined(__AVR__)
+// The success order is strengthened for the builtin, the failure order is kept
+using std::__etl::atomic_success_order;
+static_assert(atomic_success_order(memory_order::relaxed, memory_order::acquire) == memory_order::acquire);
+static_assert(atomic_success_order(memory_order::release, memory_order::acquire) == memory_order::acq_rel);
+static_assert(atomic_success_order(memory_order::consume, memory_order::acquire) == memory_order::acquire);
+static_assert(atomic_success_order(memory_order::acq_rel, memory_order::seq_cst) == memory_order::seq_cst);
+static_assert(atomic_success_order(memory_order::release, memory_order::relaxed) == memory_order::release);
+static_assert(atomic_success_order(memory_order::seq_cst, memory_order::acquire) == memory_order::seq_cst);
+#endif
+
 #if __LDBL_MANT_DIG__ == 64
 TEST_CASE("atomic_ref of an x87 long double ignores its padding") {
     alignas(atomic_ref<long double>::required_alignment) long double object = 1;

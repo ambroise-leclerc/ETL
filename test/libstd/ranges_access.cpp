@@ -124,3 +124,59 @@ TEST_CASE("range access, view_interface and subrange") {
     CHECK(interface());
     CHECK(subranges());
 }
+
+namespace {
+// The member begin returns a reference to a move only iterator: auto(t.begin()) is not valid, ADL is tried
+struct only_movable {
+    using value_type = int;
+    using difference_type = ptrdiff_t;
+    int *p = nullptr;
+    only_movable() = default;
+    constexpr explicit only_movable(int *q) : p(q) {}
+    only_movable(only_movable &&) = default;
+    only_movable &operator=(only_movable &&) = default;
+    constexpr int &operator*() const { return *p; }
+    constexpr only_movable &operator++() {
+        ++p;
+        return *this;
+    }
+    constexpr void operator++(int) { ++p; }
+};
+struct hides_begin {
+    only_movable member{};
+    int v[2] = {4, 5};
+    constexpr only_movable &begin() { return member; }
+    friend constexpr int *begin(hides_begin &h) { return h.v; }
+};
+constexpr bool falls_back_to_adl() {
+    hides_begin h;
+    return *r::begin(h) == 4;
+}
+static_assert(falls_back_to_adl());
+
+// A single pass range which only knows its size before begin()
+struct size_before_begin {
+    int *first = nullptr;
+    int *last = nullptr;
+    bool started = false;
+    struct end_of {
+        const int *p = nullptr;
+        friend constexpr bool operator==(const only_movable &i, const end_of &s) { return i.p == s.p; }
+    };
+    constexpr only_movable begin() {
+        started = true;
+        return only_movable{first};
+    }
+    constexpr end_of end() const { return {last}; }
+    constexpr unsigned size() const { return started ? 0u : static_cast<unsigned>(last - first); }
+};
+} // namespace
+template <> inline constexpr bool std::ranges::enable_borrowed_range<size_before_begin> = true;
+namespace {
+constexpr bool reads_size_first() {
+    int a[3] = {1, 2, 3};
+    r::subrange<only_movable, size_before_begin::end_of, r::subrange_kind::sized> s(size_before_begin{a, a + 3});
+    return s.size() == 3;
+}
+static_assert(reads_size_first());
+} // namespace

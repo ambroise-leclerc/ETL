@@ -32,11 +32,11 @@ void begin() = delete;
 
 template <typename T>
 concept member = requires(T &t) {
-    { __etl::decay_copy(t.begin()) } -> input_or_output_iterator;
+    { auto(t.begin()) } -> input_or_output_iterator;
 };
 template <typename T>
 concept adl = class_or_enumeration<T> && requires(T &t) {
-    { __etl::decay_copy(begin(t)) } -> input_or_output_iterator;
+    { auto(begin(t)) } -> input_or_output_iterator;
 };
 
 struct function {
@@ -47,9 +47,9 @@ struct function {
             static_assert(sizeof(remove_all_extents_t<remove_reference_t<T>>) > 0, "incomplete array element type");
             return t + 0;
         } else if constexpr (member<remove_reference_t<T>>) {
-            return __etl::decay_copy(t.begin());
+            return auto(t.begin());
         } else {
-            return __etl::decay_copy(begin(t));
+            return auto(begin(t));
         }
     }
 
@@ -58,9 +58,9 @@ private:
         if constexpr (is_array_v<T>) {
             return true;
         } else if constexpr (member<T>) {
-            return noexcept(__etl::decay_copy(std::declval<T &>().begin()));
+            return noexcept(auto(std::declval<T &>().begin()));
         } else {
-            return noexcept(__etl::decay_copy(begin(std::declval<T &>())));
+            return noexcept(auto(begin(std::declval<T &>())));
         }
     }
 };
@@ -79,12 +79,12 @@ void end() = delete;
 template <typename T>
 concept member = requires(T &t) {
     typename ranges::iterator_t<T>;
-    { __etl::decay_copy(t.end()) } -> sentinel_for<ranges::iterator_t<T>>;
+    { auto(t.end()) } -> sentinel_for<ranges::iterator_t<T>>;
 };
 template <typename T>
 concept adl = class_or_enumeration<T> && requires(T &t) {
     typename ranges::iterator_t<T>;
-    { __etl::decay_copy(end(t)) } -> sentinel_for<ranges::iterator_t<T>>;
+    { auto(end(t)) } -> sentinel_for<ranges::iterator_t<T>>;
 };
 
 struct function {
@@ -94,9 +94,9 @@ struct function {
         if constexpr (is_bounded_array_v<remove_reference_t<T>>) {
             return t + extent_v<remove_reference_t<T>>;
         } else if constexpr (member<remove_reference_t<T>>) {
-            return __etl::decay_copy(t.end());
+            return auto(t.end());
         } else {
-            return __etl::decay_copy(end(t));
+            return auto(end(t));
         }
     }
 
@@ -105,9 +105,9 @@ private:
         if constexpr (is_bounded_array_v<T>) {
             return true;
         } else if constexpr (member<T>) {
-            return noexcept(__etl::decay_copy(std::declval<T &>().end()));
+            return noexcept(auto(std::declval<T &>().end()));
         } else {
-            return noexcept(__etl::decay_copy(end(std::declval<T &>())));
+            return noexcept(auto(end(std::declval<T &>())));
         }
     }
 };
@@ -126,11 +126,11 @@ template <typename T>
 concept sizable = !ranges::disable_sized_range<remove_cv_t<T>>;
 template <typename T>
 concept member = sizable<T> && requires(T &t) {
-    { __etl::decay_copy(t.size()) } -> integer_like;
+    { auto(t.size()) } -> integer_like;
 };
 template <typename T>
 concept adl = sizable<T> && class_or_enumeration<T> && requires(T &t) {
-    { __etl::decay_copy(size(t)) } -> integer_like;
+    { auto(size(t)) } -> integer_like;
 };
 template <typename T>
 concept difference = requires(T &t) {
@@ -146,9 +146,9 @@ struct function {
         if constexpr (is_bounded_array_v<remove_reference_t<T>>) {
             return static_cast<size_t>(extent_v<remove_reference_t<T>>);
         } else if constexpr (member<remove_reference_t<T>>) {
-            return __etl::decay_copy(t.size());
+            return auto(t.size());
         } else if constexpr (adl<remove_reference_t<T>>) {
-            return __etl::decay_copy(size(t));
+            return auto(size(t));
         } else {
             const auto distance = ranges::end(t) - ranges::begin(t);
             return static_cast<make_unsigned_t<remove_const_t<decltype(distance)>>>(distance);
@@ -160,9 +160,9 @@ private:
         if constexpr (is_bounded_array_v<T>) {
             return true;
         } else if constexpr (member<T>) {
-            return noexcept(__etl::decay_copy(std::declval<T &>().size()));
+            return noexcept(auto(std::declval<T &>().size()));
         } else if constexpr (adl<T>) {
-            return noexcept(__etl::decay_copy(size(std::declval<T &>())));
+            return noexcept(auto(size(std::declval<T &>())));
         } else {
             return noexcept(ranges::end(std::declval<T &>()) - ranges::begin(std::declval<T &>()));
         }
@@ -263,7 +263,7 @@ template <typename P>
 concept object_pointer = is_pointer_v<P> && is_object_v<remove_pointer_t<P>>;
 template <typename T>
 concept data_member = requires(T &t) {
-    { __etl::decay_copy(t.data()) } -> object_pointer;
+    { auto(t.data()) } -> object_pointer;
 };
 template <typename T>
 concept data_contiguous = requires(T &t) {
@@ -275,7 +275,7 @@ struct ranges_data {
         requires data_member<remove_reference_t<T>> || data_contiguous<remove_reference_t<T>>
     [[nodiscard]] constexpr auto operator()(T &&t) const noexcept(nothrow<remove_reference_t<T>>()) {
         if constexpr (data_member<remove_reference_t<T>>) {
-            return __etl::decay_copy(t.data());
+            return auto(t.data());
         } else {
             return std::to_address(ranges::begin(t));
         }
@@ -284,7 +284,7 @@ struct ranges_data {
 private:
     template <typename T> static consteval bool nothrow() {
         if constexpr (data_member<T>) {
-            return noexcept(__etl::decay_copy(std::declval<T &>().data()));
+            return noexcept(auto(std::declval<T &>().data()));
         } else {
             return noexcept(std::to_address(ranges::begin(std::declval<T &>())));
         }
@@ -298,11 +298,11 @@ void rbegin() = delete;
 
 template <typename T>
 concept member = requires(T &t) {
-    { __etl::decay_copy(t.rbegin()) } -> input_or_output_iterator;
+    { auto(t.rbegin()) } -> input_or_output_iterator;
 };
 template <typename T>
 concept adl = class_or_enumeration<T> && requires(T &t) {
-    { __etl::decay_copy(rbegin(t)) } -> input_or_output_iterator;
+    { auto(rbegin(t)) } -> input_or_output_iterator;
 };
 template <typename T>
 concept reversible = requires(T &t) {
@@ -315,9 +315,9 @@ struct function {
         requires member<remove_reference_t<T>> || adl<remove_reference_t<T>> || reversible<remove_reference_t<T>>
     [[nodiscard]] constexpr auto operator()(T &&t) const noexcept(nothrow<remove_reference_t<T>>()) {
         if constexpr (member<remove_reference_t<T>>) {
-            return __etl::decay_copy(t.rbegin());
+            return auto(t.rbegin());
         } else if constexpr (adl<remove_reference_t<T>>) {
-            return __etl::decay_copy(rbegin(t));
+            return auto(rbegin(t));
         } else {
             return std::make_reverse_iterator(ranges::end(t));
         }
@@ -326,9 +326,9 @@ struct function {
 private:
     template <typename T> static consteval bool nothrow() {
         if constexpr (member<T>) {
-            return noexcept(__etl::decay_copy(std::declval<T &>().rbegin()));
+            return noexcept(auto(std::declval<T &>().rbegin()));
         } else if constexpr (adl<T>) {
-            return noexcept(__etl::decay_copy(rbegin(std::declval<T &>())));
+            return noexcept(auto(rbegin(std::declval<T &>())));
         } else {
             return noexcept(std::make_reverse_iterator(ranges::end(std::declval<T &>())));
         }
@@ -351,12 +351,12 @@ void rend() = delete;
 template <typename T>
 concept member = requires(T &t) {
     ranges::rbegin(t);
-    { __etl::decay_copy(t.rend()) } -> sentinel_for<decltype(ranges::rbegin(t))>;
+    { auto(t.rend()) } -> sentinel_for<decltype(ranges::rbegin(t))>;
 };
 template <typename T>
 concept adl = class_or_enumeration<T> && requires(T &t) {
     ranges::rbegin(t);
-    { __etl::decay_copy(rend(t)) } -> sentinel_for<decltype(ranges::rbegin(t))>;
+    { auto(rend(t)) } -> sentinel_for<decltype(ranges::rbegin(t))>;
 };
 
 struct function {
@@ -364,9 +364,9 @@ struct function {
         requires member<remove_reference_t<T>> || adl<remove_reference_t<T>> || rbegin_cpo::reversible<remove_reference_t<T>>
     [[nodiscard]] constexpr auto operator()(T &&t) const noexcept(nothrow<remove_reference_t<T>>()) {
         if constexpr (member<remove_reference_t<T>>) {
-            return __etl::decay_copy(t.rend());
+            return auto(t.rend());
         } else if constexpr (adl<remove_reference_t<T>>) {
-            return __etl::decay_copy(rend(t));
+            return auto(rend(t));
         } else {
             return std::make_reverse_iterator(ranges::begin(t));
         }
@@ -375,9 +375,9 @@ struct function {
 private:
     template <typename T> static consteval bool nothrow() {
         if constexpr (member<T>) {
-            return noexcept(__etl::decay_copy(std::declval<T &>().rend()));
+            return noexcept(auto(std::declval<T &>().rend()));
         } else if constexpr (adl<T>) {
-            return noexcept(__etl::decay_copy(rend(std::declval<T &>())));
+            return noexcept(auto(rend(std::declval<T &>())));
         } else {
             return noexcept(std::make_reverse_iterator(ranges::begin(std::declval<T &>())));
         }

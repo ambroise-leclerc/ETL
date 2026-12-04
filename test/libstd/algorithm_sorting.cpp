@@ -336,3 +336,28 @@ TEST_CASE("an adversarial comparison leaves sort and nth_element within their bo
         }
     }
 }
+
+namespace {
+// A projection which takes a non-const reference: the merge must not add const to the pivot
+bool merges_with_mutable_projection() {
+    auto self = [](int &v) { return v; };
+    int a[3] = {2, 1, 3};
+    r::inplace_merge(a, a + 1, {}, self);
+    bool ok = a[0] == 1 && a[1] == 2 && a[2] == 3;
+    int b[7] = {1, 4, 6, 7, 2, 3, 5}; // both cuts: the longer part first, then the longer part second
+    r::inplace_merge(b, b + 4, {}, self);
+    int c[7] = {2, 5, 6, 1, 3, 4, 7};
+    r::inplace_merge(c, c + 3, {}, self);
+    for (int i = 0; i < 7; ++i)
+        ok = ok && b[i] == i + 1 && c[i] == i + 1;
+    int d[40] = {};
+    for (int i = 0; i < 40; ++i)
+        d[i] = (i * 29) % 40;
+    r::stable_sort(d, {}, self);
+    return ok && sorted_keys(d, 40);
+}
+} // namespace
+
+TEST_CASE("inplace_merge and stable_sort keep the reference type given to the projection") {
+    CHECK(merges_with_mutable_projection());
+}

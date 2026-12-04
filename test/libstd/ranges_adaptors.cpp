@@ -130,3 +130,42 @@ TEST_CASE("composite adaptors") {
     CHECK(joined());
     CHECK(splits());
 }
+
+namespace {
+constexpr bool lazy_split_inner_operations() {
+    int a[5] = {1, 2, 0, 3, 4};
+    auto s = a | v::lazy_split(0);
+    auto group = *s.begin();
+    auto i = group.begin();
+    auto j = i;
+    ++j;
+    bool ok = i == i && !(i == j) && ranges::iter_move(i) == 1;
+    ranges::iter_swap(i, j);
+    return ok && a[0] == 2 && a[1] == 1;
+}
+static_assert(lazy_split_inner_operations());
+
+// Over a single pass base, the end is not reached before the increment which closes the last group
+constexpr bool lazy_split_single_pass_end() {
+    int a[5] = {1, 0, 2, 0, 3};
+    auto s = r::subrange(fixtures::input{a}, fixtures::end_at{a + 5}) | v::lazy_split(0);
+    int groups = 0, sum = 0;
+    for (auto o = s.begin(); o != default_sentinel; ++o) {
+        for (int e : *o)
+            sum = sum * 10 + e;
+        if (o == default_sentinel)
+            return false;
+        ++groups;
+    }
+    int b[2] = {1, 0};
+    auto t = r::subrange(fixtures::input{b}, fixtures::end_at{b + 2}) | v::lazy_split(0);
+    int trailing = 0;
+    for (auto o = t.begin(); o != default_sentinel; ++o) {
+        for (int e : *o)
+            static_cast<void>(e);
+        ++trailing;
+    }
+    return groups == 3 && sum == 123 && trailing == 2;
+}
+static_assert(lazy_split_single_pass_end());
+} // namespace

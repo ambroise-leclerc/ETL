@@ -6,6 +6,11 @@
 /// threads: wait() polls the value, which only an interrupt handler can then change, so it never returns if it is
 /// called with the interrupts masked or from a handler that the writer cannot preempt. notify_one() and notify_all()
 /// do nothing on every target: wait() always polls.
+///
+/// Restriction with Clang, which has no __builtin_clear_padding: compare_exchange and wait (members and non-member
+/// functions) compare every byte of a class type, padding included. For a type with padding, compare_exchange may
+/// then fail and wait may return although the value representation is unchanged. Declare the padding as members
+/// which are given a value, or use GCC. Only the padding of the x87 long double itself is cleared.
 //
 // Embedded Template Library
 // Copyright (c) 2026, Ambroise Leclerc
@@ -103,6 +108,12 @@ template <typename T> struct atomic_check {
                   "the value type of an atomic must be cv-unqualified, trivially copyable, copyable and movable");
 };
 
+/// atomic_ref only needs a trivially copyable type ([atomics.ref.generic]). A cv-qualified one is not supported.
+template <typename T> struct atomic_ref_check {
+    static_assert(is_trivially_copyable_v<T> && is_same_v<T, remove_cv_t<T>>,
+                  "the value type of an atomic_ref must be cv-unqualified and trivially copyable");
+};
+
 /// The value and the operations common to every atomic<T>
 template <typename T> class atomic_value : atomic_check<T> {
 public:
@@ -188,7 +199,7 @@ private:
 };
 
 /// The reference and the operations common to every atomic_ref<T>
-template <typename T> class atomic_reference : atomic_check<T> {
+template <typename T> class atomic_reference : atomic_ref_check<T> {
 public:
     using value_type = T;
     static constexpr bool is_always_lock_free = atomic_always_lock_free<T>;
@@ -370,32 +381,40 @@ template <typename E> struct atomic<E *> : __etl::atomic_value<E *> {
 
     E *fetch_add(ptrdiff_t operand, memory_order order = memory_order::seq_cst) noexcept {
         static_assert(is_object_v<remove_pointer_t<E *>>, "atomic arithmetic needs a pointer to object");
-        return __etl::atomic_fetch_advance(this->address(), operand, order);
+        return __etl::atomic_fetch_advance(this->address(), __etl::atomic_byte_offset<E>(operand), order);
     }
     E *fetch_add(ptrdiff_t operand, memory_order order = memory_order::seq_cst) volatile noexcept {
         static_assert(is_object_v<remove_pointer_t<E *>>, "atomic arithmetic needs a pointer to object");
-        return __etl::atomic_fetch_advance(this->address(), operand, order);
+        return __etl::atomic_fetch_advance(this->address(), __etl::atomic_byte_offset<E>(operand), order);
     }
     E *fetch_sub(ptrdiff_t operand, memory_order order = memory_order::seq_cst) noexcept {
         static_assert(is_object_v<remove_pointer_t<E *>>, "atomic arithmetic needs a pointer to object");
-        return __etl::atomic_fetch_advance(this->address(), -operand, order);
+        return __etl::atomic_fetch_advance(this->address(), uintptr_t{0} - __etl::atomic_byte_offset<E>(operand), order);
     }
     E *fetch_sub(ptrdiff_t operand, memory_order order = memory_order::seq_cst) volatile noexcept {
         static_assert(is_object_v<remove_pointer_t<E *>>, "atomic arithmetic needs a pointer to object");
-        return __etl::atomic_fetch_advance(this->address(), -operand, order);
+        return __etl::atomic_fetch_advance(this->address(), uintptr_t{0} - __etl::atomic_byte_offset<E>(operand), order);
     }
     E *operator++(int) noexcept { return fetch_add(1); }
     E *operator++(int) volatile noexcept { return fetch_add(1); }
     E *operator--(int) noexcept { return fetch_sub(1); }
     E *operator--(int) volatile noexcept { return fetch_sub(1); }
-    E *operator++() noexcept { return fetch_add(1) + 1; }
-    E *operator++() volatile noexcept { return fetch_add(1) + 1; }
-    E *operator--() noexcept { return fetch_sub(1) - 1; }
-    E *operator--() volatile noexcept { return fetch_sub(1) - 1; }
-    E *operator+=(ptrdiff_t operand) noexcept { return fetch_add(operand) + operand; }
-    E *operator+=(ptrdiff_t operand) volatile noexcept { return fetch_add(operand) + operand; }
-    E *operator-=(ptrdiff_t operand) noexcept { return fetch_sub(operand) - operand; }
-    E *operator-=(ptrdiff_t operand) volatile noexcept { return fetch_sub(operand) - operand; }
+    E *operator++() noexcept { return __etl::atomic_move_pointer(fetch_add(1), sizeof(E)); }
+    E *operator++() volatile noexcept { return __etl::atomic_move_pointer(fetch_add(1), sizeof(E)); }
+    E *operator--() noexcept { return __etl::atomic_move_pointer(fetch_sub(1), uintptr_t{0} - sizeof(E)); }
+    E *operator--() volatile noexcept { return __etl::atomic_move_pointer(fetch_sub(1), uintptr_t{0} - sizeof(E)); }
+    E *operator+=(ptrdiff_t operand) noexcept {
+        return __etl::atomic_move_pointer(fetch_add(operand), __etl::atomic_byte_offset<E>(operand));
+    }
+    E *operator+=(ptrdiff_t operand) volatile noexcept {
+        return __etl::atomic_move_pointer(fetch_add(operand), __etl::atomic_byte_offset<E>(operand));
+    }
+    E *operator-=(ptrdiff_t operand) noexcept {
+        return __etl::atomic_move_pointer(fetch_sub(operand), uintptr_t{0} - __etl::atomic_byte_offset<E>(operand));
+    }
+    E *operator-=(ptrdiff_t operand) volatile noexcept {
+        return __etl::atomic_move_pointer(fetch_sub(operand), uintptr_t{0} - __etl::atomic_byte_offset<E>(operand));
+    }
 };
 
 template <typename T> struct atomic_ref : __etl::atomic_reference<T> {
@@ -480,18 +499,22 @@ template <typename E> struct atomic_ref<E *> : __etl::atomic_reference<E *> {
 
     E *fetch_add(ptrdiff_t operand, memory_order order = memory_order::seq_cst) const noexcept {
         static_assert(is_object_v<remove_pointer_t<E *>>, "atomic arithmetic needs a pointer to object");
-        return __etl::atomic_fetch_advance(this->address(), operand, order);
+        return __etl::atomic_fetch_advance(this->address(), __etl::atomic_byte_offset<E>(operand), order);
     }
     E *fetch_sub(ptrdiff_t operand, memory_order order = memory_order::seq_cst) const noexcept {
         static_assert(is_object_v<remove_pointer_t<E *>>, "atomic arithmetic needs a pointer to object");
-        return __etl::atomic_fetch_advance(this->address(), -operand, order);
+        return __etl::atomic_fetch_advance(this->address(), uintptr_t{0} - __etl::atomic_byte_offset<E>(operand), order);
     }
     E *operator++(int) const noexcept { return fetch_add(1); }
     E *operator--(int) const noexcept { return fetch_sub(1); }
-    E *operator++() const noexcept { return fetch_add(1) + 1; }
-    E *operator--() const noexcept { return fetch_sub(1) - 1; }
-    E *operator+=(ptrdiff_t operand) const noexcept { return fetch_add(operand) + operand; }
-    E *operator-=(ptrdiff_t operand) const noexcept { return fetch_sub(operand) - operand; }
+    E *operator++() const noexcept { return __etl::atomic_move_pointer(fetch_add(1), sizeof(E)); }
+    E *operator--() const noexcept { return __etl::atomic_move_pointer(fetch_sub(1), uintptr_t{0} - sizeof(E)); }
+    E *operator+=(ptrdiff_t operand) const noexcept {
+        return __etl::atomic_move_pointer(fetch_add(operand), __etl::atomic_byte_offset<E>(operand));
+    }
+    E *operator-=(ptrdiff_t operand) const noexcept {
+        return __etl::atomic_move_pointer(fetch_sub(operand), uintptr_t{0} - __etl::atomic_byte_offset<E>(operand));
+    }
 };
 
 // atomic_flag

@@ -258,15 +258,16 @@ template <typename Ops, typename I, typename S, typename G> I shuffle_range(I fi
 // Selection sampling of a forward population (stable), reservoir sampling into a random access output
 template <typename Ops, typename I, typename S, typename O, typename D, typename G>
 O sample_range(I first, S last, O out, D n, G &g) {
-    using U = make_unsigned_t<D>;
+    // The population may be longer than what D, or even its difference type, can count
+    using Count = common_type_t<make_unsigned_t<D>, make_unsigned_t<typename Ops::template difference<I>>, unsigned long>;
     if constexpr (Ops::template forward<I>) {
-        D left = 0;
+        Count left = 0;
         for (I i = first; i != last; ++i)
             ++left;
-        if (n > left)
-            n = left;
+        if (n > 0 && static_cast<Count>(n) > left)
+            n = static_cast<D>(left);
         for (; n > 0; ++first, static_cast<void>(--left))
-            if (__etl::uniform_below(g, static_cast<U>(left)) < static_cast<U>(n)) {
+            if (__etl::uniform_below(g, left) < static_cast<Count>(n)) {
                 *out = *first;
                 ++out;
                 --n;
@@ -274,13 +275,14 @@ O sample_range(I first, S last, O out, D n, G &g) {
         return out;
     } else {
         using Index = typename Ops::template difference<O>;
-        D count = 0;
-        for (; first != last && count < n; ++first, static_cast<void>(++count))
+        Count count = 0;
+        const Count wanted = n > 0 ? static_cast<Count>(n) : 0;
+        for (; first != last && count < wanted; ++first, static_cast<void>(++count))
             out[static_cast<Index>(count)] = *first;
-        const D kept = count;
+        const Count kept = count;
         for (; first != last; ++first, static_cast<void>(++count)) {
-            const D j = static_cast<D>(__etl::uniform_below(g, static_cast<U>(static_cast<U>(count) + 1)));
-            if (j < n)
+            const Count j = __etl::uniform_below(g, static_cast<Count>(count + 1));
+            if (j < wanted)
                 out[static_cast<Index>(j)] = *first;
         }
         return out + static_cast<Index>(kept);
@@ -431,8 +433,7 @@ constexpr OutputIt rotate_copy(ForwardIt first, ForwardIt middle, ForwardIt last
 // [alg.random.sample], [alg.random.shuffle]
 template <typename PopulationIt, typename SampleIt, typename Distance, typename G>
 SampleIt sample(PopulationIt first, PopulationIt last, SampleIt out, Distance n, G &&g) {
-    using D = typename iterator_traits<PopulationIt>::difference_type;
-    return __etl::sample_range<__etl::classic_ops>(first, last, out, static_cast<D>(n), g);
+    return __etl::sample_range<__etl::classic_ops>(first, last, out, n, g);
 }
 template <typename RandomIt, typename G> void shuffle(RandomIt first, RandomIt last, G &&g) {
     __etl::shuffle_range<__etl::classic_ops>(first, last, g);

@@ -33,7 +33,7 @@ constexpr bool zips() {
     auto z = v::zip(a, b);
     static_assert(r::random_access_range<decltype(z)> && r::common_range<decltype(z)> && r::sized_range<decltype(z)>);
     static_assert(r::borrowed_range<decltype(z)>);
-    static_assert(is_same_v<r::range_reference_t<decltype(z)>, pair<int &, int &>>);
+    static_assert(is_same_v<r::range_reference_t<decltype(z)>, tuple<int &, int &>>);
     static_assert(is_same_v<decltype(v::zip(a, b, a).begin().operator*()), tuple<int &, int &, int &>>);
     bool ok = z.size() == 3 && get<1>(z[2]) == 30 && z.end() - z.begin() == 3 && z.begin() < z.end();
     ok = ok && get<0>(*(z.begin() + 1)) == 2 && get<0>(*(z.end() - 1)) == 3 && (z.begin() <=> z.end()) < 0;
@@ -178,3 +178,49 @@ TEST_CASE("combining adaptors and ranges::to") {
     CHECK(products());
     CHECK(conversions());
 }
+
+namespace {
+static_assert(is_same_v<r::range_reference_t<decltype(v::pairwise(declval<int (&)[3]>()))>, tuple<int &, int &>>);
+static_assert(is_same_v<r::range_value_t<decltype(v::zip(declval<int (&)[3]>(), declval<int (&)[3]>()))>, tuple<int, int>>);
+
+// An int * whose sentinel gives no size
+struct unreachable_from {
+    const int *p = nullptr;
+    friend constexpr bool operator==(const int *i, const unreachable_from &s) { return i == s.p; }
+};
+using unsized_factor = r::subrange<int *, unreachable_from>;
+using unsized_product = r::cartesian_product_view<v::all_t<int (&)[2]>, unsized_factor>;
+static_assert(!r::sized_range<unsized_factor>);
+static_assert(!sized_sentinel_for<r::iterator_t<unsized_product>, r::iterator_t<unsized_product>>);
+using sized_product = decltype(v::cartesian_product(declval<int (&)[2]>(), declval<int (&)[2]>()));
+static_assert(sized_sentinel_for<r::iterator_t<sized_product>, r::iterator_t<sized_product>>);
+
+// A common view whose begin() consumes an element at each call
+struct consuming_view : r::view_interface<consuming_view> {
+    struct iterator {
+        using value_type = int;
+        using difference_type = ptrdiff_t;
+        int *p = nullptr;
+        constexpr int &operator*() const { return *p; }
+        constexpr iterator &operator++() {
+            ++p;
+            return *this;
+        }
+        constexpr void operator++(int) { ++p; }
+        friend constexpr bool operator==(const iterator &, const iterator &) = default;
+    };
+    int *next = nullptr;
+    int *last = nullptr;
+    constexpr consuming_view(int *f, int *l) : next(f), last(l) {}
+    constexpr iterator begin() { return {next++}; }
+    constexpr iterator end() { return {last}; }
+};
+constexpr bool empty_product_of_single_pass() {
+    int a[3] = {1, 2, 3};
+    auto p = v::cartesian_product(consuming_view{a, a + 3}, v::empty<int>);
+    static_assert(r::common_range<decltype(p)>);
+    auto first = p.begin();
+    return first == p.end();
+}
+static_assert(empty_product_of_single_pass());
+} // namespace

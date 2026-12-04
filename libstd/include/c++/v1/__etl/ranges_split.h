@@ -45,6 +45,10 @@ class lazy_split_view : public view_interface<lazy_split_view<V, Pattern>> {
 
         Parent *parent = nullptr;
         bool trailing_empty = false;
+        // Over a single pass base, reading the last group exhausts it while that group is still the current one: the end
+        // is only reached by an increment (a defect of the N4950 comparison)
+        struct no_flag {};
+        [[no_unique_address]] conditional_t<forward_range<V>, no_flag, bool> done{};
 
         template <bool> friend class outer_iterator;
         template <bool> friend class inner_iterator;
@@ -65,7 +69,7 @@ class lazy_split_view : public view_interface<lazy_split_view<V, Pattern>> {
 
         constexpr explicit outer_iterator(Parent &p)
             requires(!forward_range<Base>)
-            : parent(__builtin_addressof(p)) {}
+            : parent(__builtin_addressof(p)), done(current() == ranges::end(p.base_)) {}
         constexpr outer_iterator(Parent &p, iterator_t<Base> c)
             requires forward_range<Base>
             : parent(__builtin_addressof(p)) {
@@ -102,6 +106,8 @@ class lazy_split_view : public view_interface<lazy_split_view<V, Pattern>> {
             auto &it = current();
             if (it == last) {
                 trailing_empty = false;
+                if constexpr (!forward_range<V>)
+                    done = true;
                 return *this;
             }
             auto pattern = ranges::begin(parent->pattern_);
@@ -133,6 +139,8 @@ class lazy_split_view : public view_interface<lazy_split_view<V, Pattern>> {
                     }
                 } while (++it != last);
             }
+            if constexpr (!forward_range<V>)
+                done = it == last && !trailing_empty;
             return *this;
         }
         constexpr auto operator++(int) {
@@ -151,7 +159,10 @@ class lazy_split_view : public view_interface<lazy_split_view<V, Pattern>> {
             return x.outer == y.outer && x.trailing_empty == y.trailing_empty;
         }
         friend constexpr bool operator==(const outer_iterator &x, default_sentinel_t) {
-            return x.current() == ranges::end(x.parent->base_) && !x.trailing_empty;
+            if constexpr (forward_range<V>)
+                return x.current() == ranges::end(x.parent->base_) && !x.trailing_empty;
+            else
+                return x.done;
         }
     };
 
@@ -225,19 +236,17 @@ class lazy_split_view : public view_interface<lazy_split_view<V, Pattern>> {
         friend constexpr bool operator==(const inner_iterator &x, const inner_iterator &y)
             requires forward_range<Base>
         {
-            return x.i.current() == y.i.current();
+            return x.base() == y.base();
         }
         friend constexpr bool operator==(const inner_iterator &x, default_sentinel_t) { return x.at_delimiter(); }
-        friend constexpr decltype(auto)
-        iter_move(const inner_iterator &x) noexcept(noexcept(ranges::iter_move(x.i.current()))) {
-            return ranges::iter_move(x.i.current());
+        friend constexpr decltype(auto) iter_move(const inner_iterator &x) noexcept(noexcept(ranges::iter_move(x.base()))) {
+            return ranges::iter_move(x.base());
         }
-        friend constexpr void
-        iter_swap(const inner_iterator &x,
-                  const inner_iterator &y) noexcept(noexcept(ranges::iter_swap(x.i.current(), y.i.current())))
+        friend constexpr void iter_swap(const inner_iterator &x,
+                                        const inner_iterator &y) noexcept(noexcept(ranges::iter_swap(x.base(), y.base())))
             requires indirectly_swappable<iterator_t<Base>>
         {
-            ranges::iter_swap(x.i.current(), y.i.current());
+            ranges::iter_swap(x.base(), y.base());
         }
     };
 

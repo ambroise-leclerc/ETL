@@ -8,19 +8,11 @@
 namespace std {
 
 namespace __etl {
-template <typename... Ts> struct tuple_or_pair_of {
-    using type = tuple<Ts...>;
-};
-template <typename T, typename U> struct tuple_or_pair_of<T, U> {
-    using type = pair<T, U>;
-};
-template <typename... Ts> using tuple_or_pair = typename tuple_or_pair_of<Ts...>::type;
-
 // The results keep the value category of what f returns
 template <typename F, typename Tuple> constexpr auto tuple_transform(F &&f, Tuple &&t) {
     return std::apply(
         [&]<typename... Ts>(Ts &&...elements) {
-            return tuple_or_pair<invoke_result_t<F &, Ts>...>(std::invoke(f, std::forward<Ts>(elements))...);
+            return tuple<invoke_result_t<F &, Ts>...>(std::invoke(f, std::forward<Ts>(elements))...);
         },
         std::forward<Tuple>(t));
 }
@@ -83,12 +75,12 @@ template <input_range... Views>
     requires(view<Views> && ...) && (sizeof...(Views) > 0)
 class zip_view : public view_interface<zip_view<Views...>> {
     static constexpr size_t count = sizeof...(Views);
-    __etl::tuple_or_pair<Views...> views_;
+    tuple<Views...> views_;
 
     template <bool Const> class sentinel;
 
     template <bool Const> class iterator : public __etl::input_category<__etl::all_forward<Const, Views...>> {
-        using current_type = __etl::tuple_or_pair<iterator_t<__etl::maybe_const<Const, Views>>...>;
+        using current_type = tuple<iterator_t<__etl::maybe_const<Const, Views>>...>;
         current_type current;
 
         template <bool> friend class iterator;
@@ -100,7 +92,7 @@ class zip_view : public view_interface<zip_view<Views...>> {
             __etl::all_random_access<Const, Views...>, random_access_iterator_tag,
             conditional_t<__etl::all_bidirectional<Const, Views...>, bidirectional_iterator_tag,
                           conditional_t<__etl::all_forward<Const, Views...>, forward_iterator_tag, input_iterator_tag>>>;
-        using value_type = __etl::tuple_or_pair<range_value_t<__etl::maybe_const<Const, Views>>...>;
+        using value_type = tuple<range_value_t<__etl::maybe_const<Const, Views>>...>;
         using difference_type = common_type_t<range_difference_t<__etl::maybe_const<Const, Views>>...>;
 
         iterator() = default;
@@ -215,7 +207,7 @@ class zip_view : public view_interface<zip_view<Views...>> {
     };
 
     template <bool Const> class sentinel {
-        using end_type = __etl::tuple_or_pair<sentinel_t<__etl::maybe_const<Const, Views>>...>;
+        using end_type = tuple<sentinel_t<__etl::maybe_const<Const, Views>>...>;
         end_type end_;
 
         template <bool> friend class sentinel;
@@ -542,7 +534,7 @@ template <typename I, size_t N> struct iterator_array {
 };
 template <typename T, typename Sequence> struct repeated_tuple;
 template <typename T, size_t... I> struct repeated_tuple<T, index_sequence<I...>> {
-    using type = tuple_or_pair<repeated<T, I>...>;
+    using type = tuple<repeated<T, I>...>;
 };
 template <typename T, size_t N> using repeated_tuple_t = typename repeated_tuple<T, make_index_sequence<N>>::type;
 
@@ -551,9 +543,8 @@ template <size_t N, typename F, typename Array> constexpr decltype(auto) apply_a
     return with_indices<N>([&](auto... i) -> decltype(auto) { return f(a.element[decltype(i)::value]...); });
 }
 template <size_t N, typename F, typename Array> constexpr auto transform_array(F f, Array &a) {
-    return with_indices<N>([&](auto... i) {
-        return tuple_or_pair<decltype(f(a.element[decltype(i)::value]))...>(f(a.element[decltype(i)::value])...);
-    });
+    return with_indices<N>(
+        [&](auto... i) { return tuple<decltype(f(a.element[decltype(i)::value]))...>(f(a.element[decltype(i)::value])...); });
 }
 
 template <typename F, typename T, typename Sequence> struct repeated_invoke;

@@ -35,6 +35,30 @@ constexpr memory_order atomic_failure_order(memory_order order) noexcept {
     return order == memory_order::release ? memory_order::relaxed : order;
 }
 
+/// Success order given to the compiler, which wants it at least as strong as the failure order. C++ does not: the
+/// success order is strengthened, the failure order is never weakened.
+constexpr memory_order atomic_success_order(memory_order success, memory_order failure) noexcept {
+    if (failure == memory_order::seq_cst) {
+        return failure;
+    }
+    if (failure == memory_order::relaxed) {
+        return success;
+    }
+    if (success == memory_order::release) {
+        return memory_order::acq_rel;
+    }
+    return success < failure ? failure : success;
+}
+
+/// Bytes spanned by a number of elements, modulo the size of an address: no signed overflow
+template <typename E> constexpr uintptr_t atomic_byte_offset(ptrdiff_t offset) noexcept {
+    return static_cast<uintptr_t>(static_cast<uintptr_t>(offset) * sizeof(E));
+}
+/// Pointer arithmetic on the address: the result may lie outside of the array, which is not undefined behaviour here
+template <typename E> E *atomic_move_pointer(E *pointer, uintptr_t bytes) noexcept {
+    return reinterpret_cast<E *>(reinterpret_cast<uintptr_t>(pointer) + bytes);
+}
+
 #if defined(__AVR__)
 template <typename T> inline constexpr size_t atomic_alignment = alignof(T);
 template <typename T> inline constexpr bool atomic_always_lock_free = false;
@@ -110,10 +134,10 @@ template <typename T> T atomic_load(const volatile T *object, memory_order) noex
         atomic_barrier();
         const uint8_t byte = *reinterpret_cast<const volatile uint8_t *>(object);
         atomic_barrier();
-        __builtin_memcpy(static_cast<void *>(&result.value), &byte, 1);
+        __builtin_memcpy(static_cast<void *>(__builtin_addressof(result.value)), &byte, 1);
     } else {
         const uint8_t status = atomic_lock();
-        atomic_copy(&result.value, const_cast<const T *>(object));
+        atomic_copy(__builtin_addressof(result.value), const_cast<const T *>(object));
         atomic_unlock(status);
     }
     return result.value;
@@ -138,7 +162,7 @@ template <typename T> T atomic_exchange(volatile T *object, T value, memory_orde
     atomic_clear_padding(__builtin_addressof(value));
     atomic_buffer<T> previous;
     const uint8_t status = atomic_lock();
-    atomic_copy(&previous.value, const_cast<const T *>(object));
+    atomic_copy(__builtin_addressof(previous.value), const_cast<const T *>(object));
     atomic_copy(const_cast<T *>(object), __builtin_addressof(value));
     atomic_unlock(status);
     return previous.value;
@@ -148,14 +172,14 @@ template <typename T>
 bool atomic_compare_exchange(volatile T *object, T *expected, T desired, bool, memory_order, memory_order) noexcept {
     atomic_clear_padding(__builtin_addressof(desired));
     atomic_buffer<T> wanted;
-    atomic_copy(&wanted.value, expected);
-    atomic_clear_padding(&wanted.value);
+    atomic_copy(__builtin_addressof(wanted.value), expected);
+    atomic_clear_padding(__builtin_addressof(wanted.value));
 
     atomic_buffer<T> current;
     const uint8_t status = atomic_lock();
-    atomic_copy(&current.value, const_cast<const T *>(object));
-    atomic_clear_padding(&current.value);
-    const bool equal = atomic_same_representation(&current.value, &wanted.value);
+    atomic_copy(__builtin_addressof(current.value), const_cast<const T *>(object));
+    atomic_clear_padding(__builtin_addressof(current.value));
+    const bool equal = atomic_same_representation(__builtin_addressof(current.value), __builtin_addressof(wanted.value));
     if (equal) {
         atomic_copy(const_cast<T *>(object), __builtin_addressof(desired));
     } else {
@@ -192,9 +216,9 @@ template <typename T> T atomic_fetch_or(volatile T *object, T value, memory_orde
 template <typename T> T atomic_fetch_xor(volatile T *object, T value, memory_order order) noexcept {
     return atomic_update(object, [value](T old) { return static_cast<T>(old ^ value); }, order);
 }
-/// offset counts elements
-template <typename E> E *atomic_fetch_advance(E *volatile *object, ptrdiff_t offset, memory_order order) noexcept {
-    return atomic_update(object, [offset](E *old) { return old + offset; }, order);
+/// bytes is a displacement modulo the size of an address
+template <typename E> E *atomic_fetch_advance(E *volatile *object, uintptr_t bytes, memory_order order) noexcept {
+    return atomic_update(object, [bytes](E *old) { return atomic_move_pointer(old, bytes); }, order);
 }
 template <typename T> T atomic_fetch_add_floating(volatile T *object, T value, memory_order order) noexcept {
     return atomic_update(object, [value](T old) { return old + value; }, order);
@@ -235,7 +259,8 @@ template <typename T> atomic_representation<T> *atomic_as_representation(T *valu
 
 template <typename T> T atomic_load(const volatile T *object, memory_order order) noexcept {
     atomic_buffer<T> result;
-    __atomic_load(atomic_as_representation(object), atomic_as_representation(&result.value), static_cast<int>(order));
+    __atomic_load(atomic_as_representation(object), atomic_as_representation(__builtin_addressof(result.value)),
+                  static_cast<int>(order));
     return result.value;
 }
 
@@ -249,7 +274,7 @@ template <typename T> T atomic_exchange(volatile T *object, T value, memory_orde
     atomic_clear_padding(__builtin_addressof(value));
     atomic_buffer<T> previous;
     __atomic_exchange(atomic_as_representation(object), atomic_as_representation(__builtin_addressof(value)),
-                      atomic_as_representation(&previous.value), static_cast<int>(order));
+                      atomic_as_representation(__builtin_addressof(previous.value)), static_cast<int>(order));
     return previous.value;
 }
 
@@ -258,30 +283,31 @@ bool atomic_compare_exchange(volatile T *object, T *expected, T desired, bool we
                              memory_order failure) noexcept {
     atomic_clear_padding(__builtin_addressof(desired));
     atomic_buffer<T> wanted;
-    atomic_copy(&wanted.value, expected);
-    atomic_clear_padding(&wanted.value);
+    atomic_copy(__builtin_addressof(wanted.value), expected);
+    atomic_clear_padding(__builtin_addressof(wanted.value));
 
     atomic_buffer<T> probe;
-    atomic_copy(&probe.value, &wanted.value);
+    atomic_copy(__builtin_addressof(probe.value), __builtin_addressof(wanted.value));
+    const int succeeded = static_cast<int>(atomic_success_order(success, failure));
     while (true) {
         atomic_buffer<T> found;
-        atomic_copy(&found.value, &probe.value);
-        if (__atomic_compare_exchange(atomic_as_representation(object), atomic_as_representation(&found.value),
-                                      atomic_as_representation(__builtin_addressof(desired)), weak, static_cast<int>(success),
-                                      static_cast<int>(failure))) {
+        atomic_copy(__builtin_addressof(found.value), __builtin_addressof(probe.value));
+        if (__atomic_compare_exchange(
+                atomic_as_representation(object), atomic_as_representation(__builtin_addressof(found.value)),
+                atomic_as_representation(__builtin_addressof(desired)), weak, succeeded, static_cast<int>(failure))) {
             return true;
         }
         if constexpr (atomic_may_have_padding<T>) {
             atomic_buffer<T> value;
-            atomic_copy(&value.value, &found.value);
-            atomic_clear_padding(&value.value);
-            if (atomic_same_representation(&value.value, &wanted.value)) {
+            atomic_copy(__builtin_addressof(value.value), __builtin_addressof(found.value));
+            atomic_clear_padding(__builtin_addressof(value.value));
+            if (atomic_same_representation(__builtin_addressof(value.value), __builtin_addressof(wanted.value))) {
                 // Only the padding of the object differs (atomic_ref of an object written without it)
-                atomic_copy(&probe.value, &found.value);
+                atomic_copy(__builtin_addressof(probe.value), __builtin_addressof(found.value));
                 continue;
             }
         }
-        atomic_copy(expected, &found.value);
+        atomic_copy(expected, __builtin_addressof(found.value));
         return false;
     }
 }
@@ -301,9 +327,9 @@ template <typename T> T atomic_fetch_or(volatile T *object, T value, memory_orde
 template <typename T> T atomic_fetch_xor(volatile T *object, T value, memory_order order) noexcept {
     return __atomic_fetch_xor(object, value, static_cast<int>(order));
 }
-/// offset counts elements, the builtin counts bytes
-template <typename E> E *atomic_fetch_advance(E *volatile *object, ptrdiff_t offset, memory_order order) noexcept {
-    return __atomic_fetch_add(object, offset * static_cast<ptrdiff_t>(sizeof(E)), static_cast<int>(order));
+/// bytes is a displacement modulo the size of an address, as the builtin counts it
+template <typename E> E *atomic_fetch_advance(E *volatile *object, uintptr_t bytes, memory_order order) noexcept {
+    return __atomic_fetch_add(object, static_cast<ptrdiff_t>(bytes), static_cast<int>(order));
 }
 
 template <typename T, typename Operation>

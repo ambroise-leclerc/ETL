@@ -328,3 +328,47 @@ constexpr bool iter_swaps() {
 }
 static_assert(iter_swaps());
 } // namespace
+
+namespace {
+// A single pass population longer than its difference type can count
+struct short_input {
+    using value_type = int;
+    using difference_type = signed char;
+    int *p = nullptr;
+    constexpr int &operator*() const { return *p; }
+    constexpr short_input &operator++() {
+        ++p;
+        return *this;
+    }
+    constexpr void operator++(int) { ++p; }
+    friend constexpr bool operator==(const short_input &i, const int *end) { return i.p == end; }
+};
+// Always 128: zero for the narrower bounds, the index 128 (once converted to -128) among 129 elements
+struct high_bit_generator {
+    using result_type = unsigned char;
+    static constexpr result_type min() { return 0; }
+    static constexpr result_type max() { return 255; }
+    constexpr result_type operator()() { return 128; }
+};
+} // namespace
+
+TEST_CASE("sample counts a population longer than the difference type") {
+    int population[300] = {};
+    for (int i = 0; i < 300; ++i)
+        population[i] = i;
+    int buffer[200];
+    for (int &v : buffer)
+        v = -1;
+    int *const out = buffer + 150;
+    high_bit_generator g;
+    CHECK(r::sample(short_input{population}, static_cast<const int *>(population + 129), out, 1, g) == out + 1);
+    CHECK(out[0] >= 0 && out[0] < 129);
+    int written = 0;
+    for (int v : buffer)
+        written += v != -1;
+    CHECK_EQ(written, 1);
+    // std::sample: the type of the requested size may be narrower than the length of the population
+    counting_generator uniform;
+    CHECK(std::sample(population, population + 300, out, static_cast<signed char>(2), uniform) == out + 2);
+    CHECK(out[0] < out[1] && out[1] < 300);
+}

@@ -173,10 +173,22 @@ class subrange : public view_interface<subrange<I, S, K>> {
     static constexpr bool store_size = K == subrange_kind::sized && !sized_sentinel_for<S, I>;
     using size_type = make_unsigned_t<iter_difference_t<I>>;
     struct no_size {};
+    struct bounds_tag {};
+    using stored_size = conditional_t<store_size, size_type, no_size>;
 
     I first = I();
     S last = S();
-    [[no_unique_address]] conditional_t<store_size, size_type, no_size> count{};
+    [[no_unique_address]] stored_size count{};
+
+    // A single pass range may only know its size before begin(): the size is read first
+    template <typename R> static constexpr stored_size size_of([[maybe_unused]] R &r) {
+        if constexpr (store_size)
+            return static_cast<size_type>(ranges::size(r));
+        else
+            return {};
+    }
+    template <typename R>
+    constexpr subrange(bounds_tag, R &r, stored_size n) : first(ranges::begin(r)), last(ranges::end(r)), count(n) {}
 
 public:
     subrange()
@@ -198,11 +210,8 @@ public:
 
     template <__etl::different_from<subrange> R>
         requires borrowed_range<R> && __etl::convertible_to_non_slicing<iterator_t<R>, I> && convertible_to<sentinel_t<R>, S> &&
-                     (!store_size || sized_range<R>)
-    constexpr subrange(R &&r) : first(ranges::begin(r)), last(ranges::end(r)) {
-        if constexpr (store_size)
-            count = static_cast<size_type>(ranges::size(r));
-    }
+                 (!store_size || sized_range<R>)
+    constexpr subrange(R &&r) : subrange(bounds_tag{}, r, size_of(r)) {}
 
     template <borrowed_range R>
         requires __etl::convertible_to_non_slicing<iterator_t<R>, I> && convertible_to<sentinel_t<R>, S> &&

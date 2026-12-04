@@ -132,12 +132,13 @@ void inplace_merge_n(I first, I middle, I last, typename Ops::template differenc
         if (n1 > n2) {
             left1 = n1 / 2;
             Ops::advance(cut1, left1);
-            cut2 = __etl::lower_bound_n<Ops>(middle, n2, *cut1, comp);
+            // The pivot is dereferenced at each comparison: a const T & would not suit every projection
+            cut2 = __etl::partition_point_n<Ops>(middle, n2, [&](auto &&e) -> bool { return comp(e, *cut1); });
             left2 = Ops::distance(middle, cut2);
         } else {
             left2 = n2 / 2;
             Ops::advance(cut2, left2);
-            cut1 = __etl::upper_bound_n<Ops>(first, n1, *cut2, comp);
+            cut1 = __etl::partition_point_n<Ops>(first, n1, [&](auto &&e) -> bool { return !comp(*cut2, e); });
             left1 = Ops::distance(first, cut1);
         }
         I joint = __etl::rotate_range<Ops>(cut1, middle, cut2).begin();
