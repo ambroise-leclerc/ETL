@@ -32,35 +32,165 @@
 //  POSSIBILITY OF SUCH DAMAGE.
 #pragma once
 
+// The classes and exception_ptr follow the GCC C++ ABI, so that libsupc++ (full profile) and the runtime agree on
+// their layout and symbols. The definitions are in the ETLStd runtime or in libsupc++.
+
+#include "cstddef"
+#include "type_traits"
+
+#define __cpp_lib_uncaught_exceptions 201411L
+
 namespace std {
 
 class exception {
 public:
-    exception() noexcept : what_arg_("") {}
-    explicit exception(const char *what_arg) noexcept : what_arg_(what_arg ? what_arg : "") {}
+    exception() noexcept = default;
     exception(const exception &) noexcept = default;
     exception &operator=(const exception &) noexcept = default;
     virtual ~exception() noexcept;
     virtual const char *what() const noexcept;
-
-protected:
-    /// Non-owning pointer to a caller-provided, long-lived string (typically a string literal).
-    /// It is never copied, so callers must not pass pointers to temporaries or stack buffers
-    /// whose lifetime ends before the exception (and any copies of it) is destroyed.
-    const char *what_arg_;
 };
 
 class bad_exception : public exception {
 public:
-    bad_exception() noexcept : exception("bad_exception") {}
-    virtual ~bad_exception() noexcept;
+    bad_exception() noexcept = default;
+    bad_exception(const bad_exception &) noexcept = default;
+    bad_exception &operator=(const bad_exception &) noexcept = default;
+    ~bad_exception() noexcept override;
+    const char *what() const noexcept override;
 };
 
 using terminate_handler = void (*)();
-using unexpected_handler = void (*)();
 
 [[noreturn]] void terminate() noexcept;
 terminate_handler set_terminate(terminate_handler handler) noexcept;
 terminate_handler get_terminate() noexcept;
+
+int uncaught_exceptions() noexcept;
+
+namespace __exception_ptr {
+
+// Name, namespace and layout are those of libsupc++: they are part of the mangled names of its functions.
+class exception_ptr {
+    void *_M_exception_object = nullptr;
+
+    void _M_addref() noexcept;
+    void _M_release() noexcept;
+
+public:
+    exception_ptr() noexcept = default;
+    exception_ptr(nullptr_t) noexcept {}
+    exception_ptr(const exception_ptr &other) noexcept : _M_exception_object(other._M_exception_object) {
+        if (_M_exception_object != nullptr) {
+            _M_addref();
+        }
+    }
+    exception_ptr(exception_ptr &&other) noexcept : _M_exception_object(other._M_exception_object) {
+        other._M_exception_object = nullptr;
+    }
+    exception_ptr &operator=(const exception_ptr &other) noexcept {
+        exception_ptr(other).swap(*this);
+        return *this;
+    }
+    exception_ptr &operator=(exception_ptr &&other) noexcept {
+        exception_ptr(static_cast<exception_ptr &&>(other)).swap(*this);
+        return *this;
+    }
+    ~exception_ptr() noexcept {
+        if (_M_exception_object != nullptr) {
+            _M_release();
+        }
+    }
+
+    void swap(exception_ptr &other) noexcept {
+        void *const object = _M_exception_object;
+        _M_exception_object = other._M_exception_object;
+        other._M_exception_object = object;
+    }
+
+    explicit operator bool() const noexcept { return _M_exception_object != nullptr; }
+
+    friend bool operator==(const exception_ptr &, const exception_ptr &) noexcept = default;
+    friend void swap(exception_ptr &left, exception_ptr &right) noexcept { left.swap(right); }
+};
+
+} // namespace __exception_ptr
+
+using __exception_ptr::exception_ptr;
+
+exception_ptr current_exception() noexcept;
+[[noreturn]] void rethrow_exception(exception_ptr pointer);
+
+/// Without exceptions, there is nothing to copy the object into: the result is null.
+template <typename E> exception_ptr make_exception_ptr(E object) noexcept {
+#if defined(__cpp_exceptions)
+    try {
+        throw object;
+    } catch (...) { return current_exception(); }
+#else
+    static_cast<void>(object);
+    return exception_ptr();
+#endif
+}
+
+class nested_exception {
+    exception_ptr pointer_;
+
+public:
+    nested_exception() noexcept : pointer_(current_exception()) {}
+    nested_exception(const nested_exception &) noexcept = default;
+    nested_exception &operator=(const nested_exception &) noexcept = default;
+    virtual ~nested_exception() noexcept;
+
+    [[noreturn]] void rethrow_nested() const {
+        if (pointer_) {
+            rethrow_exception(pointer_);
+        }
+        terminate();
+    }
+    exception_ptr nested_ptr() const noexcept { return pointer_; }
+};
+
+namespace __etl {
+template <typename E> struct with_nested : E, nested_exception {
+    template <typename T> explicit with_nested(T &&object) : E(static_cast<T &&>(object)) {}
+};
+} // namespace __etl
+
+/// Without exceptions, a throw is a termination.
+template <typename T> [[noreturn]] void throw_with_nested(T &&object) {
+#if defined(__cpp_exceptions)
+    using U = remove_cv_t<remove_reference_t<T>>;
+    if constexpr (__is_class(U)) {
+        if constexpr (!__is_final(U) && !__is_base_of(nested_exception, U)) {
+            throw __etl::with_nested<U>(static_cast<T &&>(object));
+        } else {
+            throw static_cast<T &&>(object);
+        }
+    } else {
+        throw static_cast<T &&>(object);
+    }
+#else
+    static_cast<void>(object);
+    terminate();
+#endif
+}
+
+template <typename E> void rethrow_if_nested(const E &object) {
+    if constexpr (__is_polymorphic(E)) {
+        // An inaccessible or ambiguous nested_exception base has no effect
+        if constexpr (!__is_base_of(nested_exception, E) || __is_convertible(E *, nested_exception *)) {
+#if defined(__cpp_rtti)
+            if (const auto *nested = dynamic_cast<const nested_exception *>(__builtin_addressof(object))) {
+                nested->rethrow_nested();
+            }
+#else
+            if constexpr (__is_base_of(nested_exception, E)) {
+                static_cast<const nested_exception *>(__builtin_addressof(object))->rethrow_nested();
+            }
+#endif
+        }
+    }
+}
 
 } // namespace std

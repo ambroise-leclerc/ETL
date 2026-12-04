@@ -36,67 +36,81 @@
 
 namespace std {
 
+/// The message is not copied: it must outlive the exception and its copies (typically a string literal).
 class logic_error : public exception {
 public:
-    logic_error() noexcept : exception("") {}
-    explicit logic_error(const char *what_arg) noexcept : exception(what_arg) {}
-    virtual ~logic_error() noexcept;
+    logic_error() noexcept = default;
+    explicit logic_error(const char *what_arg) noexcept : message_(what_arg != nullptr ? what_arg : "") {}
+    logic_error(const logic_error &) noexcept = default;
+    logic_error &operator=(const logic_error &) noexcept = default;
+    ~logic_error() noexcept override;
+    const char *what() const noexcept override;
+
+private:
+    const char *message_ = "";
 };
 
 class domain_error : public logic_error {
 public:
-    domain_error() noexcept : logic_error() {}
+    domain_error() noexcept = default;
     explicit domain_error(const char *what_arg) noexcept : logic_error(what_arg) {}
-    virtual ~domain_error() noexcept;
+    ~domain_error() noexcept override;
 };
 
 class invalid_argument : public logic_error {
 public:
-    invalid_argument() noexcept : logic_error() {}
+    invalid_argument() noexcept = default;
     explicit invalid_argument(const char *what_arg) noexcept : logic_error(what_arg) {}
-    virtual ~invalid_argument() noexcept;
+    ~invalid_argument() noexcept override;
 };
 
 class length_error : public logic_error {
 public:
-    length_error() noexcept : logic_error() {}
+    length_error() noexcept = default;
     explicit length_error(const char *what_arg) noexcept : logic_error(what_arg) {}
-    virtual ~length_error() noexcept;
+    ~length_error() noexcept override;
 };
 
 class out_of_range : public logic_error {
 public:
-    out_of_range() noexcept : logic_error("") {}
+    out_of_range() noexcept = default;
     explicit out_of_range(const char *what_arg) noexcept : logic_error(what_arg) {}
-    virtual ~out_of_range() noexcept;
+    ~out_of_range() noexcept override;
 };
 
+/// The message is not copied: it must outlive the exception and its copies (typically a string literal).
 class runtime_error : public exception {
 public:
-    runtime_error() noexcept : exception("") {}
-    explicit runtime_error(const char *what_arg) noexcept : exception(what_arg) {}
-    virtual ~runtime_error() noexcept;
+    runtime_error() noexcept = default;
+    explicit runtime_error(const char *what_arg) noexcept : message_(what_arg != nullptr ? what_arg : "") {}
+    runtime_error(const runtime_error &) noexcept = default;
+    runtime_error &operator=(const runtime_error &) noexcept = default;
+    ~runtime_error() noexcept override;
+    const char *what() const noexcept override;
+
+private:
+    const char *message_ = "";
 };
 
 class range_error : public runtime_error {
 public:
-    range_error() noexcept : runtime_error() {}
+    range_error() noexcept = default;
     explicit range_error(const char *what_arg) noexcept : runtime_error(what_arg) {}
-    virtual ~range_error() noexcept;
+    ~range_error() noexcept override;
 };
 
 class overflow_error : public runtime_error {
 public:
-    overflow_error() noexcept : runtime_error() {}
+    overflow_error() noexcept = default;
     explicit overflow_error(const char *what_arg) noexcept : runtime_error(what_arg) {}
-    virtual ~overflow_error() noexcept;
+    ~overflow_error() noexcept override;
 };
 
 class underflow_error : public runtime_error {
 public:
-    underflow_error() noexcept : runtime_error() {}
+    underflow_error() noexcept = default;
     explicit underflow_error(const char *what_arg) noexcept : runtime_error(what_arg) {}
-    virtual ~underflow_error() noexcept;
+    ~underflow_error() noexcept override;
 };
 
 } // namespace std

@@ -25,6 +25,7 @@
 #define TEST_CASE(title, ...) [[maybe_unused]] static void ETL_HARNESS_CONCAT(etl_test_, __LINE__)()
 #define CHECK(expression) static_cast<void>(expression)
 #define CHECK_EQ(left, right) static_cast<void>((left) == (right))
+#define CHECK_THROWS_AS(expression, exceptionType) static_cast<void>(expression)
 
 #elif defined(ETL_HARNESS_SIM)
 

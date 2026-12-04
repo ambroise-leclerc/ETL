@@ -5853,14 +5853,19 @@
       "id": "fs.new.bad-alloc",
       "header": "<new>",
       "entity": "bad_alloc",
-      "status": "partial",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
       "source_paths": [
-        "libstd/include/c++/v1/new"
+        "libstd/include/c++/v1/new",
+        "libstd/src/runtime/bad_alloc.cpp"
       ],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract. Existing subset requires full contract and feature-macro audit.",
+      "test_paths": [
+        "test/libstd/support_new.cpp",
+        "test/libstd_headers/core/new.cpp",
+        "test/libstd_runtime/runtime.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 16, Clang 20 and 22, C++23 and C++26) and avr-g++ 14.3 compile with the minimal profile options. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "new.syn",
@@ -5871,12 +5876,19 @@
       "id": "fs.new.bad-array-new-length",
       "header": "<new>",
       "entity": "bad_array_new_length",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/new",
+        "libstd/src/runtime/bad_alloc.cpp"
+      ],
+      "test_paths": [
+        "test/libstd/support_new.cpp",
+        "test/libstd_headers/core/new.cpp",
+        "test/libstd_runtime/runtime.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 16, Clang 20 and 22, C++23 and C++26) and avr-g++ 14.3 compile with the minimal profile options. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "new.syn",
@@ -5887,15 +5899,20 @@
       "id": "fs.new.destroying-delete-t",
       "header": "<new>",
       "entity": "destroying_delete_t",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_destroying_delete",
         "value": 201806
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/new"
+      ],
+      "test_paths": [
+        "test/libstd/support_new.cpp",
+        "test/libstd_headers/core/new.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 16, Clang 20 and 22, C++23 and C++26) and avr-g++ 14.3 compile with the minimal profile options.",
       "normative_reference": {
         "document": "N4950",
         "section": "new.syn",
@@ -5906,15 +5923,20 @@
       "id": "fs.new.destroying-delete",
       "header": "<new>",
       "entity": "destroying_delete",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_destroying_delete",
         "value": 201806
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/new"
+      ],
+      "test_paths": [
+        "test/libstd/support_new.cpp",
+        "test/libstd_headers/core/new.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 16, Clang 20 and 22, C++23 and C++26) and avr-g++ 14.3 compile with the minimal profile options.",
       "normative_reference": {
         "document": "N4950",
         "section": "new.syn",
@@ -5925,12 +5947,18 @@
       "id": "fs.new.align-val-t",
       "header": "<new>",
       "entity": "align_val_t",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/new"
+      ],
+      "test_paths": [
+        "test/libstd/support_new.cpp",
+        "test/libstd_headers/core/new.cpp",
+        "test/libstd_runtime/runtime.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 16, Clang 20 and 22, C++23 and C++26) and avr-g++ 14.3 compile with the minimal profile options. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "new.syn",
@@ -5941,14 +5969,18 @@
       "id": "fs.new.nothrow-t",
       "header": "<new>",
       "entity": "nothrow_t",
-      "status": "partial",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
       "source_paths": [
         "libstd/include/c++/v1/new"
       ],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract. Existing subset requires full contract and feature-macro audit.",
+      "test_paths": [
+        "test/libstd/support_new.cpp",
+        "test/libstd_headers/core/new.cpp",
+        "test/libstd_runtime/runtime.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 16, Clang 20 and 22, C++23 and C++26) and avr-g++ 14.3 compile with the minimal profile options. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "new.syn",
@@ -5959,14 +5991,19 @@
       "id": "fs.new.nothrow",
       "header": "<new>",
       "entity": "nothrow",
-      "status": "partial",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
       "source_paths": [
-        "libstd/include/c++/v1/new"
+        "libstd/include/c++/v1/new",
+        "libstd/src/runtime/new_handler.cpp"
       ],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract. Existing subset requires full contract and feature-macro audit.",
+      "test_paths": [
+        "test/libstd/support_new.cpp",
+        "test/libstd_headers/core/new.cpp",
+        "test/libstd_runtime/runtime.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 16, Clang 20 and 22, C++23 and C++26) and avr-g++ 14.3 compile with the minimal profile options. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "new.syn",
@@ -5977,12 +6014,20 @@
       "id": "fs.new.new-handler",
       "header": "<new>",
       "entity": "new_handler",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/new",
+        "libstd/src/runtime/new_handler.cpp",
+        "libstd/src/runtime/handler.h"
+      ],
+      "test_paths": [
+        "test/libstd/support_new.cpp",
+        "test/libstd_headers/core/new.cpp",
+        "test/libstd_runtime/runtime.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 16, Clang 20 and 22, C++23 and C++26) and avr-g++ 14.3 compile with the minimal profile options. Accesses are atomic, through a critical section on AVR. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "new.syn",
@@ -5993,12 +6038,20 @@
       "id": "fs.new.get-new-handler",
       "header": "<new>",
       "entity": "get_new_handler",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/new",
+        "libstd/src/runtime/new_handler.cpp",
+        "libstd/src/runtime/handler.h"
+      ],
+      "test_paths": [
+        "test/libstd/support_new.cpp",
+        "test/libstd_headers/core/new.cpp",
+        "test/libstd_runtime/runtime.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 16, Clang 20 and 22, C++23 and C++26) and avr-g++ 14.3 compile with the minimal profile options. Accesses are atomic, through a critical section on AVR. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "new.syn",
@@ -6009,12 +6062,20 @@
       "id": "fs.new.set-new-handler",
       "header": "<new>",
       "entity": "set_new_handler",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/new",
+        "libstd/src/runtime/new_handler.cpp",
+        "libstd/src/runtime/handler.h"
+      ],
+      "test_paths": [
+        "test/libstd/support_new.cpp",
+        "test/libstd_headers/core/new.cpp",
+        "test/libstd_runtime/runtime.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 16, Clang 20 and 22, C++23 and C++26) and avr-g++ 14.3 compile with the minimal profile options. Accesses are atomic, through a critical section on AVR. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "new.syn",
@@ -6025,15 +6086,20 @@
       "id": "fs.new.launder",
       "header": "<new>",
       "entity": "launder",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_launder",
         "value": 201606
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/new"
+      ],
+      "test_paths": [
+        "test/libstd/support_new.cpp",
+        "test/libstd_headers/core/new.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 16, Clang 20 and 22, C++23 and C++26) and avr-g++ 14.3 compile with the minimal profile options.",
       "normative_reference": {
         "document": "N4950",
         "section": "new.syn",
@@ -6044,15 +6110,20 @@
       "id": "fs.new.hardware-destructive-interference-size",
       "header": "<new>",
       "entity": "hardware_destructive_interference_size",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_hardware_interference_size",
         "value": 201703
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/new"
+      ],
+      "test_paths": [
+        "test/libstd/support_new.cpp",
+        "test/libstd_headers/core/new.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 16, Clang 20 and 22, C++23 and C++26) and avr-g++ 14.3 compile with the minimal profile options. Implementation-defined values: 1 on AVR, which has no cache.",
       "normative_reference": {
         "document": "N4950",
         "section": "new.syn",
@@ -6063,15 +6134,20 @@
       "id": "fs.new.hardware-constructive-interference-size",
       "header": "<new>",
       "entity": "hardware_constructive_interference_size",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_hardware_interference_size",
         "value": 201703
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/new"
+      ],
+      "test_paths": [
+        "test/libstd/support_new.cpp",
+        "test/libstd_headers/core/new.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 16, Clang 20 and 22, C++23 and C++26) and avr-g++ 14.3 compile with the minimal profile options. Implementation-defined values: 1 on AVR, which has no cache.",
       "normative_reference": {
         "document": "N4950",
         "section": "new.syn",
@@ -6082,12 +6158,23 @@
       "id": "fs.new.operator-new",
       "header": "<new>",
       "entity": "::operator new",
-      "status": "missing",
+      "status": "implemented",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Entire N4950 overload set: throwing, nothrow, aligned, sized deallocation and placement forms. C++26 optional allocation is not applied to C++23. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/new",
+        "libstd/src/runtime/new_scalar.cpp",
+        "libstd/src/runtime/new_aligned.cpp",
+        "libstd/src/runtime/new_nothrow.cpp",
+        "libstd/src/runtime/new_nothrow_aligned.cpp",
+        "libstd/src/runtime/allocate.h"
+      ],
+      "test_paths": [
+        "test/libstd/support_new.cpp",
+        "test/libstd_headers/core/new.cpp",
+        "test/libstd_runtime/runtime.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 16, Clang 20 and 22, C++23 and C++26) and avr-g++ 14.3 compile with the minimal profile options. Minimal profile (-fno-exceptions): a failing throwing form calls std::terminate instead of throwing bad_alloc. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "new.syn; new.delete",
@@ -6098,12 +6185,27 @@
       "id": "fs.new.operator-new-array",
       "header": "<new>",
       "entity": "::operator new[]",
-      "status": "missing",
+      "status": "implemented",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Entire N4950 overload set: throwing, nothrow, aligned, sized deallocation and placement forms. C++26 optional allocation is not applied to C++23. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/new",
+        "libstd/src/runtime/new_scalar.cpp",
+        "libstd/src/runtime/new_aligned.cpp",
+        "libstd/src/runtime/new_nothrow.cpp",
+        "libstd/src/runtime/new_nothrow_aligned.cpp",
+        "libstd/src/runtime/allocate.h",
+        "libstd/src/runtime/new_array.cpp",
+        "libstd/src/runtime/new_array_aligned.cpp",
+        "libstd/src/runtime/new_array_nothrow.cpp",
+        "libstd/src/runtime/new_array_nothrow_aligned.cpp"
+      ],
+      "test_paths": [
+        "test/libstd/support_new.cpp",
+        "test/libstd_headers/core/new.cpp",
+        "test/libstd_runtime/runtime.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 16, Clang 20 and 22, C++23 and C++26) and avr-g++ 14.3 compile with the minimal profile options. Minimal profile (-fno-exceptions): a failing throwing form calls std::terminate instead of throwing bad_alloc. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "new.syn; new.delete",
@@ -6114,12 +6216,24 @@
       "id": "fs.new.operator-delete",
       "header": "<new>",
       "entity": "::operator delete",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Entire N4950 overload set: throwing, nothrow, aligned, sized deallocation and placement forms. C++26 optional allocation is not applied to C++23. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/new",
+        "libstd/src/runtime/delete_scalar.cpp",
+        "libstd/src/runtime/delete_sized.cpp",
+        "libstd/src/runtime/delete_aligned.cpp",
+        "libstd/src/runtime/delete_sized_aligned.cpp",
+        "libstd/src/runtime/delete_nothrow.cpp",
+        "libstd/src/runtime/delete_nothrow_aligned.cpp"
+      ],
+      "test_paths": [
+        "test/libstd/support_new.cpp",
+        "test/libstd_headers/core/new.cpp",
+        "test/libstd_runtime/runtime.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 16, Clang 20 and 22, C++23 and C++26) and avr-g++ 14.3 compile with the minimal profile options. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "new.syn; new.delete",
@@ -6130,12 +6244,24 @@
       "id": "fs.new.operator-delete-array",
       "header": "<new>",
       "entity": "::operator delete[]",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Entire N4950 overload set: throwing, nothrow, aligned, sized deallocation and placement forms. C++26 optional allocation is not applied to C++23. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/new",
+        "libstd/src/runtime/delete_array.cpp",
+        "libstd/src/runtime/delete_array_sized.cpp",
+        "libstd/src/runtime/delete_array_aligned.cpp",
+        "libstd/src/runtime/delete_array_sized_aligned.cpp",
+        "libstd/src/runtime/delete_array_nothrow.cpp",
+        "libstd/src/runtime/delete_array_nothrow_aligned.cpp"
+      ],
+      "test_paths": [
+        "test/libstd/support_new.cpp",
+        "test/libstd_headers/core/new.cpp",
+        "test/libstd_runtime/runtime.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 16, Clang 20 and 22, C++23 and C++26) and avr-g++ 14.3 compile with the minimal profile options. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "new.syn; new.delete",
@@ -6146,12 +6272,17 @@
       "id": "fs.typeinfo.type-info",
       "header": "<typeinfo>",
       "entity": "type_info",
-      "status": "missing",
+      "status": "implemented",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Whole class, including all members. The minimal profile is not an exemption from freestanding RTTI library obligations. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/typeinfo"
+      ],
+      "test_paths": [
+        "test/libstd/support_typeinfo.cpp",
+        "test/libstd_headers/core/typeinfo.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 16, Clang 20 and 22, C++23 and C++26) and avr-g++ 14.3 compile with the minimal profile options. typeid needs RTTI, which the minimal profile disables. On AVR, GCC does not evaluate the comparison of two distinct type_info objects in a constant expression. The full profile relies on libsupc++: tested on the host against its ABI only, never linked nor run on AVR. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "typeinfo.syn",
@@ -6162,12 +6293,18 @@
       "id": "fs.typeinfo.bad-cast",
       "header": "<typeinfo>",
       "entity": "bad_cast",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Whole class, including all members. The minimal profile is not an exemption from freestanding RTTI library obligations. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/typeinfo",
+        "libstd/src/runtime/typeinfo.cpp"
+      ],
+      "test_paths": [
+        "test/libstd/support_typeinfo.cpp",
+        "test/libstd_headers/core/typeinfo.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 16, Clang 20 and 22, C++23 and C++26) and avr-g++ 14.3 compile with the minimal profile options. The language operations throwing it are tested on the host only; the minimal profile has no exceptions to throw. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "typeinfo.syn",
@@ -6178,12 +6315,18 @@
       "id": "fs.typeinfo.bad-typeid",
       "header": "<typeinfo>",
       "entity": "bad_typeid",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Whole class, including all members. The minimal profile is not an exemption from freestanding RTTI library obligations. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/typeinfo",
+        "libstd/src/runtime/typeinfo.cpp"
+      ],
+      "test_paths": [
+        "test/libstd/support_typeinfo.cpp",
+        "test/libstd_headers/core/typeinfo.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 16, Clang 20 and 22, C++23 and C++26) and avr-g++ 14.3 compile with the minimal profile options. The language operations throwing it are tested on the host only; the minimal profile has no exceptions to throw. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "typeinfo.syn",
@@ -6194,15 +6337,20 @@
       "id": "fs.source-location.source-location",
       "header": "<source_location>",
       "entity": "source_location",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_source_location",
         "value": 201907
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/source_location"
+      ],
+      "test_paths": [
+        "test/libstd/support_source_location.cpp",
+        "test/libstd_headers/core/source_location.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 16, Clang 20 and 22, C++23 and C++26) and avr-g++ 14.3 compile with the minimal profile options.",
       "normative_reference": {
         "document": "N4950",
         "section": "source.location.syn",
@@ -6213,16 +6361,19 @@
       "id": "fs.exception.exception",
       "header": "<exception>",
       "entity": "exception",
-      "status": "partial",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
       "source_paths": [
-        "libstd/include/c++/v1/exception"
+        "libstd/include/c++/v1/exception",
+        "libstd/src/runtime/exception.cpp"
       ],
       "test_paths": [
+        "test/libstd/support_exception.cpp",
+        "test/libstd_headers/core/exception.cpp",
         "test/libstd/exception.cpp"
       ],
-      "notes": "Whole declared entity and members, including unspecified exception_ptr target type and its non-member operations. Minimal must also satisfy the normative contract. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract. Existing subset requires full contract and feature-macro audit. The legacy test/libstd suite runs as an isolated executable; not recorded as verification evidence.",
+      "notes": "Checked against N4950: host tests (GCC 16, Clang 20 and 22, C++23 and C++26) and avr-g++ 14.3 compile with the minimal profile options. exception_ptr is recorded separately. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "exception.syn; propagation; except.nested",
@@ -6233,16 +6384,18 @@
       "id": "fs.exception.bad-exception",
       "header": "<exception>",
       "entity": "bad_exception",
-      "status": "partial",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
       "source_paths": [
-        "libstd/include/c++/v1/exception"
+        "libstd/include/c++/v1/exception",
+        "libstd/src/runtime/exception.cpp"
       ],
       "test_paths": [
-        "test/libstd/exception.cpp"
+        "test/libstd/support_exception.cpp",
+        "test/libstd_headers/core/exception.cpp"
       ],
-      "notes": "Whole declared entity and members, including unspecified exception_ptr target type and its non-member operations. Minimal must also satisfy the normative contract. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract. Existing subset requires full contract and feature-macro audit. The legacy test/libstd suite runs as an isolated executable; not recorded as verification evidence.",
+      "notes": "Checked against N4950: host tests (GCC 16, Clang 20 and 22, C++23 and C++26) and avr-g++ 14.3 compile with the minimal profile options. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "exception.syn; propagation; except.nested",
@@ -6253,12 +6406,18 @@
       "id": "fs.exception.nested-exception",
       "header": "<exception>",
       "entity": "nested_exception",
-      "status": "missing",
+      "status": "implemented",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Whole declared entity and members, including unspecified exception_ptr target type and its non-member operations. Minimal must also satisfy the normative contract. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/exception",
+        "libstd/src/runtime/nested_exception.cpp"
+      ],
+      "test_paths": [
+        "test/libstd/support_exception.cpp",
+        "test/libstd_headers/core/exception.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 16, Clang 20 and 22, C++23 and C++26) and avr-g++ 14.3 compile with the minimal profile options. Minimal profile (-fno-exceptions): never holds an exception. The full profile relies on libsupc++: tested on the host against its ABI only, never linked nor run on AVR. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "exception.syn; propagation; except.nested",
@@ -6269,14 +6428,18 @@
       "id": "fs.exception.terminate-handler",
       "header": "<exception>",
       "entity": "terminate_handler",
-      "status": "partial",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
       "source_paths": [
         "libstd/include/c++/v1/exception"
       ],
-      "test_paths": [],
-      "notes": "Whole declared entity and members, including unspecified exception_ptr target type and its non-member operations. Minimal must also satisfy the normative contract. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "test_paths": [
+        "test/libstd/support_exception.cpp",
+        "test/libstd_headers/core/exception.cpp",
+        "test/libstd_runtime/runtime.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 16, Clang 20 and 22, C++23 and C++26) and avr-g++ 14.3 compile with the minimal profile options. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "exception.syn; propagation; except.nested",
@@ -6287,12 +6450,20 @@
       "id": "fs.exception.get-terminate",
       "header": "<exception>",
       "entity": "get_terminate",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Whole declared entity and members, including unspecified exception_ptr target type and its non-member operations. Minimal must also satisfy the normative contract. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/exception",
+        "libstd/src/runtime/terminate.cpp",
+        "libstd/src/runtime/handler.h"
+      ],
+      "test_paths": [
+        "test/libstd/support_exception.cpp",
+        "test/libstd_headers/core/exception.cpp",
+        "test/libstd_runtime/runtime.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 16, Clang 20 and 22, C++23 and C++26) and avr-g++ 14.3 compile with the minimal profile options. Accesses are atomic, through a critical section on AVR. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "exception.syn; propagation; except.nested",
@@ -6303,12 +6474,20 @@
       "id": "fs.exception.set-terminate",
       "header": "<exception>",
       "entity": "set_terminate",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Whole declared entity and members, including unspecified exception_ptr target type and its non-member operations. Minimal must also satisfy the normative contract. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/exception",
+        "libstd/src/runtime/terminate.cpp",
+        "libstd/src/runtime/handler.h"
+      ],
+      "test_paths": [
+        "test/libstd/support_exception.cpp",
+        "test/libstd_headers/core/exception.cpp",
+        "test/libstd_runtime/runtime.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 16, Clang 20 and 22, C++23 and C++26) and avr-g++ 14.3 compile with the minimal profile options. Accesses are atomic, through a critical section on AVR. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "exception.syn; propagation; except.nested",
@@ -6319,16 +6498,17 @@
       "id": "fs.exception.terminate",
       "header": "<exception>",
       "entity": "terminate",
-      "status": "partial",
+      "status": "implemented",
       "profile": "both",
       "feature_test_macro": null,
       "source_paths": [
-        "libstd/include/c++/v1/exception"
+        "libstd/include/c++/v1/exception",
+        "libstd/src/runtime/terminate.cpp"
       ],
       "test_paths": [
-        "test/libstd/exception.cpp"
+        "test/libstd_runtime/runtime.cpp"
       ],
-      "notes": "Whole declared entity and members, including unspecified exception_ptr target type and its non-member operations. Minimal must also satisfy the normative contract. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract. Existing subset requires full contract and feature-macro audit. The legacy test/libstd suite runs as an isolated executable; not recorded as verification evidence.",
+      "notes": "Checked against N4950: host tests (GCC 16, Clang 20 and 22, C++23 and C++26) and avr-g++ 14.3 compile with the minimal profile options. Explicit calls are tested; the calls made by the exception handling of libsupc++ are not. The full profile relies on libsupc++: tested on the host against its ABI only, never linked nor run on AVR. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "exception.syn; propagation; except.nested",
@@ -6339,15 +6519,21 @@
       "id": "fs.exception.uncaught-exceptions",
       "header": "<exception>",
       "entity": "uncaught_exceptions",
-      "status": "missing",
+      "status": "implemented",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_uncaught_exceptions",
         "value": 201411
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Whole declared entity and members, including unspecified exception_ptr target type and its non-member operations. Minimal must also satisfy the normative contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/exception",
+        "libstd/src/runtime/exception_ptr.cpp"
+      ],
+      "test_paths": [
+        "test/libstd/support_exception.cpp",
+        "test/libstd_headers/core/exception.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 16, Clang 20 and 22, C++23 and C++26) and avr-g++ 14.3 compile with the minimal profile options. Minimal profile: no exception is ever in flight, so exception_ptr is null and the runtime defines these symbols. The full profile relies on libsupc++: tested on the host against its ABI only, never linked nor run on AVR.",
       "normative_reference": {
         "document": "N4950",
         "section": "exception.syn; propagation; except.nested",
@@ -6358,12 +6544,18 @@
       "id": "fs.exception.exception-ptr",
       "header": "<exception>",
       "entity": "exception_ptr",
-      "status": "missing",
+      "status": "implemented",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Whole declared entity and members, including unspecified exception_ptr target type and its non-member operations. Minimal must also satisfy the normative contract. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/exception",
+        "libstd/src/runtime/exception_ptr.cpp"
+      ],
+      "test_paths": [
+        "test/libstd/support_exception.cpp",
+        "test/libstd_headers/core/exception.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 16, Clang 20 and 22, C++23 and C++26) and avr-g++ 14.3 compile with the minimal profile options. Minimal profile: no exception is ever in flight, so exception_ptr is null and the runtime defines these symbols. The full profile relies on libsupc++: tested on the host against its ABI only, never linked nor run on AVR. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "exception.syn; propagation; except.nested",
@@ -6374,12 +6566,18 @@
       "id": "fs.exception.current-exception",
       "header": "<exception>",
       "entity": "current_exception",
-      "status": "missing",
+      "status": "implemented",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Whole declared entity and members, including unspecified exception_ptr target type and its non-member operations. Minimal must also satisfy the normative contract. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/exception",
+        "libstd/src/runtime/exception_ptr.cpp"
+      ],
+      "test_paths": [
+        "test/libstd/support_exception.cpp",
+        "test/libstd_headers/core/exception.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 16, Clang 20 and 22, C++23 and C++26) and avr-g++ 14.3 compile with the minimal profile options. Minimal profile: no exception is ever in flight, so exception_ptr is null and the runtime defines these symbols. The full profile relies on libsupc++: tested on the host against its ABI only, never linked nor run on AVR. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "exception.syn; propagation; except.nested",
@@ -6390,12 +6588,18 @@
       "id": "fs.exception.rethrow-exception",
       "header": "<exception>",
       "entity": "rethrow_exception",
-      "status": "missing",
+      "status": "implemented",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Whole declared entity and members, including unspecified exception_ptr target type and its non-member operations. Minimal must also satisfy the normative contract. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/exception",
+        "libstd/src/runtime/exception_ptr.cpp"
+      ],
+      "test_paths": [
+        "test/libstd/support_exception.cpp",
+        "test/libstd_headers/core/exception.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 16, Clang 20 and 22, C++23 and C++26) and avr-g++ 14.3 compile with the minimal profile options. Minimal profile: no exception is ever in flight, so exception_ptr is null and the runtime defines these symbols. The full profile relies on libsupc++: tested on the host against its ABI only, never linked nor run on AVR. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "exception.syn; propagation; except.nested",
@@ -6406,12 +6610,17 @@
       "id": "fs.exception.make-exception-ptr",
       "header": "<exception>",
       "entity": "make_exception_ptr",
-      "status": "missing",
+      "status": "implemented",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Whole declared entity and members, including unspecified exception_ptr target type and its non-member operations. Minimal must also satisfy the normative contract. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/exception"
+      ],
+      "test_paths": [
+        "test/libstd/support_exception.cpp",
+        "test/libstd_headers/core/exception.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 16, Clang 20 and 22, C++23 and C++26) and avr-g++ 14.3 compile with the minimal profile options. Minimal profile (-fno-exceptions): returns a null exception_ptr, as the object cannot be copied into one. The full profile relies on libsupc++: tested on the host against its ABI only, never linked nor run on AVR. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "exception.syn; propagation; except.nested",
@@ -6422,12 +6631,17 @@
       "id": "fs.exception.throw-with-nested",
       "header": "<exception>",
       "entity": "throw_with_nested",
-      "status": "missing",
+      "status": "implemented",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Whole declared entity and members, including unspecified exception_ptr target type and its non-member operations. Minimal must also satisfy the normative contract. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/exception"
+      ],
+      "test_paths": [
+        "test/libstd/support_exception.cpp",
+        "test/libstd_headers/core/exception.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 16, Clang 20 and 22, C++23 and C++26) and avr-g++ 14.3 compile with the minimal profile options. Minimal profile (-fno-exceptions): calls std::terminate. The full profile relies on libsupc++: tested on the host against its ABI only, never linked nor run on AVR. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "exception.syn; propagation; except.nested",
@@ -6438,12 +6652,17 @@
       "id": "fs.exception.rethrow-if-nested",
       "header": "<exception>",
       "entity": "rethrow_if_nested",
-      "status": "missing",
+      "status": "implemented",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Whole declared entity and members, including unspecified exception_ptr target type and its non-member operations. Minimal must also satisfy the normative contract. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/exception"
+      ],
+      "test_paths": [
+        "test/libstd/support_exception.cpp",
+        "test/libstd_headers/core/exception.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 16, Clang 20 and 22, C++23 and C++26) and avr-g++ 14.3 compile with the minimal profile options. Minimal profile (-fno-exceptions): no nested exception can hold anything to rethrow. The full profile relies on libsupc++: tested on the host against its ABI only, never linked nor run on AVR. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "exception.syn; propagation; except.nested",
@@ -7480,15 +7699,20 @@
       "id": "fs.coroutine.coroutine-traits",
       "header": "<coroutine>",
       "entity": "coroutine_traits",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_coroutine",
         "value": 201902
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/coroutine"
+      ],
+      "test_paths": [
+        "test/libstd/support_coroutine.cpp",
+        "test/libstd_headers/core/coroutine.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 16, Clang 20 and 22, C++23 and C++26) and avr-g++ 14.3 compile with the minimal profile options. Coroutines are resumed on the host only; avr-g++ compiles them.",
       "normative_reference": {
         "document": "N4950",
         "section": "coroutine.syn",
@@ -7499,15 +7723,20 @@
       "id": "fs.coroutine.coroutine-handle",
       "header": "<coroutine>",
       "entity": "coroutine_handle",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_coroutine",
         "value": 201902
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/coroutine"
+      ],
+      "test_paths": [
+        "test/libstd/support_coroutine.cpp",
+        "test/libstd_headers/core/coroutine.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 16, Clang 20 and 22, C++23 and C++26) and avr-g++ 14.3 compile with the minimal profile options. Coroutines are resumed on the host only; avr-g++ compiles them.",
       "normative_reference": {
         "document": "N4950",
         "section": "coroutine.syn",
@@ -7518,15 +7747,20 @@
       "id": "fs.coroutine.coroutine-handle-of-void-end",
       "header": "<coroutine>",
       "entity": "coroutine_handle<void>",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_coroutine",
         "value": 201902
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/coroutine"
+      ],
+      "test_paths": [
+        "test/libstd/support_coroutine.cpp",
+        "test/libstd_headers/core/coroutine.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 16, Clang 20 and 22, C++23 and C++26) and avr-g++ 14.3 compile with the minimal profile options. Coroutines are resumed on the host only; avr-g++ compiles them.",
       "normative_reference": {
         "document": "N4950",
         "section": "coroutine.syn",
@@ -7537,12 +7771,17 @@
       "id": "fs.coroutine.hash",
       "header": "<coroutine>",
       "entity": "hash",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/coroutine"
+      ],
+      "test_paths": [
+        "test/libstd/support_coroutine.cpp",
+        "test/libstd_headers/core/coroutine.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 16, Clang 20 and 22, C++23 and C++26) and avr-g++ 14.3 compile with the minimal profile options. Coroutines are resumed on the host only; avr-g++ compiles them. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "coroutine.syn",
@@ -7553,12 +7792,17 @@
       "id": "fs.coroutine.hash-of-coroutine-handle-of-p-end-end",
       "header": "<coroutine>",
       "entity": "hash<coroutine_handle<P>>",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/coroutine"
+      ],
+      "test_paths": [
+        "test/libstd/support_coroutine.cpp",
+        "test/libstd_headers/core/coroutine.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 16, Clang 20 and 22, C++23 and C++26) and avr-g++ 14.3 compile with the minimal profile options. Coroutines are resumed on the host only; avr-g++ compiles them. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "coroutine.syn",
@@ -7569,15 +7813,20 @@
       "id": "fs.coroutine.noop-coroutine-promise",
       "header": "<coroutine>",
       "entity": "noop_coroutine_promise",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_coroutine",
         "value": 201902
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/coroutine"
+      ],
+      "test_paths": [
+        "test/libstd/support_coroutine.cpp",
+        "test/libstd_headers/core/coroutine.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 16, Clang 20 and 22, C++23 and C++26) and avr-g++ 14.3 compile with the minimal profile options. Coroutines are resumed on the host only; avr-g++ compiles them.",
       "normative_reference": {
         "document": "N4950",
         "section": "coroutine.syn",
@@ -7588,15 +7837,20 @@
       "id": "fs.coroutine.coroutine-handle-of-noop-coroutine-promise-end",
       "header": "<coroutine>",
       "entity": "coroutine_handle<noop_coroutine_promise>",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_coroutine",
         "value": 201902
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/coroutine"
+      ],
+      "test_paths": [
+        "test/libstd/support_coroutine.cpp",
+        "test/libstd_headers/core/coroutine.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 16, Clang 20 and 22, C++23 and C++26) and avr-g++ 14.3 compile with the minimal profile options. Coroutines are resumed on the host only; avr-g++ compiles them.",
       "normative_reference": {
         "document": "N4950",
         "section": "coroutine.syn",
@@ -7607,15 +7861,20 @@
       "id": "fs.coroutine.noop-coroutine-handle",
       "header": "<coroutine>",
       "entity": "noop_coroutine_handle",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_coroutine",
         "value": 201902
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/coroutine"
+      ],
+      "test_paths": [
+        "test/libstd/support_coroutine.cpp",
+        "test/libstd_headers/core/coroutine.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 16, Clang 20 and 22, C++23 and C++26) and avr-g++ 14.3 compile with the minimal profile options. Coroutines are resumed on the host only; avr-g++ compiles them.",
       "normative_reference": {
         "document": "N4950",
         "section": "coroutine.syn",
@@ -7626,15 +7885,20 @@
       "id": "fs.coroutine.noop-coroutine",
       "header": "<coroutine>",
       "entity": "noop_coroutine",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_coroutine",
         "value": 201902
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/coroutine"
+      ],
+      "test_paths": [
+        "test/libstd/support_coroutine.cpp",
+        "test/libstd_headers/core/coroutine.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 16, Clang 20 and 22, C++23 and C++26) and avr-g++ 14.3 compile with the minimal profile options. Coroutines are resumed on the host only; avr-g++ compiles them.",
       "normative_reference": {
         "document": "N4950",
         "section": "coroutine.syn",
@@ -7645,15 +7909,20 @@
       "id": "fs.coroutine.suspend-never",
       "header": "<coroutine>",
       "entity": "suspend_never",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_coroutine",
         "value": 201902
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/coroutine"
+      ],
+      "test_paths": [
+        "test/libstd/support_coroutine.cpp",
+        "test/libstd_headers/core/coroutine.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 16, Clang 20 and 22, C++23 and C++26) and avr-g++ 14.3 compile with the minimal profile options. Coroutines are resumed on the host only; avr-g++ compiles them.",
       "normative_reference": {
         "document": "N4950",
         "section": "coroutine.syn",
@@ -7664,15 +7933,20 @@
       "id": "fs.coroutine.suspend-always",
       "header": "<coroutine>",
       "entity": "suspend_always",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_coroutine",
         "value": 201902
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/coroutine"
+      ],
+      "test_paths": [
+        "test/libstd/support_coroutine.cpp",
+        "test/libstd_headers/core/coroutine.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 16, Clang 20 and 22, C++23 and C++26) and avr-g++ 14.3 compile with the minimal profile options. Coroutines are resumed on the host only; avr-g++ compiles them.",
       "normative_reference": {
         "document": "N4950",
         "section": "coroutine.syn",
@@ -7683,12 +7957,17 @@
       "id": "fs.coroutine.operator-equal-coroutine-handle",
       "header": "<coroutine>",
       "entity": "operator==(coroutine_handle)",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/coroutine"
+      ],
+      "test_paths": [
+        "test/libstd/support_coroutine.cpp",
+        "test/libstd_headers/core/coroutine.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 16, Clang 20 and 22, C++23 and C++26) and avr-g++ 14.3 compile with the minimal profile options. Coroutines are resumed on the host only; avr-g++ compiles them. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "coroutine.syn",
@@ -7699,12 +7978,17 @@
       "id": "fs.coroutine.operator-spaceship-coroutine-handle",
       "header": "<coroutine>",
       "entity": "operator<=>(coroutine_handle)",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/coroutine"
+      ],
+      "test_paths": [
+        "test/libstd/support_coroutine.cpp",
+        "test/libstd_headers/core/coroutine.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 16, Clang 20 and 22, C++23 and C++26) and avr-g++ 14.3 compile with the minimal profile options. Coroutines are resumed on the host only; avr-g++ compiles them. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "coroutine.syn",
@@ -26888,12 +27172,18 @@
       "id": "fs.exception.operator-equal-exception-ptr",
       "header": "<exception>",
       "entity": "operator==(exception_ptr)",
-      "status": "missing",
+      "status": "implemented",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Required non-member operations of the unspecified exception_ptr target type, including nullable-pointer requirements. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/exception",
+        "libstd/src/runtime/exception_ptr.cpp"
+      ],
+      "test_paths": [
+        "test/libstd/support_exception.cpp",
+        "test/libstd_headers/core/exception.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 16, Clang 20 and 22, C++23 and C++26) and avr-g++ 14.3 compile with the minimal profile options. Minimal profile: no exception is ever in flight, so exception_ptr is null and the runtime defines these symbols. The full profile relies on libsupc++: tested on the host against its ABI only, never linked nor run on AVR. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "propagation; nullablepointer.requirements",
@@ -26904,12 +27194,18 @@
       "id": "fs.exception.swap-exception-ptr",
       "header": "<exception>",
       "entity": "swap(exception_ptr)",
-      "status": "missing",
+      "status": "implemented",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Required non-member operations of the unspecified exception_ptr target type, including nullable-pointer requirements. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/exception",
+        "libstd/src/runtime/exception_ptr.cpp"
+      ],
+      "test_paths": [
+        "test/libstd/support_exception.cpp",
+        "test/libstd_headers/core/exception.cpp"
+      ],
+      "notes": "Checked against N4950: host tests (GCC 16, Clang 20 and 22, C++23 and C++26) and avr-g++ 14.3 compile with the minimal profile options. Minimal profile: no exception is ever in flight, so exception_ptr is null and the runtime defines these symbols. The full profile relies on libsupc++: tested on the host against its ABI only, never linked nor run on AVR. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "propagation; nullablepointer.requirements",
@@ -27437,11 +27733,131 @@
         "url": "https://github.com/ambroise-leclerc/ETL/tree/master/libstd"
       }
     },
-    {"id": "ext.charconv.to-chars-integer", "header": "<charconv>", "entity": "to_chars (integer overloads)", "status": "implemented", "profile": "both", "feature_test_macro": {"name": "__cpp_lib_constexpr_charconv", "value": 202207}, "source_paths": ["libstd/include/c++/v1/charconv", "libstd/include/c++/v1/__etl/errc.h"], "test_paths": ["test/libstd/charconv.cpp"], "notes": "Hosted facility in C++23. Integer and deleted bool overloads. __cpp_lib_to_chars is not defined.", "normative_reference": {"document": "N4950", "section": "[charconv.to.chars]", "url": "https://wg21.link/n4950"}},
-    {"id": "ext.charconv.from-chars-integer", "header": "<charconv>", "entity": "from_chars (integer overloads)", "status": "implemented", "profile": "both", "feature_test_macro": {"name": "__cpp_lib_constexpr_charconv", "value": 202207}, "source_paths": ["libstd/include/c++/v1/charconv", "libstd/include/c++/v1/__etl/errc.h"], "test_paths": ["test/libstd/charconv.cpp"], "notes": "Hosted facility in C++23. Integer overloads.", "normative_reference": {"document": "N4950", "section": "[charconv.from.chars]", "url": "https://wg21.link/n4950"}},
-    {"id": "ext.charconv.to-chars-result", "header": "<charconv>", "entity": "to_chars_result", "status": "implemented", "profile": "both", "feature_test_macro": null, "source_paths": ["libstd/include/c++/v1/charconv", "libstd/include/c++/v1/__etl/errc.h"], "test_paths": ["test/libstd/charconv.cpp"], "notes": "No feature-test macro: N4950 defines none for this entity alone.", "normative_reference": {"document": "N4950", "section": "[charconv.syn]", "url": "https://wg21.link/n4950"}},
-    {"id": "ext.charconv.from-chars-result", "header": "<charconv>", "entity": "from_chars_result", "status": "implemented", "profile": "both", "feature_test_macro": null, "source_paths": ["libstd/include/c++/v1/charconv", "libstd/include/c++/v1/__etl/errc.h"], "test_paths": ["test/libstd/charconv.cpp"], "notes": "No feature-test macro: N4950 defines none for this entity alone.", "normative_reference": {"document": "N4950", "section": "[charconv.syn]", "url": "https://wg21.link/n4950"}},
-    {"id": "ext.charconv.floating-point", "header": "<charconv>", "entity": "chars_format and floating-point conversions", "status": "missing", "profile": "both", "feature_test_macro": null, "source_paths": [], "test_paths": [], "notes": "Not provided. No feature-test macro: __cpp_lib_to_chars is only defined once these exist.", "normative_reference": {"document": "N4950", "section": "[charconv]", "url": "https://wg21.link/n4950"}},
-    {"id": "ext.system-error.errc", "header": "<system_error>", "entity": "errc", "status": "partial", "profile": "both", "feature_test_macro": null, "source_paths": ["libstd/include/c++/v1/__etl/errc.h"], "test_paths": ["test/libstd/charconv.cpp"], "notes": "All enumerators, declared through <charconv> only: <system_error> is not provided. Macros absent from avr-libc get implementation values. No feature-test macro: N4950 defines none for this entity alone.", "normative_reference": {"document": "N4950", "section": "[system.error.syn]", "url": "https://wg21.link/n4950"}}
+    {
+      "id": "ext.charconv.to-chars-integer",
+      "header": "<charconv>",
+      "entity": "to_chars (integer overloads)",
+      "status": "implemented",
+      "profile": "both",
+      "feature_test_macro": {
+        "name": "__cpp_lib_constexpr_charconv",
+        "value": 202207
+      },
+      "source_paths": [
+        "libstd/include/c++/v1/charconv",
+        "libstd/include/c++/v1/__etl/errc.h"
+      ],
+      "test_paths": [
+        "test/libstd/charconv.cpp"
+      ],
+      "notes": "Hosted facility in C++23. Integer and deleted bool overloads. __cpp_lib_to_chars is not defined.",
+      "normative_reference": {
+        "document": "N4950",
+        "section": "[charconv.to.chars]",
+        "url": "https://wg21.link/n4950"
+      }
+    },
+    {
+      "id": "ext.charconv.from-chars-integer",
+      "header": "<charconv>",
+      "entity": "from_chars (integer overloads)",
+      "status": "implemented",
+      "profile": "both",
+      "feature_test_macro": {
+        "name": "__cpp_lib_constexpr_charconv",
+        "value": 202207
+      },
+      "source_paths": [
+        "libstd/include/c++/v1/charconv",
+        "libstd/include/c++/v1/__etl/errc.h"
+      ],
+      "test_paths": [
+        "test/libstd/charconv.cpp"
+      ],
+      "notes": "Hosted facility in C++23. Integer overloads.",
+      "normative_reference": {
+        "document": "N4950",
+        "section": "[charconv.from.chars]",
+        "url": "https://wg21.link/n4950"
+      }
+    },
+    {
+      "id": "ext.charconv.to-chars-result",
+      "header": "<charconv>",
+      "entity": "to_chars_result",
+      "status": "implemented",
+      "profile": "both",
+      "feature_test_macro": null,
+      "source_paths": [
+        "libstd/include/c++/v1/charconv",
+        "libstd/include/c++/v1/__etl/errc.h"
+      ],
+      "test_paths": [
+        "test/libstd/charconv.cpp"
+      ],
+      "notes": "No feature-test macro: N4950 defines none for this entity alone.",
+      "normative_reference": {
+        "document": "N4950",
+        "section": "[charconv.syn]",
+        "url": "https://wg21.link/n4950"
+      }
+    },
+    {
+      "id": "ext.charconv.from-chars-result",
+      "header": "<charconv>",
+      "entity": "from_chars_result",
+      "status": "implemented",
+      "profile": "both",
+      "feature_test_macro": null,
+      "source_paths": [
+        "libstd/include/c++/v1/charconv",
+        "libstd/include/c++/v1/__etl/errc.h"
+      ],
+      "test_paths": [
+        "test/libstd/charconv.cpp"
+      ],
+      "notes": "No feature-test macro: N4950 defines none for this entity alone.",
+      "normative_reference": {
+        "document": "N4950",
+        "section": "[charconv.syn]",
+        "url": "https://wg21.link/n4950"
+      }
+    },
+    {
+      "id": "ext.charconv.floating-point",
+      "header": "<charconv>",
+      "entity": "chars_format and floating-point conversions",
+      "status": "missing",
+      "profile": "both",
+      "feature_test_macro": null,
+      "source_paths": [],
+      "test_paths": [],
+      "notes": "Not provided. No feature-test macro: __cpp_lib_to_chars is only defined once these exist.",
+      "normative_reference": {
+        "document": "N4950",
+        "section": "[charconv]",
+        "url": "https://wg21.link/n4950"
+      }
+    },
+    {
+      "id": "ext.system-error.errc",
+      "header": "<system_error>",
+      "entity": "errc",
+      "status": "partial",
+      "profile": "both",
+      "feature_test_macro": null,
+      "source_paths": [
+        "libstd/include/c++/v1/__etl/errc.h"
+      ],
+      "test_paths": [
+        "test/libstd/charconv.cpp"
+      ],
+      "notes": "All enumerators, declared through <charconv> only: <system_error> is not provided. Macros absent from avr-libc get implementation values. No feature-test macro: N4950 defines none for this entity alone.",
+      "normative_reference": {
+        "document": "N4950",
+        "section": "[system.error.syn]",
+        "url": "https://wg21.link/n4950"
+      }
+    }
   ]
 }

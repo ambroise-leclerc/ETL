@@ -70,6 +70,24 @@ TEST_CASE("allocation forms reach the platform hooks") {
     CHECK_EQ(deallocations - released, 6u);
 }
 
+TEST_CASE("every deallocation form releases its block") {
+    const auto released = deallocations;
+    const std::align_val_t wide{64};
+    ::operator delete(::operator new(8));
+    ::operator delete(::operator new(8), size_t{8});
+    ::operator delete(::operator new(8, std::nothrow), std::nothrow);
+    ::operator delete(::operator new(64, wide), wide);
+    ::operator delete(::operator new(64, wide), size_t{64}, wide);
+    ::operator delete(::operator new(64, wide, std::nothrow), wide, std::nothrow);
+    ::operator delete[](::operator new[](8));
+    ::operator delete[](::operator new[](8), size_t{8});
+    ::operator delete[](::operator new[](8, std::nothrow), std::nothrow);
+    ::operator delete[](::operator new[](64, wide), wide);
+    ::operator delete[](::operator new[](64, wide), size_t{64}, wide);
+    ::operator delete[](::operator new[](64, wide, std::nothrow), wide, std::nothrow);
+    CHECK_EQ(deallocations - released, 12u);
+}
+
 TEST_CASE("the new-handler is called until memory is available") {
     std::set_new_handler(releaseMemory);
     exhausted = true;

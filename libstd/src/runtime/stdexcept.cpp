@@ -36,11 +36,13 @@
 namespace std {
 
 [[gnu::weak]] logic_error::~logic_error() noexcept = default;
+[[gnu::weak]] const char* logic_error::what() const noexcept { return message_; }
 [[gnu::weak]] domain_error::~domain_error() noexcept = default;
 [[gnu::weak]] invalid_argument::~invalid_argument() noexcept = default;
 [[gnu::weak]] length_error::~length_error() noexcept = default;
 [[gnu::weak]] out_of_range::~out_of_range() noexcept = default;
 [[gnu::weak]] runtime_error::~runtime_error() noexcept = default;
+[[gnu::weak]] const char* runtime_error::what() const noexcept { return message_; }
 [[gnu::weak]] range_error::~range_error() noexcept = default;
 [[gnu::weak]] overflow_error::~overflow_error() noexcept = default;
 [[gnu::weak]] underflow_error::~underflow_error() noexcept = default;

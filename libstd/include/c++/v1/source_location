@@ -1,0 +1,45 @@
+/// @file source_location
+/// @author Ambroise Leclerc
+/// @brief std::source_location ([support.srcloc]).
+//
+// Embedded Template Library
+// Copyright (c) 2026, Ambroise Leclerc
+//   All rights reserved. BSD license, see the LICENSE file of the repository.
+#pragma once
+
+#include "cstdint"
+
+#if !__has_builtin(__builtin_source_location)
+#error "ETLStd <source_location> needs __builtin_source_location"
+#endif
+
+#define __cpp_lib_source_location 201907L
+
+namespace std {
+
+class source_location {
+    // The compiler looks this type up by name and fills one constant object per call site
+    struct __impl {
+        const char *_M_file_name;
+        const char *_M_function_name;
+        unsigned _M_line;
+        unsigned _M_column;
+    };
+    const __impl *location_ = nullptr;
+
+public:
+    static consteval source_location
+    current(decltype(__builtin_source_location()) value = __builtin_source_location()) noexcept {
+        source_location result;
+        result.location_ = static_cast<const __impl *>(value);
+        return result;
+    }
+    constexpr source_location() noexcept = default;
+
+    constexpr uint_least32_t line() const noexcept { return location_ != nullptr ? location_->_M_line : 0u; }
+    constexpr uint_least32_t column() const noexcept { return location_ != nullptr ? location_->_M_column : 0u; }
+    constexpr const char *file_name() const noexcept { return location_ != nullptr ? location_->_M_file_name : ""; }
+    constexpr const char *function_name() const noexcept { return location_ != nullptr ? location_->_M_function_name : ""; }
+};
+
+} // namespace std

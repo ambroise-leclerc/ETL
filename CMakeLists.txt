@@ -52,6 +52,7 @@ set(ETL_HEADER_CHECKS test/headers/gpio.cpp test/headers/ioports.cpp test/header
 
 set(LIBSTD_HEADERS libstd/include/c++/v1/algorithm libstd/include/c++/v1/array libstd/include/c++/v1/bitset libstd/include/c++/v1/cassert
         libstd/include/c++/v1/cctype libstd/include/c++/v1/cerrno libstd/include/c++/v1/cfenv libstd/include/c++/v1/cfloat
+        libstd/include/c++/v1/coroutine libstd/include/c++/v1/source_location libstd/include/c++/v1/typeinfo
         libstd/include/c++/v1/charconv libstd/include/c++/v1/chrono libstd/include/c++/v1/climits libstd/include/c++/v1/clocale libstd/include/c++/v1/cstddef
         libstd/include/c++/v1/cstdint libstd/include/c++/v1/exception libstd/include/c++/v1/functional libstd/include/c++/v1/initializer_list
         libstd/include/c++/v1/iterator libstd/include/c++/v1/limits libstd/include/c++/v1/memory libstd/include/c++/v1/new
@@ -128,8 +129,10 @@ endif()
 set(ETL_LIBSTD_C_HEADER_TESTS cassert cctype cerrno cfenv cfloat climits clocale cstddef cstdint order_c_first order_cpp_first)
 # Core-support headers: each alone and in both inclusion orders, then their suites (also compiled for AVR)
 set(ETL_LIBSTD_CORE_HEADER_TESTS bit cfloat climits compare concepts cstdarg cstddef cstdint cstdlib initializer_list limits
-                                 version order_forward order_reverse)
-set(ETL_LIBSTD_CORE_SUITES core_bit core_compare core_concepts core_cstddef core_limits support_cstdlib support_version)
+                                 version order_forward order_reverse
+                                 coroutine exception new source_location typeinfo)
+set(ETL_LIBSTD_CORE_SUITES core_bit core_compare core_concepts core_cstddef core_limits support_cstdlib support_version
+                           support_coroutine support_exception support_new support_source_location support_typeinfo)
 
 if (ETL_BUILD_HOST_TESTS)
     add_executable(TestsETL
@@ -235,14 +238,19 @@ if (ETL_BUILD_HOST_TESTS)
     endforeach ()
 
     function(etl_add_libstd_isolated_test name)
-        cmake_parse_arguments(PARSE_ARGV 1 ARG "" "TEST_NAME" "")
+        # FULL: the runtime with exceptions, whose exception propagation is the one of the host
+        cmake_parse_arguments(PARSE_ARGV 1 ARG "FULL" "TEST_NAME" "")
+        set(variant minimal)
+        if (ARG_FULL)
+            set(variant full)
+        endif ()
         set(target libstd-isolated-${name})
         if (NOT ARG_TEST_NAME)
             set(ARG_TEST_NAME ${target})
         endif ()
         add_executable(${target} ${ARG_UNPARSED_ARGUMENTS} test/libstd_harness/main.cpp)
         target_compile_options(${target} PRIVATE -ffreestanding -nostdinc++ ${ETL_LIBSTD_WARNING_OPTIONS})
-        target_link_libraries(${target} PRIVATE etl_libstd_host_runtime_minimal etl_host_instrumentation)
+        target_link_libraries(${target} PRIVATE etl_libstd_host_runtime_${variant} etl_host_instrumentation)
         # stubs/etl/ioports.h replaces the Mock device, which needs the host C++ library
         target_include_directories(${target} SYSTEM BEFORE PRIVATE
             ${CMAKE_CURRENT_SOURCE_DIR}/libstd/include/c++/v1
@@ -271,7 +279,17 @@ if (ETL_BUILD_HOST_TESTS)
 
     foreach (suite ${ETL_LIBSTD_CORE_SUITES})
         string(REPLACE "_" "-" name ${suite})
-        etl_add_libstd_isolated_test(${name} test/libstd/${suite}.cpp TEST_NAME libstd-${name})
+        set(variant "")
+        if (suite MATCHES "^support_(exception|new|typeinfo)$")
+            set(variant FULL)
+        endif ()
+        etl_add_libstd_isolated_test(${name} test/libstd/${suite}.cpp TEST_NAME libstd-${name} ${variant})
+    endforeach ()
+    # The same suites for a program without exceptions nor RTTI
+    foreach (name exception new typeinfo)
+        etl_add_libstd_isolated_test(support-${name}-minimal test/libstd/support_${name}.cpp
+                                     TEST_NAME libstd-support-${name}-minimal)
+        target_compile_options(libstd-isolated-support-${name}-minimal PRIVATE -fno-exceptions -fno-rtti)
     endforeach ()
 
     etl_add_libstd_isolated_test(charconv test/libstd/charconv.cpp TEST_NAME libstd-charconv)

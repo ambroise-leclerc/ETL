@@ -33,6 +33,8 @@
 
 #include <new>
 
+#include "handler.h"
+
 namespace {
 std::new_handler newHandler = nullptr;
 }
@@ -42,11 +44,9 @@ namespace std {
 [[gnu::weak]] extern const nothrow_t nothrow{};
 
 [[gnu::weak]] new_handler set_new_handler(new_handler handler) noexcept {
-    const auto previous = newHandler;
-    newHandler = handler;
-    return previous;
+    return exchangeHandler(newHandler, handler);
 }
 
-[[gnu::weak]] new_handler get_new_handler() noexcept { return newHandler; }
+[[gnu::weak]] new_handler get_new_handler() noexcept { return loadHandler(newHandler); }
 
 } // namespace std

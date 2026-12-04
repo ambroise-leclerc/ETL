@@ -41,7 +41,7 @@ using namespace std;
 const auto std_exception_diagnostics_scenario = bdd::scenario("std::exception diagnostics", "[libstd][exception]", [] {
     exception base;
     bdd::require(base.what() != nullptr);
-    bdd::require(base.what()[0] == '\0');
+    bdd::require(base.what()[0] != '\0');
 
     bad_exception bad;
     bdd::require(bad.what() != nullptr);
