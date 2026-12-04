@@ -30,7 +30,7 @@
 //  CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
 //  ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
 //  POSSIBILITY OF SUCH DAMAGE.
-#include "../libstd_harness/harness.h"
+#include "../libstd_harness/bdd.h"
 
 #include <array>
 #include <ranges>
@@ -251,14 +251,14 @@ static_assert(modifies());
 
 } // namespace conformance
 
-TEST_CASE("std::string_view checked access and hash") {
+const auto string_view_access_scenario = bdd::scenario("std::string_view checked access and hash", "[libstd][string_view]", [] {
     const string_view v("abc");
-    CHECK_THROWS_AS(v.at(3), out_of_range);
-    CHECK_THROWS_AS(v.substr(4), out_of_range);
-    CHECK_THROWS_AS(v.compare(4, 1, "a"), out_of_range);
+    bdd::require_throws<out_of_range>([&] { static_cast<void>(v.at(3)); });
+    bdd::require_throws<out_of_range>([&] { static_cast<void>(v.substr(4)); });
+    bdd::require_throws<out_of_range>([&] { static_cast<void>(v.compare(4, 1, "a")); });
     const char other[] = "abc";
-    CHECK(hash<string_view>{}(v) == hash<string_view>{}(string_view(other)));
-}
+    bdd::require(hash<string_view>{}(v) == hash<string_view>{}(string_view(other)));
+});
 
 namespace conformance {
 constexpr std::array<char16_t, 1> wide{u'w'};

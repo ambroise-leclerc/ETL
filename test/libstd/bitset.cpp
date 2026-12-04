@@ -210,3 +210,12 @@ const auto bitset_hash_scenario = bdd::scenario("bitset hash", "[libstd][bitset]
     const hash<bitset<20>> hasher;
     bdd::require(hasher(bitset<20>(77)) == hasher(bitset<20>(77)));
 });
+// zero is tested first: with identical symbols, every bit is zero
+const auto bitset_identical_symbols_scenario = bdd::scenario("bitset with identical symbols", "[libstd][bitset]", [] {
+    bdd::require(bitset<3>("xx", 2, 'x', 'x').none());
+    bdd::require(bitset<3>(string("xxx"), 0, 3, 'x', 'x').none());
+});
+
+static_assert(bitset<0>().all() && bitset<0>().none());
+static_assert(bitset<8>(0xFF).all() && !bitset<8>(0x7F).all() && bitset<17>(0x1FFFF).all() && !bitset<17>(0x1FFFE).all());
+static_assert(!bitset<17>(0xFFFF).all() && bitset<17>(0x10000).any() && bitset<17>().none());

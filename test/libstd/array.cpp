@@ -146,3 +146,16 @@ TEST_CASE("std::array reports an out of range index") {
     array<int, 0> empty{};
     CHECK_THROWS_AS(empty.at(0), out_of_range);
 }
+
+// Comparing arrays must not find, by argument dependent lookup, the algorithms of the namespace of the elements
+namespace lookup {
+struct Item {
+    int value;
+    friend constexpr auto operator<=>(const Item &, const Item &) = default;
+};
+template <typename Compare>
+void lexicographical_compare_three_way(const Item *, const Item *, const Item *, const Item *, Compare) = delete;
+void equal(const Item *, const Item *, const Item *) = delete;
+} // namespace lookup
+static_assert(std::array<lookup::Item, 1>{{{1}}} == std::array<lookup::Item, 1>{{{1}}});
+static_assert(std::array<lookup::Item, 1>{{{1}}} < std::array<lookup::Item, 1>{{{2}}});

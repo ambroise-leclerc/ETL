@@ -76,13 +76,14 @@ template <typename CharT, typename IntType, typename Unsigned> struct char_trait
     }
     static constexpr char_type *move(char_type *s1, const char_type *s2, size_t n) {
         if consteval {
-            bool backward = false;
-            for (size_t i = 1; i < n && !backward; ++i)
-                backward = s2 + i == s1;
-            for (size_t i = 0; i < n; ++i) {
-                const size_t index = backward ? n - 1 - i : i;
-                s1[index] = s2[index];
-            }
+            // Through a temporary: overlap cannot be detected by comparing addresses, which is not a constant expression
+            // for unrelated objects such as a literal (Clang 18)
+            char_type *buffer = new char_type[n];
+            for (size_t i = 0; i < n; ++i)
+                buffer[i] = s2[i];
+            for (size_t i = 0; i < n; ++i)
+                s1[i] = buffer[i];
+            delete[] buffer;
         } else {
             if (n != 0)
                 __builtin_memmove(s1, s2, n * sizeof(char_type));

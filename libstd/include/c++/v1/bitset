@@ -70,7 +70,7 @@ template <size_t N> class bitset {
         }
         const size_t used = text.size() < N ? text.size() : N;
         for (size_t i = 0; i < used; ++i)
-            put(i, Traits::eq(text[used - 1 - i], one));
+            put(i, !Traits::eq(text[used - 1 - i], zero)); // zero wins when both are the same
     }
     template <typename U> constexpr U to_unsigned() const {
         constexpr size_t digits = sizeof(U) * 8;
@@ -228,9 +228,21 @@ public:
         check(pos);
         return get(pos);
     }
-    constexpr bool all() const noexcept { return count() == N; }
+    constexpr bool all() const noexcept {
+        for (size_t i = 0; i < storage - 1; ++i) {
+            if (data_[i] != 0xFF)
+                return false;
+        }
+        return data_[storage - 1] == lastMask;
+    }
     constexpr bool any() const noexcept { return !none(); }
-    constexpr bool none() const noexcept { return count() == 0; }
+    constexpr bool none() const noexcept {
+        for (size_t i = 0; i < storage; ++i) {
+            if (data_[i] != 0)
+                return false;
+        }
+        return true;
+    }
 
 private:
     friend struct hash<bitset>;

@@ -129,7 +129,7 @@ public:
     }
     template <__etl::string_view_like<view_type, CharT> T>
     constexpr explicit basic_string(const T &t, const Allocator &a = Allocator()) : basic_string(a) {
-        assign(view_type(t));
+        assign(as_view(t));
     }
     constexpr basic_string(const CharT *s, size_type n, const Allocator &a = Allocator()) : basic_string(a) { assign(s, n); }
     // Constrained so that class template argument deduction does not take a count for an allocator
@@ -146,7 +146,7 @@ public:
     template <__etl::container_compatible_range<CharT> R>
     constexpr basic_string(from_range_t, R &&rg, const Allocator &a = Allocator()) : basic_string(a) {
         if constexpr (ranges::forward_range<R> || ranges::sized_range<R>)
-            reserve(static_cast<size_type>(ranges::distance(rg)));
+            reserve(grown(0, ranges::distance(rg)));
         append_elements(ranges::begin(rg), ranges::end(rg));
     }
     constexpr basic_string(initializer_list<CharT> il, const Allocator &a = Allocator()) : basic_string(a) {
@@ -199,7 +199,7 @@ public:
     template <__etl::string_view_like<view_type, CharT> T>
         requires(!is_same_v<T, basic_string>)
     constexpr basic_string &operator=(const T &t) {
-        return assign(view_type(t));
+        return assign(as_view(t));
     }
     constexpr basic_string &operator=(const CharT *s) { return assign(s); }
     basic_string &operator=(nullptr_t) = delete;
@@ -229,7 +229,8 @@ public:
     constexpr size_type max_size() const noexcept {
         const size_type allocatable = alloc_traits::max_size(alloc_);
         const auto addressable = static_cast<size_type>(__etl::integer_max<difference_type>);
-        return static_cast<size_type>((allocatable < addressable ? allocatable : addressable) - 1);
+        const size_type bound = allocatable < addressable ? allocatable : addressable;
+        return bound == 0 ? size_type(0) : static_cast<size_type>(bound - 1);
     }
     constexpr void resize(size_type n, CharT c) {
         if (n <= size_)
@@ -309,7 +310,7 @@ public:
     }
     template <__etl::string_view_like<view_type, CharT> T>
     constexpr basic_string &append(const T &t, size_type pos, size_type n = npos) {
-        const view_type sv = view_type(t).substr(pos, n);
+        const view_type sv = as_view(t).substr(pos, n);
         return append(sv.data(), narrow(sv.size()));
     }
     constexpr basic_string &append(const CharT *s, size_type n) {
@@ -348,7 +349,7 @@ public:
     }
     template <__etl::string_view_like<view_type, CharT> T>
     constexpr basic_string &assign(const T &t, size_type pos, size_type n = npos) {
-        const view_type sv = view_type(t).substr(pos, n);
+        const view_type sv = as_view(t).substr(pos, n);
         return assign(sv.data(), narrow(sv.size()));
     }
     constexpr basic_string &assign(const CharT *s, size_type n) {
@@ -382,7 +383,7 @@ public:
     }
     template <__etl::string_view_like<view_type, CharT> T>
     constexpr basic_string &insert(size_type pos1, const T &t, size_type pos2, size_type n = npos) {
-        const view_type sv = view_type(t).substr(pos2, n);
+        const view_type sv = as_view(t).substr(pos2, n);
         return insert(pos1, sv.data(), narrow(sv.size()));
     }
     constexpr basic_string &insert(size_type pos, const CharT *s, size_type n) {
@@ -448,7 +449,7 @@ public:
     }
     template <__etl::string_view_like<view_type, CharT> T>
     constexpr basic_string &replace(size_type pos1, size_type n1, const T &t, size_type pos2, size_type n2 = npos) {
-        const view_type sv = view_type(t).substr(pos2, n2);
+        const view_type sv = as_view(t).substr(pos2, n2);
         return replace(pos1, n1, sv.data(), narrow(sv.size()));
     }
     constexpr basic_string &replace(size_type pos, size_type n1, const CharT *s, size_type n2) {
@@ -523,7 +524,7 @@ public:
 #define __ETL_STRING_SEARCH(NAME, DEFAULT)                                                                                     \
     template <__etl::string_view_like<view_type, CharT> T>                                                                     \
     constexpr size_type NAME(const T &t, size_type pos = DEFAULT) const noexcept(is_nothrow_convertible_v<const T &, view_type>) { \
-        return found(view().NAME(view_type(t), pos));                                                                          \
+        return found(view().NAME(as_view(t), pos));                                                                          \
     }                                                                                                                          \
     constexpr size_type NAME(const basic_string &str, size_type pos = DEFAULT) const noexcept {                                \
         return found(view().NAME(str.view(), pos));                                                                            \
@@ -544,15 +545,15 @@ public:
 
     template <__etl::string_view_like<view_type, CharT> T>
     constexpr int compare(const T &t) const noexcept(is_nothrow_convertible_v<const T &, view_type>) {
-        return view().compare(view_type(t));
+        return view().compare(as_view(t));
     }
     template <__etl::string_view_like<view_type, CharT> T>
     constexpr int compare(size_type pos1, size_type n1, const T &t) const {
-        return view().substr(pos1, n1).compare(view_type(t));
+        return view().substr(pos1, n1).compare(as_view(t));
     }
     template <__etl::string_view_like<view_type, CharT> T>
     constexpr int compare(size_type pos1, size_type n1, const T &t, size_type pos2, size_type n2 = npos) const {
-        return view().substr(pos1, n1).compare(view_type(t).substr(pos2, n2));
+        return view().substr(pos1, n1).compare(as_view(t).substr(pos2, n2));
     }
     constexpr int compare(const basic_string &str) const noexcept { return view().compare(str.view()); }
     constexpr int compare(size_type pos1, size_type n1, const basic_string &str) const {
@@ -578,6 +579,16 @@ public:
     constexpr bool contains(const CharT *x) const { return view().contains(x); }
 
 private:
+    // The standard initializes the view by implicit conversion, which may differ from the range constructor
+    template <typename T> static constexpr view_type as_view(const T &t) noexcept(is_nothrow_convertible_v<const T &, view_type>) {
+        return t;
+    }
+    // used + n, checked before n is converted to size_type, which may be narrower
+    template <typename Distance> constexpr size_type grown(size_type used, Distance n) const {
+        if (static_cast<unsigned long long>(n) > static_cast<unsigned long long>(max_size() - used))
+            __etl::throw_length_error("basic_string");
+        return static_cast<size_type>(used + static_cast<size_type>(n));
+    }
     constexpr view_type view() const noexcept { return view_type(data(), size_); }
     static constexpr size_type narrow(size_t n) {
         if (n > static_cast<size_t>(npos - 1))
@@ -601,18 +612,10 @@ private:
         size_ = n;
         Traits::assign(raw()[n], CharT());
     }
-    // Whether s points into the characters of this string
-    constexpr bool aliases(const CharT *s) const noexcept {
+    // Whether s points into the characters of this string; run time only
+    bool aliases(const CharT *s) const noexcept {
         const CharT *first = data();
-        if consteval {
-            for (size_type i = 0; i <= size_; ++i) {
-                if (first + i == s)
-                    return true;
-            }
-            return false;
-        } else {
-            return !less<const CharT *>{}(s, first) && !less<const CharT *>{}(first + size_, s);
-        }
+        return !less<const CharT *>{}(s, first) && !less<const CharT *>{}(first + size_, s);
     }
     // A buffer for n characters and their terminator, whose elements have begun their lifetime
     constexpr pointer allocate(size_type n) {
@@ -686,15 +689,24 @@ private:
     }
     // s may point into this string
     constexpr void splice_chars(size_type pos, size_type n1, const CharT *s, size_type n2) {
-        const bool in_place = n1 == n2 || pos + n1 == size_ || !aliases(s);
-        splice(pos, n1, n2, in_place, [s, n2](CharT *dest) { Traits::move(dest, s, n2); });
+        if consteval {
+            // Comparing s with the addresses of this string is not a constant expression when s is a literal (Clang 18):
+            // always read from a copy, which behaves as the run time does
+            CharT *source = new CharT[n2];
+            Traits::copy(source, s, n2);
+            splice(pos, n1, n2, true, [source, n2](CharT *dest) { Traits::copy(dest, source, n2); });
+            delete[] source;
+        } else {
+            const bool in_place = n1 == n2 || pos + n1 == size_ || !aliases(s);
+            splice(pos, n1, n2, in_place, [s, n2](CharT *dest) { Traits::move(dest, s, n2); });
+        }
     }
     constexpr void splice_fill(size_type pos, size_type n1, size_type n2, CharT c) {
         splice(pos, n1, n2, true, [n2, c](CharT *dest) { Traits::assign(dest, n2, c); });
     }
     template <typename It, typename Sentinel> constexpr void append_elements(It first, Sentinel last) {
         if constexpr (requires(size_type n) { n = static_cast<size_type>(last - first); } && forward_iterator<It>)
-            reserve(static_cast<size_type>(size_ + static_cast<size_type>(last - first)));
+            reserve(grown(size_, last - first));
         for (; first != last; ++first)
             push_back(static_cast<CharT>(*first));
     }

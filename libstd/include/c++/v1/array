@@ -157,11 +157,11 @@ template <typename T, typename... U>
 array(T, U...) -> array<T, 1 + sizeof...(U)>;
 
 template <typename T, size_t N> constexpr bool operator==(const array<T, N> &x, const array<T, N> &y) {
-    return equal(x.begin(), x.end(), y.begin());
+    return std::equal(x.begin(), x.end(), y.begin());
 }
 template <typename T, size_t N>
 constexpr __etl::synth_three_way_result<T> operator<=>(const array<T, N> &x, const array<T, N> &y) {
-    return lexicographical_compare_three_way(x.begin(), x.end(), y.begin(), y.end(), __etl::synth_three_way{});
+    return std::lexicographical_compare_three_way(x.begin(), x.end(), y.begin(), y.end(), __etl::synth_three_way{});
 }
 template <typename T, size_t N>
     requires(N == 0 || is_swappable_v<T>)

@@ -147,6 +147,7 @@ struct Counters {
     int deallocations = 0;
     long outstanding = 0;
     int failAfter = -1; // number of allocations that still succeed, -1 for no failure
+    int attempts = 0;
 };
 
 // Stateful allocator recording sizes, with failure injection and configurable propagation
@@ -163,6 +164,7 @@ template <typename T, bool Propagate> struct Tracking {
     explicit Tracking(Counters &c) noexcept : counters(&c) {}
 
     T *allocate(size_t n) {
+        ++counters->attempts;
         if (counters->failAfter == 0)
             throw bad_alloc();
         if (counters->failAfter > 0)
@@ -192,6 +194,20 @@ template <typename T> struct Small {
 };
 using SmallString = basic_string<char, char_traits<char>, Small<char>>;
 
+// The same size_type, counting the allocations
+template <typename T> struct Narrow {
+    using value_type = T;
+    using size_type = uint16_t;
+    using difference_type = int16_t;
+    Counters *counters;
+    T *allocate(size_type n) {
+        ++counters->attempts;
+        return allocator<T>{}.allocate(n);
+    }
+    void deallocate(T *p, size_type n) { allocator<T>{}.deallocate(p, n); }
+    friend bool operator==(const Narrow &, const Narrow &) noexcept { return true; }
+};
+
 static_assert(!is_constructible_v<string, decltype(nullptr)> && !is_assignable_v<string &, decltype(nullptr)>);
 static_assert(is_nothrow_move_constructible_v<string> && is_nothrow_move_assignable_v<string> && is_nothrow_swappable_v<string>);
 static_assert(contiguous_iterator<string::iterator> && contiguous_iterator<string::const_iterator>);
@@ -214,6 +230,46 @@ constexpr bool constant_evaluation() {
     return t == "world world!world" && t.size() == t.capacity();
 }
 static_assert(constant_evaluation());
+
+// move, and the sources of splices, in constant evaluation: overlapping both ways, and from a literal
+constexpr bool constant_moves() {
+    char buffer[] = "abcdef";
+    char_traits<char>::move(buffer + 2, buffer, 4);
+    const bool right = string_view(buffer) == "ababcd";
+    char_traits<char>::move(buffer, buffer + 2, 4);
+    const bool left = string_view(buffer) == "abcdcd";
+    char_traits<char>::move(buffer, "xy", 2);
+    char_traits<char>::move(buffer, "", 0);
+    string s = "abc";
+    s.reserve(16);
+    s.insert(1, s.data(), 3);
+    s.replace(0, 1, s.data() + 3, 3);
+    s.insert(0, "<");
+    return right && left && string_view(buffer) == "xycdcd" && s == "<cbcabcbc";
+}
+static_assert(constant_moves());
+
+// A contiguous range of "range" whose implicit conversion to a view reads "view"
+struct RangeOrView {
+    char text[5] = {'r', 'a', 'n', 'g', 'e'};
+    constexpr const char *begin() const { return text; }
+    constexpr const char *end() const { return text + 5; }
+    operator string_view() = delete;
+    constexpr operator string_view() const noexcept { return "view"; }
+};
+
+// An allocator which cannot provide anything, not even a terminator
+template <typename T> struct Exhausted {
+    using value_type = T;
+    int *attempts;
+    T *allocate(size_t n) {
+        ++*attempts;
+        return allocator<T>{}.allocate(n);
+    }
+    void deallocate(T *p, size_t n) { allocator<T>{}.deallocate(p, n); }
+    size_t max_size() const noexcept { return 0; }
+    friend bool operator==(const Exhausted &, const Exhausted &) noexcept { return true; }
+};
 static_assert(string().empty() && *string().c_str() == '\0');
 
 } // namespace conformance
@@ -365,7 +421,14 @@ const auto std_string_allocator_scenario = bdd::scenario("std::string allocators
         bdd::require_throws<bad_alloc>([&] { c.replace(0, 1, c); });
         bdd::require_throws<bad_alloc>([&] { c.reserve(200); });
         bdd::require_throws<bad_alloc>([&] { c.push_back('x'); });
+        bdd::require(c == "allocator aware" && c.data() == before);
+        first.failAfter = -1;
+        c.reserve(c.size() + 8); // so that shrink_to_fit has something to reallocate
+        before = c.data();
+        first.failAfter = 0;
+        const int attempts = first.attempts;
         c.shrink_to_fit();
+        bdd::require(first.attempts == attempts + 1, "shrink_to_fit tried to reallocate");
         bdd::require(c == "allocator aware" && c.data() == before);
         first.failAfter = -1;
     }
@@ -404,3 +467,51 @@ const auto std_string_size_boundaries_scenario = bdd::scenario("std::string 16-b
     bdd::require(s.size() == 32766 && s.capacity() == 32766);
     bdd::require_throws<length_error>([&] { s.push_back('c'); });
 });
+
+const auto std_string_view_like_scenario =
+    bdd::scenario("std::string converts view-like arguments implicitly", "[libstd][string]", [] {
+        const conformance::RangeOrView t;
+        bdd::require(string(t) == "view");
+        string s;
+        s = t;
+        bdd::require(s == "view");
+        bdd::require((s += t) == "viewview");
+        bdd::require(s.assign(t, 1, 2) == "ie");
+        bdd::require(s.append(t, 1, 2) == "ieie");
+        bdd::require(s.assign(t).append(t) == "viewview");
+        bdd::require(s.assign("..").insert(1, t, 0, 1) == ".v.");
+        bdd::require(s.insert(0, t) == "view.v.");
+        bdd::require(s.replace(0, 4, t, 2, 2) == "ew.v.");
+        bdd::require(s.replace(0, 5, t) == "view");
+        bdd::require(s.find(t) == 0 && s.rfind(t) == 0 && s.find_first_of(t) == 0 && s.find_last_of(t) == 3);
+        bdd::require(s.find_first_not_of(t) == string::npos && s.find_last_not_of(t) == string::npos);
+        bdd::require(s.compare(t) == 0 && s.compare(0, 4, t) == 0 && s.compare(0, 2, t, 0, 2) == 0);
+    });
+
+const auto std_string_oversized_range_scenario =
+    bdd::scenario("std::string rejects a range longer than size_type before allocating", "[libstd][string]", [] {
+        // 65537 is 1 once converted to a 16-bit size_type
+        static char text[65537];
+        conformance::Counters counters;
+        using String = basic_string<char, char_traits<char>, conformance::Narrow<char>>;
+        const conformance::Narrow<char> narrow{&counters};
+        bdd::require_throws<length_error>(
+            [&] { static_cast<void>(String(from_range, ranges::subrange(text, text + 65537), narrow)); });
+        bdd::require_throws<length_error>([&] { static_cast<void>(String(text, text + 65537, narrow)); });
+        String s("ab", narrow);
+        const int attempts = counters.attempts;
+        bdd::require_throws<length_error>([&] { s.append_range(ranges::subrange(text, text + 65537)); });
+        bdd::require_throws<length_error>([&] { s.append(text, text + 65537); });
+        bdd::require(s == "ab");
+        bdd::require(counters.attempts == attempts, "nothing was allocated");
+    });
+
+const auto std_string_exhausted_allocator_scenario =
+    bdd::scenario("std::string with an allocator which provides nothing", "[libstd][string]", [] {
+        int attempts = 0;
+        basic_string<char, char_traits<char>, conformance::Exhausted<char>> s(conformance::Exhausted<char>{&attempts});
+        bdd::require(s.max_size() == 0 && s.empty());
+        bdd::require_throws<length_error>([&] { s.reserve(1); });
+        bdd::require_throws<length_error>([&] { s.push_back('a'); });
+        bdd::require(attempts == 0);
+    });
