@@ -92,7 +92,7 @@ execute_process(COMMAND ${CMAKE_CXX_COMPILER} -mmcu=${ETL_AVR_MCU} -nostartfiles
                         -o ${CMAKE_CURRENT_BINARY_DIR}/etl_sim_probe.elf
                 OUTPUT_VARIABLE linker_output ERROR_QUIET)
 string(REGEX REPLACE "^.*\n=+\n(.*)\n=+\n.*$" "\\1" linker_script "${linker_output}")
-set(text_end "_etext = . ;")
+set(text_end "_edata = . ;")
 string(FIND "${linker_script}" "${text_end}" text_end_position)
 if (linker_script STREQUAL linker_output OR text_end_position EQUAL -1)
     message(FATAL_ERROR "Cannot derive the simulator linker script from the default one.")
