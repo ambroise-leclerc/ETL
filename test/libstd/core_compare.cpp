@@ -167,6 +167,33 @@ static_assert(std::compare_partial_order_fallback(Rvalue{}, Rvalue{}) == partial
 static_assert(noexcept(std::compare_strong_order_fallback(Rvalue{}, Rvalue{})));
 
 static int storage[2];
+
+// Pointers of different types are compared once converted to their composite type, which moves a second base
+struct FirstBase {
+    int first;
+};
+struct SecondBase {
+    int second;
+};
+struct BothBases : FirstBase, SecondBase {};
+static BothBases bases[2];
+static_assert(std::compare_three_way()(&bases[0], static_cast<SecondBase *>(&bases[0])) == strong_ordering::equal);
+struct SecondBaseHandle {
+    SecondBase *target;
+    constexpr operator SecondBase *() const noexcept { return target; }
+};
+
+TEST_CASE("pointers to a derived class and to its base compare as the base pointers", "[libstd][core]") {
+    BothBases *derived = &bases[0];
+    SecondBase *base = &bases[0];
+    CHECK(derived == base);
+    CHECK(std::compare_three_way()(derived, base) == strong_ordering::equal);
+    CHECK(std::compare_three_way()(base, derived) == strong_ordering::equal);
+    CHECK(std::compare_three_way()(&bases[1], base) == strong_ordering::greater);
+    CHECK(std::compare_three_way()(base, static_cast<const BothBases *>(&bases[1])) == strong_ordering::less);
+    BothBases *none = nullptr;
+    CHECK(std::compare_three_way()(none, static_cast<SecondBase *>(nullptr)) == strong_ordering::equal);
+}
 TEST_CASE("comparisons at run time", "[libstd][core]") {
     CHECK(floating<float>());
     CHECK(floating<double>());

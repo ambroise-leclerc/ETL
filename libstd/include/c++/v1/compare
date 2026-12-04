@@ -199,6 +199,17 @@ template <typename T, typename U>
 concept builtin_pointer_comparison = convertible_to<T, const volatile void *> && convertible_to<U, const volatile void *> &&
                                      !requires(T &&t, U &&u) { operator<=>(static_cast<T &&>(t), static_cast<U &&>(u)); } &&
                                      !requires(T &&t, U &&u) { static_cast<T &&>(t).operator<=>(static_cast<U &&>(u)); };
+
+/// The address of the operand once converted to the composite pointer type, which may adjust it (derived to base).
+/// Without such a type (two classes with conversion functions), each operand converts on its own.
+template <typename T, typename U, typename V> uintptr_t compared_address(V &&v) noexcept {
+    if constexpr (requires { requires is_pointer<common_type_t<decayed<T>, decayed<U>>>::value; }) {
+        const common_type_t<decayed<T>, decayed<U>> converted = static_cast<V &&>(v);
+        return reinterpret_cast<uintptr_t>(static_cast<const volatile void *>(converted));
+    } else {
+        return reinterpret_cast<uintptr_t>(static_cast<const volatile void *>(static_cast<V &&>(v)));
+    }
+}
 } // namespace __etl
 
 struct compare_three_way {
@@ -207,8 +218,8 @@ struct compare_three_way {
     constexpr auto operator()(T &&t, U &&u) const noexcept(noexcept(std::declval<T>() <=> std::declval<U>())) {
         if constexpr (__etl::builtin_pointer_comparison<T, U>) {
             if !consteval {
-                return reinterpret_cast<uintptr_t>(static_cast<const volatile void *>(static_cast<T &&>(t))) <=>
-                       reinterpret_cast<uintptr_t>(static_cast<const volatile void *>(static_cast<U &&>(u)));
+                return __etl::compared_address<T, U>(static_cast<T &&>(t)) <=>
+                       __etl::compared_address<T, U>(static_cast<U &&>(u));
             }
         }
         return static_cast<T &&>(t) <=> static_cast<U &&>(u);

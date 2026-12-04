@@ -135,8 +135,14 @@ template <typename T> struct found {
 };
 struct not_found {};
 
+/// A pointer to the referred type of From converts to a pointer to the one of To: no conversion function or temporary
+template <typename From, typename To>
+concept pointer_compatible =
+    implicitly_convertible<typename std::remove_reference<From>::type *, typename std::remove_reference<To>::type *>;
+
 template <typename T1, typename T2>
-    requires is_reference<T1>::value && is_reference<T2>::value
+    requires is_reference<T1>::value && is_reference<T2>::value && pointer_compatible<T1, common_ref_t<T1, T2>> &&
+             pointer_compatible<T2, common_ref_t<T1, T2>>
 found<common_ref_t<T1, T2>> select_reference(rank<3>);
 template <typename T1, typename T2> found<basic_reference_t<T1, T2>> select_reference(rank<2>);
 template <typename T1, typename T2> found<conditional_result<T1, T2>> select_reference(rank<1>);

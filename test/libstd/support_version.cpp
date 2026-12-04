@@ -9,7 +9,13 @@ static_assert(__cpp_lib_byte == 201603L);
 static_assert(__cpp_lib_byteswap == 202110L);
 static_assert(__cpp_lib_concepts == 202207L);
 static_assert(__cpp_lib_constexpr_charconv == 202207L);
+#if defined(__AVR__)
+#if defined(__cpp_lib_constexpr_typeinfo)
+#error "type_info comparisons are not all constant expressions on AVR"
+#endif
+#else
 static_assert(__cpp_lib_constexpr_typeinfo == 202106L);
+#endif
 static_assert(__cpp_lib_coroutine == 201902L);
 static_assert(__cpp_lib_destroying_delete == 201806L);
 static_assert(__cpp_lib_endian == 201907L);

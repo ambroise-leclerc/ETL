@@ -41,6 +41,17 @@ concept common_reference_with = same_as<common_reference_t<T, U>, common_referen
 
 namespace __etl {
 template <typename T> using const_lvalue = const typename std::remove_reference<T>::type &;
+
+/// add_lvalue_reference_t: T &, or T itself when no such reference exists (void)
+template <typename T> struct with_lvalue_reference {
+    using type = T;
+};
+template <typename T>
+    requires requires { static_cast<void (*)(T &)>(nullptr); }
+struct with_lvalue_reference<T> {
+    using type = T &;
+};
+template <typename T> using lvalue_of = typename with_lvalue_reference<T>::type;
 } // namespace __etl
 
 template <typename T, typename U>
@@ -49,8 +60,9 @@ concept common_with =
     requires {
         static_cast<common_type_t<T, U>>(std::declval<T>());
         static_cast<common_type_t<T, U>>(std::declval<U>());
-    } && common_reference_with<__etl::const_lvalue<T> &, __etl::const_lvalue<U> &> &&
-    common_reference_with<common_type_t<T, U> &, common_reference_t<__etl::const_lvalue<T> &, __etl::const_lvalue<U> &>>;
+    } && common_reference_with<__etl::lvalue_of<const T>, __etl::lvalue_of<const U>> &&
+    common_reference_with<__etl::lvalue_of<common_type_t<T, U>>,
+                          common_reference_t<__etl::lvalue_of<const T>, __etl::lvalue_of<const U>>>;
 
 // [concepts.arithmetic]
 template <typename T>

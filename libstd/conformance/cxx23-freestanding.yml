@@ -1913,7 +1913,7 @@
       "id": "fs.cstdlib.abort",
       "header": "<cstdlib>",
       "entity": "abort",
-      "status": "verified",
+      "status": "implemented",
       "profile": "both",
       "feature_test_macro": null,
       "source_paths": [
@@ -1924,7 +1924,7 @@
         "test/libstd/support_cstdlib.cpp",
         "test/libstd_headers/core/cstdlib.cpp"
       ],
-      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles. On AVR the stdlib.h wrapper declares it noexcept, which avr-libc omits. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "notes": "Declared with its N4950 signature. The cited tests only check the declaration (noexcept(std::abort()) is unevaluated): the termination, provided by the C library of the toolchain, is not executed by them, on the host or on AVR. On AVR the stdlib.h wrapper declares it noexcept, which avr-libc omits. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstdlib.syn",
@@ -3884,7 +3884,7 @@
         "test/libstd/support_version.cpp",
         "test/libstd_headers/core/version.cpp"
       ],
-      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles. Defines the macros of the complete facilities only; later facilities add theirs when complete. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles. Defines the macros of the complete facilities only; later facilities add theirs when complete. __cpp_lib_constexpr_typeinfo is not defined on AVR (see type_info). No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "version.syn",
@@ -6282,7 +6282,7 @@
         "test/libstd/support_typeinfo.cpp",
         "test/libstd_headers/core/typeinfo.cpp"
       ],
-      "notes": "Checked against N4950: host tests (GCC 16, Clang 20 and 22, C++23 and C++26) and avr-g++ 14.3 compile with the minimal profile options. typeid needs RTTI, which the minimal profile disables. On AVR, GCC does not evaluate the comparison of two distinct type_info objects in a constant expression. The full profile relies on libsupc++: tested on the host against its ABI only, never linked nor run on AVR. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "notes": "Checked against N4950: host tests (GCC 16, Clang 20 and 22, C++23 and C++26) and avr-g++ 14.3 compile with the minimal profile options. typeid needs RTTI, which the minimal profile disables. On AVR, GCC does not evaluate the comparison of two distinct type_info objects in a constant expression, so __cpp_lib_constexpr_typeinfo is not defined there. The full profile relies on libsupc++: tested on the host against its ABI only, never linked nor run on AVR. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "typeinfo.syn",
@@ -8009,7 +8009,7 @@
         "test/libstd/core_cstddef.cpp",
         "test/libstd_headers/core/cstdarg.cpp"
       ],
-      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "notes": "Checked against N4950: host run-time test (sum(3, 1, 2, 3) in core_cstddef.cpp reads and copies the arguments; GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile without execution, C++23 and C++26, with the options of both profiles. test/libstd_headers/core/cstdarg.cpp only checks that the header compiles on its own. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstdarg.syn",
@@ -8030,7 +8030,7 @@
         "test/libstd/core_cstddef.cpp",
         "test/libstd_headers/core/cstdarg.cpp"
       ],
-      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "notes": "Checked against N4950: host run-time test (sum(3, 1, 2, 3) in core_cstddef.cpp reads and copies the arguments; GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile without execution, C++23 and C++26, with the options of both profiles. test/libstd_headers/core/cstdarg.cpp only checks that the header compiles on its own. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstdarg.syn",
@@ -8051,7 +8051,7 @@
         "test/libstd/core_cstddef.cpp",
         "test/libstd_headers/core/cstdarg.cpp"
       ],
-      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "notes": "Checked against N4950: host run-time test (sum(3, 1, 2, 3) in core_cstddef.cpp reads and copies the arguments; GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile without execution, C++23 and C++26, with the options of both profiles. test/libstd_headers/core/cstdarg.cpp only checks that the header compiles on its own. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstdarg.syn",
@@ -8072,7 +8072,7 @@
         "test/libstd/core_cstddef.cpp",
         "test/libstd_headers/core/cstdarg.cpp"
       ],
-      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "notes": "Checked against N4950: host run-time test (sum(3, 1, 2, 3) in core_cstddef.cpp reads and copies the arguments; GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile without execution, C++23 and C++26, with the options of both profiles. test/libstd_headers/core/cstdarg.cpp only checks that the header compiles on its own. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstdarg.syn",
@@ -8093,7 +8093,7 @@
         "test/libstd/core_cstddef.cpp",
         "test/libstd_headers/core/cstdarg.cpp"
       ],
-      "notes": "Checked against N4950: host constant evaluation (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile, C++23 and C++26, with the options of both profiles. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "notes": "Checked against N4950: host run-time test (sum(3, 1, 2, 3) in core_cstddef.cpp reads and copies the arguments; GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3 compile without execution, C++23 and C++26, with the options of both profiles. test/libstd_headers/core/cstdarg.cpp only checks that the header compiles on its own. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstdarg.syn",

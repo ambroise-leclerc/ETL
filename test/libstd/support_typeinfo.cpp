@@ -3,7 +3,13 @@
 
 #include <typeinfo>
 
+#if defined(__AVR__)
+#if defined(__cpp_lib_constexpr_typeinfo)
+#error "type_info comparisons are not all constant expressions on AVR"
+#endif
+#else
 static_assert(__cpp_lib_constexpr_typeinfo == 202106L);
+#endif
 static_assert(!__is_constructible(std::type_info, const std::type_info &));
 static_assert(!__is_assignable(std::type_info &, const std::type_info &));
 static_assert(__has_virtual_destructor(std::type_info));

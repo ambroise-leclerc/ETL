@@ -10,7 +10,10 @@
 #include "cstddef"
 #include "exception"
 
+// Not on AVR: GCC does not fold there the comparison of two distinct type_info objects
+#if !defined(__AVR__)
 #define __cpp_lib_constexpr_typeinfo 202106L
+#endif
 
 namespace std {
 

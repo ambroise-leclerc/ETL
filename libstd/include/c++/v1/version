@@ -14,7 +14,10 @@
 #define __cpp_lib_byteswap 202110L
 #define __cpp_lib_concepts 202207L
 #define __cpp_lib_constexpr_charconv 202207L
+// Not on AVR: GCC does not fold there the comparison of two distinct type_info objects
+#if !defined(__AVR__)
 #define __cpp_lib_constexpr_typeinfo 202106L
+#endif
 #if defined(__cpp_impl_coroutine)
 #define __cpp_lib_coroutine 201902L
 #endif

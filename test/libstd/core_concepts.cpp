@@ -186,28 +186,61 @@ struct handle {};
 struct view {
     view(handle);
 };
-struct proxy {};
+struct proxy {
+    proxy(handle);
+    proxy(view);
+};
 template <template <typename> class TQual, template <typename> class UQual>
 struct std::basic_common_reference<handle, view, TQual, UQual> {
     using type = proxy;
 };
+template <template <typename> class TQual, template <typename> class UQual>
+struct std::basic_common_reference<view, handle, TQual, UQual> {
+    using type = proxy;
+};
 static_assert(std::same_as<std::common_reference_t<handle, view>, proxy>);
+static_assert(std::same_as<std::common_reference_t<view, handle>, proxy>);
+static_assert(std::same_as<std::common_reference_t<handle &, const view &>, proxy>);
+
+// A reference found by COMMON-REF is only retained if the pointers convert too: not through a conversion function
+struct int_proxy {
+    operator int &() const;
+};
+template <template <typename> class TQual, template <typename> class UQual>
+struct std::basic_common_reference<int_proxy, int, TQual, UQual> {
+    using type = int;
+};
+template <template <typename> class TQual, template <typename> class UQual>
+struct std::basic_common_reference<int, int_proxy, TQual, UQual> {
+    using type = int;
+};
+static_assert(std::same_as<std::common_reference_t<int_proxy &, int &>, int>);
+static_assert(std::same_as<std::common_reference_t<int &, int_proxy &>, int>);
 
 // A program-defined specialization, also reached through references; types with no common type
 struct left {};
 struct right {};
-struct both {};
+struct both {
+    explicit both(left);
+    explicit both(right);
+};
 template <> struct std::common_type<left, right> {
     using type = both;
 };
-static_assert(std::same_as<std::common_type_t<left, right>, both>);
+template <> struct std::common_type<right, left> {
+    using type = both;
+};
+static_assert(std::same_as<std::common_type_t<left, right>, both> && std::same_as<std::common_type_t<right, left>, both>);
 static_assert(std::same_as<std::common_type_t<const left &, right &&>, both>);
-static_assert(!has_common_type<right, left> && !has_common_reference<left, object>);
+static_assert(std::same_as<std::common_type_t<right &, const left>, both>);
+static_assert(!has_common_type<left, object> && !has_common_type<object, left> && !has_common_reference<left, object>);
 static_assert(std::same_as<std::common_reference_t<left &, right &>, both>);
 static_assert(std::same_as<std::common_type_t<void, void>, void> && !has_common_type<void, int>);
 
 static_assert(std::common_reference_with<int &, const int &> && !std::common_reference_with<int, object>);
 static_assert(std::common_with<int, long> && !std::common_with<int, object>);
+static_assert(std::common_with<void, void> && std::common_with<const void, void> && !std::common_with<void, int>);
+static_assert(std::common_with<int &, const long &> && std::common_with<int &&, int>);
 
 TEST_CASE("ranges::swap exchanges at run time", "[libstd][core]") {
     CHECK(swaps());
