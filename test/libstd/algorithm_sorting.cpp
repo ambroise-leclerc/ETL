@@ -98,7 +98,7 @@ struct counting_input {
     friend constexpr bool operator==(const counting_input &a, const counting_input &b) { return a.p == b.p; }
 };
 constexpr bool intersection_stops_at_the_first_end() {
-    const int a[1] = {1};
+    const int a[2] = {1, 5}; // the range ends before the 5
     const int b[4] = {1, 2, 3, 4};
     int o[1] = {};
     int steps1 = 0;

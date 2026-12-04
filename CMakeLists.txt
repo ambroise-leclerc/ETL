@@ -315,6 +315,10 @@ if (ETL_BUILD_HOST_TESTS)
     # The second execution agent of the atomic_flag suite is a POSIX thread
     find_package(Threads REQUIRED)
     target_link_libraries(libstd-isolated-atomic-flag PRIVATE Threads::Threads)
+    if (ETL_ENABLE_COVERAGE)
+        # Counters shared by two threads must be updated atomically, or gcov reports negative hits
+        target_compile_options(libstd-isolated-atomic-flag PRIVATE -fprofile-update=atomic)
+    endif ()
     # The same suites for a program without exceptions nor RTTI
     foreach (name exception new typeinfo)
         etl_add_libstd_isolated_test(support-${name}-minimal test/libstd/support_${name}.cpp
