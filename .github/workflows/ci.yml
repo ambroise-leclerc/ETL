@@ -386,20 +386,6 @@ jobs:
       - name: Run target tests
         run: ctest --test-dir build-sim -R '^(avr|etlstd)-sim' --output-on-failure --timeout 60
 
-      - name: Report the memory use of the target tests
-        if: failure()
-        run: |
-          avr-size build-sim/*.elf
-          for elf in build-sim/etlstd_sim_*_full.elf; do
-            echo "== ${elf}"
-            avr-nm -C -S --size-sort "${elf}" | grep -i ' [bdBD] ' | tail -8
-            if [[ "${elf}" == *ownership* ]]; then
-              simavr -m ${{ matrix.mcu }} -f 16000000 -t "${elf}" > trace.log 2>&1 &
-              sleep 1; kill $! || true
-              head -c 3000 trace.log; echo; tail -c 3000 trace.log
-            fi
-          done
-
   avr-matrix:
     name: AVR profile matrix
     runs-on: ubuntu-26.04
