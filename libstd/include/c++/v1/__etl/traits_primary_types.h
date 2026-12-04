@@ -106,31 +106,15 @@ template<typename T> inline constexpr bool is_array_v = is_array<T>::value;
 template<typename T> struct is_object : integral_constant<bool, is_scalar<T>::value || is_array<T>::value || is_union<T>::value || is_class<T>::value> { };
 template<typename T> inline constexpr bool is_object_v = is_object<T>::value;
 
-template<typename> struct is_function : false_type { };
-template<typename Ret, typename... Args> struct is_function<Ret(Args...)>                       : true_type {};
-template<typename Ret, typename... Args> struct is_function<Ret(Args..., ...)>                  : true_type {};
-template<typename Ret, typename... Args> struct is_function<Ret(Args...) const>                 : true_type {};
-template<typename Ret, typename... Args> struct is_function<Ret(Args...) volatile>              : true_type {};
-template<typename Ret, typename... Args> struct is_function<Ret(Args...) const volatile>        : true_type {};
-template<typename Ret, typename... Args> struct is_function<Ret(Args..., ...) const>            : true_type {};
-template<typename Ret, typename... Args> struct is_function<Ret(Args..., ...) volatile>         : true_type {};
-template<typename Ret, typename... Args> struct is_function<Ret(Args..., ...) const volatile>   : true_type {};
-template<typename Ret, typename... Args> struct is_function<Ret(Args...) &>                     : true_type {};
-template<typename Ret, typename... Args> struct is_function<Ret(Args...) const &>               : true_type {};
-template<typename Ret, typename... Args> struct is_function<Ret(Args...) volatile &>            : true_type {};
-template<typename Ret, typename... Args> struct is_function<Ret(Args...) const volatile &>      : true_type {};
-template<typename Ret, typename... Args> struct is_function<Ret(Args..., ...) &>                : true_type {};
-template<typename Ret, typename... Args> struct is_function<Ret(Args..., ...) const &>          : true_type {};
-template<typename Ret, typename... Args> struct is_function<Ret(Args..., ...) volatile &>       : true_type {};
-template<typename Ret, typename... Args> struct is_function<Ret(Args..., ...) const volatile &> : true_type {};
-template<typename Ret, typename... Args> struct is_function<Ret(Args...) &&>                    : true_type {};
-template<typename Ret, typename... Args> struct is_function<Ret(Args...) const &&>              : true_type {};
-template<typename Ret, typename... Args> struct is_function<Ret(Args...) volatile &&>           : true_type {};
-template<typename Ret, typename... Args> struct is_function<Ret(Args...) const volatile &&>     : true_type {};
-template<typename Ret, typename... Args> struct is_function<Ret(Args..., ...) &&>               : true_type {};
-template<typename Ret, typename... Args> struct is_function<Ret(Args..., ...) const &&>         : true_type {};
-template<typename Ret, typename... Args> struct is_function<Ret(Args..., ...) volatile &&>      : true_type {};
-template<typename Ret, typename... Args> struct is_function<Ret(Args..., ...) const volatile &&>: true_type {};
+// A function type, whatever its qualifiers and noexcept, is neither a reference nor const-qualifiable
+namespace __etl {
+template<typename T> inline constexpr bool not_const = true;
+template<typename T> inline constexpr bool not_const<const T> = false;
+template<typename T> inline constexpr bool function_type = not_const<const T>;
+template<typename T> inline constexpr bool function_type<T&> = false;
+template<typename T> inline constexpr bool function_type<T&&> = false;
+}
+template<typename T> struct is_function : integral_constant<bool, __etl::function_type<T>> {};
 template<typename T> inline constexpr bool is_function_v = is_function<T>::value;
 
 template<typename T> struct is_const            : false_type {};

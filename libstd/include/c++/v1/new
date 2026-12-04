@@ -32,6 +32,7 @@
 //  POSSIBILITY OF SUCH DAMAGE.
 #pragma once
 
+#include "type_traits"
 #include "cstddef"
 #include "exception"
 
@@ -80,7 +81,7 @@ inline constexpr destroying_delete_t destroying_delete{};
 
 // Function types and void are rejected by the constraint, so that detection agrees with usability.
 template <typename T>
-    requires(__is_object(T))
+    requires(!is_void<T>::value && !is_function<T>::value)
 [[nodiscard]] constexpr T* launder(T* pointer) noexcept {
     return __builtin_launder(pointer);
 }

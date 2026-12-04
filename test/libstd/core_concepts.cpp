@@ -216,3 +216,14 @@ TEST_CASE("ranges::swap exchanges at run time", "[libstd][core]") {
     std::ranges::swap(a, b);
     CHECK(a[0] == 3 && b[1] == 2);
 }
+
+// noexcept member functions are invocable like the others
+struct NoexceptMember {
+    void call() noexcept;
+    int constant() const noexcept;
+};
+static_assert(std::invocable<decltype(&NoexceptMember::call), NoexceptMember &>);
+static_assert(std::invocable<decltype(&NoexceptMember::constant), const NoexceptMember *>);
+static_assert(!std::invocable<decltype(&NoexceptMember::call), const NoexceptMember &>);
+static_assert(std::is_function<void() noexcept>::value && std::is_function<int(int) const & noexcept>::value);
+static_assert(!std::is_function<int>::value && !std::is_function<void>::value && !std::is_function<void (&)()>::value);

@@ -157,6 +157,15 @@ static_assert(floating<float>());
 static_assert(floating<double>());
 static_assert(floating<long double>());
 
+// Operators accepting rvalues only
+struct Rvalue {};
+constexpr bool operator==(Rvalue &&, Rvalue &&) noexcept { return false; }
+constexpr bool operator<(Rvalue &&, Rvalue &&) noexcept { return true; }
+static_assert(std::compare_strong_order_fallback(Rvalue{}, Rvalue{}) == strong_ordering::less);
+static_assert(std::compare_weak_order_fallback(Rvalue{}, Rvalue{}) == std::weak_ordering::less);
+static_assert(std::compare_partial_order_fallback(Rvalue{}, Rvalue{}) == partial_ordering::less);
+static_assert(noexcept(std::compare_strong_order_fallback(Rvalue{}, Rvalue{})));
+
 static int storage[2];
 TEST_CASE("comparisons at run time", "[libstd][core]") {
     CHECK(floating<float>());

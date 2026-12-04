@@ -385,13 +385,13 @@ private:
 
 template <typename T, typename U>
 concept equal_and_less = requires(T &&t, U &&u) {
-    { t == u } -> boolean_testable;
-    { t < u } -> boolean_testable;
+    { static_cast<T &&>(t) == static_cast<U &&>(u) } -> boolean_testable;
+    { static_cast<T &&>(t) < static_cast<U &&>(u) } -> boolean_testable;
 };
 
 template <typename T, typename U>
 concept equal_and_both_less = equal_and_less<T, U> && requires(T &&t, U &&u) {
-    { u < t } -> boolean_testable;
+    { static_cast<U &&>(u) < static_cast<T &&>(t) } -> boolean_testable;
 };
 
 /// compare_strong_order_fallback and compare_weak_order_fallback
@@ -403,9 +403,9 @@ template <typename Category, typename Order> struct ordered_fallback {
         if constexpr (requires { Order()(static_cast<T &&>(t), static_cast<U &&>(u)); }) {
             return Order()(static_cast<T &&>(t), static_cast<U &&>(u));
         } else {
-            return t == u  ? Category(strong_ordering::equal)
-                   : t < u ? Category(strong_ordering::less)
-                           : Category(strong_ordering::greater);
+            return static_cast<T &&>(t) == static_cast<U &&>(u)  ? Category(strong_ordering::equal)
+                   : static_cast<T &&>(t) < static_cast<U &&>(u) ? Category(strong_ordering::less)
+                   : Category(strong_ordering::greater);
         }
     }
 
@@ -414,8 +414,8 @@ private:
         if constexpr (requires { Order()(std::declval<T>(), std::declval<U>()); }) {
             return noexcept(Order()(std::declval<T>(), std::declval<U>()));
         } else {
-            return noexcept(bool(std::declval<T &>() == std::declval<U &>())) &&
-                   noexcept(bool(std::declval<T &>() < std::declval<U &>()));
+            return noexcept(bool(std::declval<T>() == std::declval<U>())) &&
+                   noexcept(bool(std::declval<T>() < std::declval<U>()));
         }
     }
 };
@@ -429,10 +429,10 @@ struct partial_order_fallback_function {
         if constexpr (requires { partial_order_function()(static_cast<T &&>(t), static_cast<U &&>(u)); }) {
             return partial_order_function()(static_cast<T &&>(t), static_cast<U &&>(u));
         } else {
-            return t == u  ? partial_ordering::equivalent
-                   : t < u ? partial_ordering::less
-                   : u < t ? partial_ordering::greater
-                           : partial_ordering::unordered;
+            return static_cast<T &&>(t) == static_cast<U &&>(u)  ? partial_ordering::equivalent
+                   : static_cast<T &&>(t) < static_cast<U &&>(u) ? partial_ordering::less
+                   : static_cast<U &&>(u) < static_cast<T &&>(t) ? partial_ordering::greater
+                   : partial_ordering::unordered;
         }
     }
 
@@ -441,9 +441,9 @@ private:
         if constexpr (requires { partial_order_function()(std::declval<T>(), std::declval<U>()); }) {
             return noexcept(partial_order_function()(std::declval<T>(), std::declval<U>()));
         } else {
-            return noexcept(bool(std::declval<T &>() == std::declval<U &>())) &&
-                   noexcept(bool(std::declval<T &>() < std::declval<U &>())) &&
-                   noexcept(bool(std::declval<U &>() < std::declval<T &>()));
+            return noexcept(bool(std::declval<T>() == std::declval<U>())) &&
+                   noexcept(bool(std::declval<T>() < std::declval<U>())) &&
+                   noexcept(bool(std::declval<U>() < std::declval<T>()));
         }
     }
 };
