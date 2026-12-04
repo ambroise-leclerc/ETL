@@ -17,6 +17,14 @@ inline void sleep_ticks(uint32_t ticks) noexcept {
     if (!etlstd_sleep_ticks(ticks))
         std::terminate(); // returning would be waking up early
 }
+/// A count of any size, in as many calls of the hook as it takes
+inline void sleep_all(uintmax_t ticks) noexcept {
+    while (ticks != 0) {
+        const uint32_t step = ticks > 0xffffffffUL ? 0xffffffffUL : static_cast<uint32_t>(ticks);
+        std::__etl::sleep_ticks(step);
+        ticks -= step;
+    }
+}
 } // namespace __etl
 
 namespace this_thread {
@@ -32,16 +40,16 @@ template <typename Rep, typename Period> void sleep_for(const chrono::duration<R
         long double ticks = static_cast<long double>(d.count()) * static_cast<long double>(PerUnit::num) /
                             static_cast<long double>(PerUnit::den);
         ticks += ticks * 4 * numeric_limits<long double>::epsilon(); // never below the exact value
-        constexpr uint32_t chunk = 0x80000000UL;
-        while (ticks >= static_cast<long double>(chunk)) {
-            std::__etl::sleep_ticks(chunk);
-            ticks -= static_cast<long double>(chunk);
+        // Counted down as an integer: a floating-point remainder large enough would not change when a chunk is subtracted
+        constexpr long double limit = 18446744073709551616.0L; // 2^64, saturated as the integer durations are
+        if (ticks >= limit) {
+            std::__etl::sleep_all(static_cast<uintmax_t>(-1));
+        } else {
+            uintmax_t whole = static_cast<uintmax_t>(ticks);
+            if (static_cast<long double>(whole) < ticks)
+                ++whole;
+            std::__etl::sleep_all(whole);
         }
-        uint32_t rest = static_cast<uint32_t>(ticks);
-        if (static_cast<long double>(rest) < ticks)
-            ++rest;
-        if (rest != 0)
-            std::__etl::sleep_ticks(rest);
     } else {
         constexpr uintmax_t num = static_cast<uintmax_t>(PerUnit::num);
         constexpr uintmax_t den = static_cast<uintmax_t>(PerUnit::den);
@@ -55,11 +63,7 @@ template <typename Rep, typename Period> void sleep_for(const chrono::duration<R
             whole /= den;
         }
         uintmax_t ticks = whole > (largest - tail) / num ? largest : whole * num + tail;
-        while (ticks != 0) {
-            const uint32_t step = ticks > 0xffffffffUL ? 0xffffffffUL : static_cast<uint32_t>(ticks);
-            std::__etl::sleep_ticks(step);
-            ticks -= step;
-        }
+        std::__etl::sleep_all(ticks);
     }
 }
 

@@ -133,6 +133,7 @@ static_assert(is_same_v<common_type_t<seconds_point, test_clock::time_point>::du
 static_assert(time_point_cast<seconds>(test_clock::time_point(1500ms)) == seconds_point(1s));
 static_assert(floor<seconds>(test_clock::time_point(-1500ms)) == seconds_point(-2s));
 static_assert(ceil<seconds>(test_clock::time_point(1500ms)) == seconds_point(2s));
+static_assert(round<seconds>(seconds::max()) == seconds::max() && round<seconds>(seconds::min()) == seconds::min());
 static_assert(round<seconds>(test_clock::time_point(2500ms)) == seconds_point(2s));
 static_assert(seconds_point::min().time_since_epoch() == seconds::min() &&
               seconds_point::max().time_since_epoch() == seconds::max());

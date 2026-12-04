@@ -241,6 +241,8 @@ template <typename To, typename Rep, typename Period>
     requires std::__etl::is_duration_v<To> && (!treat_as_floating_point_v<typename To::rep>)
 constexpr To round(const duration<Rep, Period> &d) {
     const To low = std::chrono::floor<To>(d);
+    if (low == d)
+        return low; // low + 1 may not be representable
     const To high = To(static_cast<typename To::rep>(low.count() + typename To::rep(1)));
     const auto below = d - low;
     const auto above = high - d;
