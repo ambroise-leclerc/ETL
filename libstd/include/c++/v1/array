@@ -32,185 +32,164 @@
 //  POSSIBILITY OF SUCH DAMAGE.
 
 #pragma once
+
 #include "algorithm"
+#include "compare"
+#include "initializer_list"
 #include "iterator"
-#include "stdexcept"
 #include "utility"
 
+#include "__etl/throw.h"
+
+#define __cpp_lib_array_constexpr 201811L
+#define __cpp_lib_to_array 201907L
 #define __cpp_lib_tuple_like 202207L
 
 namespace std {
 
+// An aggregate: its only data member has a reserved name
 template <typename T, size_t N> struct array {
     using value_type = T;
     using pointer = T *;
     using const_pointer = const T *;
     using reference = T &;
     using const_reference = const T &;
-    using iterator = T *;
-    using const_iterator = const T *;
     using size_type = size_t;
     using difference_type = ptrdiff_t;
+    using iterator = T *;
+    using const_iterator = const T *;
     using reverse_iterator = std::reverse_iterator<iterator>;
     using const_reverse_iterator = std::reverse_iterator<const_iterator>;
 
-    // Access
-    reference operator[](size_type i) noexcept { return elems[i]; }
-    constexpr const_reference operator[](size_type i) const { return elems[i]; }
+    T __elems_[N];
 
-    reference at(size_type i) {
-        CheckRange(i);
-        return elems[i];
-    }
-    constexpr const_reference at(size_type i) const {
-        CheckRange(i);
-        return elems[i];
-    }
+    constexpr void fill(const T &value) { fill_n(begin(), N, value); }
+    constexpr void swap(array &other) noexcept(is_nothrow_swappable_v<T>) { swap_ranges(begin(), end(), other.begin()); }
 
-    reference front() noexcept { return elems[0]; }
-    constexpr const_reference front() const noexcept { return elems[0]; }
-    reference back() noexcept { return elems[N - 1]; }
-    constexpr const_reference back() const noexcept { return elems[N - 1]; }
-    pointer data() noexcept { return elems; }
-    constexpr const_pointer data() const noexcept { return elems; }
+    constexpr iterator begin() noexcept { return __elems_; }
+    constexpr const_iterator begin() const noexcept { return __elems_; }
+    constexpr iterator end() noexcept { return __elems_ + N; }
+    constexpr const_iterator end() const noexcept { return __elems_ + N; }
+    constexpr reverse_iterator rbegin() noexcept { return reverse_iterator(end()); }
+    constexpr const_reverse_iterator rbegin() const noexcept { return const_reverse_iterator(end()); }
+    constexpr reverse_iterator rend() noexcept { return reverse_iterator(begin()); }
+    constexpr const_reverse_iterator rend() const noexcept { return const_reverse_iterator(begin()); }
+    constexpr const_iterator cbegin() const noexcept { return begin(); }
+    constexpr const_iterator cend() const noexcept { return end(); }
+    constexpr const_reverse_iterator crbegin() const noexcept { return rbegin(); }
+    constexpr const_reverse_iterator crend() const noexcept { return rend(); }
 
-    // Size
+    [[nodiscard]] constexpr bool empty() const noexcept { return false; }
     constexpr size_type size() const noexcept { return N; }
     constexpr size_type max_size() const noexcept { return N; }
-    constexpr bool empty() const noexcept { return size() == 0; }
 
-    // Iterators
-    iterator begin() noexcept { return elems; }
-    iterator end() noexcept { return elems + N; }
-
-    const_iterator begin() const noexcept { return elems; }
-    const_iterator end() const noexcept { return elems + N; }
-
-    reverse_iterator rbegin() noexcept { return reverse_iterator(end()); }
-    reverse_iterator rend() noexcept { return reverse_iterator(begin()); }
-
-    const_reverse_iterator rbegin() const noexcept { return const_reverse_iterator(end()); }
-    const_reverse_iterator rend() const noexcept { return const_reverse_iterator(begin()); }
-
-    const_iterator cbegin() const noexcept { return elems; }
-    const_iterator cend() const noexcept { return elems + N; }
-
-    const_reverse_iterator crbegin() const noexcept { return const_reverse_iterator(end()); }
-    const_reverse_iterator crend() const noexcept { return const_reverse_iterator(begin()); }
-
-    // Operations
-    void fill(const T &value) { fill_n(begin(), size(), value); }
-    void swap(array &other) noexcept { swap_ranges(begin(), end(), other.begin()); }
-
-public:
-    T elems[N];
-
-private:
-    static void CheckRange(size_type i) {
-        if (i >= N) {
-            throw out_of_range("");
-        }
+    constexpr reference operator[](size_type n) { return __elems_[n]; }
+    constexpr const_reference operator[](size_type n) const { return __elems_[n]; }
+    constexpr reference at(size_type n) {
+        if (n >= N)
+            __etl::throw_out_of_range("array::at");
+        return __elems_[n];
     }
+    constexpr const_reference at(size_type n) const {
+        if (n >= N)
+            __etl::throw_out_of_range("array::at");
+        return __elems_[n];
+    }
+    constexpr reference front() { return __elems_[0]; }
+    constexpr const_reference front() const { return __elems_[0]; }
+    constexpr reference back() { return __elems_[N - 1]; }
+    constexpr const_reference back() const { return __elems_[N - 1]; }
+    constexpr T *data() noexcept { return __elems_; }
+    constexpr const T *data() const noexcept { return __elems_; }
 };
 
-// Zero-sized array specialization
+// No element: operator[], front() and back() have no valid call; they report it as at() does
 template <typename T> struct array<T, 0> {
     using value_type = T;
     using pointer = T *;
     using const_pointer = const T *;
     using reference = T &;
     using const_reference = const T &;
-    using iterator = T *;
-    using const_iterator = const T *;
     using size_type = size_t;
     using difference_type = ptrdiff_t;
+    using iterator = T *;
+    using const_iterator = const T *;
     using reverse_iterator = std::reverse_iterator<iterator>;
     using const_reverse_iterator = std::reverse_iterator<const_iterator>;
 
-    // Access
-    reference operator[](size_type) {
-        RangeError();
-        return *data();
-    }
-    constexpr const_reference operator[](size_type) const {
-        RangeError();
-        return *data();
-    }
-    reference at(size_type) {
-        RangeError();
-        return *data();
-    }
-    constexpr const_reference at(size_type) const {
-        RangeError();
-        return *data();
-    }
-    reference front() {
-        RangeError();
-        return *data();
-    }
-    constexpr const_reference front() const {
-        RangeError();
-        return *data();
-    }
-    reference back() {
-        RangeError();
-        return *data();
-    }
-    constexpr const_reference back() const {
-        RangeError();
-        return *data();
-    }
-    pointer data() noexcept { return nullptr; }
-    constexpr const_pointer data() const noexcept { return nullptr; }
+    struct __empty {
+    } __elems_;
 
-    // Size
+    constexpr void fill(const T &) {}
+    constexpr void swap(array &) noexcept {}
+
+    constexpr iterator begin() noexcept { return nullptr; }
+    constexpr const_iterator begin() const noexcept { return nullptr; }
+    constexpr iterator end() noexcept { return nullptr; }
+    constexpr const_iterator end() const noexcept { return nullptr; }
+    constexpr reverse_iterator rbegin() noexcept { return reverse_iterator(end()); }
+    constexpr const_reverse_iterator rbegin() const noexcept { return const_reverse_iterator(end()); }
+    constexpr reverse_iterator rend() noexcept { return reverse_iterator(begin()); }
+    constexpr const_reverse_iterator rend() const noexcept { return const_reverse_iterator(begin()); }
+    constexpr const_iterator cbegin() const noexcept { return nullptr; }
+    constexpr const_iterator cend() const noexcept { return nullptr; }
+    constexpr const_reverse_iterator crbegin() const noexcept { return rbegin(); }
+    constexpr const_reverse_iterator crend() const noexcept { return rend(); }
+
+    [[nodiscard]] constexpr bool empty() const noexcept { return true; }
     constexpr size_type size() const noexcept { return 0; }
     constexpr size_type max_size() const noexcept { return 0; }
-    constexpr bool empty() const noexcept { return true; }
 
-    // Iterators
-    iterator begin() noexcept { return nullptr; }
-    iterator end() noexcept { return nullptr; }
-
-    const_iterator begin() const noexcept { return nullptr; }
-    const_iterator end() const noexcept { return nullptr; }
-
-    reverse_iterator rbegin() noexcept { return reverse_iterator(end()); }
-    reverse_iterator rend() noexcept { return reverse_iterator(begin()); }
-
-    const_reverse_iterator rbegin() const noexcept { return const_reverse_iterator(end()); }
-    const_reverse_iterator rend() const noexcept { return const_reverse_iterator(begin()); }
-
-    const_iterator cbegin() const noexcept { return nullptr; }
-    const_iterator cend() const noexcept { return nullptr; }
-
-    const_reverse_iterator crbegin() const noexcept { return const_reverse_iterator(end()); }
-    const_reverse_iterator crend() const noexcept { return const_reverse_iterator(begin()); }
-
-    // Operations
-    void fill(const T &) {}
-    void swap(array &) noexcept {}
-
-private:
-    [[noreturn]] static void RangeError() { throw out_of_range(""); }
+    constexpr reference operator[](size_type) { __etl::throw_out_of_range("array<T, 0>"); }
+    constexpr const_reference operator[](size_type) const { __etl::throw_out_of_range("array<T, 0>"); }
+    constexpr reference at(size_type) { __etl::throw_out_of_range("array::at"); }
+    constexpr const_reference at(size_type) const { __etl::throw_out_of_range("array::at"); }
+    constexpr reference front() { __etl::throw_out_of_range("array<T, 0>"); }
+    constexpr const_reference front() const { __etl::throw_out_of_range("array<T, 0>"); }
+    constexpr reference back() { __etl::throw_out_of_range("array<T, 0>"); }
+    constexpr const_reference back() const { __etl::throw_out_of_range("array<T, 0>"); }
+    constexpr T *data() noexcept { return nullptr; }
+    constexpr const T *data() const noexcept { return nullptr; }
 };
 
-// non-member functions
-template <typename T, size_t N> bool operator==(const array<T, N> &x, const array<T, N> &y) {
-    return equal(x.cbegin(), x.cend(), y.cbegin());
+template <typename T, typename... U>
+    requires(is_same_v<T, U> && ...)
+array(T, U...) -> array<T, 1 + sizeof...(U)>;
+
+template <typename T, size_t N> constexpr bool operator==(const array<T, N> &x, const array<T, N> &y) {
+    return equal(x.begin(), x.end(), y.begin());
+}
+template <typename T, size_t N>
+constexpr __etl::synth_three_way_result<T> operator<=>(const array<T, N> &x, const array<T, N> &y) {
+    return lexicographical_compare_three_way(x.begin(), x.end(), y.begin(), y.end(), __etl::synth_three_way{});
+}
+template <typename T, size_t N>
+    requires(N == 0 || is_swappable_v<T>)
+constexpr void swap(array<T, N> &x, array<T, N> &y) noexcept(noexcept(x.swap(y))) {
+    x.swap(y);
 }
 
-template <typename T, size_t N> bool operator!=(const array<T, N> &x, const array<T, N> &y) { return !(x == y); }
-
-template <typename T, size_t N> bool operator<(const array<T, N> &x, const array<T, N> &y) {
-    return lexicographical_compare(x.begin(), x.end(), y.begin(), y.end());
+// [array.creation]
+namespace __etl {
+template <typename T, size_t N, size_t... I>
+constexpr array<remove_cv_t<T>, N> to_array_copy(T (&a)[N], index_sequence<I...>) {
+    return {{a[I]...}};
 }
-
-template <typename T, size_t N> bool operator<=(const array<T, N> &x, const array<T, N> &y) { return !(y < x); }
-
-template <typename T, size_t N> bool operator>(const array<T, N> &x, const array<T, N> &y) { return y < x; }
-
-template <typename T, size_t N> bool operator>=(const array<T, N> &x, const array<T, N> &y) { return !(x < y); }
+template <typename T, size_t N, size_t... I>
+constexpr array<remove_cv_t<T>, N> to_array_move(T (&a)[N], index_sequence<I...>) {
+    return {{std::move(a[I])...}};
+}
+} // namespace __etl
+template <typename T, size_t N> constexpr array<remove_cv_t<T>, N> to_array(T (&a)[N]) {
+    static_assert(!is_array_v<T>, "to_array does not copy multidimensional arrays");
+    static_assert(is_constructible_v<remove_cv_t<T>, T &>, "to_array needs copy constructible elements");
+    return __etl::to_array_copy(a, make_index_sequence<N>{});
+}
+template <typename T, size_t N> constexpr array<remove_cv_t<T>, N> to_array(T (&&a)[N]) {
+    static_assert(!is_array_v<T>, "to_array does not copy multidimensional arrays");
+    static_assert(is_move_constructible_v<remove_cv_t<T>>, "to_array needs move constructible elements");
+    return __etl::to_array_move(a, make_index_sequence<N>{});
+}
 
 // The tuple interface ([array.tuple])
 template <typename T, size_t N> struct tuple_size<array<T, N>> : integral_constant<size_t, N> {};
@@ -225,19 +204,19 @@ template <typename T, size_t N> inline constexpr bool tuple_like_template<std::a
 
 template <size_t I, typename T, size_t N> constexpr T &get(array<T, N> &a) noexcept {
     static_assert(I < N, "array index out of range");
-    return a.elems[I];
+    return a.__elems_[I];
 }
 template <size_t I, typename T, size_t N> constexpr const T &get(const array<T, N> &a) noexcept {
     static_assert(I < N, "array index out of range");
-    return a.elems[I];
+    return a.__elems_[I];
 }
 template <size_t I, typename T, size_t N> constexpr T &&get(array<T, N> &&a) noexcept {
     static_assert(I < N, "array index out of range");
-    return static_cast<T &&>(a.elems[I]);
+    return static_cast<T &&>(a.__elems_[I]);
 }
 template <size_t I, typename T, size_t N> constexpr const T &&get(const array<T, N> &&a) noexcept {
     static_assert(I < N, "array index out of range");
-    return static_cast<const T &&>(a.elems[I]);
+    return static_cast<const T &&>(a.__elems_[I]);
 }
 
 } // namespace std

@@ -38,6 +38,7 @@
 #include <cstddef>
 #include <etl/CircularBuffer.h>
 #include <memory>
+#include <algorithm>
 #include <queue>
 
 using namespace std;
@@ -128,7 +129,7 @@ const auto queue_scenario = bdd::scenario("Queue", "[libstd][queue]", [] {
         bdd::require(mockStatus == 68807);
 
         // NOLINTNEXTLINE(bugprone-standalone-empty): the call itself is checked
-        fifo.empty();
+        static_cast<void>(fifo.empty());
         bdd::require(mockStatus == 168807);
 
         fifo.emplace(150);
@@ -165,3 +166,84 @@ const auto queue_uses_explicit_embedded_storage_scenario = bdd::scenario("Queue 
     bdd::require(other.front() == 2);
     bdd::require(other.back() == 3);
 });
+
+namespace conformance {
+
+// A container with the whole interface that the comparisons, ranges and allocator constructors use
+struct Tag {
+    using value_type = int;
+    void *allocate(std::size_t);
+};
+struct Box {
+    using value_type = int;
+    using size_type = std::size_t;
+    using reference = int &;
+    using const_reference = const int &;
+    using allocator_type = Tag;
+    int items[8]{};
+    size_type count = 0;
+    bool tagged = false;
+
+    constexpr Box() = default;
+    explicit Box(const Tag &) : tagged(true) {}
+    Box(const Box &other, const Tag &) : Box(other) { tagged = true; }
+    template <typename It> Box(It first, It last) {
+        for (; first != last; ++first)
+            push_back(*first);
+    }
+    bool empty() const { return count == 0; }
+    size_type size() const { return count; }
+    int &front() { return items[0]; }
+    const int &front() const { return items[0]; }
+    int &back() { return items[count - 1]; }
+    const int &back() const { return items[count - 1]; }
+    void push_back(int value) { items[count++] = value; }
+    template <typename... Args> int &emplace_back(Args &&...args) { return items[count++] = int(std::forward<Args>(args)...); }
+    void pop_front() {
+        for (size_type i = 1; i < count; ++i)
+            items[i - 1] = items[i];
+        --count;
+    }
+    int *begin() { return items; }
+    int *end() { return items + count; }
+    friend bool operator==(const Box &x, const Box &y) {
+        return std::ranges::equal(x.items, x.items + x.count, y.items, y.items + y.count);
+    }
+    friend std::strong_ordering operator<=>(const Box &x, const Box &y) {
+        return std::lexicographical_compare_three_way(x.items, x.items + x.count, y.items, y.items + y.count);
+    }
+};
+
+static_assert(std::uses_allocator_v<std::queue<int, Box>, Tag>);
+static_assert(!std::is_constructible_v<std::queue<uint8_t, etl::CircularBuffer<uint8_t, 4>>, std::allocator<uint8_t>>);
+static_assert(std::is_same_v<decltype(std::queue(Box{})), std::queue<int, Box>>);
+static_assert(std::is_same_v<decltype(std::queue(Box{}, Tag{})), std::queue<int, Box>>);
+
+// A static queue over constexpr storage needs no startup code
+constinit std::queue<uint8_t, etl::CircularBuffer<uint8_t, 4>> static_fifo;
+
+} // namespace conformance
+
+const auto queue_construction_and_comparison_scenario =
+    bdd::scenario("Queue construction, ranges and comparisons", "[libstd][queue]", [] {
+        using conformance::Box;
+        using Fifo = std::queue<int, Box>;
+        const int values[] = {1, 2, 3};
+
+        Fifo a(values, values + 3);
+        Fifo b(std::from_range, values);
+        bdd::require(a == b && !(a != b) && a <= b && a >= b && (a <=> b) == 0);
+        b.push_range(values);
+        bdd::require(b.size() == 6 && a < b && b > a);
+        bdd::require(b.emplace(7) == 7);
+        swap(a, b);
+        bdd::require(a.size() == 7 && b.size() == 3 && a.back() == 7);
+
+        Box box;
+        box.push_back(5);
+        const Fifo copied(box);
+        const Fifo moved(Box{});
+        bdd::require(copied.front() == 5 && moved.empty());
+        const Fifo tagged(copied, conformance::Tag{});
+        bdd::require(tagged == copied);
+    });

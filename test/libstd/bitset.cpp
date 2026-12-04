@@ -32,6 +32,7 @@
 //  POSSIBILITY OF SUCH DAMAGE.
 #include "../libstd_harness/bdd.h"
 
+#define __Mock_Mock__
 #include <bitset>
 
 using namespace std;
@@ -156,6 +157,56 @@ const auto bitset_scenario = bdd::scenario("bitset", "[libstd][bitset]", [] {
     });
 
     bdd::when("constructing from a string", [&] {
-
+        const bitset<8> bits("1010");
+        bdd::require(bits.to_ulong() == 10);
+        // Only the first N characters of the selected range are used
+        bdd::require(bitset<4>(string("xx110011"), 2).to_ulong() == 0b1100);
+        bdd::require(bitset<4>("abab", 3, 'a', 'b').to_ulong() == 0b010);
+        bdd::require_throws<invalid_argument>([] { bitset<4> invalid("012"); });
+        bdd::require_throws<invalid_argument>([] { bitset<2> invalid("112"); });
+        bdd::require_throws<out_of_range>([] { bitset<4> invalid(string("01"), 3); });
+        bdd::require(bits.to_string() == "00001010");
+        bdd::require(bits.to_string('.', '#') == "....#.#.");
     });
+
+    bdd::when("a position is out of range", [&] {
+        bitset<17> bits;
+        bdd::require_throws<out_of_range>([&] { bits.set(17); });
+        bdd::require_throws<out_of_range>([&] { bits.reset(17); });
+        bdd::require_throws<out_of_range>([&] { bits.flip(17); });
+        bdd::require_throws<out_of_range>([&] { static_cast<void>(bits.test(17)); });
+        bdd::require(bits.none());
+    });
+
+    bdd::when("the value does not fit", [&] {
+        bitset<80> bits;
+        bits.set(40);
+#if __SIZEOF_LONG__ == 4
+        bdd::require_throws<overflow_error>([&] { static_cast<void>(bits.to_ulong()); });
+#endif
+        bdd::require(bits.to_ullong() == 1ULL << 40);
+        bits.set(64);
+        bdd::require_throws<overflow_error>([&] { static_cast<void>(bits.to_ullong()); });
+    });
+});
+
+constexpr bool bit_operations() {
+    bitset<12> a(0b110000111100ULL);
+    const bitset<12> b(0b101010101010ULL);
+    bool ok = (a & b).to_ulong() == 0b100000101000 && (a | b).to_ulong() == 0b111010111110;
+    ok = ok && (a ^ b).to_ulong() == 0b011010010110 && (~a).to_ulong() == 0b001111000011;
+    ok = ok && (a << 3).to_ulong() == 0b000111100000 && (a >> 3).to_ulong() == 0b000110000111;
+    ok = ok && (a << 12).none() && (a >> 12).none() && (a << static_cast<size_t>(-1)).none() && (a >> static_cast<size_t>(-1)).none();
+    a &= b;
+    a[0] = a[3];
+    a[1] = ~a[0];
+    return ok && a.test(0) && !a[1] && a != b && a == a && a.count() == 4;
+}
+static_assert(bit_operations());
+static_assert(bitset<0>().all() && bitset<0>().none() && bitset<0>().count() == 0 && bitset<0>(5).to_ulong() == 0);
+static_assert(bitset<80>(~0ULL).count() == 64);
+
+const auto bitset_hash_scenario = bdd::scenario("bitset hash", "[libstd][bitset]", [] {
+    const hash<bitset<20>> hasher;
+    bdd::require(hasher(bitset<20>(77)) == hasher(bitset<20>(77)));
 });

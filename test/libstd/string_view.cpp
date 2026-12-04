@@ -32,6 +32,8 @@
 //  POSSIBILITY OF SUCH DAMAGE.
 #include "../libstd_harness/harness.h"
 
+#include <array>
+#include <ranges>
 #include <string_view>
 
 using namespace std;
@@ -41,7 +43,7 @@ TEST_CASE("Test of std::string_view", "[libstd][string_view]") {
     string_view v = str;
     CHECK(v.size() == 16);
     CHECK(v.length() == 16);
-    CHECK(v.llength() == 16);
+    CHECK(v.length() == 16);
     for (size_t index = 0; index < v.size(); ++index)
         CHECK(v[index] == str[index]);
     CHECK(v.compare("std::string_view") == 0);
@@ -211,3 +213,55 @@ TEST_CASE("std::string trim functions", "[libstd][string_view]") {
 
     CHECK(v.compare("trim me") == 0);
 }
+
+namespace conformance {
+
+constexpr std::string_view text("abcabc");
+static_assert(text == "abcabc" && "abcabc" == text && text != "abc" && "abd" > text && text < "abd" && text >= "abcabc");
+static_assert((text <=> "abcabc") == 0 && ("abb" <=> text) < 0 && std::is_same_v<decltype(text <=> text), std::strong_ordering>);
+static_assert(text.starts_with("abc") && text.ends_with("abc") && text.ends_with('c') && !text.ends_with("ab"));
+static_assert(text.contains("ca") && text.contains('b') && !text.contains("cc") && text.contains(""));
+static_assert(!std::string_view().starts_with('a') && !std::string_view().ends_with('a'));
+static_assert(std::string_view().data() == nullptr && std::string_view().max_size() == static_cast<size_t>(-1));
+static_assert(!std::is_constructible_v<std::string_view, decltype(nullptr)>);
+static_assert(text.rfind('a') == 3 && text.rfind('a', 2) == 0 && text.find_last_not_of("c", 99) == 4);
+
+constexpr char letters[] = {'x', 'y', 'z'};
+static_assert(std::string_view(letters, letters + 3) == "xyz");
+static_assert(std::string_view(std::array<char, 2>{'h', 'i'}).size() == 2);
+static_assert(std::is_constructible_v<std::string_view, std::array<char, 2> &>);
+static_assert(!std::is_convertible_v<std::array<char, 2> &, std::string_view>);
+static_assert(std::ranges::view<std::string_view> && std::ranges::borrowed_range<std::string_view>);
+static_assert(std::ranges::contiguous_range<std::string_view>);
+
+static_assert(u8"a"sv == u8"a" && u"b"sv < u"c" && U"d"sv != U"e" && L"f"sv == L"f");
+static_assert(std::char_traits<char>::lt('a', static_cast<char>(0x80)));
+static_assert(std::char_traits<char>::to_int_type(static_cast<char>(0xff)) != std::char_traits<char>::eof());
+
+constexpr bool modifies() {
+    std::string_view a = "hello", b = "world";
+    a.remove_prefix(1);
+    b.remove_suffix(1);
+    a.swap(b);
+    char buffer[3]{};
+    return a == "worl" && b == "ello" && a.copy(buffer, 3, 1) == 3 && buffer[0] == 'o' && a.substr(1, 2) == "or" &&
+           a.compare(1, 2, "orange", 2) == 0;
+}
+static_assert(modifies());
+
+} // namespace conformance
+
+TEST_CASE("std::string_view checked access and hash") {
+    const string_view v("abc");
+    CHECK_THROWS_AS(v.at(3), out_of_range);
+    CHECK_THROWS_AS(v.substr(4), out_of_range);
+    CHECK_THROWS_AS(v.compare(4, 1, "a"), out_of_range);
+    const char other[] = "abc";
+    CHECK(hash<string_view>{}(v) == hash<string_view>{}(string_view(other)));
+}
+
+namespace conformance {
+constexpr std::array<char16_t, 1> wide{u'w'};
+static_assert(std::is_same_v<decltype(std::basic_string_view(letters, letters + 1)), std::string_view>);
+static_assert(std::is_same_v<decltype(std::basic_string_view(wide)), std::u16string_view>);
+} // namespace conformance

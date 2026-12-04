@@ -31810,27 +31810,38 @@
       "id": "ext.array.array",
       "header": "<array>",
       "entity": "array",
-      "status": "partial",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
       "source_paths": [
         "libstd/include/c++/v1/array"
       ],
       "test_paths": [
-        "test/libstd/array.cpp"
+        "test/libstd/array.cpp",
+        "test/libstd_headers/containers.cpp",
+        "test/libstd/tuple_protocol.cpp"
       ],
-      "notes": "ETL extension beyond the N4950 freestanding subset; current support classification is not a conformance claim. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract. Existing subset requires full contract and feature-macro audit. Isolated suite is active; full normative/profile coverage is not established.",
+      "notes": "ETL extension beyond the N4950 freestanding subset. Whole class and its non-member functions, tuple interface and zero size, checked against [array] and tested in constant evaluation and at run time on the host; compiled for AVR. Without exceptions, a failing at() calls std::terminate. For N == 0, operator[], front() and back(), which have no valid call, report the error as at() does. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "ETL extension",
         "section": "array.syn",
         "url": "https://github.com/ambroise-leclerc/ETL/tree/master/libstd"
+      },
+      "api_matrix": {
+        "aggregate and deduction guide": "verified",
+        "iterators and capacity": "verified",
+        "element access": "verified",
+        "fill and swap": "verified",
+        "comparisons": "verified",
+        "tuple interface": "verified",
+        "zero size": "verified"
       }
     },
     {
       "id": "ext.array.to-array",
       "header": "<array>",
       "entity": "to_array",
-      "status": "partial",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_to_array",
@@ -31840,9 +31851,10 @@
         "libstd/include/c++/v1/array"
       ],
       "test_paths": [
-        "test/libstd/array.cpp"
+        "test/libstd/array.cpp",
+        "test/libstd_headers/containers.cpp"
       ],
-      "notes": "ETL extension beyond the N4950 freestanding subset; current support classification is not a conformance claim. Existing subset requires full contract and feature-macro audit. Isolated suite is active; full normative/profile coverage is not established.",
+      "notes": "ETL extension beyond the N4950 freestanding subset. Both overloads, with copy and move cases.",
       "normative_reference": {
         "document": "ETL extension",
         "section": "array.syn",
@@ -31853,7 +31865,7 @@
       "id": "ext.string-view.basic-string-view",
       "header": "<string_view>",
       "entity": "basic_string_view",
-      "status": "partial",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_string_view",
@@ -31863,20 +31875,32 @@
         "libstd/include/c++/v1/string_view"
       ],
       "test_paths": [
-        "test/libstd/string_view.cpp"
+        "test/libstd/string_view.cpp",
+        "test/libstd_headers/containers.cpp"
       ],
-      "notes": "ETL extension beyond the N4950 freestanding subset; current support classification is not a conformance claim. Existing subset requires full contract and feature-macro audit. Isolated suite is active; full normative/profile coverage is not established.",
+      "notes": "ETL extension beyond the N4950 freestanding subset. Class, non-member comparisons, deduction guides, range concepts, literals and hash specializations checked against [string.view] and tested on the host; compiled for AVR. const_iterator is const charT*. There is no stream inserter (hosted I/O).",
       "normative_reference": {
         "document": "ETL extension",
         "section": "string.view.syn",
         "url": "https://github.com/ambroise-leclerc/ETL/tree/master/libstd"
+      },
+      "api_matrix": {
+        "constructors and deduction guides": "verified",
+        "iterators and capacity": "verified",
+        "element access": "verified",
+        "modifiers": "verified",
+        "copy, substr and compare": "verified",
+        "starts_with, ends_with and contains": "verified",
+        "search": "verified",
+        "comparisons": "verified",
+        "literals and hash": "verified"
       }
     },
     {
       "id": "ext.string-view.string-view",
       "header": "<string_view>",
       "entity": "string_view",
-      "status": "partial",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_string_view",
@@ -31886,9 +31910,10 @@
         "libstd/include/c++/v1/string_view"
       ],
       "test_paths": [
-        "test/libstd/string_view.cpp"
+        "test/libstd/string_view.cpp",
+        "test/libstd_headers/containers.cpp"
       ],
-      "notes": "ETL extension beyond the N4950 freestanding subset; current support classification is not a conformance claim. Existing subset requires full contract and feature-macro audit. Isolated suite is active; full normative/profile coverage is not established.",
+      "notes": "ETL extension beyond the N4950 freestanding subset. string_view, u8string_view, u16string_view, u32string_view and wstring_view alias the verified class template.",
       "normative_reference": {
         "document": "ETL extension",
         "section": "string.view.syn",
@@ -31945,20 +31970,30 @@
       "id": "ext.bitset.bitset",
       "header": "<bitset>",
       "entity": "bitset",
-      "status": "partial",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
       "source_paths": [
         "libstd/include/c++/v1/bitset"
       ],
       "test_paths": [
-        "test/libstd/bitset.cpp"
+        "test/libstd/bitset.cpp",
+        "test/libstd_headers/containers.cpp"
       ],
-      "notes": "ETL extension beyond the N4950 freestanding subset; current support classification is not a conformance claim. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract. Existing subset requires full contract and feature-macro audit. The legacy test/libstd suite runs as an isolated executable; not recorded as verification evidence.",
+      "notes": "ETL extension beyond the N4950 freestanding subset. Whole class, reference proxy, bitwise non-members and hash checked against [template.bitset] and tested on the host; compiled for AVR. to_string needs <string> and the heap only where it is used. The stream operators (hosted I/O) are not provided. Without exceptions, a failing check calls std::terminate. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "ETL extension",
         "section": "bitset.syn",
         "url": "https://github.com/ambroise-leclerc/ETL/tree/master/libstd"
+      },
+      "api_matrix": {
+        "constructors": "verified",
+        "reference": "verified",
+        "bitwise operators and shifts": "verified",
+        "set, reset and flip": "verified",
+        "observers": "verified",
+        "conversions": "verified",
+        "hash": "verified"
       }
     },
     {
@@ -32025,36 +32060,48 @@
       "id": "ext.queue.queue",
       "header": "<queue>",
       "entity": "queue",
-      "status": "partial",
+      "status": "implemented",
       "profile": "both",
       "feature_test_macro": null,
       "source_paths": [
         "libstd/include/c++/v1/queue"
       ],
       "test_paths": [
-        "test/libstd/queue.cpp"
+        "test/libstd/queue.cpp",
+        "test/CircularBuffer.cpp",
+        "test/libstd_headers/queue_availability.cpp"
       ],
-      "notes": "ETL extension beyond the N4950 freestanding subset; current support classification is not a conformance claim. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract. Existing subset requires full contract and feature-macro audit. The legacy test/libstd suite runs as an isolated executable; not recorded as verification evidence.",
+      "notes": "ETL extension beyond the N4950 freestanding subset. Not conforming as a whole: <deque> is not provided, so Container has no default and the deduction guides from iterators and ranges are absent. The other members follow [queue]; the allocator-extended constructors are only partly tested, and there is no formatter. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "ETL extension",
         "section": "queue.syn",
         "url": "https://github.com/ambroise-leclerc/ETL/tree/master/libstd"
+      },
+      "api_matrix": {
+        "default Container": "missing",
+        "deduction guides from a container": "verified",
+        "deduction guides needing deque": "missing",
+        "constructors": "verified",
+        "allocator-extended constructors": "implemented",
+        "element access and modifiers": "verified",
+        "comparisons and swap": "verified",
+        "uses_allocator": "verified"
       }
     },
     {
       "id": "ext.queue.priority-queue",
       "header": "<queue>",
       "entity": "priority_queue",
-      "status": "partial",
+      "status": "missing",
       "profile": "both",
       "feature_test_macro": null,
       "source_paths": [
         "libstd/include/c++/v1/queue"
       ],
       "test_paths": [
-        "test/libstd/queue.cpp"
+        "test/libstd_headers/queue_availability.cpp"
       ],
-      "notes": "ETL extension beyond the N4950 freestanding subset; current support classification is not a conformance claim. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract. Existing subset requires full contract and feature-macro audit. The legacy test/libstd suite runs as an isolated executable; not recorded as verification evidence.",
+      "notes": "ETL extension beyond the N4950 freestanding subset. Deliberately absent (no priority_queue is declared); the availability test checks it. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "ETL extension",
         "section": "queue.syn",
@@ -32085,36 +32132,53 @@
       "id": "ext.string.basic-string",
       "header": "<string>",
       "entity": "basic_string",
-      "status": "partial",
+      "status": "implemented",
       "profile": "both",
       "feature_test_macro": null,
       "source_paths": [
-        "libstd/include/c++/v1/string"
+        "libstd/include/c++/v1/string",
+        "libstd/include/c++/v1/__etl/wrap_iterator.h",
+        "libstd/include/c++/v1/__etl/throw.h"
       ],
       "test_paths": [
-        "test/libstd/string.cpp"
+        "test/libstd/string.cpp",
+        "test/libstd_headers/containers.cpp"
       ],
-      "notes": "ETL extension beyond the N4950 freestanding subset; current support classification is not a conformance claim. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract. Existing subset requires full contract and feature-macro audit. The legacy test/libstd suite runs as an isolated executable; not recorded as verification evidence.",
+      "notes": "ETL extension beyond the N4950 freestanding subset. Full profile (allocates). The C++23 members and non-member operators are provided; not marked verified because not every overload has its own test, fancy allocator pointers are untested and the AVR code is compiled, not run. No small-string optimization. Stream operators, getline and pmr::basic_string are not provided. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "ETL extension",
         "section": "string.syn",
         "url": "https://github.com/ambroise-leclerc/ETL/tree/master/libstd"
+      },
+      "api_matrix": {
+        "constructors, assignment and deduction guides": "implemented",
+        "iterators and capacity": "implemented",
+        "element access": "verified",
+        "append, assign and insert": "implemented",
+        "erase and replace": "implemented",
+        "search and comparison": "implemented",
+        "concatenation, swap, erase and erase_if": "implemented",
+        "allocator propagation and failure guarantees": "implemented",
+        "literals and hash": "implemented",
+        "stream operators and getline": "missing",
+        "pmr alias": "missing"
       }
     },
     {
       "id": "ext.string.string",
       "header": "<string>",
       "entity": "string",
-      "status": "partial",
+      "status": "implemented",
       "profile": "both",
       "feature_test_macro": null,
       "source_paths": [
         "libstd/include/c++/v1/string"
       ],
       "test_paths": [
-        "test/libstd/string.cpp"
+        "test/libstd/string.cpp",
+        "test/libstd_headers/containers.cpp"
       ],
-      "notes": "ETL extension beyond the N4950 freestanding subset; current support classification is not a conformance claim. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract. Existing subset requires full contract and feature-macro audit. The legacy test/libstd suite runs as an isolated executable; not recorded as verification evidence.",
+      "notes": "ETL extension beyond the N4950 freestanding subset. string, u8string, u16string, u32string and wstring alias basic_string, whose status they share. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "ETL extension",
         "section": "string.syn",
@@ -32404,6 +32468,46 @@
         "document": "N4950",
         "section": "[system.error.syn]",
         "url": "https://wg21.link/n4950"
+      }
+    },
+    {
+      "id": "ext.string.numeric-conversions",
+      "header": "<string>",
+      "entity": "stoi, to_string and the other numeric conversions",
+      "status": "missing",
+      "profile": "both",
+      "feature_test_macro": null,
+      "source_paths": [
+        "libstd/include/c++/v1/string"
+      ],
+      "test_paths": [
+        "test/libstd_headers/string_availability.cpp"
+      ],
+      "notes": "Deliberately absent; the availability test checks it. No feature-test macro: N4950 defines no dedicated macro for this entry.",
+      "normative_reference": {
+        "document": "ETL extension",
+        "section": "string.conversions",
+        "url": "https://github.com/ambroise-leclerc/ETL/tree/master/libstd"
+      }
+    },
+    {
+      "id": "ext.string-view.char-traits",
+      "header": "<string_view>",
+      "entity": "char_traits",
+      "status": "partial",
+      "profile": "both",
+      "feature_test_macro": null,
+      "source_paths": [
+        "libstd/include/c++/v1/__etl/char_traits.h"
+      ],
+      "test_paths": [
+        "test/libstd/string_view.cpp"
+      ],
+      "notes": "The five required specializations, constexpr. off_type and pos_type are long long instead of streamoff and fpos, and state_type is absent (no hosted I/O); the primary template is not defined. No feature-test macro: N4950 defines no dedicated macro for this entry.",
+      "normative_reference": {
+        "document": "ETL extension",
+        "section": "char.traits",
+        "url": "https://github.com/ambroise-leclerc/ETL/tree/master/libstd"
       }
     }
   ]

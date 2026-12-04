@@ -227,6 +227,19 @@ if (ETL_BUILD_HOST_TESTS)
                          -I${CMAKE_CURRENT_SOURCE_DIR}/libstd/include/c++/v1 -fsyntax-only
                          ${CMAKE_CURRENT_SOURCE_DIR}/test/libstd_headers/ratio_overflow.cpp)
         set_tests_properties(libstd-utility-ratio-overflow PROPERTIES PASS_REGULAR_EXPRESSION "the ratio is not representable")
+        # Constant evaluation of the containers and strings, also compiled for AVR (16-bit int and size_t)
+        add_test(NAME libstd-string-constexpr
+                 COMMAND ${CMAKE_CXX_COMPILER} ${CMAKE_CXX${ETL_CXX_STANDARD}_STANDARD_COMPILE_OPTION} -ffreestanding -nostdinc++
+                         ${ETL_LIBSTD_ISOLATED_OPTIONS} -Wall -Werror -I${CMAKE_CURRENT_SOURCE_DIR}/libstd/include/c++/v1
+                         -fsyntax-only ${CMAKE_CURRENT_SOURCE_DIR}/test/libstd_headers/containers.cpp)
+        # Entities that the standard puts in these headers and that are deliberately not provided
+        foreach (header queue string)
+            add_test(NAME libstd-${header}-availability
+                     COMMAND ${CMAKE_CXX_COMPILER} ${CMAKE_CXX${ETL_CXX_STANDARD}_STANDARD_COMPILE_OPTION} -ffreestanding -nostdinc++
+                             ${ETL_LIBSTD_ISOLATED_OPTIONS} -Wall -Werror -I${CMAKE_CURRENT_SOURCE_DIR}/libstd/include/c++/v1
+                             -I${CMAKE_CURRENT_SOURCE_DIR}/include -I${CMAKE_CURRENT_SOURCE_DIR}/test/libstd_harness/stubs
+                             -fsyntax-only ${CMAKE_CURRENT_SOURCE_DIR}/test/libstd_headers/${header}_availability.cpp)
+        endforeach ()
         foreach (header array memory tuple)
             add_test(NAME libstd-header-${header}
                      COMMAND ${CMAKE_CXX_COMPILER} ${CMAKE_CXX${ETL_CXX_STANDARD}_STANDARD_COMPILE_OPTION} -nostdinc++ ${ETL_LIBSTD_ISOLATED_OPTIONS}
@@ -275,9 +288,9 @@ if (ETL_BUILD_HOST_TESTS)
         endif ()
     endfunction()
 
-    etl_add_libstd_isolated_test(array test/libstd/array.cpp)
+    etl_add_libstd_isolated_test(array test/libstd/array.cpp TEST_NAME libstd-array FULL)
     etl_add_libstd_isolated_test(type_traits test/libstd/type_traits.cpp)
-    etl_add_libstd_isolated_test(string_view test/libstd/string_view.cpp)
+    etl_add_libstd_isolated_test(string_view test/libstd/string_view.cpp TEST_NAME libstd-string-view FULL)
     etl_add_libstd_isolated_test(integer-sequence test/libstd/integer_sequence.cpp TEST_NAME libstd-integer-sequence)
     if (BUILD_TESTING)
         # Must not compile: integer_sequence of a non-integral type
@@ -418,7 +431,11 @@ if (ETL_BUILD_HOST_TESTS)
 
     # The libstd suites with BDD scenarios (ctest -L libstd runs every libstd-* test)
     foreach (name bitset chrono exception functional limits memory queue random string thread tuple vector)
-        etl_add_libstd_isolated_test(${name} test/libstd/${name}.cpp TEST_NAME libstd-${name})
+        set(variant "")
+        if (name MATCHES "^(bitset|queue|string)$")
+            set(variant FULL)  # their failures are exceptions
+        endif ()
+        etl_add_libstd_isolated_test(${name} test/libstd/${name}.cpp TEST_NAME libstd-${name} ${variant})
         # ETL headers, searched after the stubs
         target_include_directories(libstd-isolated-${name} SYSTEM PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/include)
     endforeach ()

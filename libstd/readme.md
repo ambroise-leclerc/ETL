@@ -37,8 +37,8 @@ Current classification:
 
 | Header family | Status | Notes |
 | --- | --- | --- |
-| `memory`, `utility`, `type_traits`, `cstddef`, `cstdint`, `limits`, `ratio`, `chrono`, `iterator`, `array`, `bitset`, `charconv`, `functional`, `queue`, `string_view`, `exception`, `stdexcept`, `initializer_list`, `new`, `tuple`, `bit`, `compare`, `concepts`, `cstdarg`, `cstdlib` (freestanding part), `version`, `typeinfo`, `source_location`, `coroutine`, `atomic` | Supported | These headers are part of the maintained embedded subset and are expected to stay usable under the current C++23 baseline. |
-| `thread`, `vector`, `random`, `string` | Experimental | Present and exercised, but still evolving toward a clearer embedded contract and deeper validation. `random` currently offers only `xorshift32_engine` and `uniform_int_distribution`, a small modulo-biased embedded subset, not a full `<random>` implementation. `string` has a real, tested implementation (see below for its documented scope) but is narrower than the hosted standard library. |
+| `memory`, `utility`, `type_traits`, `cstddef`, `cstdint`, `limits`, `ratio`, `chrono`, `iterator`, `array`, `bitset`, `charconv`, `string`, `functional`, `queue`, `string_view`, `exception`, `stdexcept`, `initializer_list`, `new`, `tuple`, `bit`, `compare`, `concepts`, `cstdarg`, `cstdlib` (freestanding part), `version`, `typeinfo`, `source_location`, `coroutine`, `atomic` | Supported | These headers are part of the maintained embedded subset and are expected to stay usable under the current C++23 baseline. |
+| `thread`, `vector`, `random` | Experimental | Present and exercised, but still evolving toward a clearer embedded contract and deeper validation. `random` currently offers only `xorshift32_engine` and `uniform_int_distribution`, a small modulo-biased embedded subset, not a full `<random>` implementation. |
 
 `<version>` defines the feature-test macros of complete facilities only. `<cstdlib>` provides the freestanding part: `size_t`, `NULL` and the termination functions. On AVR, a `stdlib.h` wrapper next to the canonical headers declares `abort` `noexcept` and adds `_Exit`, `quick_exit` and `at_quick_exit`, which the runtime defines. avr-libc `exit` runs the `atexit` functions before the destructors of static objects, not interleaved with them.
 
@@ -82,22 +82,16 @@ This bundled library is intentionally partial. It primarily covers the following
 - `<array>`
 - `<exception>`
 - `<string_view>`
-- a deliberately small `<string>` subset for owning, NUL-terminated dynamic text buffers
+- `<string>`
 
-`<string>` support is intentionally embedded-oriented rather than a promise of full `std::basic_string` coverage. The maintained subset currently includes:
+`<array>`, `<bitset>`, `<string_view>` and `<string>` follow C++23. Their failed checks throw; without exceptions they call `std::terminate`. For `array<T, 0>`, `operator[]`, `front()` and `back()` report an out of range error. The hosted parts are absent: stream operators, `getline`, the numeric conversions (`stoi`, `to_string`...) and `std::pmr`.
 
-- construction from C strings, counted ranges, `string_view`, copies, and moves
-- contiguous mutable storage via `data()` / `c_str()`
-- iteration with pointer iterators
-- `size()`, `length()`, `empty()`, `capacity()`, `reserve()`, `resize()`, and `clear()`
-- `append(...)`, `push_back(...)`, `operator+=`, `copy(...)`, `compare(...)`, `substr(...)`, and `starts_with(...)`
-- cheap interop with `string_view`
+* `<queue>` has no default container, since there is no `<deque>`: name one, such as `etl::CircularBuffer<T, N>`. `priority_queue` is not provided.
+* `<string>` allocates (full profile use): there is no small-string optimization, an empty string owns no memory, and a failed allocation or an excessive length leaves the string unchanged. `max_size()` is 32766 `char` on AVR.
+* `char_traits` is defined for the five character types only; `off_type` and `pos_type` are `long long` and there is no `state_type`.
+* `<string_view>` and `<string>` no longer include `<etl/ioports.h>`: include it where `etl::Device` is used.
 
-The following are intentionally **not** part of the promised surface today:
-
-- small-string optimization or copy-on-write
-- the full search / replace / insert / erase family from hosted `std::basic_string`
-- allocator-heavy API parity work beyond ETL's current embedded needs
+Migrating from the former subset: `string::view()` is gone (the string converts to `string_view`), `array::elems` has a reserved name, `substr` and `copy` throw `out_of_range` for a position past the end, a default `string_view` has a null `data()`, and `bitset::set` / `reset` / `flip` check their position.
 
 `<thread>` is part of the evolving embedded subset: `this_thread::sleep_for` is supported as a timing helper when the target `Device` exposes `delayTicks`, and mock validation should treat it as a cycle-accounted delay rather than as a high-precision wall-clock guarantee.
 
@@ -119,6 +113,7 @@ The baseline is WG21 N4950 and P1642R11, with the C++23 defect reports accepted 
 | `feature_test_macro` | `{name, value}` with the N4950 value, or `null` with a `No feature-test macro:` justification in `notes`. |
 | `source_paths`, `test_paths` | Repository-relative files. Both must be non-empty for `verified`. |
 | `notes` | Free text, never empty. |
+| `api_matrix` | Optional: status of each group of members of a class. A `verified` record needs every group `verified`. |
 | `normative_reference` | Document, section and URL. |
 
 ```sh
@@ -155,4 +150,4 @@ To add a suite:
 
 `libstd-isolated-failing-fixture` and `libstd-isolated-failing-scenarios` fail on purpose (`WILL_FAIL`) to check that failures reach the exit status; `bdd-diagnostic-*` check their diagnostics and `bdd-selftest` the isolation of sibling branches. `test/libstd_harness/stubs/etl/` replaces the Mock device for `<string_view>`, `<vector>` and `<thread>` (delays are only logged); the executables still link the host runtime (exceptions) until runtime archives land separately.
 
-Some libstd gaps show in the suites, which work around them without dropping an assertion: there is no `std::to_string` (the tuple suite formats its integers); `std::string` has no comparison with C strings (compared with `strcmp`); there is no `<cstring>` (`<string.h>` is used).
+Some libstd gaps show in the suites, which work around them without dropping an assertion: there is no `std::to_string` (the tuple suite formats its integers); there is no `<cstring>` (`<string.h>` is used).

@@ -2,14 +2,10 @@
 
 // ranges::to and from_range ([range.utility.conv])
 
+#include "from_range.h"
 #include "ranges_cartesian.h"
 
 namespace std {
-
-struct from_range_t {
-    explicit from_range_t() = default;
-};
-inline constexpr from_range_t from_range{};
 
 namespace __etl {
 template <typename C>

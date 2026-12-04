@@ -31,47 +31,160 @@
 //  ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
 //  POSSIBILITY OF SUCH DAMAGE.
 #pragma once
+
+#include "compare"
+#include "initializer_list"
+#include "iterator"
 #include "type_traits"
 #include "utility"
 
+#include "__etl/from_range.h"
+#include "__etl/ranges_to.h"
+#include "__etl/uses_allocator.h"
+
 namespace std {
 
-// queue stays adapter-only; use etl::CircularBuffer<T,N> as Container for fixed-capacity storage.
+// There is no <deque>, hence no default Container: etl::CircularBuffer<T, N> gives fixed-capacity storage.
+// priority_queue is not provided.
 template <typename T, typename Container> class queue {
-    static_assert(is_same<T, typename Container::value_type>::value,
+    static_assert(is_same_v<T, typename Container::value_type>,
                   "queue<T, Container> : T must be the same type as Container::value_type");
 
 public:
-    using container_type = Container;
     using value_type = typename Container::value_type;
-    using size_type = typename Container::size_type;
     using reference = typename Container::reference;
     using const_reference = typename Container::const_reference;
-
-    bool empty() const { return container.empty(); }
-    size_type size() const { return container.size(); }
-    reference front() { return container.front(); }
-    const_reference front() const { return container.front(); }
-    reference back() { return container.back(); }
-    const_reference back() const { return container.back(); }
-
-    void pop() { container.pop_front(); }
-
-    void push(const value_type &element) { container.push_back(element); }
-
-    void push(value_type &&element) { container.push_back(move(element)); }
-
-    template <typename... Args> void emplace(Args &&...args) { container.emplace_back(forward<Args>(args)...); }
-
-    void swap(queue &right) {
-        using std::swap;
-        swap(container, right.container);
-    }
+    using size_type = typename Container::size_type;
+    using container_type = Container;
 
 protected:
-    Container container;
+    Container c{};
+
+public:
+    // Defaulted, so that a static queue over a constexpr container is constant-initialized
+    queue() = default;
+    explicit queue(const Container &cont) : c(cont) {}
+    explicit queue(Container &&cont) : c(std::move(cont)) {}
+
+    template <typename InputIt>
+        requires derived_from<typename iterator_traits<InputIt>::iterator_category, input_iterator_tag>
+    queue(InputIt first, InputIt last) : c(first, last) {}
+
+    template <__etl::container_compatible_range<T> R>
+    queue(from_range_t, R &&range) : c(ranges::to<Container>(std::forward<R>(range))) {}
+
+    template <typename Alloc>
+        requires uses_allocator_v<Container, Alloc>
+    explicit queue(const Alloc &a) : c(a) {}
+    template <typename Alloc>
+        requires uses_allocator_v<Container, Alloc>
+    queue(const Container &cont, const Alloc &a) : c(cont, a) {}
+    template <typename Alloc>
+        requires uses_allocator_v<Container, Alloc>
+    queue(Container &&cont, const Alloc &a) : c(std::move(cont), a) {}
+    template <typename Alloc>
+        requires uses_allocator_v<Container, Alloc>
+    queue(const queue &other, const Alloc &a) : c(other.c, a) {}
+    template <typename Alloc>
+        requires uses_allocator_v<Container, Alloc>
+    queue(queue &&other, const Alloc &a) : c(std::move(other.c), a) {}
+    template <typename InputIt, typename Alloc>
+        requires derived_from<typename iterator_traits<InputIt>::iterator_category, input_iterator_tag> &&
+                 uses_allocator_v<Container, Alloc>
+    queue(InputIt first, InputIt last, const Alloc &a) : c(first, last, a) {}
+    template <__etl::container_compatible_range<T> R, typename Alloc>
+        requires uses_allocator_v<Container, Alloc>
+    queue(from_range_t, R &&range, const Alloc &a) : c(ranges::to<Container>(std::forward<R>(range), a)) {}
+
+    [[nodiscard]] bool empty() const { return c.empty(); }
+    size_type size() const { return c.size(); }
+    reference front() { return c.front(); }
+    const_reference front() const { return c.front(); }
+    reference back() { return c.back(); }
+    const_reference back() const { return c.back(); }
+
+    void push(const value_type &element) { c.push_back(element); }
+    void push(value_type &&element) { c.push_back(std::move(element)); }
+
+    template <__etl::container_compatible_range<T> R> void push_range(R &&range) {
+        if constexpr (requires { c.append_range(std::forward<R>(range)); }) {
+            c.append_range(std::forward<R>(range));
+        } else {
+            auto it = ranges::begin(range);
+            const auto last = ranges::end(range);
+            for (; it != last; ++it)
+                c.push_back(*it);
+        }
+    }
+
+    template <typename... Args> decltype(auto) emplace(Args &&...args) { return c.emplace_back(std::forward<Args>(args)...); }
+
+    void pop() { c.pop_front(); }
+
+    void swap(queue &other) noexcept(is_nothrow_swappable_v<Container>) {
+        using std::swap;
+        swap(c, other.c);
+    }
+
+    friend bool operator==(const queue &x, const queue &y)
+        requires requires { x.c == y.c; }
+    {
+        return x.c == y.c;
+    }
+    friend bool operator!=(const queue &x, const queue &y)
+        requires requires { x.c != y.c; }
+    {
+        return x.c != y.c;
+    }
+    friend bool operator<(const queue &x, const queue &y)
+        requires requires { x.c < y.c; }
+    {
+        return x.c < y.c;
+    }
+    friend bool operator>(const queue &x, const queue &y)
+        requires requires { x.c > y.c; }
+    {
+        return x.c > y.c;
+    }
+    friend bool operator<=(const queue &x, const queue &y)
+        requires requires { x.c <= y.c; }
+    {
+        return x.c <= y.c;
+    }
+    friend bool operator>=(const queue &x, const queue &y)
+        requires requires { x.c >= y.c; }
+    {
+        return x.c >= y.c;
+    }
+    template <typename C = Container>
+        requires three_way_comparable<C>
+    friend compare_three_way_result_t<C> operator<=>(const queue &x, const queue &y) {
+        return x.c <=> y.c;
+    }
 };
 
-template <typename T, typename Container> void swap(queue<T, Container> &lhs, queue<T, Container> &rhs) { lhs.swap(rhs); }
+namespace __etl {
+template <typename A>
+concept allocator_like = requires(A &a) {
+    typename A::value_type;
+    a.allocate(size_t{1});
+};
+} // namespace __etl
+
+template <typename Container>
+    requires(!__etl::allocator_like<Container>)
+queue(Container) -> queue<typename Container::value_type, Container>;
+template <typename Container, typename Alloc>
+    requires(!__etl::allocator_like<Container> && __etl::allocator_like<Alloc> && uses_allocator_v<Container, Alloc>)
+queue(Container, Alloc) -> queue<typename Container::value_type, Container>;
+
+template <typename T, typename Container>
+    requires is_swappable_v<Container>
+void swap(queue<T, Container> &x, queue<T, Container> &y) noexcept(noexcept(x.swap(y))) {
+    x.swap(y);
+}
+
+template <typename T, typename Container, typename Alloc>
+struct uses_allocator<queue<T, Container>, Alloc> : uses_allocator<Container, Alloc>::type {};
 
 } // namespace std

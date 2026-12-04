@@ -2,11 +2,13 @@
 #include <algorithm>
 #include <array>
 #include <atomic>
+#include <bitset>
 #include <chrono>
 #include <etl.h>
 #include <etl/CircularBuffer.h>
 #include <queue>
 #include <ranges>
+#include <string>
 #include <string_view>
 
 namespace {
@@ -54,6 +56,22 @@ int slots[4];
            static_cast<int>(events.load());
 }
 
+// Fixed storage first, then the heap-owning string; the checked accesses stay out of line
+[[gnu::noinline]] bool containers(unsigned char input) {
+    std::bitset<20> flags(input);
+    flags <<= 3;
+    flags.set(1);
+    std::string line("avr");
+    line += ' ';
+    line.insert(0, line);
+    line.replace(0, 3, flags.to_string(), 0, 4);
+    const std::string_view view = line;
+    std::queue<unsigned char, etl::CircularBuffer<unsigned char, 4>> fifo;
+    fifo.push(static_cast<unsigned char>(flags.count()));
+    return view.find("avr") != std::string_view::npos && line.starts_with("00") && fifo.size() == 1 &&
+           flags.to_ulong() > 0 && (line <=> "a") < 0;
+}
+
 } // namespace
 
 int main() {
@@ -74,5 +92,5 @@ int main() {
         sum += value;
     data[1] = static_cast<unsigned char>(sum);
 
-    return text.starts_with("avr") && fifo.front() == 1 && data[1] != 0 && atomics(input) != 0 ? 0 : 1;
+    return text.starts_with("avr") && fifo.front() == 1 && data[1] != 0 && atomics(input) != 0 && containers(input) ? 0 : 1;
 }

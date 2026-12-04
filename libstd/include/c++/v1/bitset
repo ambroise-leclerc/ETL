@@ -32,172 +32,216 @@
 //  POSSIBILITY OF SUCH DAMAGE.
 
 #pragma once
-#include "array"
+
+#include "cstddef"
+#include "cstdint"
 #include "string"
+
+#include "__etl/hash.h"
+#include "__etl/throw.h"
+
+#define __cpp_lib_constexpr_bitset 202207L
 
 namespace std {
 
-template<size_t N>
-class bitset {
-public:
-    constexpr bitset() {
-        data.fill(0);
-    }
+// The stream operators belong to hosted I/O and are not provided
+template <size_t N> class bitset {
+    static constexpr size_t bytes = N / 8 + (N % 8 != 0 ? 1 : 0);
+    static constexpr size_t storage = bytes != 0 ? bytes : 1;
+    static constexpr uint8_t lastMask = N == 0 ? 0 : (N % 8 == 0 ? 0xFF : static_cast<uint8_t>((1U << (N % 8)) - 1U));
 
-    constexpr bitset(unsigned long long val) {
-        for (auto byte = nbBytes; byte > 0; --byte) {
-            data[byte - 1] = static_cast<uint8_t>(val >> ((byte-1) << 3));
+    uint8_t data_[storage] = {};
+
+    constexpr void trim() noexcept { data_[storage - 1] = static_cast<uint8_t>(data_[storage - 1] & lastMask); }
+    static constexpr uint8_t mask(size_t pos) noexcept { return static_cast<uint8_t>(1U << (pos % 8)); }
+    constexpr bool get(size_t pos) const noexcept { return (data_[pos / 8] & mask(pos)) != 0; }
+    constexpr void put(size_t pos, bool value) noexcept {
+        data_[pos / 8] = static_cast<uint8_t>(value ? data_[pos / 8] | mask(pos) : data_[pos / 8] & ~mask(pos));
+    }
+    static constexpr void check(size_t pos) {
+        if (pos >= N)
+            __etl::throw_out_of_range("bitset");
+    }
+    template <typename CharT, typename Traits>
+    constexpr void read(basic_string_view<CharT, Traits> text, CharT zero, CharT one) {
+        for (size_t i = 0; i < text.size(); ++i) {
+            if (!Traits::eq(text[i], zero) && !Traits::eq(text[i], one))
+                __etl::throw_invalid_argument("bitset");
         }
-        trimSuperfluousBits();
+        const size_t used = text.size() < N ? text.size() : N;
+        for (size_t i = 0; i < used; ++i)
+            put(i, Traits::eq(text[used - 1 - i], one));
     }
-        
-    template<typename CharT>
-    explicit bitset(const CharT* str,
-        typename basic_string<CharT>::size_type n = basic_string<CharT>::npos,
-        CharT zero = CharT('0'),
-        CharT one = CharT('1')) {
-    }
-
-
-    constexpr size_t size() const noexcept { return N; }
-    
-    unsigned long to_ulong() const noexcept {
-        unsigned long value = 0;
-        for (size_t index = nbBytes; index > 0; --index) {
-            value <<= 8;
-            value |= data[index - 1];
+    template <typename U> constexpr U to_unsigned() const {
+        constexpr size_t digits = sizeof(U) * 8;
+        for (size_t i = digits; i < N; ++i) {
+            if (get(i))
+                __etl::throw_overflow_error("bitset");
         }
+        U value = 0;
+        const size_t count = bytes < sizeof(U) ? bytes : sizeof(U);
+        for (size_t i = count; i > 0; --i)
+            value = static_cast<U>((value << 8) | data_[i - 1]);
         return value;
     }
 
-    bitset<N>& set() {
-        data.fill(0xFF);
-        trimSuperfluousBits();
-        return *this;
-    }
-
-    bitset<N>& set(size_t pos, bool value = true) {
-        auto byte = pos >> 3;
-        auto bit = pos % 8;
-        if (value)
-            data[byte] |= 1 << bit;
-        else
-            data[byte] &= ~(1 << bit);
-
-        return *this;
-    }
-
-    bitset<N>& reset() {
-        data.fill(0);
-        return *this;
-    }
-
-    bitset<N>& reset(size_t pos) {
-        data[pos >> 3] &= ~(1 << (pos % 8));
-        
-        return *this;
-    }
-
-    bitset<N>& flip() {
-        for (auto& byte : data)
-            byte = ~byte;
-        trimSuperfluousBits();
-        return *this;
-    }
-
-    bitset<N>& flip(size_t pos) {
-        data[pos >> 3] ^= 1 << (pos % 8);
-        return *this;
-    }
-
+public:
     class reference {
-        bitset<N>& set;
-        size_t bitpos;
-    public:
-        reference(bitset<N>& set, size_t bitpos) : set(set), bitpos(bitpos) {}
-        
-        reference& operator=(bool value) noexcept {
-            if (value)
-                set.data[bitpos >> 3] |= 1 << (bitpos % 8);
-            else
-                set.data[bitpos >> 3] &= ~(1 << (bitpos % 8));
+        friend class bitset;
+        uint8_t *byte_;
+        uint8_t mask_;
+        constexpr reference(uint8_t *byte, uint8_t bit) noexcept : byte_(byte), mask_(bit) {}
 
+    public:
+        constexpr reference(const reference &) = default;
+        constexpr ~reference() = default;
+        constexpr reference &operator=(bool value) noexcept {
+            *byte_ = static_cast<uint8_t>(value ? *byte_ | mask_ : *byte_ & ~mask_);
             return *this;
         }
-
-        operator bool() const noexcept {
-            return set.data[bitpos >> 3] & 1 << (bitpos % 8);
-        }
-
-        bool operator ~() const noexcept {
-            return (set.data[bitpos >> 3] & 1 << (bitpos % 8)) == 0;
-        }
-
-        reference& flip() noexcept {
-            set.data[bitpos >> 3] ^= 1 << (bitpos % 8);
-
+        // NOLINTNEXTLINE(bugprone-unhandled-self-assignment): copies the bit
+        constexpr reference &operator=(const reference &other) noexcept { return *this = static_cast<bool>(other); }
+        constexpr operator bool() const noexcept { return (*byte_ & mask_) != 0; }
+        constexpr bool operator~() const noexcept { return (*byte_ & mask_) == 0; }
+        constexpr reference &flip() noexcept {
+            *byte_ = static_cast<uint8_t>(*byte_ ^ mask_);
             return *this;
         }
     };
 
-    constexpr bool operator[](size_t pos) const {
-        return data[pos >> 3] & (1 << (pos % 8));
+    // [bitset.cons]
+    constexpr bitset() noexcept = default;
+    constexpr bitset(unsigned long long value) noexcept {
+        for (size_t i = 0; i < bytes && i < sizeof(value); ++i)
+            data_[i] = static_cast<uint8_t>(value >> (i * 8));
+        trim();
+    }
+    template <typename CharT, typename Traits, typename Allocator>
+    constexpr explicit bitset(const basic_string<CharT, Traits, Allocator> &str,
+                              typename basic_string<CharT, Traits, Allocator>::size_type pos = 0,
+                              typename basic_string<CharT, Traits, Allocator>::size_type n =
+                                  basic_string<CharT, Traits, Allocator>::npos,
+                              CharT zero = CharT('0'), CharT one = CharT('1')) {
+        read(basic_string_view<CharT, Traits>(str.data(), str.size()).substr(pos, n), zero, one);
+    }
+    template <typename CharT>
+    constexpr explicit bitset(const CharT *str, typename basic_string_view<CharT>::size_type n = basic_string_view<CharT>::npos,
+                              CharT zero = CharT('0'), CharT one = CharT('1')) {
+        read(n == basic_string_view<CharT>::npos ? basic_string_view<CharT>(str) : basic_string_view<CharT>(str, n), zero, one);
     }
 
-    reference operator[](size_t pos) {
-        return reference(*this, pos);
+    // [bitset.members]
+    constexpr bitset &operator&=(const bitset &other) noexcept {
+        for (size_t i = 0; i < storage; ++i)
+            data_[i] = static_cast<uint8_t>(data_[i] & other.data_[i]);
+        return *this;
+    }
+    constexpr bitset &operator|=(const bitset &other) noexcept {
+        for (size_t i = 0; i < storage; ++i)
+            data_[i] = static_cast<uint8_t>(data_[i] | other.data_[i]);
+        return *this;
+    }
+    constexpr bitset &operator^=(const bitset &other) noexcept {
+        for (size_t i = 0; i < storage; ++i)
+            data_[i] = static_cast<uint8_t>(data_[i] ^ other.data_[i]);
+        return *this;
+    }
+    constexpr bitset &operator<<=(size_t shift) noexcept {
+        for (size_t i = N; i > 0; --i)
+            put(i - 1, i - 1 >= shift && get(i - 1 - shift));
+        return *this;
+    }
+    constexpr bitset &operator>>=(size_t shift) noexcept {
+        for (size_t i = 0; i < N; ++i)
+            put(i, shift < N - i && get(i + shift));
+        return *this;
+    }
+    constexpr bitset operator<<(size_t shift) const noexcept { return bitset(*this) <<= shift; }
+    constexpr bitset operator>>(size_t shift) const noexcept { return bitset(*this) >>= shift; }
+
+    constexpr bitset &set() noexcept {
+        for (size_t i = 0; i < bytes; ++i)
+            data_[i] = 0xFF;
+        trim();
+        return *this;
+    }
+    constexpr bitset &set(size_t pos, bool value = true) {
+        check(pos);
+        put(pos, value);
+        return *this;
+    }
+    constexpr bitset &reset() noexcept {
+        for (size_t i = 0; i < storage; ++i)
+            data_[i] = 0;
+        return *this;
+    }
+    constexpr bitset &reset(size_t pos) {
+        check(pos);
+        put(pos, false);
+        return *this;
+    }
+    constexpr bitset operator~() const noexcept { return bitset(*this).flip(); }
+    constexpr bitset &flip() noexcept {
+        for (size_t i = 0; i < bytes; ++i)
+            data_[i] = static_cast<uint8_t>(~data_[i]);
+        trim();
+        return *this;
+    }
+    constexpr bitset &flip(size_t pos) {
+        check(pos);
+        put(pos, !get(pos));
+        return *this;
     }
 
-    bool test(size_t pos) const {
-        return data[pos >> 3] & 1 << (pos % 8);
-    }
+    // [bitset.members] element access
+    constexpr bool operator[](size_t pos) const { return get(pos); }
+    constexpr reference operator[](size_t pos) { return reference(data_ + pos / 8, mask(pos)); }
 
-    bool all() const noexcept {
-        if (data[nbBytes - 1] == bitmaskOfLastByte) {
-            if (nbBytes > 1)
-                for (auto byte = 0; byte < nbBytes - 1; ++byte)
-                    if (data[byte] != 0xFF)
-                        return false;
-            return true;
+    constexpr unsigned long to_ulong() const { return to_unsigned<unsigned long>(); }
+    constexpr unsigned long long to_ullong() const { return to_unsigned<unsigned long long>(); }
+
+    template <typename CharT = char, typename Traits = char_traits<CharT>, typename Allocator = allocator<CharT>>
+    constexpr basic_string<CharT, Traits, Allocator> to_string(CharT zero = CharT('0'), CharT one = CharT('1')) const {
+        basic_string<CharT, Traits, Allocator> text(N, zero);
+        for (size_t i = 0; i < N; ++i) {
+            if (get(i))
+                Traits::assign(text[N - 1 - i], one);
         }
-        return false;
+        return text;
     }
 
-    bool none() const noexcept {
-        for (auto byte = 0; byte < nbBytes; ++byte)
-            if (data[byte] != 0)
+    constexpr size_t count() const noexcept {
+        size_t total = 0;
+        for (size_t i = 0; i < storage; ++i)
+            total += static_cast<size_t>(__builtin_popcount(data_[i]));
+        return total;
+    }
+    constexpr size_t size() const noexcept { return N; }
+    constexpr bool operator==(const bitset &other) const noexcept {
+        for (size_t i = 0; i < storage; ++i) {
+            if (data_[i] != other.data_[i])
                 return false;
+        }
         return true;
     }
-
-    bool any() const noexcept {
-        for (auto byte = 0; byte < nbBytes; ++byte)
-            if (data[byte] != 0)
-                return true;
-        return false;
+    constexpr bool test(size_t pos) const {
+        check(pos);
+        return get(pos);
     }
-
-    size_t count() const noexcept {
-        size_t bitsCount = 0;
-        for (auto byte = 0; byte < nbBytes; ++byte)
-            bitsCount += countBits(data[byte]);
-            
-            return bitsCount;
-    }
+    constexpr bool all() const noexcept { return count() == N; }
+    constexpr bool any() const noexcept { return !none(); }
+    constexpr bool none() const noexcept { return count() == 0; }
 
 private:
-    static constexpr size_t nbBytes = (N / 8) + 1;
-    array<uint8_t, nbBytes> data;
-    static constexpr uint8_t bitmaskOfLastByte = (1 << (N % 8)) - 1;
-
-    void trimSuperfluousBits() {
-        data[nbBytes - 1] &= bitmaskOfLastByte;
-    }
-
-    auto countBits(uint8_t byte) const {
-        static const uint8_t oneBits[] = { 0,1,1,2,1,2,2,3,1,2,2,3,2,3,3,4 };
-        return oneBits[byte & 0b1111] + oneBits[byte >> 4];
-    }
+    friend struct hash<bitset>;
 };
-   
+
+template <size_t N> constexpr bitset<N> operator&(const bitset<N> &x, const bitset<N> &y) noexcept { return bitset<N>(x) &= y; }
+template <size_t N> constexpr bitset<N> operator|(const bitset<N> &x, const bitset<N> &y) noexcept { return bitset<N>(x) |= y; }
+template <size_t N> constexpr bitset<N> operator^(const bitset<N> &x, const bitset<N> &y) noexcept { return bitset<N>(x) ^= y; }
+
+template <size_t N> struct hash<bitset<N>> {
+    size_t operator()(const bitset<N> &bits) const noexcept { return __etl::hash_bytes(bits.data_, bitset<N>::storage); }
+};
+
 } // namespace std
