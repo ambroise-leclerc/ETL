@@ -160,7 +160,7 @@ if (PROJECT_IS_TOP_LEVEL AND BUILD_TESTING)
     add_test(NAME etlstd-profile-package
         COMMAND ${Python3_EXECUTABLE} ${PROJECT_SOURCE_DIR}/tools/test_etlstd_profiles.py
             --build ${PROJECT_BINARY_DIR} --compiler ${CMAKE_CXX_COMPILER} --mcu ${ETL_AVR_MCU}
-            --profiles ${ETLSTD_PROFILES})
+            --profiles ${ETLSTD_PROFILES} "--libsupcxx=${ETLSTD_LIBSUPCXX}")
     add_test(NAME etlstd-abi
         COMMAND ${Python3_EXECUTABLE} ${PROJECT_SOURCE_DIR}/tools/test_etlstd_abi.py
             --build ${PROJECT_BINARY_DIR} --compiler ${CMAKE_CXX_COMPILER}

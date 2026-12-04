@@ -25,6 +25,7 @@ def main():
     parser.add_argument("--compiler", required=True)
     parser.add_argument("--mcu", required=True)
     parser.add_argument("--profiles", nargs="+", default=["minimal", "full"], help="the profiles of the build")
+    parser.add_argument("--libsupcxx", default="", help="libsupc++.a of the toolchain, empty without one")
     args = parser.parse_args()
     compiler_bin = Path(args.compiler).resolve().parent
 
@@ -177,7 +178,7 @@ endif()
                           f"-DPROFILE=ETL::Std{profile}", f"-DBAD_FLAG={valid_flag}",
                           f"-DTRANSITIVE_BAD_FLAG={bad_flag}", success=False,
                           diagnostic="compiler flags on bad_transitive")
-        else:
+        elif not args.libsupcxx:
             # Requiring the unavailable profile fails with the remediation
             run("cmake", "-S", ROOT, "-B", temp / "full-required", f"-DCMAKE_TOOLCHAIN_FILE={ROOT / 'cmake/avr-gcc-toolchain.cmake'}",
                 f"-DCMAKE_CXX_COMPILER={args.compiler}", f"-DETL_AVR_MCU={args.mcu}", "-DETL_BUILD_HOST_TESTS=OFF",
