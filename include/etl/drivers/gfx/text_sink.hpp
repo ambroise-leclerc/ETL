@@ -82,9 +82,13 @@ private:
     void draw(char c) {
         for (uint8_t column = 0; column < cellWidth; ++column) {
             const uint8_t bits = column < Font::width ? Font::column(c, column) : uint8_t{0};
-            for (uint8_t row = 0; row < cellHeight; ++row)
+            for (uint8_t row = 0; row < cellHeight; ++row) {
+                // Checked before narrowing: a cursor near 65535 must not wrap around to the top
+                if (static_cast<uint32_t>(top) + row >= D::height())
+                    break;
                 target->setPixel(static_cast<uint16_t>(left + column), static_cast<uint16_t>(top + row),
                                  (bits >> row & 1U) != 0 ? ink : paper);
+            }
         }
     }
 

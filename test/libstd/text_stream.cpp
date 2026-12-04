@@ -163,4 +163,12 @@ TEST_CASE("display sink: colors, position and clipping") {
     sink.moveTo(2, 4); // clipped at the bottom
     sink.put('J');
     CHECK_EQ(sink.x(), 8);
+    // Entirely below the screen: nothing is drawn, in particular not at the top
+    Display blank;
+    etl::gfx::DisplayTextSink<Display> below{blank, {200, 0, 0}, {10, 0, 0}};
+    below.moveTo(0, 65535);
+    below.put('H');
+    for (uint16_t y = 0; y < 8; ++y)
+        for (uint16_t x = 0; x < 8; ++x)
+            CHECK_EQ(blank.red[y][x], 0);
 }
