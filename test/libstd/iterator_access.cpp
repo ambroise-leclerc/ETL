@@ -10,6 +10,7 @@ using namespace std;
 static_assert(__cpp_lib_constexpr_iterator == 201811L && __cpp_lib_make_reverse_iterator == 201402L);
 static_assert(__cpp_lib_move_iterator_concept == 202207L && __cpp_lib_nonmember_container_access == 201411L);
 static_assert(__cpp_lib_null_iterators == 201304L && __cpp_lib_ssize == 201902L);
+static_assert(__cpp_lib_ranges_as_const == 202207L);
 
 namespace {
 

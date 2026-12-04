@@ -37,6 +37,8 @@ static_assert(__cpp_lib_uncaught_exceptions == 201411L);
 #include <cstddef>
 #include <exception>
 #include <new>
+#include <iterator>
+#include <ranges>
 #include <source_location>
 #include <type_traits>
 #include <typeinfo>

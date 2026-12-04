@@ -245,6 +245,9 @@ template <typename T> inline constexpr bool tuple_like_template = false;
 template <typename T1, typename T2> inline constexpr bool tuple_like_template<std::pair<T1, T2>> = true;
 template <typename... Types> inline constexpr bool tuple_like_template<std::tuple<Types...>> = true;
 
+// ranges::subrange is tuple-like, but does not convert to a pair or a tuple through that ([tuple.cnstr], [pairs.pair])
+template <typename T> inline constexpr bool is_subrange = false;
+
 template <typename T>
 concept tuple_like = tuple_like_template<typename std::remove_cvref<T>::type>;
 
@@ -346,13 +349,15 @@ template <typename T1, typename T2> struct pair {
     pair(const pair<U1, U2> &&) = delete;
 
     template <__etl::pair_like P>
-        requires(__etl::pair_constructible<T1, T2, __etl::element_of<0, P &&>, __etl::element_of<1, P &&>> &&
+        requires(!__etl::is_subrange<remove_cvref_t<P>> &&
+                 __etl::pair_constructible<T1, T2, __etl::element_of<0, P &&>, __etl::element_of<1, P &&>> &&
                  !__etl::pair_dangles<T1, T2, __etl::element_of<0, P &&>, __etl::element_of<1, P &&>>)
     explicit(!__etl::pair_implicit<T1, T2, __etl::element_of<0, P &&>, __etl::element_of<1, P &&>>) constexpr pair(P &&p)
         : first(get<0>(std::forward<P>(p))), second(get<1>(std::forward<P>(p))) {}
 
     template <__etl::pair_like P>
-        requires(__etl::pair_constructible<T1, T2, __etl::element_of<0, P &&>, __etl::element_of<1, P &&>> &&
+        requires(!__etl::is_subrange<remove_cvref_t<P>> &&
+                 __etl::pair_constructible<T1, T2, __etl::element_of<0, P &&>, __etl::element_of<1, P &&>> &&
                  __etl::pair_dangles<T1, T2, __etl::element_of<0, P &&>, __etl::element_of<1, P &&>>)
     pair(P &&) = delete;
 
@@ -428,7 +433,7 @@ template <typename T1, typename T2> struct pair {
     }
 
     template <__etl::pair_like P>
-        requires(!is_same_v<remove_cvref_t<P>, pair> &&
+        requires(!is_same_v<remove_cvref_t<P>, pair> && !__etl::is_subrange<remove_cvref_t<P>> &&
                  __etl::pair_assignable<T1 &, T2 &, __etl::element_of<0, P>, __etl::element_of<1, P>>)
     constexpr pair &operator=(P &&p) {
         first = get<0>(std::forward<P>(p));
@@ -437,7 +442,7 @@ template <typename T1, typename T2> struct pair {
     }
 
     template <__etl::pair_like P>
-        requires(!is_same_v<remove_cvref_t<P>, pair> &&
+        requires(!is_same_v<remove_cvref_t<P>, pair> && !__etl::is_subrange<remove_cvref_t<P>> &&
                  __etl::pair_assignable<const T1 &, const T2 &, __etl::element_of<0, P>, __etl::element_of<1, P>>)
     constexpr const pair &operator=(P &&p) const {
         first = get<0>(std::forward<P>(p));

@@ -150,8 +150,8 @@ inline constexpr bool one_unwraps<types<T>, Source> = !is_convertible_v<Source, 
 
 // A tuple-like other than a tuple, with as many elements
 template <typename Tuple, typename Source>
-concept other_tuple_like = !is_same_v<remove_cvref_t<Source>, Tuple> && tuple_like<Source> &&
-                           tuple_size<remove_cvref_t<Source>>::value == tuple_size<Tuple>::value;
+concept other_tuple_like = !is_same_v<remove_cvref_t<Source>, Tuple> && !is_subrange<remove_cvref_t<Source>> &&
+                           tuple_like<Source> && tuple_size<remove_cvref_t<Source>>::value == tuple_size<Tuple>::value;
 
 template <typename Source, typename Sequence> struct source_types;
 template <typename Source, size_t... I> struct source_types<Source, index_sequence<I...>> {

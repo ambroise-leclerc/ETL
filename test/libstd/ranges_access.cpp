@@ -1,0 +1,126 @@
+// Range access, range concepts, view_interface, subrange and dangling
+#include "../libstd_harness/harness.h"
+#include "iterator_fixtures.h"
+
+#include <ranges>
+
+using namespace std;
+namespace r = std::ranges;
+
+static_assert(__cpp_lib_ranges_as_const == 202207L);
+static_assert(__cpp_lib_ranges_as_rvalue == 202207L);
+static_assert(__cpp_lib_ranges_cartesian_product == 202207L);
+static_assert(__cpp_lib_ranges_chunk == 202202L);
+static_assert(__cpp_lib_ranges_chunk_by == 202202L);
+static_assert(__cpp_lib_ranges_enumerate == 202302L);
+static_assert(__cpp_lib_ranges_join_with == 202202L);
+static_assert(__cpp_lib_ranges_repeat == 202207L);
+static_assert(__cpp_lib_ranges_stride == 202207L);
+static_assert(__cpp_lib_ranges_to_container == 202202L);
+static_assert(__cpp_lib_ranges_zip == 202110L);
+#if defined(__cpp_lib_ranges)
+#error "the ranges algorithms are not provided yet"
+#endif
+
+namespace {
+
+struct container {
+    int v[3];
+    constexpr int *begin() noexcept { return v; }
+    constexpr int *end() noexcept { return v + 3; }
+    constexpr const int *begin() const noexcept { return v; }
+    constexpr const int *end() const noexcept { return v + 3; }
+};
+struct counted_view : r::view_interface<counted_view> {
+    int *first = nullptr;
+    int n = 0;
+    constexpr int *begin() const { return first; }
+    constexpr int *end() const { return first + n; }
+};
+
+static_assert(r::contiguous_range<container> && r::common_range<container> && r::sized_range<container>);
+static_assert(r::contiguous_range<int[4]> && !r::view<container> && r::view<counted_view>);
+static_assert(!r::borrowed_range<container> && r::borrowed_range<container &>);
+static_assert(r::viewable_range<container &> && r::viewable_range<container> && r::viewable_range<counted_view>);
+static_assert(!r::viewable_range<initializer_list<int>>);
+static_assert(r::output_range<container &, int> && !r::output_range<const container &, int>);
+static_assert(r::constant_range<const container> && !r::constant_range<container>);
+static_assert(is_same_v<r::range_value_t<container>, int> && is_same_v<r::range_reference_t<container>, int &>);
+static_assert(is_same_v<r::range_rvalue_reference_t<container>, int &&>);
+static_assert(is_same_v<r::range_const_reference_t<container>, const int &>);
+static_assert(is_same_v<r::const_iterator_t<container>, const int *>);
+static_assert(is_same_v<r::const_sentinel_t<container>, const int *>);
+static_assert(is_same_v<r::range_size_t<int[2]>, size_t> && is_same_v<r::range_common_reference_t<container>, int &>);
+static_assert(is_same_v<r::borrowed_iterator_t<container>, r::dangling>);
+static_assert(is_same_v<r::borrowed_iterator_t<container &>, int *>);
+static_assert(is_same_v<r::borrowed_subrange_t<container>, r::dangling>);
+static_assert(is_same_v<r::borrowed_subrange_t<container &>, r::subrange<int *>>);
+static_assert(r::input_range<r::subrange<fixtures::input, fixtures::end_at>>);
+static_assert(r::borrowed_range<r::subrange<int *>>);
+
+template <typename T>
+concept has_rbegin = requires { r::rbegin(declval<T>()); };
+static_assert(has_rbegin<container &> && !has_rbegin<container>);
+
+constexpr bool access() {
+    container c{{1, 2, 3}};
+    bool ok = r::begin(c) == c.v && r::end(c) == c.v + 3 && r::size(c) == 3 && r::ssize(c) == 3 && !r::empty(c);
+    ok = ok && r::data(c) == c.v && r::cdata(c) == c.v && *r::cbegin(c) == 1 && r::cend(c) - r::cbegin(c) == 3;
+    ok = ok && *r::rbegin(c) == 3 && r::rend(c).base() == c.v && *r::crbegin(c) == 3 && r::crend(c) - r::crbegin(c) == 3;
+    ok = ok && is_same_v<decltype(r::cdata(c)), const int *> && is_same_v<decltype(r::ssize(c)), ptrdiff_t>;
+    return ok;
+}
+static_assert(access());
+
+constexpr bool interface() {
+    int a[3] = {4, 5, 6};
+    counted_view v;
+    v.first = a;
+    v.n = 3;
+    const counted_view &k = v;
+    bool ok = !v.empty() && !k.empty() && bool(v) && bool(k) && v.size() == 3 && k.size() == 3;
+    ok = ok && v.front() == 4 && v.back() == 6 && k.front() == 4 && k.back() == 6 && v[1] == 5 && k[2] == 6;
+    ok = ok && v.data() == a && k.data() == a && *v.cbegin() == 4 && v.cend() - v.cbegin() == 3 && *k.cbegin() == 4;
+    return ok && k.cend() - k.cbegin() == 3;
+}
+static_assert(interface());
+
+constexpr bool subranges() {
+    int a[4] = {1, 2, 3, 4};
+    r::subrange s(a, a + 4);
+    static_assert(is_same_v<decltype(s), r::subrange<int *, int *, r::subrange_kind::sized>>);
+    bool ok = s.size() == 4 && s.begin() == a && s.end() == a + 4 && !s.empty() && s[1] == 2;
+    ok = ok && s.next().front() == 2 && s.next(2).size() == 2 && s.next(2).prev().size() == 3;
+    auto t = s;
+    t.advance(10);
+    ok = ok && t.empty();
+    auto [first, last] = s;
+    ok = ok && first == a && last == a + 4 && r::get<0>(s) == a && get<1>(s) == a + 4;
+    static_assert(tuple_size_v<decltype(s)> == 2);
+    static_assert(is_same_v<tuple_element_t<1, const decltype(s)>, int *>);
+    pair<int *, int *> p = s;
+    ok = ok && p.first == a && p.second == a + 4;
+
+    // A size stored next to a sentinel which cannot give it
+    r::subrange<fixtures::multipass, fixtures::multipass, r::subrange_kind::sized> m(fixtures::multipass{a},
+                                                                                     fixtures::multipass{a + 4}, 4u);
+    ok = ok && m.size() == 4 && m.next().size() == 3 && m.next(9).size() == 0;
+    r::subrange u(fixtures::input{a}, fixtures::end_at{a + 4});
+    static_assert(is_same_v<decltype(u), r::subrange<fixtures::input, fixtures::end_at>>);
+    u.advance(3);
+    ok = ok && !u.empty();
+    r::subrange from_range(a);
+    ok = ok && from_range.size() == 4;
+    r::dangling d(a, 1);
+    static_cast<void>(d);
+    return ok;
+}
+static_assert(subranges());
+
+} // namespace
+
+TEST_CASE("range access, view_interface and subrange") {
+    CHECK(access());
+    CHECK(interface());
+    CHECK(subranges());
+}

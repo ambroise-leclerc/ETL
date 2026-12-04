@@ -1,0 +1,42 @@
+/// @file ranges
+/// @brief Ranges ([ranges.syn]). The stream views are not freestanding and not provided.
+//
+// Embedded Template Library
+// Copyright (c) 2026, Ambroise Leclerc
+//   All rights reserved. BSD license, see the LICENSE file of the repository.
+#pragma once
+
+#include "compare"
+#include "initializer_list"
+#include "iterator"
+
+#include "__etl/ranges_access.h"
+#include "__etl/ranges_adaptor.h"
+#include "__etl/ranges_all.h"
+#include "__etl/ranges_cartesian.h"
+#include "__etl/ranges_chunk.h"
+#include "__etl/ranges_factories.h"
+#include "__etl/ranges_join.h"
+#include "__etl/ranges_split.h"
+#include "__etl/ranges_subsequences.h"
+#include "__etl/ranges_to.h"
+#include "__etl/ranges_transforms.h"
+#include "__etl/ranges_view.h"
+#include "__etl/ranges_zip.h"
+
+// __cpp_lib_ranges also covers the ranges algorithms of <algorithm> and <memory>, which do not exist yet
+#define __cpp_lib_ranges_as_const 202207L
+#define __cpp_lib_ranges_as_rvalue 202207L
+#define __cpp_lib_ranges_cartesian_product 202207L
+#define __cpp_lib_ranges_chunk 202202L
+#define __cpp_lib_ranges_chunk_by 202202L
+#define __cpp_lib_ranges_enumerate 202302L
+#define __cpp_lib_ranges_join_with 202202L
+#define __cpp_lib_ranges_repeat 202207L
+#define __cpp_lib_ranges_stride 202207L
+#define __cpp_lib_ranges_to_container 202202L
+#define __cpp_lib_ranges_zip 202110L
+
+namespace std {
+namespace views = ranges::views;
+} // namespace std

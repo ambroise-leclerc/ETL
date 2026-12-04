@@ -130,14 +130,16 @@ set(ETL_LIBSTD_C_HEADER_TESTS cassert cctype cerrno cfenv cfloat climits clocale
 # Core-support headers: each alone and in both inclusion orders, then their suites (also compiled for AVR)
 set(ETL_LIBSTD_CORE_HEADER_TESTS bit cfloat climits compare concepts cstdarg cstddef cstdint cstdlib initializer_list limits
                                  version order_forward order_reverse
-                                 coroutine exception new source_location typeinfo type_traits utility ratio iterator)
+                                 coroutine exception new source_location typeinfo type_traits utility ratio iterator ranges)
 set(ETL_LIBSTD_CORE_SUITES core_bit core_compare core_concepts core_cstddef core_limits support_cstdlib support_version
                            support_coroutine support_exception support_new support_source_location support_typeinfo
                            traits_categories traits_operations traits_transformations traits_invocation
                            utility_functions utility_pair utility_ratio
                            tuple_protocol functional_objects functional_wrappers
                            memory_facilities memory_unique_ptr memory_uninitialized
-                           iterator_concepts iterator_operations iterator_adaptors iterator_sentinels iterator_access)
+                           iterator_concepts iterator_operations iterator_adaptors iterator_sentinels iterator_access
+                           ranges_access ranges_views ranges_adaptors ranges_combinations
+                           ranges_protocols)
 
 if (ETL_BUILD_HOST_TESTS)
     add_executable(TestsETL
