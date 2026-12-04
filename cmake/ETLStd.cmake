@@ -80,6 +80,22 @@ target_compile_options(etlstd_platform_avr PRIVATE ${ETLSTD_CXX_STANDARD_OPTION}
 install(TARGETS etlstd_platform_avr EXPORT ETLStdTargets
     ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR}/ETLStd/${ETLSTD_MULTILIB} COMPONENT ETLStd)
 
+# Opt-in adapter: platform hooks and C heap on etl::FreeStore. Linked by no profile. Delivered as sources, built by
+# the consumer: etl::FreeStore depends on its definitions (ETL_FREESTORE_LOG_DEPTH), which must be the program's.
+set(adapter_dir ${PROJECT_SOURCE_DIR}/libstd/src/adapters/freestore)
+set(adapter_install_dir ${CMAKE_INSTALL_DATADIR}/ETLStd/adapters/freestore)
+add_library(etlstd_platform_freestore INTERFACE)
+add_library(ETL::StdPlatformFreeStore ALIAS etlstd_platform_freestore)
+set_target_properties(etlstd_platform_freestore PROPERTIES EXPORT_NAME StdPlatformFreeStore)
+target_sources(etlstd_platform_freestore INTERFACE
+    $<BUILD_INTERFACE:${adapter_dir}/hooks.cpp>
+    $<INSTALL_INTERFACE:${adapter_install_dir}/hooks.cpp>)
+target_link_libraries(etlstd_platform_freestore INTERFACE etlstd_headers)
+target_link_options(etlstd_platform_freestore INTERFACE
+    "LINKER:--wrap=malloc,--wrap=free,--wrap=realloc")
+install(TARGETS etlstd_platform_freestore EXPORT ETLStdTargets COMPONENT ETLStd)
+install(FILES ${adapter_dir}/hooks.cpp ${adapter_dir}/backend.h DESTINATION ${adapter_install_dir} COMPONENT ETLStd)
+
 foreach(ETL_PROFILE IN LISTS ETLSTD_PROFILES)
     if (ETL_PROFILE STREQUAL "minimal")
         set(export_name StdMinimal)
@@ -150,7 +166,7 @@ configure_package_config_file(${CMAKE_CURRENT_LIST_DIR}/ETLStdConfig.cmake.in
 write_basic_package_version_file(${PROJECT_BINARY_DIR}/ETLStdConfigVersion.cmake
     VERSION ${PROJECT_VERSION} COMPATIBILITY SameMinorVersion)
 list(TRANSFORM ETLSTD_PROFILES PREPEND etlstd_ OUTPUT_VARIABLE profile_targets)
-export(TARGETS etlstd_headers etlstd_platform_avr ${profile_targets}
+export(TARGETS etlstd_headers etlstd_platform_avr etlstd_platform_freestore ${profile_targets}
     NAMESPACE ETL:: FILE ${PROJECT_BINARY_DIR}/ETLStdTargets.cmake)
 install(EXPORT ETLStdTargets NAMESPACE ETL:: DESTINATION ${package_dir} COMPONENT ETLStd)
 install(FILES ${PROJECT_BINARY_DIR}/install/ETLStdConfig.cmake ${PROJECT_BINARY_DIR}/ETLStdConfigVersion.cmake
@@ -165,6 +181,9 @@ if (PROJECT_IS_TOP_LEVEL AND BUILD_TESTING)
         COMMAND ${Python3_EXECUTABLE} ${PROJECT_SOURCE_DIR}/tools/test_etlstd_profiles.py
             --build ${PROJECT_BINARY_DIR} --compiler ${CMAKE_CXX_COMPILER} --mcu ${ETL_AVR_MCU}
             --profiles ${ETLSTD_PROFILES} "--libsupcxx=${ETLSTD_LIBSUPCXX}")
+    add_test(NAME etlstd-freestore-adapter
+        COMMAND ${Python3_EXECUTABLE} ${PROJECT_SOURCE_DIR}/tools/test_etlstd_freestore_adapter.py
+            --build ${PROJECT_BINARY_DIR} --mcu ${ETL_AVR_MCU} --compiler ${CMAKE_CXX_COMPILER} --nm ${CMAKE_NM})
     add_test(NAME etlstd-abi
         COMMAND ${Python3_EXECUTABLE} ${PROJECT_SOURCE_DIR}/tools/test_etlstd_abi.py
             --build ${PROJECT_BINARY_DIR} --compiler ${CMAKE_CXX_COMPILER}
