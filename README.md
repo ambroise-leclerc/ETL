@@ -310,7 +310,8 @@ The profile archives define every non-inline entity of the library once, each re
 own object: the global allocation and deallocation functions, the new-handler, `std::terminate` and its
 handler, and the exception classes. A program links only what it references.
 
-- Memory comes from the C library heap (`malloc` / `free`).
+- The hardware is reached through the [platform hooks](libstd/platform.md), whose weak defaults
+  (`ETL::StdPlatformAvr`, linked by both profiles) use the C library heap and `abort()`.
 - Minimal: a failing `operator new` calls the new-handler, then `std::terminate`; the `std::nothrow` forms
   return `nullptr` and use the heap directly, not a replaced `operator new`.
 - Full: a failing `operator new` throws `std::bad_alloc` when the toolchain ships `libsupc++` (it is then
@@ -340,7 +341,7 @@ avr-g++ -std=c++23 -mmcu=$MCU -Os $PROFILE_FLAGS \
   -include __etl/config \
   main.cpp \
   -nostdlib++ -Wl,-T,$P/lib/ETLStd/profile.ld \
-  -L$P/lib/ETLStd/$(avr-g++ -mmcu=$MCU -print-multi-directory) -letlstd_$PROFILE \
+  -L$P/lib/ETLStd/$(avr-g++ -mmcu=$MCU -print-multi-directory) -letlstd_$PROFILE -letlstd_platform_avr \
   -o app.elf
 ```
 
@@ -473,7 +474,7 @@ ETL is header-only and can be included from any number of translation units.
 
 `<new>` only declares the global `operator new` / `operator delete`: they are defined by the ETL runtime, `libstd/src/runtime`. For the header-only `etl` CMake target on AVR, they allocate from `etl::FreeStore`, and an allocation failure calls `std::terminate` (`new (std::nothrow)` returns `nullptr`). They are weak definitions: to use your own allocator, define these functions in one of your source files, and they take precedence. The free store is set up on its first use, so a program that never allocates pays nothing for it.
 
-Without CMake, add to your sources the `.cpp` files of `libstd/src/runtime` except `allocation_malloc.cpp`.
+Without CMake, add to your sources the `.cpp` files of `libstd/src/runtime`, and those of `libstd/src/platform` except `allocation.cpp`.
 
 If your project uses the freestore helpers, ETL provides:
 

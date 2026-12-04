@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "types": [
+    "typedef uint8_t etlstd_panic_reason_t",
+    "#define ETLSTD_PANIC_UNSPECIFIED 0",
+    "#define ETLSTD_PANIC_TERMINATE 1",
+    "typedef uint8_t etlstd_irq_state_t"
+  ],
+  "functions": [
+    "void* etlstd_allocate(size_t size, size_t alignment)",
+    "void etlstd_deallocate(void* ptr, size_t alignment)",
+    "void etlstd_panic(etlstd_panic_reason_t reason)",
+    "uint32_t etlstd_ticks_per_second(void)",
+    "uint32_t etlstd_ticks(void)",
+    "bool etlstd_sleep_ticks(uint32_t ticks)",
+    "etlstd_irq_state_t etlstd_critical_enter(void)",
+    "void etlstd_critical_leave(etlstd_irq_state_t state)"
+  ]
+}

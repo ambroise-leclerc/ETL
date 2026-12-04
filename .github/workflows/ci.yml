@@ -265,7 +265,7 @@ jobs:
         run: cmake --build build-avr
 
       - name: Check ETLStd package and profile boundaries
-        run: ctest --test-dir build-avr -R 'etlstd-(profile|runtime)' --output-on-failure
+        run: ctest --test-dir build-avr -R 'etlstd-(profile|runtime|platform)' --output-on-failure
 
       - name: Check HEX outputs
         run: |

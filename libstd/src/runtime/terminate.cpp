@@ -31,11 +31,11 @@
 // Every definition of the runtime is weak: a program may replace it, and libsupc++ takes precedence over it
 // when the full profile pulls in one of its objects defining the same symbol.
 
+#include <etlstd/platform.h>
 #include <exception>
-#include <stdlib.h>
 
 namespace {
-std::terminate_handler terminateHandler = nullptr;  // nullptr: abort()
+std::terminate_handler terminateHandler = nullptr;  // nullptr: panic
 }
 
 namespace std {
@@ -52,7 +52,7 @@ namespace std {
     if (terminateHandler != nullptr) {
         terminateHandler();
     }
-    ::abort();  // a terminate handler shall not return
+    etlstd_panic(ETLSTD_PANIC_TERMINATE);  // a terminate handler shall not return
 }
 
 } // namespace std

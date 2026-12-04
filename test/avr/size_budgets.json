@@ -7,7 +7,8 @@
     "etl_avr_sim_logical_traits": 944,
     "etl_avr_sim_size_data": 928,
     "etl_avr_sim_uart": 656,
-    "etl_avr_sim_allocation": 2448
+    "etl_avr_sim_allocation": 2448,
+    "etl_avr_sim_platform": 1280
   },
   "attiny84": {
     "etl_avr_sim_gpio": 1168,
@@ -16,6 +17,7 @@
     "etl_avr_sim_integer_sequence": 800,
     "etl_avr_sim_logical_traits": 832,
     "etl_avr_sim_size_data": 800,
-    "etl_avr_sim_allocation": 2272
+    "etl_avr_sim_allocation": 2272,
+    "etl_avr_sim_platform": 1152
   }
 }

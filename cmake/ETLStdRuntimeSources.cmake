@@ -1,5 +1,5 @@
-# Sources of the ETLStd runtime, one object per replaceable function. The allocation backend
-# (allocation_*.cpp) is added by each user of this list.
+# Sources of the ETLStd runtime, one object per replaceable function. The platform hooks come
+# from ETLSTD_PLATFORM_SOURCES, or from another allocation backend with ETLSTD_PLATFORM_COMMON_SOURCES.
 set(ETLSTD_RUNTIME_SOURCES
     ${CMAKE_CURRENT_LIST_DIR}/../libstd/src/runtime/bad_alloc.cpp
     ${CMAKE_CURRENT_LIST_DIR}/../libstd/src/runtime/delete_aligned.cpp
@@ -27,3 +27,10 @@ set(ETLSTD_RUNTIME_SOURCES
     ${CMAKE_CURRENT_LIST_DIR}/../libstd/src/runtime/stdexcept.cpp
     ${CMAKE_CURRENT_LIST_DIR}/../libstd/src/runtime/terminate.cpp
 )
+# Default platform hooks. The allocation backend is apart: it is the one users of the lists replace.
+set(ETLSTD_PLATFORM_COMMON_SOURCES
+    ${CMAKE_CURRENT_LIST_DIR}/../libstd/src/platform/critical.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/../libstd/src/platform/panic.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/../libstd/src/platform/time.cpp)
+set(ETLSTD_PLATFORM_SOURCES ${ETLSTD_PLATFORM_COMMON_SOURCES}
+    ${CMAKE_CURRENT_LIST_DIR}/../libstd/src/platform/allocation.cpp)

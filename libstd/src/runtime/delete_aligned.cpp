@@ -31,9 +31,9 @@
 // Every definition of the runtime is weak: a program may replace it, and libsupc++ takes precedence over it
 // when the full profile pulls in one of its objects defining the same symbol.
 
-#include "allocation.h"
+#include <etlstd/platform.h>
 #include <new>
 
 [[gnu::weak]] void operator delete(void* ptr, std::align_val_t alignment) noexcept {
-    __etl_platform_deallocate(ptr, static_cast<std::size_t>(alignment));
+    etlstd_deallocate(ptr, static_cast<std::size_t>(alignment));
 }
