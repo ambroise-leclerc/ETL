@@ -45,12 +45,15 @@ def main():
     parser.add_argument("--nm", required=True)
     parser.add_argument("--mcu", required=True)
     parser.add_argument("--standard", required=True, help="the -std= option of the profiles")
+    parser.add_argument("--profiles", nargs="+", default=["minimal", "full"], help="the profiles of the build")
     args = parser.parse_args()
 
     with tempfile.TemporaryDirectory(prefix="etlstd-runtime-") as temporary:
         temp = Path(temporary)
         for profile, flags in (("minimal", ["-fno-exceptions", "-fno-rtti"]), ("full", ["-fexceptions", "-frtti"])):
             archive = args.build / f"libetlstd_{profile}.a"
+            if profile not in args.profiles:
+                continue  # the toolchain has no libsupc++
             # Mangled names: the variants of a destructor demangle to the same text
             definitions = {}
             member = None
@@ -83,19 +86,16 @@ def main():
             if len(pulled) != 1 or not next(iter(pulled)).startswith("profile.cpp"):
                 raise RuntimeError(f"{archive.name}: an empty program pulls {sorted(pulled)}")
 
-            supcxx = run(args.compiler, f"-mmcu={args.mcu}", "-print-file-name=libsupc++.a").strip()
-            has_abi = Path(supcxx).is_absolute()
-            # With RTTI, the type information of any polymorphic class needs the C++ ABI of libsupc++
-            if profile == "minimal" or has_abi:
-                program = temp / "program.cpp"
-                program.write_text(PROGRAM)
-                try:
-                    run(*compile_command, "-ffunction-sections", program, *link,
-                        *(["-lsupc++"] if profile == "full" else []), "-Wl,--gc-sections", "-o", temp / f"program-{profile}.elf")
-                except RuntimeError as error:
-                    # The exception support does not fit in the flash of the smallest devices
-                    if profile != "full" or "overflowed" not in str(error):
-                        raise
+            program = temp / "program.cpp"
+            program.write_text(PROGRAM)
+            try:
+                run(*compile_command, "-ffunction-sections", program, *link,
+                    *(["-lsupc++"] if profile == "full" else []), "-Wl,--gc-sections", "-o", temp / f"program-{profile}.elf")
+            except RuntimeError as error:
+                # The exception support does not fit in the flash of the smallest devices
+                others = re.search("undefined reference|multiple definition|cannot find", str(error))
+                if profile != "full" or "overflowed" not in str(error) or others:
+                    raise
             print(f"[ok] {archive.name}: {len(definitions)} symbols, each defined once")
 
 

@@ -55,7 +55,7 @@ inline void* allocateOrNull(std::size_t size, std::size_t alignment) {
 inline void* allocateOrFail(std::size_t size, std::size_t alignment) {
     void* const ptr = allocateOrNull(size, alignment);
     if (ptr == nullptr) {
-#if defined(__EXCEPTIONS) && !defined(ETLSTD_NO_THROWING_NEW)
+#if defined(__EXCEPTIONS)
         throw std::bad_alloc();
 #else
         std::terminate();

@@ -24,6 +24,8 @@ def main():
     parser.add_argument("--build", type=Path, required=True)
     parser.add_argument("--compiler", required=True)
     parser.add_argument("--mcu", required=True)
+    parser.add_argument("--profiles", nargs="+", default=["minimal", "full"], help="the profiles of the build")
+    parser.add_argument("--libsupcxx", default="", help="libsupc++.a of the toolchain, empty without one")
     args = parser.parse_args()
     compiler_bin = Path(args.compiler).resolve().parent
 
@@ -46,6 +48,8 @@ def main():
             if str(ROOT) in path.read_text() or str(args.build) in path.read_text():
                 raise RuntimeError(f"Non-relocatable package: {path}")
         config = next(relocated.rglob("ETLStdConfig.cmake")).parent
+        has_full = "full" in args.profiles
+        profiles = ("Minimal", "Full") if has_full else ("Minimal",)
 
         def configure(source, name, package, *extra, success=True, diagnostic=None):
             """Configure a separate consumer/probe with the selected AVR toolchain and package."""
@@ -57,7 +61,7 @@ def main():
             return build
 
         for location, package in (("tree", args.build), ("installed", config)):
-            for profile in ("Minimal", "Full"):
+            for profile in profiles:
                 build = configure(ROOT / "test/package_consumer", f"{location}-{profile}", package,
                                   f"-DETLSTD_TEST_TARGET=ETL::Std{profile}")
                 run("cmake", "--build", build)
@@ -81,11 +85,12 @@ def main():
         c_compiler = avr_tool("avr-gcc")
         helper = temp / "helper.o"
         run(c_compiler, f"-mmcu={args.mcu}", "-Os", "-std=c11", "-c", ROOT / "test/package_consumer/helper.c", "-o", helper)
-        for profile, flags in (("minimal", ("-fno-exceptions", "-fno-rtti")), ("full", ("-fexceptions", "-frtti"))):
+        for profile, flags in (("minimal", ("-fno-exceptions", "-fno-rtti")),
+                               ("full", ("-fexceptions", "-frtti")))[:len(profiles)]:
             run(args.compiler, standard, f"-mmcu={args.mcu}", "-Os", "-ffreestanding", *flags, "-nostdinc++",
                 "-isystem", include / profile, "-isystem", include / "c++/v1", "-include", "__etl/config",
                 ROOT / "test/package_consumer/main.cpp", helper, "-nostdlib++", f"-Wl,-T,{profile_script}",
-                f"-L{library_dir}", f"-letlstd_{profile}", "-letlstd_platform_avr", "-o", temp / f"direct-{profile}.elf")
+                f"-L{library_dir}", f"-letlstd_{profile}", "-letlstd_platform_avr", *(["-lsupc++"] if profile == "full" else []), "-o", temp / f"direct-{profile}.elf")
 
         version_probe = temp / "versions.cmake"
         version_probe.write_text('''foreach(minor 1 2 3 9)
@@ -120,10 +125,11 @@ endif()
 
         source = temp / "negative"
         source.mkdir()
-        (source / "main.cpp").write_text("int main() { return 0; }\n")
-        (source / "other.cpp").write_text("int other() { return 1; }\n")
-        (source / "full_options.cpp").write_text((ROOT / "examples/avr/std_full_options_smoke.cpp").read_text())
-        (source / "CMakeLists.txt").write_text('''cmake_minimum_required(VERSION 3.25)
+        if has_full:
+            (source / "main.cpp").write_text("int main() { return 0; }\n")
+            (source / "other.cpp").write_text("int other() { return 1; }\n")
+            (source / "full_options.cpp").write_text((ROOT / "examples/avr/std_full_options_smoke.cpp").read_text())
+            (source / "CMakeLists.txt").write_text('''cmake_minimum_required(VERSION 3.25)
 project(ProfileProbes LANGUAGES CXX)
 find_package(ETLStd CONFIG REQUIRED)
 add_library(full_options OBJECT full_options.cpp)
@@ -151,27 +157,32 @@ if (DEFINED TRANSITIVE_BAD_FLAG)
     target_compile_options(bad_transitive PRIVATE ${TRANSITIVE_BAD_FLAG})
 endif()
 ''')
-        build = configure(source, "mixed", config, "-DPROFILE=ETL::StdMinimal", "-DBAD_FLAG=-fno-exceptions")
-        run("cmake", "--build", build, "--target", "mixed", success=False,
-            diagnostic="__etl_profile_mismatch_guard")
-        run("cmake", "--build", build, "--target", "full_options")
-        errors = run("cmake", "--build", build, "--target", "minimal_options", success=False,
-                     diagnostic="exception handling disabled")
-        if "dynamic_cast" not in errors:
-            raise RuntimeError(f"Minimal did not reject the RTTI probe: {errors}")
-        for profile, flag in (("Minimal", "-fexceptions"), ("Minimal", "-frtti"),
-                              ("Full", "-fno-exceptions"), ("Full", "-fno-rtti")):
-            build = configure(source, f"bad-{profile}{flag}", config,
-                              f"-DPROFILE=ETL::Std{profile}", f"-DBAD_FLAG={flag}", success=False,
-                              diagnostic="ETLStd profile conflicts with the compiler")
-        for profile, valid_flag, bad_flag in (("Minimal", "-fno-exceptions", "-fexceptions"),
-                                               ("Minimal", "-fno-rtti", "-frtti"),
-                                               ("Full", "-fexceptions", "-fno-exceptions"),
-                                               ("Full", "-frtti", "-fno-rtti")):
-            configure(source, f"transitive-{profile}{bad_flag}", config,
-                      f"-DPROFILE=ETL::Std{profile}", f"-DBAD_FLAG={valid_flag}",
-                      f"-DTRANSITIVE_BAD_FLAG={bad_flag}", success=False,
-                      diagnostic="compiler flags on bad_transitive")
+            build = configure(source, "mixed", config, "-DPROFILE=ETL::StdMinimal", "-DBAD_FLAG=-fno-exceptions")
+            run("cmake", "--build", build, "--target", "mixed", success=False,
+                diagnostic="__etl_profile_mismatch_guard")
+            run("cmake", "--build", build, "--target", "full_options")
+            errors = run("cmake", "--build", build, "--target", "minimal_options", success=False,
+                         diagnostic="exception handling disabled")
+            if "dynamic_cast" not in errors:
+                raise RuntimeError(f"Minimal did not reject the RTTI probe: {errors}")
+            for profile, flag in (("Minimal", "-fexceptions"), ("Minimal", "-frtti"),
+                                  ("Full", "-fno-exceptions"), ("Full", "-fno-rtti")):
+                build = configure(source, f"bad-{profile}{flag}", config,
+                                  f"-DPROFILE=ETL::Std{profile}", f"-DBAD_FLAG={flag}", success=False,
+                                  diagnostic="ETLStd profile conflicts with the compiler")
+            for profile, valid_flag, bad_flag in (("Minimal", "-fno-exceptions", "-fexceptions"),
+                                                   ("Minimal", "-fno-rtti", "-frtti"),
+                                                   ("Full", "-fexceptions", "-fno-exceptions"),
+                                                   ("Full", "-frtti", "-fno-rtti")):
+                configure(source, f"transitive-{profile}{bad_flag}", config,
+                          f"-DPROFILE=ETL::Std{profile}", f"-DBAD_FLAG={valid_flag}",
+                          f"-DTRANSITIVE_BAD_FLAG={bad_flag}", success=False,
+                          diagnostic="compiler flags on bad_transitive")
+        elif not args.libsupcxx:
+            # Requiring the unavailable profile fails with the remediation
+            run("cmake", "-S", ROOT, "-B", temp / "full-required", f"-DCMAKE_TOOLCHAIN_FILE={ROOT / 'cmake/avr-gcc-toolchain.cmake'}",
+                f"-DCMAKE_CXX_COMPILER={args.compiler}", f"-DETL_AVR_MCU={args.mcu}", "-DETL_BUILD_HOST_TESTS=OFF",
+                "-DETL_BUILD_STD=ON", "-DETL_STD_FULL=ON", success=False, diagnostic="full profile needs libsupc++")
         (source / "CMakeLists.txt").write_text('''cmake_minimum_required(VERSION 3.25)
 project(MissingMCU LANGUAGES CXX)
 unset(ETL_AVR_MCU CACHE)

@@ -314,9 +314,9 @@ handler, and the exception classes. A program links only what it references.
   (`ETL::StdPlatformAvr`, linked by both profiles) use the C library heap and `abort()`.
 - Minimal: a failing `operator new` calls the new-handler, then `std::terminate`; the `std::nothrow` forms
   return `nullptr` and use the heap directly, not a replaced `operator new`.
-- Full: a failing `operator new` throws `std::bad_alloc` when the toolchain ships `libsupc++` (it is then
-  linked by `ETL::StdFull`); otherwise it calls `std::terminate`. A program using the exception support
-  does not fit in 4 KiB of flash.
+- Full: a failing `operator new` throws `std::bad_alloc`. The profile needs the `libsupc++` of the
+  toolchain ([requirements](libstd/toolchain.md)) and only exists with such a toolchain. A program using
+  the exception support does not fit in 4 KiB of flash.
 
 **One heap per program.** `etl::FreeStore` manages the same memory as the C library heap, without
 knowing about it. A profile program uses either `new` / `malloc`, or the `etl::FreeStore` functions,
@@ -345,7 +345,7 @@ avr-g++ -std=c++23 -mmcu=$MCU -Os $PROFILE_FLAGS \
   -o app.elf
 ```
 
-With a toolchain shipping `libsupc++`, add `-lsupc++` after `-letlstd_full` for a full-profile program.
+A full-profile program also needs `-lsupc++`, after `-letlstd_platform_avr`.
 Add `-isystem $P/include/ETLStd/vendor` to use ETL's own headers (`<etl.h>`). The runtime archive must
 come after the objects. `libgcc` and avr-libc are linked by the `avr-gcc` driver; `-nostdlib++` only
 removes libstdc++. These commands are exercised by the `etlstd-profile-package` test.

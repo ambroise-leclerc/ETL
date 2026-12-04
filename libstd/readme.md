@@ -18,7 +18,7 @@ The canonical headers declare their facilities directly in `std` (the former `ET
 Using it, and migrating
 =======================
 
-Platform hooks: [platform.md](platform.md).
+Platform hooks: [platform.md](platform.md). Toolchain requirements: [toolchain.md](toolchain.md).
 
 See the README of the repository: [ETLStd CMake package](../README.md#etlstd-cmake-package), [direct `avr-g++` use](../README.md#using-etlstd-without-cmake), [migration from `ETLSTD` and `<libstd/include/X>`](../README.md#migrating-from-01-to-02-and-03) and [troubleshooting](../README.md#troubleshooting). Both profiles, `ETL::StdMinimal` and `ETL::StdFull`, are built for the [supported AVR devices](../README.md#supported-avr-devices).
 
