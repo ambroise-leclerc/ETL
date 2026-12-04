@@ -29,6 +29,7 @@
 #define __cpp_lib_constexpr_dynamic_alloc 201907L
 #endif
 #define __cpp_lib_constexpr_functional 201907L
+#define __cpp_lib_constexpr_iterator 201811L
 #define __cpp_lib_constexpr_memory 202202L
 #define __cpp_lib_constexpr_typeinfo 202106L
 #endif
@@ -59,9 +60,14 @@
 #define __cpp_lib_launder 201606L
 #define __cpp_lib_logical_traits 201510L
 #define __cpp_lib_make_from_tuple 201606L
+#define __cpp_lib_make_reverse_iterator 201402L
+#define __cpp_lib_move_iterator_concept 202207L
+#define __cpp_lib_nonmember_container_access 201411L
 #define __cpp_lib_not_fn 201603L
+#define __cpp_lib_null_iterators 201304L
 #define __cpp_lib_remove_cvref 201711L
 #define __cpp_lib_source_location 201907L
+#define __cpp_lib_ssize 201902L
 #define __cpp_lib_start_lifetime_as 202207L
 #define __cpp_lib_three_way_comparison 201907L
 #define __cpp_lib_to_address 201711L

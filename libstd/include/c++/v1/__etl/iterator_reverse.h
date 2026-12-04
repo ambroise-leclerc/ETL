@@ -1,142 +1,178 @@
-/// @file iterator_reverse.h
-/// @data 16/04/2014 15:46:53
-/// @author Ambroise Leclerc
-/// @brief Provides definition for reverse_iterator adaptor.
-//
-// Copyright (c) 2014, Ambroise Leclerc
-//   All rights reserved.
-//
-//   Redistribution and use in source and binary forms, with or without
-//   modification, are permitted provided that the following conditions are met:
-//
-//   * Redistributions of source code must retain the above copyright
-//     notice, this list of conditions and the following disclaimer.
-//   * Redistributions in binary form must reproduce the above copyright
-//     notice, this list of conditions and the following disclaimer in
-//     the documentation and/or other materials provided with the
-//     distribution.
-//   * Neither the name of the copyright holders nor the names of
-//     contributors may be used to endorse or promote products derived
-//     from this software without specific prior written permission.
-//
-//  THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS 'AS IS'
-//  AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
-//  IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
-//  ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS BE
-//  LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
-//  CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
-//  SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
-//  INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
-//  CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
-//  ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
-//  POSSIBILITY OF SUCH DAMAGE.
 #pragma once
+
+// std::reverse_iterator ([reverse.iterators])
+
+#include "../compare"
+#include "iterator_concepts.h"
 
 namespace std {
 
-template <typename Iterator>
-class reverse_iterator
-    : public iterator<typename iterator_traits<Iterator>::iterator_category, typename iterator_traits<Iterator>::value_type,
-                      typename iterator_traits<Iterator>::difference_type, typename iterator_traits<Iterator>::pointer,
-                      typename iterator_traits<Iterator>::reference> {
+template <typename Iterator> class reverse_iterator {
 public:
     using iterator_type = Iterator;
-    using difference_type = typename iterator_traits<iterator_type>::difference_type;
-    using pointer = typename iterator_traits<iterator_type>::pointer;
-    using reference = typename iterator_traits<iterator_type>::reference;
+    using iterator_concept =
+        conditional_t<random_access_iterator<Iterator>, random_access_iterator_tag, bidirectional_iterator_tag>;
+    using iterator_category =
+        conditional_t<derived_from<typename iterator_traits<Iterator>::iterator_category, random_access_iterator_tag>,
+                      random_access_iterator_tag, typename iterator_traits<Iterator>::iterator_category>;
+    using value_type = iter_value_t<Iterator>;
+    using difference_type = iter_difference_t<Iterator>;
+    using pointer = typename iterator_traits<Iterator>::pointer;
+    using reference = iter_reference_t<Iterator>;
 
-    /// Constructs a reverse iterator that points to no object.
-    reverse_iterator() : current_() {}
+    constexpr reverse_iterator() : current() {}
+    constexpr explicit reverse_iterator(Iterator x) : current(std::move(x)) {}
+    template <typename U>
+        requires(!is_same_v<U, Iterator>) && convertible_to<const U &, Iterator>
+    constexpr reverse_iterator(const reverse_iterator<U> &u) : current(u.base()) {}
 
-    /// Constructs a reverse iterator from some original operator it.
-    explicit reverse_iterator(iterator_type it) : current_(it) {}
+    template <typename U>
+        requires(!is_same_v<U, Iterator>) && convertible_to<const U &, Iterator> && assignable_from<Iterator &, const U &>
+    constexpr reverse_iterator &operator=(const reverse_iterator<U> &u) {
+        current = u.base();
+        return *this;
+    }
 
-    /// Constructs a reverse iterator from some other reverse iterator.
-    template <class Iter> reverse_iterator(const reverse_iterator<Iter> &rev_it) : current_(rev_it.base()) {}
+    constexpr Iterator base() const { return current; }
 
-    /// Returns a copy of the base iterator.
-    iterator_type base() const { return current_; }
-
-    /// Returns a reference to the element previous to current.
-    reference operator*() const {
-        Iterator tmp = current_;
+    constexpr reference operator*() const {
+        Iterator tmp = current;
         return *--tmp;
     }
 
-    reverse_iterator<Iterator> operator+(difference_type n) const { return reverse_iterator<Iterator>(current_ - n); }
-    reverse_iterator<Iterator> operator-(difference_type n) const { return reverse_iterator<Iterator>(current_ + n); }
-    reverse_iterator<Iterator> &operator+=(difference_type n) {
-        current_ -= n;
+    constexpr pointer operator->() const
+        requires is_pointer_v<Iterator> || requires(const Iterator i) { i.operator->(); }
+    {
+        Iterator tmp = current;
+        --tmp;
+        if constexpr (is_pointer_v<Iterator>) {
+            return tmp;
+        } else {
+            return tmp.operator->();
+        }
+    }
+
+    constexpr reverse_iterator &operator++() {
+        --current;
         return *this;
     }
-    reverse_iterator<Iterator> &operator-=(difference_type n) {
-        current_ += n;
-        return *this;
-    }
-    reverse_iterator<Iterator> &operator++() {
-        --current_;
-        return *this;
-    }
-    reverse_iterator<Iterator> &operator--() {
-        ++current_;
-        return *this;
-    }
-    reverse_iterator<Iterator> operator++(int) {
-        reverse_iterator<Iterator> tmp = *this;
-        --current_;
+    constexpr reverse_iterator operator++(int) {
+        reverse_iterator tmp = *this;
+        --current;
         return tmp;
     }
-    reverse_iterator<Iterator> operator--(int) {
-        reverse_iterator<Iterator> tmp = *this;
-        ++current_;
+    constexpr reverse_iterator &operator--() {
+        ++current;
+        return *this;
+    }
+    constexpr reverse_iterator operator--(int) {
+        reverse_iterator tmp = *this;
+        ++current;
         return tmp;
     }
 
-    pointer operator->() const { return addressof(operator*()); }
-    reference operator[](difference_type n) const { return *(*this + n); }
+    constexpr reverse_iterator operator+(difference_type n) const { return reverse_iterator(current - n); }
+    constexpr reverse_iterator &operator+=(difference_type n) {
+        current -= n;
+        return *this;
+    }
+    constexpr reverse_iterator operator-(difference_type n) const { return reverse_iterator(current + n); }
+    constexpr reverse_iterator &operator-=(difference_type n) {
+        current += n;
+        return *this;
+    }
+    constexpr reference operator[](difference_type n) const { return current[-n - 1]; }
+
+    friend constexpr iter_rvalue_reference_t<Iterator>
+    iter_move(const reverse_iterator &i) noexcept(is_nothrow_copy_constructible_v<Iterator> &&
+                                                  noexcept(ranges::iter_move(--std::declval<Iterator &>()))) {
+        auto tmp = i.base();
+        return ranges::iter_move(--tmp);
+    }
+
+    template <indirectly_swappable<Iterator> Iterator2>
+    friend constexpr void iter_swap(const reverse_iterator &x, const reverse_iterator<Iterator2> &y) noexcept(
+        is_nothrow_copy_constructible_v<Iterator> && is_nothrow_copy_constructible_v<Iterator2> &&
+        noexcept(ranges::iter_swap(--std::declval<Iterator &>(), --std::declval<Iterator2 &>()))) {
+        auto xtmp = x.base();
+        auto ytmp = y.base();
+        ranges::iter_swap(--xtmp, --ytmp);
+    }
 
 protected:
-    Iterator current_;
+    Iterator current;
 };
 
-// Non member relation operators
-template <typename Iterator1, typename Iterator2>
-bool operator==(const reverse_iterator<Iterator1> &lhs, const reverse_iterator<Iterator2> &rhs) {
-    return lhs.base() == rhs.base();
+// Reversed: the order of the base iterators is the opposite one
+template <typename I1, typename I2>
+constexpr bool operator==(const reverse_iterator<I1> &x, const reverse_iterator<I2> &y)
+    requires requires {
+        { x.base() == y.base() } -> convertible_to<bool>;
+    }
+{
+    return x.base() == y.base();
+}
+template <typename I1, typename I2>
+constexpr bool operator!=(const reverse_iterator<I1> &x, const reverse_iterator<I2> &y)
+    requires requires {
+        { x.base() != y.base() } -> convertible_to<bool>;
+    }
+{
+    return x.base() != y.base();
+}
+template <typename I1, typename I2>
+constexpr bool operator<(const reverse_iterator<I1> &x, const reverse_iterator<I2> &y)
+    requires requires {
+        { x.base() > y.base() } -> convertible_to<bool>;
+    }
+{
+    return x.base() > y.base();
+}
+template <typename I1, typename I2>
+constexpr bool operator>(const reverse_iterator<I1> &x, const reverse_iterator<I2> &y)
+    requires requires {
+        { x.base() < y.base() } -> convertible_to<bool>;
+    }
+{
+    return x.base() < y.base();
+}
+template <typename I1, typename I2>
+constexpr bool operator<=(const reverse_iterator<I1> &x, const reverse_iterator<I2> &y)
+    requires requires {
+        { x.base() >= y.base() } -> convertible_to<bool>;
+    }
+{
+    return x.base() >= y.base();
+}
+template <typename I1, typename I2>
+constexpr bool operator>=(const reverse_iterator<I1> &x, const reverse_iterator<I2> &y)
+    requires requires {
+        { x.base() <= y.base() } -> convertible_to<bool>;
+    }
+{
+    return x.base() <= y.base();
+}
+template <typename I1, three_way_comparable_with<I1> I2>
+constexpr compare_three_way_result_t<I1, I2> operator<=>(const reverse_iterator<I1> &x, const reverse_iterator<I2> &y) {
+    return y.base() <=> x.base();
 }
 
-template <typename Iterator1, typename Iterator2>
-bool operator!=(const reverse_iterator<Iterator1> &lhs, const reverse_iterator<Iterator2> &rhs) {
-    return lhs.base() != rhs.base();
+template <typename I1, typename I2>
+constexpr auto operator-(const reverse_iterator<I1> &x, const reverse_iterator<I2> &y) -> decltype(y.base() - x.base()) {
+    return y.base() - x.base();
+}
+template <typename Iterator>
+constexpr reverse_iterator<Iterator> operator+(typename reverse_iterator<Iterator>::difference_type n,
+                                               const reverse_iterator<Iterator> &x) {
+    return reverse_iterator<Iterator>(x.base() - n);
 }
 
-template <typename Iterator1, typename Iterator2>
-bool operator<(const reverse_iterator<Iterator1> &lhs, const reverse_iterator<Iterator2> &rhs) {
-    return lhs.base() > rhs.base();
+template <typename Iterator> constexpr reverse_iterator<Iterator> make_reverse_iterator(Iterator i) {
+    return reverse_iterator<Iterator>(std::move(i));
 }
 
-template <typename Iterator1, typename Iterator2>
-bool operator<=(const reverse_iterator<Iterator1> &lhs, const reverse_iterator<Iterator2> &rhs) {
-    return lhs.base() >= rhs.base();
-}
+template <typename I1, typename I2>
+    requires(!sized_sentinel_for<I1, I2>)
+inline constexpr bool disable_sized_sentinel_for<reverse_iterator<I1>, reverse_iterator<I2>> = true;
 
-template <typename Iterator1, typename Iterator2>
-bool operator>(const reverse_iterator<Iterator1> &lhs, const reverse_iterator<Iterator2> &rhs) {
-    return lhs.base() < rhs.base();
-}
-
-template <typename Iterator1, typename Iterator2>
-bool operator>=(const reverse_iterator<Iterator1> &lhs, const reverse_iterator<Iterator2> &rhs) {
-    return lhs.base() <= rhs.base();
-}
-
-// Specializations
-template <typename T> constexpr reverse_iterator<const T *> rbegin(initializer_list<T> list) noexcept {
-    return reverse_iterator<const T *>(list.end());
-}
-
-template <typename T> constexpr reverse_iterator<const T *> rend(initializer_list<T> list) noexcept {
-    return reverse_iterator<const T *>(list.begin());
-}
-
-}; // namespace std
+} // namespace std

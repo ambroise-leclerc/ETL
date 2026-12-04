@@ -17249,7 +17249,8 @@
       },
       "source_paths": [
         "libstd/include/c++/v1/functional",
-        "libstd/include/c++/v1/__etl/functional_operators.h"
+        "libstd/include/c++/v1/__etl/functional_operators.h",
+        "libstd/include/c++/v1/__etl/ranges_function_objects.h"
       ],
       "test_paths": [
         "test/libstd/functional_objects.cpp"
@@ -18351,7 +18352,8 @@
       "feature_test_macro": null,
       "source_paths": [
         "libstd/include/c++/v1/functional",
-        "libstd/include/c++/v1/__etl/functional_operators.h"
+        "libstd/include/c++/v1/__etl/functional_operators.h",
+        "libstd/include/c++/v1/__etl/ranges_function_objects.h"
       ],
       "test_paths": [
         "test/libstd/functional_objects.cpp"
@@ -18372,7 +18374,8 @@
       "feature_test_macro": null,
       "source_paths": [
         "libstd/include/c++/v1/functional",
-        "libstd/include/c++/v1/__etl/functional_operators.h"
+        "libstd/include/c++/v1/__etl/functional_operators.h",
+        "libstd/include/c++/v1/__etl/ranges_function_objects.h"
       ],
       "test_paths": [
         "test/libstd/functional_objects.cpp"
@@ -18393,7 +18396,8 @@
       "feature_test_macro": null,
       "source_paths": [
         "libstd/include/c++/v1/functional",
-        "libstd/include/c++/v1/__etl/functional_operators.h"
+        "libstd/include/c++/v1/__etl/functional_operators.h",
+        "libstd/include/c++/v1/__etl/ranges_function_objects.h"
       ],
       "test_paths": [
         "test/libstd/functional_objects.cpp"
@@ -18414,7 +18418,8 @@
       "feature_test_macro": null,
       "source_paths": [
         "libstd/include/c++/v1/functional",
-        "libstd/include/c++/v1/__etl/functional_operators.h"
+        "libstd/include/c++/v1/__etl/functional_operators.h",
+        "libstd/include/c++/v1/__etl/ranges_function_objects.h"
       ],
       "test_paths": [
         "test/libstd/functional_objects.cpp"
@@ -18435,7 +18440,8 @@
       "feature_test_macro": null,
       "source_paths": [
         "libstd/include/c++/v1/functional",
-        "libstd/include/c++/v1/__etl/functional_operators.h"
+        "libstd/include/c++/v1/__etl/functional_operators.h",
+        "libstd/include/c++/v1/__etl/ranges_function_objects.h"
       ],
       "test_paths": [
         "test/libstd/functional_objects.cpp"
@@ -18456,7 +18462,8 @@
       "feature_test_macro": null,
       "source_paths": [
         "libstd/include/c++/v1/functional",
-        "libstd/include/c++/v1/__etl/functional_operators.h"
+        "libstd/include/c++/v1/__etl/functional_operators.h",
+        "libstd/include/c++/v1/__etl/ranges_function_objects.h"
       ],
       "test_paths": [
         "test/libstd/functional_objects.cpp"
@@ -19296,12 +19303,18 @@
       "id": "fs.iterator.incrementable-traits",
       "header": "<iterator>",
       "entity": "incrementable_traits",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_traits.h",
+        "libstd/include/c++/v1/__etl/iterator_concepts.h"
+      ],
+      "test_paths": [
+        "test/libstd/iterator_concepts.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -19312,12 +19325,18 @@
       "id": "fs.iterator.iter-difference-t",
       "header": "<iterator>",
       "entity": "iter_difference_t",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_traits.h",
+        "libstd/include/c++/v1/__etl/iterator_concepts.h"
+      ],
+      "test_paths": [
+        "test/libstd/iterator_concepts.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -19328,12 +19347,18 @@
       "id": "fs.iterator.indirectly-readable-traits",
       "header": "<iterator>",
       "entity": "indirectly_readable_traits",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_traits.h",
+        "libstd/include/c++/v1/__etl/iterator_concepts.h"
+      ],
+      "test_paths": [
+        "test/libstd/iterator_concepts.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -19344,12 +19369,18 @@
       "id": "fs.iterator.iter-value-t",
       "header": "<iterator>",
       "entity": "iter_value_t",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_traits.h",
+        "libstd/include/c++/v1/__etl/iterator_concepts.h"
+      ],
+      "test_paths": [
+        "test/libstd/iterator_concepts.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -19360,14 +19391,18 @@
       "id": "fs.iterator.iterator-traits",
       "header": "<iterator>",
       "entity": "iterator_traits",
-      "status": "partial",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
       "source_paths": [
-        "libstd/include/c++/v1/iterator"
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_traits.h",
+        "libstd/include/c++/v1/__etl/iterator_concepts.h"
       ],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract. Existing subset requires full contract and feature-macro audit.",
+      "test_paths": [
+        "test/libstd/iterator_concepts.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -19378,12 +19413,18 @@
       "id": "fs.iterator.iterator-traits-of-t-pointer-end",
       "header": "<iterator>",
       "entity": "iterator_traits<T*>",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_traits.h",
+        "libstd/include/c++/v1/__etl/iterator_concepts.h"
+      ],
+      "test_paths": [
+        "test/libstd/iterator_concepts.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -19394,12 +19435,18 @@
       "id": "fs.iterator.iter-reference-t",
       "header": "<iterator>",
       "entity": "iter_reference_t",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_traits.h",
+        "libstd/include/c++/v1/__etl/iterator_concepts.h"
+      ],
+      "test_paths": [
+        "test/libstd/iterator_concepts.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -19410,15 +19457,21 @@
       "id": "fs.iterator.ranges-iter-move",
       "header": "<iterator>",
       "entity": "ranges::iter_move",
-      "status": "missing",
+      "status": "implemented",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_ranges",
         "value": 202302
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_traits.h",
+        "libstd/include/c++/v1/__etl/iterator_concepts.h"
+      ],
+      "test_paths": [
+        "test/libstd/iterator_concepts.cpp"
+      ],
+      "notes": "Complete and tested. __cpp_lib_ranges is not defined until the ranges library is complete (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -19429,15 +19482,21 @@
       "id": "fs.iterator.ranges-iter-swap",
       "header": "<iterator>",
       "entity": "ranges::iter_swap",
-      "status": "missing",
+      "status": "implemented",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_ranges",
         "value": 202302
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_traits.h",
+        "libstd/include/c++/v1/__etl/iterator_concepts.h"
+      ],
+      "test_paths": [
+        "test/libstd/iterator_concepts.cpp"
+      ],
+      "notes": "Complete and tested. __cpp_lib_ranges is not defined until the ranges library is complete (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -19448,12 +19507,18 @@
       "id": "fs.iterator.iter-rvalue-reference-t",
       "header": "<iterator>",
       "entity": "iter_rvalue_reference_t",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_traits.h",
+        "libstd/include/c++/v1/__etl/iterator_concepts.h"
+      ],
+      "test_paths": [
+        "test/libstd/iterator_concepts.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -19464,15 +19529,21 @@
       "id": "fs.iterator.indirectly-readable",
       "header": "<iterator>",
       "entity": "indirectly_readable",
-      "status": "missing",
+      "status": "implemented",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_ranges",
         "value": 202302
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_traits.h",
+        "libstd/include/c++/v1/__etl/iterator_concepts.h"
+      ],
+      "test_paths": [
+        "test/libstd/iterator_concepts.cpp"
+      ],
+      "notes": "Complete and tested. __cpp_lib_ranges is not defined until the ranges library is complete (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -19483,12 +19554,18 @@
       "id": "fs.iterator.iter-common-reference-t",
       "header": "<iterator>",
       "entity": "iter_common_reference_t",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_traits.h",
+        "libstd/include/c++/v1/__etl/iterator_concepts.h"
+      ],
+      "test_paths": [
+        "test/libstd/iterator_concepts.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -19499,15 +19576,21 @@
       "id": "fs.iterator.indirectly-writable",
       "header": "<iterator>",
       "entity": "indirectly_writable",
-      "status": "missing",
+      "status": "implemented",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_ranges",
         "value": 202302
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_traits.h",
+        "libstd/include/c++/v1/__etl/iterator_concepts.h"
+      ],
+      "test_paths": [
+        "test/libstd/iterator_concepts.cpp"
+      ],
+      "notes": "Complete and tested. __cpp_lib_ranges is not defined until the ranges library is complete (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -19518,15 +19601,21 @@
       "id": "fs.iterator.weakly-incrementable",
       "header": "<iterator>",
       "entity": "weakly_incrementable",
-      "status": "missing",
+      "status": "implemented",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_ranges",
         "value": 202302
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_traits.h",
+        "libstd/include/c++/v1/__etl/iterator_concepts.h"
+      ],
+      "test_paths": [
+        "test/libstd/iterator_concepts.cpp"
+      ],
+      "notes": "Complete and tested. __cpp_lib_ranges is not defined until the ranges library is complete (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -19537,15 +19626,21 @@
       "id": "fs.iterator.incrementable",
       "header": "<iterator>",
       "entity": "incrementable",
-      "status": "missing",
+      "status": "implemented",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_ranges",
         "value": 202302
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_traits.h",
+        "libstd/include/c++/v1/__etl/iterator_concepts.h"
+      ],
+      "test_paths": [
+        "test/libstd/iterator_concepts.cpp"
+      ],
+      "notes": "Complete and tested. __cpp_lib_ranges is not defined until the ranges library is complete (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -19556,15 +19651,21 @@
       "id": "fs.iterator.input-or-output-iterator",
       "header": "<iterator>",
       "entity": "input_or_output_iterator",
-      "status": "missing",
+      "status": "implemented",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_ranges",
         "value": 202302
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_traits.h",
+        "libstd/include/c++/v1/__etl/iterator_concepts.h"
+      ],
+      "test_paths": [
+        "test/libstd/iterator_concepts.cpp"
+      ],
+      "notes": "Complete and tested. __cpp_lib_ranges is not defined until the ranges library is complete (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -19575,15 +19676,21 @@
       "id": "fs.iterator.sentinel-for",
       "header": "<iterator>",
       "entity": "sentinel_for",
-      "status": "missing",
+      "status": "implemented",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_ranges",
         "value": 202302
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_traits.h",
+        "libstd/include/c++/v1/__etl/iterator_concepts.h"
+      ],
+      "test_paths": [
+        "test/libstd/iterator_concepts.cpp"
+      ],
+      "notes": "Complete and tested. __cpp_lib_ranges is not defined until the ranges library is complete (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -19594,12 +19701,18 @@
       "id": "fs.iterator.disable-sized-sentinel-for",
       "header": "<iterator>",
       "entity": "disable_sized_sentinel_for",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_traits.h",
+        "libstd/include/c++/v1/__etl/iterator_concepts.h"
+      ],
+      "test_paths": [
+        "test/libstd/iterator_concepts.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -19610,15 +19723,21 @@
       "id": "fs.iterator.sized-sentinel-for",
       "header": "<iterator>",
       "entity": "sized_sentinel_for",
-      "status": "missing",
+      "status": "implemented",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_ranges",
         "value": 202302
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_traits.h",
+        "libstd/include/c++/v1/__etl/iterator_concepts.h"
+      ],
+      "test_paths": [
+        "test/libstd/iterator_concepts.cpp"
+      ],
+      "notes": "Complete and tested. __cpp_lib_ranges is not defined until the ranges library is complete (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -19629,15 +19748,21 @@
       "id": "fs.iterator.input-iterator",
       "header": "<iterator>",
       "entity": "input_iterator",
-      "status": "missing",
+      "status": "implemented",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_ranges",
         "value": 202302
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_traits.h",
+        "libstd/include/c++/v1/__etl/iterator_concepts.h"
+      ],
+      "test_paths": [
+        "test/libstd/iterator_concepts.cpp"
+      ],
+      "notes": "Complete and tested. __cpp_lib_ranges is not defined until the ranges library is complete (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -19648,15 +19773,21 @@
       "id": "fs.iterator.output-iterator",
       "header": "<iterator>",
       "entity": "output_iterator",
-      "status": "missing",
+      "status": "implemented",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_ranges",
         "value": 202302
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_traits.h",
+        "libstd/include/c++/v1/__etl/iterator_concepts.h"
+      ],
+      "test_paths": [
+        "test/libstd/iterator_concepts.cpp"
+      ],
+      "notes": "Complete and tested. __cpp_lib_ranges is not defined until the ranges library is complete (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -19667,15 +19798,21 @@
       "id": "fs.iterator.forward-iterator",
       "header": "<iterator>",
       "entity": "forward_iterator",
-      "status": "missing",
+      "status": "implemented",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_ranges",
         "value": 202302
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_traits.h",
+        "libstd/include/c++/v1/__etl/iterator_concepts.h"
+      ],
+      "test_paths": [
+        "test/libstd/iterator_concepts.cpp"
+      ],
+      "notes": "Complete and tested. __cpp_lib_ranges is not defined until the ranges library is complete (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -19686,15 +19823,21 @@
       "id": "fs.iterator.bidirectional-iterator",
       "header": "<iterator>",
       "entity": "bidirectional_iterator",
-      "status": "missing",
+      "status": "implemented",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_ranges",
         "value": 202302
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_traits.h",
+        "libstd/include/c++/v1/__etl/iterator_concepts.h"
+      ],
+      "test_paths": [
+        "test/libstd/iterator_concepts.cpp"
+      ],
+      "notes": "Complete and tested. __cpp_lib_ranges is not defined until the ranges library is complete (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -19705,15 +19848,21 @@
       "id": "fs.iterator.random-access-iterator",
       "header": "<iterator>",
       "entity": "random_access_iterator",
-      "status": "missing",
+      "status": "implemented",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_ranges",
         "value": 202302
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_traits.h",
+        "libstd/include/c++/v1/__etl/iterator_concepts.h"
+      ],
+      "test_paths": [
+        "test/libstd/iterator_concepts.cpp"
+      ],
+      "notes": "Complete and tested. __cpp_lib_ranges is not defined until the ranges library is complete (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -19724,15 +19873,21 @@
       "id": "fs.iterator.contiguous-iterator",
       "header": "<iterator>",
       "entity": "contiguous_iterator",
-      "status": "missing",
+      "status": "implemented",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_ranges",
         "value": 202302
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_traits.h",
+        "libstd/include/c++/v1/__etl/iterator_concepts.h"
+      ],
+      "test_paths": [
+        "test/libstd/iterator_concepts.cpp"
+      ],
+      "notes": "Complete and tested. __cpp_lib_ranges is not defined until the ranges library is complete (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -19743,15 +19898,21 @@
       "id": "fs.iterator.indirectly-unary-invocable",
       "header": "<iterator>",
       "entity": "indirectly_unary_invocable",
-      "status": "missing",
+      "status": "implemented",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_ranges",
         "value": 202302
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_traits.h",
+        "libstd/include/c++/v1/__etl/iterator_concepts.h"
+      ],
+      "test_paths": [
+        "test/libstd/iterator_concepts.cpp"
+      ],
+      "notes": "Complete and tested. __cpp_lib_ranges is not defined until the ranges library is complete (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -19762,15 +19923,21 @@
       "id": "fs.iterator.indirectly-regular-unary-invocable",
       "header": "<iterator>",
       "entity": "indirectly_regular_unary_invocable",
-      "status": "missing",
+      "status": "implemented",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_ranges",
         "value": 202302
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_traits.h",
+        "libstd/include/c++/v1/__etl/iterator_concepts.h"
+      ],
+      "test_paths": [
+        "test/libstd/iterator_concepts.cpp"
+      ],
+      "notes": "Complete and tested. __cpp_lib_ranges is not defined until the ranges library is complete (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -19781,15 +19948,21 @@
       "id": "fs.iterator.indirect-unary-predicate",
       "header": "<iterator>",
       "entity": "indirect_unary_predicate",
-      "status": "missing",
+      "status": "implemented",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_ranges",
         "value": 202302
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_traits.h",
+        "libstd/include/c++/v1/__etl/iterator_concepts.h"
+      ],
+      "test_paths": [
+        "test/libstd/iterator_concepts.cpp"
+      ],
+      "notes": "Complete and tested. __cpp_lib_ranges is not defined until the ranges library is complete (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -19800,15 +19973,21 @@
       "id": "fs.iterator.indirect-binary-predicate",
       "header": "<iterator>",
       "entity": "indirect_binary_predicate",
-      "status": "missing",
+      "status": "implemented",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_ranges",
         "value": 202302
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_traits.h",
+        "libstd/include/c++/v1/__etl/iterator_concepts.h"
+      ],
+      "test_paths": [
+        "test/libstd/iterator_concepts.cpp"
+      ],
+      "notes": "Complete and tested. __cpp_lib_ranges is not defined until the ranges library is complete (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -19819,15 +19998,21 @@
       "id": "fs.iterator.indirect-equivalence-relation",
       "header": "<iterator>",
       "entity": "indirect_equivalence_relation",
-      "status": "missing",
+      "status": "implemented",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_ranges",
         "value": 202302
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_traits.h",
+        "libstd/include/c++/v1/__etl/iterator_concepts.h"
+      ],
+      "test_paths": [
+        "test/libstd/iterator_concepts.cpp"
+      ],
+      "notes": "Complete and tested. __cpp_lib_ranges is not defined until the ranges library is complete (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -19838,15 +20023,21 @@
       "id": "fs.iterator.indirect-strict-weak-order",
       "header": "<iterator>",
       "entity": "indirect_strict_weak_order",
-      "status": "missing",
+      "status": "implemented",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_ranges",
         "value": 202302
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_traits.h",
+        "libstd/include/c++/v1/__etl/iterator_concepts.h"
+      ],
+      "test_paths": [
+        "test/libstd/iterator_concepts.cpp"
+      ],
+      "notes": "Complete and tested. __cpp_lib_ranges is not defined until the ranges library is complete (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -19857,12 +20048,18 @@
       "id": "fs.iterator.indirect-result-t",
       "header": "<iterator>",
       "entity": "indirect_result_t",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_traits.h",
+        "libstd/include/c++/v1/__etl/iterator_concepts.h"
+      ],
+      "test_paths": [
+        "test/libstd/iterator_concepts.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -19873,15 +20070,21 @@
       "id": "fs.iterator.projected",
       "header": "<iterator>",
       "entity": "projected",
-      "status": "missing",
+      "status": "implemented",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_ranges",
         "value": 202302
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_traits.h",
+        "libstd/include/c++/v1/__etl/iterator_concepts.h"
+      ],
+      "test_paths": [
+        "test/libstd/iterator_concepts.cpp"
+      ],
+      "notes": "Complete and tested. __cpp_lib_ranges is not defined until the ranges library is complete (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -19892,12 +20095,18 @@
       "id": "fs.iterator.incrementable-traits-of-projected-end",
       "header": "<iterator>",
       "entity": "incrementable_traits<projected>",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_traits.h",
+        "libstd/include/c++/v1/__etl/iterator_concepts.h"
+      ],
+      "test_paths": [
+        "test/libstd/iterator_concepts.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -19908,15 +20117,21 @@
       "id": "fs.iterator.indirectly-movable",
       "header": "<iterator>",
       "entity": "indirectly_movable",
-      "status": "missing",
+      "status": "implemented",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_ranges",
         "value": 202302
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_traits.h",
+        "libstd/include/c++/v1/__etl/iterator_concepts.h"
+      ],
+      "test_paths": [
+        "test/libstd/iterator_concepts.cpp"
+      ],
+      "notes": "Complete and tested. __cpp_lib_ranges is not defined until the ranges library is complete (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -19927,15 +20142,21 @@
       "id": "fs.iterator.indirectly-movable-storable",
       "header": "<iterator>",
       "entity": "indirectly_movable_storable",
-      "status": "missing",
+      "status": "implemented",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_ranges",
         "value": 202302
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_traits.h",
+        "libstd/include/c++/v1/__etl/iterator_concepts.h"
+      ],
+      "test_paths": [
+        "test/libstd/iterator_concepts.cpp"
+      ],
+      "notes": "Complete and tested. __cpp_lib_ranges is not defined until the ranges library is complete (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -19946,15 +20167,21 @@
       "id": "fs.iterator.indirectly-copyable",
       "header": "<iterator>",
       "entity": "indirectly_copyable",
-      "status": "missing",
+      "status": "implemented",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_ranges",
         "value": 202302
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_traits.h",
+        "libstd/include/c++/v1/__etl/iterator_concepts.h"
+      ],
+      "test_paths": [
+        "test/libstd/iterator_concepts.cpp"
+      ],
+      "notes": "Complete and tested. __cpp_lib_ranges is not defined until the ranges library is complete (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -19965,15 +20192,21 @@
       "id": "fs.iterator.indirectly-copyable-storable",
       "header": "<iterator>",
       "entity": "indirectly_copyable_storable",
-      "status": "missing",
+      "status": "implemented",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_ranges",
         "value": 202302
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_traits.h",
+        "libstd/include/c++/v1/__etl/iterator_concepts.h"
+      ],
+      "test_paths": [
+        "test/libstd/iterator_concepts.cpp"
+      ],
+      "notes": "Complete and tested. __cpp_lib_ranges is not defined until the ranges library is complete (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -19984,15 +20217,21 @@
       "id": "fs.iterator.indirectly-swappable",
       "header": "<iterator>",
       "entity": "indirectly_swappable",
-      "status": "missing",
+      "status": "implemented",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_ranges",
         "value": 202302
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_traits.h",
+        "libstd/include/c++/v1/__etl/iterator_concepts.h"
+      ],
+      "test_paths": [
+        "test/libstd/iterator_concepts.cpp"
+      ],
+      "notes": "Complete and tested. __cpp_lib_ranges is not defined until the ranges library is complete (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -20003,15 +20242,21 @@
       "id": "fs.iterator.indirectly-comparable",
       "header": "<iterator>",
       "entity": "indirectly_comparable",
-      "status": "missing",
+      "status": "implemented",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_ranges",
         "value": 202302
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_traits.h",
+        "libstd/include/c++/v1/__etl/iterator_concepts.h"
+      ],
+      "test_paths": [
+        "test/libstd/iterator_concepts.cpp"
+      ],
+      "notes": "Complete and tested. __cpp_lib_ranges is not defined until the ranges library is complete (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -20022,15 +20267,21 @@
       "id": "fs.iterator.permutable",
       "header": "<iterator>",
       "entity": "permutable",
-      "status": "missing",
+      "status": "implemented",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_ranges",
         "value": 202302
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_traits.h",
+        "libstd/include/c++/v1/__etl/iterator_concepts.h"
+      ],
+      "test_paths": [
+        "test/libstd/iterator_concepts.cpp"
+      ],
+      "notes": "Complete and tested. __cpp_lib_ranges is not defined until the ranges library is complete (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -20041,15 +20292,21 @@
       "id": "fs.iterator.mergeable",
       "header": "<iterator>",
       "entity": "mergeable",
-      "status": "missing",
+      "status": "implemented",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_ranges",
         "value": 202302
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_traits.h",
+        "libstd/include/c++/v1/__etl/iterator_concepts.h"
+      ],
+      "test_paths": [
+        "test/libstd/iterator_concepts.cpp"
+      ],
+      "notes": "Complete and tested. __cpp_lib_ranges is not defined until the ranges library is complete (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -20060,15 +20317,21 @@
       "id": "fs.iterator.sortable",
       "header": "<iterator>",
       "entity": "sortable",
-      "status": "missing",
+      "status": "implemented",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_ranges",
         "value": 202302
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_traits.h",
+        "libstd/include/c++/v1/__etl/iterator_concepts.h"
+      ],
+      "test_paths": [
+        "test/libstd/iterator_concepts.cpp"
+      ],
+      "notes": "Complete and tested. __cpp_lib_ranges is not defined until the ranges library is complete (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -20079,14 +20342,18 @@
       "id": "fs.iterator.input-iterator-tag",
       "header": "<iterator>",
       "entity": "input_iterator_tag",
-      "status": "partial",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
       "source_paths": [
-        "libstd/include/c++/v1/__etl/iterator_traits.h"
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_traits.h",
+        "libstd/include/c++/v1/__etl/iterator_concepts.h"
       ],
-      "test_paths": [],
-      "notes": "A declaration exists but is not audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "test_paths": [
+        "test/libstd/iterator_concepts.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -20097,14 +20364,18 @@
       "id": "fs.iterator.output-iterator-tag",
       "header": "<iterator>",
       "entity": "output_iterator_tag",
-      "status": "partial",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
       "source_paths": [
-        "libstd/include/c++/v1/__etl/iterator_traits.h"
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_traits.h",
+        "libstd/include/c++/v1/__etl/iterator_concepts.h"
       ],
-      "test_paths": [],
-      "notes": "A declaration exists but is not audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "test_paths": [
+        "test/libstd/iterator_concepts.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -20115,14 +20386,18 @@
       "id": "fs.iterator.forward-iterator-tag",
       "header": "<iterator>",
       "entity": "forward_iterator_tag",
-      "status": "partial",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
       "source_paths": [
-        "libstd/include/c++/v1/__etl/iterator_traits.h"
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_traits.h",
+        "libstd/include/c++/v1/__etl/iterator_concepts.h"
       ],
-      "test_paths": [],
-      "notes": "A declaration exists but is not audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "test_paths": [
+        "test/libstd/iterator_concepts.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -20133,14 +20408,18 @@
       "id": "fs.iterator.bidirectional-iterator-tag",
       "header": "<iterator>",
       "entity": "bidirectional_iterator_tag",
-      "status": "partial",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
       "source_paths": [
-        "libstd/include/c++/v1/__etl/iterator_traits.h"
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_traits.h",
+        "libstd/include/c++/v1/__etl/iterator_concepts.h"
       ],
-      "test_paths": [],
-      "notes": "A declaration exists but is not audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "test_paths": [
+        "test/libstd/iterator_concepts.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -20151,14 +20430,18 @@
       "id": "fs.iterator.random-access-iterator-tag",
       "header": "<iterator>",
       "entity": "random_access_iterator_tag",
-      "status": "partial",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
       "source_paths": [
-        "libstd/include/c++/v1/__etl/iterator_traits.h"
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_traits.h",
+        "libstd/include/c++/v1/__etl/iterator_concepts.h"
       ],
-      "test_paths": [],
-      "notes": "A declaration exists but is not audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "test_paths": [
+        "test/libstd/iterator_concepts.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -20169,12 +20452,18 @@
       "id": "fs.iterator.contiguous-iterator-tag",
       "header": "<iterator>",
       "entity": "contiguous_iterator_tag",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_traits.h",
+        "libstd/include/c++/v1/__etl/iterator_concepts.h"
+      ],
+      "test_paths": [
+        "test/libstd/iterator_concepts.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -20185,14 +20474,17 @@
       "id": "fs.iterator.advance",
       "header": "<iterator>",
       "entity": "advance",
-      "status": "partial",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
       "source_paths": [
-        "libstd/include/c++/v1/iterator"
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_operations.h"
       ],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract. Existing subset requires full contract and feature-macro audit.",
+      "test_paths": [
+        "test/libstd/iterator_operations.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -20203,14 +20495,17 @@
       "id": "fs.iterator.distance",
       "header": "<iterator>",
       "entity": "distance",
-      "status": "partial",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
       "source_paths": [
-        "libstd/include/c++/v1/iterator"
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_operations.h"
       ],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract. Existing subset requires full contract and feature-macro audit.",
+      "test_paths": [
+        "test/libstd/iterator_operations.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -20221,14 +20516,17 @@
       "id": "fs.iterator.next",
       "header": "<iterator>",
       "entity": "next",
-      "status": "partial",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
       "source_paths": [
-        "libstd/include/c++/v1/iterator"
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_operations.h"
       ],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract. Existing subset requires full contract and feature-macro audit.",
+      "test_paths": [
+        "test/libstd/iterator_operations.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -20239,14 +20537,17 @@
       "id": "fs.iterator.prev",
       "header": "<iterator>",
       "entity": "prev",
-      "status": "partial",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
       "source_paths": [
-        "libstd/include/c++/v1/iterator"
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_operations.h"
       ],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract. Existing subset requires full contract and feature-macro audit.",
+      "test_paths": [
+        "test/libstd/iterator_operations.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -20257,15 +20558,20 @@
       "id": "fs.iterator.ranges-advance",
       "header": "<iterator>",
       "entity": "ranges::advance",
-      "status": "missing",
+      "status": "implemented",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_ranges",
         "value": 202302
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_operations.h"
+      ],
+      "test_paths": [
+        "test/libstd/iterator_operations.cpp"
+      ],
+      "notes": "Complete and tested. __cpp_lib_ranges is not defined until the ranges library is complete (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -20276,15 +20582,20 @@
       "id": "fs.iterator.ranges-distance",
       "header": "<iterator>",
       "entity": "ranges::distance",
-      "status": "missing",
+      "status": "implemented",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_ranges",
         "value": 202302
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_operations.h"
+      ],
+      "test_paths": [
+        "test/libstd/iterator_operations.cpp"
+      ],
+      "notes": "Complete and tested. __cpp_lib_ranges is not defined until the ranges library is complete (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -20295,15 +20606,20 @@
       "id": "fs.iterator.ranges-next",
       "header": "<iterator>",
       "entity": "ranges::next",
-      "status": "missing",
+      "status": "implemented",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_ranges",
         "value": 202302
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_operations.h"
+      ],
+      "test_paths": [
+        "test/libstd/iterator_operations.cpp"
+      ],
+      "notes": "Complete and tested. __cpp_lib_ranges is not defined until the ranges library is complete (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -20314,15 +20630,20 @@
       "id": "fs.iterator.ranges-prev",
       "header": "<iterator>",
       "entity": "ranges::prev",
-      "status": "missing",
+      "status": "implemented",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_ranges",
         "value": 202302
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_operations.h"
+      ],
+      "test_paths": [
+        "test/libstd/iterator_operations.cpp"
+      ],
+      "notes": "Complete and tested. __cpp_lib_ranges is not defined until the ranges library is complete (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -20333,14 +20654,17 @@
       "id": "fs.iterator.reverse-iterator",
       "header": "<iterator>",
       "entity": "reverse_iterator",
-      "status": "partial",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
       "source_paths": [
-        "libstd/include/c++/v1/iterator"
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_reverse.h"
       ],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract. Existing subset requires full contract and feature-macro audit.",
+      "test_paths": [
+        "test/libstd/iterator_adaptors.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -20351,14 +20675,17 @@
       "id": "fs.iterator.make-reverse-iterator",
       "header": "<iterator>",
       "entity": "make_reverse_iterator",
-      "status": "partial",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
       "source_paths": [
-        "libstd/include/c++/v1/__etl/iterator_utils.h"
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_reverse.h"
       ],
-      "test_paths": [],
-      "notes": "A declaration exists but is not audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "test_paths": [
+        "test/libstd/iterator_adaptors.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -20369,12 +20696,17 @@
       "id": "fs.iterator.disable-sized-sentinel-for-of-reverse-iterator-end",
       "header": "<iterator>",
       "entity": "disable_sized_sentinel_for<reverse_iterator>",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_reverse.h"
+      ],
+      "test_paths": [
+        "test/libstd/iterator_adaptors.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -20385,12 +20717,17 @@
       "id": "fs.iterator.back-insert-iterator",
       "header": "<iterator>",
       "entity": "back_insert_iterator",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_insert.h"
+      ],
+      "test_paths": [
+        "test/libstd/iterator_adaptors.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -20401,12 +20738,17 @@
       "id": "fs.iterator.back-inserter",
       "header": "<iterator>",
       "entity": "back_inserter",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_insert.h"
+      ],
+      "test_paths": [
+        "test/libstd/iterator_adaptors.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -20417,12 +20759,17 @@
       "id": "fs.iterator.front-insert-iterator",
       "header": "<iterator>",
       "entity": "front_insert_iterator",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_insert.h"
+      ],
+      "test_paths": [
+        "test/libstd/iterator_adaptors.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -20433,12 +20780,17 @@
       "id": "fs.iterator.front-inserter",
       "header": "<iterator>",
       "entity": "front_inserter",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_insert.h"
+      ],
+      "test_paths": [
+        "test/libstd/iterator_adaptors.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -20449,12 +20801,17 @@
       "id": "fs.iterator.insert-iterator",
       "header": "<iterator>",
       "entity": "insert_iterator",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_insert.h"
+      ],
+      "test_paths": [
+        "test/libstd/iterator_adaptors.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -20465,12 +20822,17 @@
       "id": "fs.iterator.inserter",
       "header": "<iterator>",
       "entity": "inserter",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_insert.h"
+      ],
+      "test_paths": [
+        "test/libstd/iterator_adaptors.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -20481,15 +20843,20 @@
       "id": "fs.iterator.iter-const-reference-t",
       "header": "<iterator>",
       "entity": "iter_const_reference_t",
-      "status": "missing",
+      "status": "implemented",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_ranges_as_const",
         "value": 202207
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_const.h"
+      ],
+      "test_paths": [
+        "test/libstd/iterator_adaptors.cpp"
+      ],
+      "notes": "Complete and tested. __cpp_lib_ranges_as_const is not defined until the ranges library is complete (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -20500,15 +20867,20 @@
       "id": "fs.iterator.const-iterator",
       "header": "<iterator>",
       "entity": "const_iterator",
-      "status": "missing",
+      "status": "implemented",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_ranges_as_const",
         "value": 202207
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_const.h"
+      ],
+      "test_paths": [
+        "test/libstd/iterator_adaptors.cpp"
+      ],
+      "notes": "Complete and tested. __cpp_lib_ranges_as_const is not defined until the ranges library is complete (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -20519,15 +20891,20 @@
       "id": "fs.iterator.const-sentinel",
       "header": "<iterator>",
       "entity": "const_sentinel",
-      "status": "missing",
+      "status": "implemented",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_ranges_as_const",
         "value": 202207
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_const.h"
+      ],
+      "test_paths": [
+        "test/libstd/iterator_adaptors.cpp"
+      ],
+      "notes": "Complete and tested. __cpp_lib_ranges_as_const is not defined until the ranges library is complete (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -20538,15 +20915,20 @@
       "id": "fs.iterator.basic-const-iterator",
       "header": "<iterator>",
       "entity": "basic_const_iterator",
-      "status": "missing",
+      "status": "implemented",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_ranges_as_const",
         "value": 202207
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_const.h"
+      ],
+      "test_paths": [
+        "test/libstd/iterator_adaptors.cpp"
+      ],
+      "notes": "Complete and tested. __cpp_lib_ranges_as_const is not defined until the ranges library is complete (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -20557,15 +20939,20 @@
       "id": "fs.iterator.common-type-of-basic-const-iterator-u-end",
       "header": "<iterator>",
       "entity": "common_type<basic_const_iterator,U>",
-      "status": "missing",
+      "status": "implemented",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_ranges_as_const",
         "value": 202207
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_const.h"
+      ],
+      "test_paths": [
+        "test/libstd/iterator_adaptors.cpp"
+      ],
+      "notes": "Complete and tested. __cpp_lib_ranges_as_const is not defined until the ranges library is complete (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -20576,15 +20963,20 @@
       "id": "fs.iterator.common-type-of-u-basic-const-iterator-end",
       "header": "<iterator>",
       "entity": "common_type<U,basic_const_iterator>",
-      "status": "missing",
+      "status": "implemented",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_ranges_as_const",
         "value": 202207
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_const.h"
+      ],
+      "test_paths": [
+        "test/libstd/iterator_adaptors.cpp"
+      ],
+      "notes": "Complete and tested. __cpp_lib_ranges_as_const is not defined until the ranges library is complete (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -20595,15 +20987,20 @@
       "id": "fs.iterator.common-type-of-basic-const-iterator-basic-const-iterator-end",
       "header": "<iterator>",
       "entity": "common_type<basic_const_iterator,basic_const_iterator>",
-      "status": "missing",
+      "status": "implemented",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_ranges_as_const",
         "value": 202207
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_const.h"
+      ],
+      "test_paths": [
+        "test/libstd/iterator_adaptors.cpp"
+      ],
+      "notes": "Complete and tested. __cpp_lib_ranges_as_const is not defined until the ranges library is complete (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -20614,15 +21011,20 @@
       "id": "fs.iterator.make-const-iterator",
       "header": "<iterator>",
       "entity": "make_const_iterator",
-      "status": "missing",
+      "status": "implemented",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_ranges_as_const",
         "value": 202207
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_const.h"
+      ],
+      "test_paths": [
+        "test/libstd/iterator_adaptors.cpp"
+      ],
+      "notes": "Complete and tested. __cpp_lib_ranges_as_const is not defined until the ranges library is complete (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -20633,15 +21035,20 @@
       "id": "fs.iterator.make-const-sentinel",
       "header": "<iterator>",
       "entity": "make_const_sentinel",
-      "status": "missing",
+      "status": "implemented",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_ranges_as_const",
         "value": 202207
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "source_paths": [
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_const.h"
+      ],
+      "test_paths": [
+        "test/libstd/iterator_adaptors.cpp"
+      ],
+      "notes": "Complete and tested. __cpp_lib_ranges_as_const is not defined until the ranges library is complete (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -20652,14 +21059,17 @@
       "id": "fs.iterator.move-iterator",
       "header": "<iterator>",
       "entity": "move_iterator",
-      "status": "partial",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
       "source_paths": [
-        "libstd/include/c++/v1/iterator"
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_move.h"
       ],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract. Existing subset requires full contract and feature-macro audit.",
+      "test_paths": [
+        "test/libstd/iterator_adaptors.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -20670,14 +21080,17 @@
       "id": "fs.iterator.make-move-iterator",
       "header": "<iterator>",
       "entity": "make_move_iterator",
-      "status": "partial",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
       "source_paths": [
-        "libstd/include/c++/v1/__etl/iterator_utils.h"
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_move.h"
       ],
-      "test_paths": [],
-      "notes": "A declaration exists but is not audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "test_paths": [
+        "test/libstd/iterator_adaptors.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -20688,12 +21101,17 @@
       "id": "fs.iterator.disable-sized-sentinel-for-of-move-iterator-end",
       "header": "<iterator>",
       "entity": "disable_sized_sentinel_for<move_iterator>",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_move.h"
+      ],
+      "test_paths": [
+        "test/libstd/iterator_adaptors.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -20704,12 +21122,17 @@
       "id": "fs.iterator.move-sentinel",
       "header": "<iterator>",
       "entity": "move_sentinel",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_move.h"
+      ],
+      "test_paths": [
+        "test/libstd/iterator_adaptors.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -20720,12 +21143,17 @@
       "id": "fs.iterator.common-iterator",
       "header": "<iterator>",
       "entity": "common_iterator",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_common.h"
+      ],
+      "test_paths": [
+        "test/libstd/iterator_sentinels.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -20736,12 +21164,17 @@
       "id": "fs.iterator.incrementable-traits-of-common-iterator-end",
       "header": "<iterator>",
       "entity": "incrementable_traits<common_iterator>",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_common.h"
+      ],
+      "test_paths": [
+        "test/libstd/iterator_sentinels.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -20752,12 +21185,17 @@
       "id": "fs.iterator.iterator-traits-of-common-iterator-end",
       "header": "<iterator>",
       "entity": "iterator_traits<common_iterator>",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_common.h"
+      ],
+      "test_paths": [
+        "test/libstd/iterator_sentinels.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -20768,12 +21206,17 @@
       "id": "fs.iterator.default-sentinel-t",
       "header": "<iterator>",
       "entity": "default_sentinel_t",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_counted.h"
+      ],
+      "test_paths": [
+        "test/libstd/iterator_sentinels.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -20784,12 +21227,17 @@
       "id": "fs.iterator.default-sentinel",
       "header": "<iterator>",
       "entity": "default_sentinel",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_counted.h"
+      ],
+      "test_paths": [
+        "test/libstd/iterator_sentinels.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -20800,12 +21248,17 @@
       "id": "fs.iterator.counted-iterator",
       "header": "<iterator>",
       "entity": "counted_iterator",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_counted.h"
+      ],
+      "test_paths": [
+        "test/libstd/iterator_sentinels.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -20816,12 +21269,17 @@
       "id": "fs.iterator.iterator-traits-of-counted-iterator-end",
       "header": "<iterator>",
       "entity": "iterator_traits<counted_iterator>",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_counted.h"
+      ],
+      "test_paths": [
+        "test/libstd/iterator_sentinels.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -20832,12 +21290,17 @@
       "id": "fs.iterator.unreachable-sentinel-t",
       "header": "<iterator>",
       "entity": "unreachable_sentinel_t",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_counted.h"
+      ],
+      "test_paths": [
+        "test/libstd/iterator_sentinels.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -20848,12 +21311,17 @@
       "id": "fs.iterator.unreachable-sentinel",
       "header": "<iterator>",
       "entity": "unreachable_sentinel",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_counted.h"
+      ],
+      "test_paths": [
+        "test/libstd/iterator_sentinels.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -20864,14 +21332,17 @@
       "id": "fs.iterator.begin",
       "header": "<iterator>",
       "entity": "begin",
-      "status": "partial",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
       "source_paths": [
-        "libstd/include/c++/v1/iterator"
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_access.h"
       ],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract. Existing subset requires full contract and feature-macro audit.",
+      "test_paths": [
+        "test/libstd/iterator_access.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -20882,14 +21353,17 @@
       "id": "fs.iterator.end",
       "header": "<iterator>",
       "entity": "end",
-      "status": "partial",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
       "source_paths": [
-        "libstd/include/c++/v1/iterator"
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_access.h"
       ],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract. Existing subset requires full contract and feature-macro audit.",
+      "test_paths": [
+        "test/libstd/iterator_access.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -20900,12 +21374,17 @@
       "id": "fs.iterator.cbegin",
       "header": "<iterator>",
       "entity": "cbegin",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_access.h"
+      ],
+      "test_paths": [
+        "test/libstd/iterator_access.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -20916,12 +21395,17 @@
       "id": "fs.iterator.cend",
       "header": "<iterator>",
       "entity": "cend",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_access.h"
+      ],
+      "test_paths": [
+        "test/libstd/iterator_access.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -20932,14 +21416,17 @@
       "id": "fs.iterator.rbegin",
       "header": "<iterator>",
       "entity": "rbegin",
-      "status": "partial",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
       "source_paths": [
-        "libstd/include/c++/v1/__etl/iterator_reverse.h"
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_access.h"
       ],
-      "test_paths": [],
-      "notes": "A declaration exists but is not audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "test_paths": [
+        "test/libstd/iterator_access.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -20950,14 +21437,17 @@
       "id": "fs.iterator.rend",
       "header": "<iterator>",
       "entity": "rend",
-      "status": "partial",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
       "source_paths": [
-        "libstd/include/c++/v1/__etl/iterator_reverse.h"
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_access.h"
       ],
-      "test_paths": [],
-      "notes": "A declaration exists but is not audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "test_paths": [
+        "test/libstd/iterator_access.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -20968,12 +21458,17 @@
       "id": "fs.iterator.crbegin",
       "header": "<iterator>",
       "entity": "crbegin",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_access.h"
+      ],
+      "test_paths": [
+        "test/libstd/iterator_access.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -20984,12 +21479,17 @@
       "id": "fs.iterator.crend",
       "header": "<iterator>",
       "entity": "crend",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_access.h"
+      ],
+      "test_paths": [
+        "test/libstd/iterator_access.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -21020,12 +21520,17 @@
       "id": "fs.iterator.ssize",
       "header": "<iterator>",
       "entity": "ssize",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_access.h"
+      ],
+      "test_paths": [
+        "test/libstd/iterator_access.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -21036,12 +21541,17 @@
       "id": "fs.iterator.empty",
       "header": "<iterator>",
       "entity": "empty",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_access.h"
+      ],
+      "test_paths": [
+        "test/libstd/iterator_access.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -21072,12 +21582,17 @@
       "id": "fs.iterator.operator-equal-reverse-iterator",
       "header": "<iterator>",
       "entity": "operator==(reverse_iterator)",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_reverse.h"
+      ],
+      "test_paths": [
+        "test/libstd/iterator_adaptors.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -21088,12 +21603,17 @@
       "id": "fs.iterator.operator-less-reverse-iterator",
       "header": "<iterator>",
       "entity": "operator<(reverse_iterator)",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_reverse.h"
+      ],
+      "test_paths": [
+        "test/libstd/iterator_adaptors.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -21104,12 +21624,17 @@
       "id": "fs.iterator.operator-greater-reverse-iterator",
       "header": "<iterator>",
       "entity": "operator>(reverse_iterator)",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_reverse.h"
+      ],
+      "test_paths": [
+        "test/libstd/iterator_adaptors.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -21120,12 +21645,17 @@
       "id": "fs.iterator.operator-less-equal-reverse-iterator",
       "header": "<iterator>",
       "entity": "operator<=(reverse_iterator)",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_reverse.h"
+      ],
+      "test_paths": [
+        "test/libstd/iterator_adaptors.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -21136,12 +21666,17 @@
       "id": "fs.iterator.operator-greater-equal-reverse-iterator",
       "header": "<iterator>",
       "entity": "operator>=(reverse_iterator)",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_reverse.h"
+      ],
+      "test_paths": [
+        "test/libstd/iterator_adaptors.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -21152,12 +21687,17 @@
       "id": "fs.iterator.operator-spaceship-reverse-iterator",
       "header": "<iterator>",
       "entity": "operator<=>(reverse_iterator)",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_reverse.h"
+      ],
+      "test_paths": [
+        "test/libstd/iterator_adaptors.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -21168,12 +21708,17 @@
       "id": "fs.iterator.operator-minus-reverse-iterator",
       "header": "<iterator>",
       "entity": "operator-(reverse_iterator)",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_reverse.h"
+      ],
+      "test_paths": [
+        "test/libstd/iterator_adaptors.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -21184,12 +21729,17 @@
       "id": "fs.iterator.operator-plus-reverse-iterator",
       "header": "<iterator>",
       "entity": "operator+(reverse_iterator)",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_reverse.h"
+      ],
+      "test_paths": [
+        "test/libstd/iterator_adaptors.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -21200,12 +21750,17 @@
       "id": "fs.iterator.operator-equal-move-iterator",
       "header": "<iterator>",
       "entity": "operator==(move_iterator)",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_move.h"
+      ],
+      "test_paths": [
+        "test/libstd/iterator_adaptors.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -21216,12 +21771,17 @@
       "id": "fs.iterator.operator-less-move-iterator",
       "header": "<iterator>",
       "entity": "operator<(move_iterator)",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_move.h"
+      ],
+      "test_paths": [
+        "test/libstd/iterator_adaptors.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -21232,12 +21792,17 @@
       "id": "fs.iterator.operator-greater-move-iterator",
       "header": "<iterator>",
       "entity": "operator>(move_iterator)",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_move.h"
+      ],
+      "test_paths": [
+        "test/libstd/iterator_adaptors.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -21248,12 +21813,17 @@
       "id": "fs.iterator.operator-less-equal-move-iterator",
       "header": "<iterator>",
       "entity": "operator<=(move_iterator)",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_move.h"
+      ],
+      "test_paths": [
+        "test/libstd/iterator_adaptors.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -21264,12 +21834,17 @@
       "id": "fs.iterator.operator-greater-equal-move-iterator",
       "header": "<iterator>",
       "entity": "operator>=(move_iterator)",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_move.h"
+      ],
+      "test_paths": [
+        "test/libstd/iterator_adaptors.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -21280,12 +21855,17 @@
       "id": "fs.iterator.operator-spaceship-move-iterator",
       "header": "<iterator>",
       "entity": "operator<=>(move_iterator)",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_move.h"
+      ],
+      "test_paths": [
+        "test/libstd/iterator_adaptors.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -21296,12 +21876,17 @@
       "id": "fs.iterator.operator-minus-move-iterator",
       "header": "<iterator>",
       "entity": "operator-(move_iterator)",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_move.h"
+      ],
+      "test_paths": [
+        "test/libstd/iterator_adaptors.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -21312,12 +21897,17 @@
       "id": "fs.iterator.operator-plus-move-iterator",
       "header": "<iterator>",
       "entity": "operator+(move_iterator)",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_move.h"
+      ],
+      "test_paths": [
+        "test/libstd/iterator_adaptors.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -21328,12 +21918,17 @@
       "id": "fs.iterator.reverse-iterator-hidden-friend-iter-move",
       "header": "<iterator>",
       "entity": "reverse_iterator hidden friend iter_move",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "All hidden friend overloads, including sentinel operands; indirect obligation of [freestanding.item]. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_reverse.h"
+      ],
+      "test_paths": [
+        "test/libstd/iterator_adaptors.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "freestanding.item; reverse.iterator",
@@ -21344,12 +21939,17 @@
       "id": "fs.iterator.reverse-iterator-hidden-friend-iter-swap",
       "header": "<iterator>",
       "entity": "reverse_iterator hidden friend iter_swap",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "All hidden friend overloads, including sentinel operands; indirect obligation of [freestanding.item]. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_reverse.h"
+      ],
+      "test_paths": [
+        "test/libstd/iterator_adaptors.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "freestanding.item; reverse.iterator",
@@ -21360,12 +21960,17 @@
       "id": "fs.iterator.move-iterator-hidden-friend-iter-move",
       "header": "<iterator>",
       "entity": "move_iterator hidden friend iter_move",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "All hidden friend overloads, including sentinel operands; indirect obligation of [freestanding.item]. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_move.h"
+      ],
+      "test_paths": [
+        "test/libstd/iterator_adaptors.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "freestanding.item; move.iterator",
@@ -21376,12 +21981,17 @@
       "id": "fs.iterator.move-iterator-hidden-friend-iter-swap",
       "header": "<iterator>",
       "entity": "move_iterator hidden friend iter_swap",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "All hidden friend overloads, including sentinel operands; indirect obligation of [freestanding.item]. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_move.h"
+      ],
+      "test_paths": [
+        "test/libstd/iterator_adaptors.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "freestanding.item; move.iterator",
@@ -21392,12 +22002,17 @@
       "id": "fs.iterator.move-iterator-hidden-friend-operator-equal",
       "header": "<iterator>",
       "entity": "move_iterator hidden friend operator==",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "All hidden friend overloads, including sentinel operands; indirect obligation of [freestanding.item]. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_move.h"
+      ],
+      "test_paths": [
+        "test/libstd/iterator_adaptors.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "freestanding.item; move.iterator",
@@ -21408,12 +22023,17 @@
       "id": "fs.iterator.move-iterator-hidden-friend-operator-minus",
       "header": "<iterator>",
       "entity": "move_iterator hidden friend operator-",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "All hidden friend overloads, including sentinel operands; indirect obligation of [freestanding.item]. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_move.h"
+      ],
+      "test_paths": [
+        "test/libstd/iterator_adaptors.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "freestanding.item; move.iterator",
@@ -21424,15 +22044,20 @@
       "id": "fs.iterator.basic-const-iterator-hidden-friend-operator-less",
       "header": "<iterator>",
       "entity": "basic_const_iterator hidden friend operator<",
-      "status": "missing",
+      "status": "implemented",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_ranges_as_const",
         "value": 202207
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "All hidden friend overloads, including sentinel operands; indirect obligation of [freestanding.item].",
+      "source_paths": [
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_const.h"
+      ],
+      "test_paths": [
+        "test/libstd/iterator_adaptors.cpp"
+      ],
+      "notes": "Complete and tested. __cpp_lib_ranges_as_const is not defined until the ranges library is complete (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "freestanding.item; const.iterators",
@@ -21443,15 +22068,20 @@
       "id": "fs.iterator.basic-const-iterator-hidden-friend-operator-greater",
       "header": "<iterator>",
       "entity": "basic_const_iterator hidden friend operator>",
-      "status": "missing",
+      "status": "implemented",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_ranges_as_const",
         "value": 202207
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "All hidden friend overloads, including sentinel operands; indirect obligation of [freestanding.item].",
+      "source_paths": [
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_const.h"
+      ],
+      "test_paths": [
+        "test/libstd/iterator_adaptors.cpp"
+      ],
+      "notes": "Complete and tested. __cpp_lib_ranges_as_const is not defined until the ranges library is complete (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "freestanding.item; const.iterators",
@@ -21462,15 +22092,20 @@
       "id": "fs.iterator.basic-const-iterator-hidden-friend-operator-less-equal",
       "header": "<iterator>",
       "entity": "basic_const_iterator hidden friend operator<=",
-      "status": "missing",
+      "status": "implemented",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_ranges_as_const",
         "value": 202207
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "All hidden friend overloads, including sentinel operands; indirect obligation of [freestanding.item].",
+      "source_paths": [
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_const.h"
+      ],
+      "test_paths": [
+        "test/libstd/iterator_adaptors.cpp"
+      ],
+      "notes": "Complete and tested. __cpp_lib_ranges_as_const is not defined until the ranges library is complete (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "freestanding.item; const.iterators",
@@ -21481,15 +22116,20 @@
       "id": "fs.iterator.basic-const-iterator-hidden-friend-operator-greater-equal",
       "header": "<iterator>",
       "entity": "basic_const_iterator hidden friend operator>=",
-      "status": "missing",
+      "status": "implemented",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_ranges_as_const",
         "value": 202207
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "All hidden friend overloads, including sentinel operands; indirect obligation of [freestanding.item].",
+      "source_paths": [
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_const.h"
+      ],
+      "test_paths": [
+        "test/libstd/iterator_adaptors.cpp"
+      ],
+      "notes": "Complete and tested. __cpp_lib_ranges_as_const is not defined until the ranges library is complete (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "freestanding.item; const.iterators",
@@ -21500,15 +22140,20 @@
       "id": "fs.iterator.basic-const-iterator-hidden-friend-operator-plus",
       "header": "<iterator>",
       "entity": "basic_const_iterator hidden friend operator+",
-      "status": "missing",
+      "status": "implemented",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_ranges_as_const",
         "value": 202207
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "All hidden friend overloads, including sentinel operands; indirect obligation of [freestanding.item].",
+      "source_paths": [
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_const.h"
+      ],
+      "test_paths": [
+        "test/libstd/iterator_adaptors.cpp"
+      ],
+      "notes": "Complete and tested. __cpp_lib_ranges_as_const is not defined until the ranges library is complete (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "freestanding.item; const.iterators",
@@ -21519,15 +22164,20 @@
       "id": "fs.iterator.basic-const-iterator-hidden-friend-operator-minus",
       "header": "<iterator>",
       "entity": "basic_const_iterator hidden friend operator-",
-      "status": "missing",
+      "status": "implemented",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_ranges_as_const",
         "value": 202207
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "All hidden friend overloads, including sentinel operands; indirect obligation of [freestanding.item].",
+      "source_paths": [
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_const.h"
+      ],
+      "test_paths": [
+        "test/libstd/iterator_adaptors.cpp"
+      ],
+      "notes": "Complete and tested. __cpp_lib_ranges_as_const is not defined until the ranges library is complete (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "freestanding.item; const.iterators",
@@ -21538,15 +22188,20 @@
       "id": "fs.iterator.basic-const-iterator-hidden-friend-iter-move",
       "header": "<iterator>",
       "entity": "basic_const_iterator hidden friend iter_move",
-      "status": "missing",
+      "status": "implemented",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_ranges_as_const",
         "value": 202207
       },
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "All hidden friend overloads, including sentinel operands; indirect obligation of [freestanding.item].",
+      "source_paths": [
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_const.h"
+      ],
+      "test_paths": [
+        "test/libstd/iterator_adaptors.cpp"
+      ],
+      "notes": "Complete and tested. __cpp_lib_ranges_as_const is not defined until the ranges library is complete (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "freestanding.item; const.iterators",
@@ -21557,12 +22212,17 @@
       "id": "fs.iterator.common-iterator-hidden-friend-operator-equal",
       "header": "<iterator>",
       "entity": "common_iterator hidden friend operator==",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "All hidden friend overloads, including sentinel operands; indirect obligation of [freestanding.item]. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_common.h"
+      ],
+      "test_paths": [
+        "test/libstd/iterator_sentinels.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "freestanding.item; common.iterator",
@@ -21573,12 +22233,17 @@
       "id": "fs.iterator.common-iterator-hidden-friend-operator-minus",
       "header": "<iterator>",
       "entity": "common_iterator hidden friend operator-",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "All hidden friend overloads, including sentinel operands; indirect obligation of [freestanding.item]. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_common.h"
+      ],
+      "test_paths": [
+        "test/libstd/iterator_sentinels.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "freestanding.item; common.iterator",
@@ -21589,12 +22254,17 @@
       "id": "fs.iterator.common-iterator-hidden-friend-iter-move",
       "header": "<iterator>",
       "entity": "common_iterator hidden friend iter_move",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "All hidden friend overloads, including sentinel operands; indirect obligation of [freestanding.item]. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_common.h"
+      ],
+      "test_paths": [
+        "test/libstd/iterator_sentinels.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "freestanding.item; common.iterator",
@@ -21605,12 +22275,17 @@
       "id": "fs.iterator.common-iterator-hidden-friend-iter-swap",
       "header": "<iterator>",
       "entity": "common_iterator hidden friend iter_swap",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "All hidden friend overloads, including sentinel operands; indirect obligation of [freestanding.item]. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_common.h"
+      ],
+      "test_paths": [
+        "test/libstd/iterator_sentinels.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "freestanding.item; common.iterator",
@@ -21621,12 +22296,17 @@
       "id": "fs.iterator.counted-iterator-hidden-friend-operator-equal",
       "header": "<iterator>",
       "entity": "counted_iterator hidden friend operator==",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "All hidden friend overloads, including sentinel operands; indirect obligation of [freestanding.item]. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_counted.h"
+      ],
+      "test_paths": [
+        "test/libstd/iterator_sentinels.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "freestanding.item; counted.iterator",
@@ -21637,12 +22317,17 @@
       "id": "fs.iterator.counted-iterator-hidden-friend-operator-spaceship",
       "header": "<iterator>",
       "entity": "counted_iterator hidden friend operator<=>",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "All hidden friend overloads, including sentinel operands; indirect obligation of [freestanding.item]. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_counted.h"
+      ],
+      "test_paths": [
+        "test/libstd/iterator_sentinels.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "freestanding.item; counted.iterator",
@@ -21653,12 +22338,17 @@
       "id": "fs.iterator.counted-iterator-hidden-friend-operator-plus",
       "header": "<iterator>",
       "entity": "counted_iterator hidden friend operator+",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "All hidden friend overloads, including sentinel operands; indirect obligation of [freestanding.item]. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_counted.h"
+      ],
+      "test_paths": [
+        "test/libstd/iterator_sentinels.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "freestanding.item; counted.iterator",
@@ -21669,12 +22359,17 @@
       "id": "fs.iterator.counted-iterator-hidden-friend-operator-minus",
       "header": "<iterator>",
       "entity": "counted_iterator hidden friend operator-",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "All hidden friend overloads, including sentinel operands; indirect obligation of [freestanding.item]. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_counted.h"
+      ],
+      "test_paths": [
+        "test/libstd/iterator_sentinels.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "freestanding.item; counted.iterator",
@@ -21685,12 +22380,17 @@
       "id": "fs.iterator.counted-iterator-hidden-friend-iter-move",
       "header": "<iterator>",
       "entity": "counted_iterator hidden friend iter_move",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "All hidden friend overloads, including sentinel operands; indirect obligation of [freestanding.item]. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_counted.h"
+      ],
+      "test_paths": [
+        "test/libstd/iterator_sentinels.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "freestanding.item; counted.iterator",
@@ -21701,12 +22401,17 @@
       "id": "fs.iterator.counted-iterator-hidden-friend-iter-swap",
       "header": "<iterator>",
       "entity": "counted_iterator hidden friend iter_swap",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "All hidden friend overloads, including sentinel operands; indirect obligation of [freestanding.item]. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_counted.h"
+      ],
+      "test_paths": [
+        "test/libstd/iterator_sentinels.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "freestanding.item; counted.iterator",
@@ -21717,12 +22422,17 @@
       "id": "fs.iterator.unreachable-sentinel-t-hidden-friend-operator-equal",
       "header": "<iterator>",
       "entity": "unreachable_sentinel_t hidden friend operator==",
-      "status": "missing",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
-      "source_paths": [],
-      "test_paths": [],
-      "notes": "All hidden friend overloads, including sentinel operands; indirect obligation of [freestanding.item]. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "source_paths": [
+        "libstd/include/c++/v1/iterator",
+        "libstd/include/c++/v1/__etl/iterator_counted.h"
+      ],
+      "test_paths": [
+        "test/libstd/iterator_sentinels.cpp"
+      ],
+      "notes": "Complete N4950 contract, tested. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "N4950",
         "section": "freestanding.item; unreachable.sentinel",
@@ -21733,15 +22443,17 @@
       "id": "fs.ranges.ranges-begin",
       "header": "<ranges>",
       "entity": "ranges::begin",
-      "status": "missing",
+      "status": "partial",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_ranges",
         "value": 202302
       },
-      "source_paths": [],
+      "source_paths": [
+        "libstd/include/c++/v1/__etl/ranges_access.h"
+      ],
       "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "notes": "Provided for <iterator>; <ranges> does not exist yet and the entity is not audited or tested on its own (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -21752,15 +22464,17 @@
       "id": "fs.ranges.ranges-end",
       "header": "<ranges>",
       "entity": "ranges::end",
-      "status": "missing",
+      "status": "partial",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_ranges",
         "value": 202302
       },
-      "source_paths": [],
+      "source_paths": [
+        "libstd/include/c++/v1/__etl/ranges_access.h"
+      ],
       "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "notes": "Provided for <iterator>; <ranges> does not exist yet and the entity is not audited or tested on its own (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -21885,15 +22599,17 @@
       "id": "fs.ranges.ranges-size",
       "header": "<ranges>",
       "entity": "ranges::size",
-      "status": "missing",
+      "status": "partial",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_ranges",
         "value": 202302
       },
-      "source_paths": [],
+      "source_paths": [
+        "libstd/include/c++/v1/__etl/ranges_access.h"
+      ],
       "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "notes": "Provided for <iterator>; <ranges> does not exist yet and the entity is not audited or tested on its own (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -21980,15 +22696,17 @@
       "id": "fs.ranges.ranges-range",
       "header": "<ranges>",
       "entity": "ranges::range",
-      "status": "missing",
+      "status": "partial",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_ranges",
         "value": 202302
       },
-      "source_paths": [],
+      "source_paths": [
+        "libstd/include/c++/v1/__etl/ranges_access.h"
+      ],
       "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "notes": "Provided for <iterator>; <ranges> does not exist yet and the entity is not audited or tested on its own (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -21999,15 +22717,17 @@
       "id": "fs.ranges.ranges-enable-borrowed-range",
       "header": "<ranges>",
       "entity": "ranges::enable_borrowed_range",
-      "status": "missing",
+      "status": "partial",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_ranges",
         "value": 202302
       },
-      "source_paths": [],
+      "source_paths": [
+        "libstd/include/c++/v1/__etl/ranges_access.h"
+      ],
       "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "notes": "Provided for <iterator>; <ranges> does not exist yet and the entity is not audited or tested on its own (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -22018,15 +22738,17 @@
       "id": "fs.ranges.ranges-borrowed-range",
       "header": "<ranges>",
       "entity": "ranges::borrowed_range",
-      "status": "missing",
+      "status": "partial",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_ranges",
         "value": 202302
       },
-      "source_paths": [],
+      "source_paths": [
+        "libstd/include/c++/v1/__etl/ranges_access.h"
+      ],
       "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "notes": "Provided for <iterator>; <ranges> does not exist yet and the entity is not audited or tested on its own (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -22037,15 +22759,17 @@
       "id": "fs.ranges.ranges-iterator-t",
       "header": "<ranges>",
       "entity": "ranges::iterator_t",
-      "status": "missing",
+      "status": "partial",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_ranges",
         "value": 202302
       },
-      "source_paths": [],
+      "source_paths": [
+        "libstd/include/c++/v1/__etl/ranges_access.h"
+      ],
       "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "notes": "Provided for <iterator>; <ranges> does not exist yet and the entity is not audited or tested on its own (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -22056,15 +22780,17 @@
       "id": "fs.ranges.ranges-sentinel-t",
       "header": "<ranges>",
       "entity": "ranges::sentinel_t",
-      "status": "missing",
+      "status": "partial",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_ranges",
         "value": 202302
       },
-      "source_paths": [],
+      "source_paths": [
+        "libstd/include/c++/v1/__etl/ranges_access.h"
+      ],
       "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "notes": "Provided for <iterator>; <ranges> does not exist yet and the entity is not audited or tested on its own (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -22113,15 +22839,17 @@
       "id": "fs.ranges.ranges-range-difference-t",
       "header": "<ranges>",
       "entity": "ranges::range_difference_t",
-      "status": "missing",
+      "status": "partial",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_ranges",
         "value": 202302
       },
-      "source_paths": [],
+      "source_paths": [
+        "libstd/include/c++/v1/__etl/ranges_access.h"
+      ],
       "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "notes": "Provided for <iterator>; <ranges> does not exist yet and the entity is not audited or tested on its own (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -22246,15 +22974,17 @@
       "id": "fs.ranges.ranges-disable-sized-range",
       "header": "<ranges>",
       "entity": "ranges::disable_sized_range",
-      "status": "missing",
+      "status": "partial",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_ranges",
         "value": 202302
       },
-      "source_paths": [],
+      "source_paths": [
+        "libstd/include/c++/v1/__etl/ranges_access.h"
+      ],
       "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "notes": "Provided for <iterator>; <ranges> does not exist yet and the entity is not audited or tested on its own (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -22265,15 +22995,17 @@
       "id": "fs.ranges.ranges-sized-range",
       "header": "<ranges>",
       "entity": "ranges::sized_range",
-      "status": "missing",
+      "status": "partial",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_ranges",
         "value": 202302
       },
-      "source_paths": [],
+      "source_paths": [
+        "libstd/include/c++/v1/__etl/ranges_access.h"
+      ],
       "test_paths": [],
-      "notes": "Not yet audited against the complete normative contract; no verification claimed.",
+      "notes": "Provided for <iterator>; <ranges> does not exist yet and the entity is not audited or tested on its own (#138).",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",

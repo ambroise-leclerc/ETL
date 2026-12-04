@@ -128,33 +128,42 @@ template <typename T1, typename T2>
 using basic_reference_t = typename basic_common_reference<unqualified<T1>, unqualified<T2>, qualifiers<T1>::template apply,
                                                           qualifiers<T2>::template apply>::type;
 
-template <int Rank> struct rank : rank<Rank - 1> {};
-template <> struct rank<0> {};
-template <typename T> struct found {
-    using type = T;
-};
-struct not_found {};
-
 /// A pointer to the referred type of From converts to a pointer to the one of To: no conversion function or temporary
 template <typename From, typename To>
 concept pointer_compatible =
     implicitly_convertible<typename std::remove_reference<From>::type *, typename std::remove_reference<To>::type *>;
 
+// The rules are tried one at a time: a later one is not even substituted when an earlier one applies, as its
+// substitution may recurse (common_type of a type which has a constrained common_type specialization).
+template <typename T1, typename T2> struct reference_by_common_type : std::common_type<T1, T2> {};
+
+template <typename T1, typename T2> struct reference_by_conditional : reference_by_common_type<T1, T2> {};
 template <typename T1, typename T2>
-    requires is_reference<T1>::value && is_reference<T2>::value && pointer_compatible<T1, common_ref_t<T1, T2>> &&
-             pointer_compatible<T2, common_ref_t<T1, T2>>
-found<common_ref_t<T1, T2>> select_reference(rank<3>);
-template <typename T1, typename T2> found<basic_reference_t<T1, T2>> select_reference(rank<2>);
-template <typename T1, typename T2> found<conditional_result<T1, T2>> select_reference(rank<1>);
-template <typename T1, typename T2> found<typename std::common_type<T1, T2>::type> select_reference(rank<0>);
-template <typename T1, typename T2> not_found select_reference(...);
+    requires requires { typename conditional_result<T1, T2>; }
+struct reference_by_conditional<T1, T2> {
+    using type = conditional_result<T1, T2>;
+};
+
+template <typename T1, typename T2> struct reference_by_basic : reference_by_conditional<T1, T2> {};
+template <typename T1, typename T2>
+    requires requires { typename basic_reference_t<T1, T2>; }
+struct reference_by_basic<T1, T2> {
+    using type = basic_reference_t<T1, T2>;
+};
+
+template <typename T1, typename T2> struct reference_of_two : reference_by_basic<T1, T2> {};
+template <typename T1, typename T2>
+    requires is_reference<T1>::value && is_reference<T2>::value && requires { typename common_ref_t<T1, T2>; } &&
+             pointer_compatible<T1, common_ref_t<T1, T2>> && pointer_compatible<T2, common_ref_t<T1, T2>>
+struct reference_of_two<T1, T2> {
+    using type = common_ref_t<T1, T2>;
+};
 
 template <typename... T> struct common_reference_impl {};
 template <typename T> struct common_reference_impl<T> {
     using type = T;
 };
-template <typename T1, typename T2>
-struct common_reference_impl<T1, T2> : decltype(__etl::select_reference<T1, T2>(rank<3>{})) {};
+template <typename T1, typename T2> struct common_reference_impl<T1, T2> : reference_of_two<T1, T2> {};
 template <typename T1, typename T2, typename T3, typename... R>
     requires requires { typename std::common_reference<T1, T2>::type; }
 struct common_reference_impl<T1, T2, T3, R...> : std::common_reference<typename std::common_reference<T1, T2>::type, T3, R...> {

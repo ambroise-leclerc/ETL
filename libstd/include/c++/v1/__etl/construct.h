@@ -50,7 +50,6 @@ template <typename ForwardIt, typename Size> constexpr ForwardIt destroy_n(Forwa
     return first;
 }
 
-namespace ranges {
 namespace __etl {
 struct construct_at_fn {
     template <typename T, typename... Args>
@@ -68,6 +67,8 @@ struct destroy_at_fn {
     }
 };
 } // namespace __etl
+
+namespace ranges {
 inline constexpr __etl::construct_at_fn construct_at{};
 inline constexpr __etl::destroy_at_fn destroy_at{};
 } // namespace ranges

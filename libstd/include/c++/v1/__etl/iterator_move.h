@@ -1,104 +1,197 @@
-/// @file iterator_reverse.h
-/// @data 19/04/2014 22:46:53
-/// @author Ambroise Leclerc
-/// @brief Provides definition for reverse_iterator adaptor.
-//
-// Copyright (c) 2014, Ambroise Leclerc
-//   All rights reserved.
-//
-//   Redistribution and use in source and binary forms, with or without
-//   modification, are permitted provided that the following conditions are met:
-//
-//   * Redistributions of source code must retain the above copyright
-//     notice, this list of conditions and the following disclaimer.
-//   * Redistributions in binary form must reproduce the above copyright
-//     notice, this list of conditions and the following disclaimer in
-//     the documentation and/or other materials provided with the
-//     distribution.
-//   * Neither the name of the copyright holders nor the names of
-//     contributors may be used to endorse or promote products derived
-//     from this software without specific prior written permission.
-//
-//  THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS 'AS IS'
-//  AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
-//  IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
-//  ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS BE
-//  LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
-//  CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
-//  SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
-//  INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
-//  CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
-//  ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
-//  POSSIBILITY OF SUCH DAMAGE.
 #pragma once
 
+// std::move_iterator and std::move_sentinel ([move.iterators])
+
+#include "../compare"
+#include "iterator_concepts.h"
+
 namespace std {
-  
-template<typename Iterator>
-class move_iterator {
- public:
-  using iterator_type     = Iterator;
-  using iterator_category = typename iterator_traits<iterator_type>::iterator_category;
-  using value_type        = typename iterator_traits<iterator_type>::value_type;
-  using difference_type   = typename iterator_traits<iterator_type>::difference_type;
-  using pointer           = typename iterator_traits<iterator_type>::pointer;
-  using reference         = value_type&&;
-  
-  /// Constructs a move iterator that points to no object.
-  move_iterator() : current_() {}
-  
-  /// Constructs a move iterator from some original operator it.
-  explicit move_iterator(iterator_type it) : current_(it) {}
-  
-  /// Constructs a move iterator from some other move iterator.
-  template <class Iter>
-  move_iterator(const move_iterator<Iter>& rev_it) : current_(rev_it.base()) {}
-  
-  /// Returns a copy of the base iterator.  
-  iterator_type base() const { return current_; }
-  
-  /// Returns a reference to the element pointed by the iterator.
-  reference operator*() const { return static_cast<reference>(*current_); }
-  pointer operator->() const { return &(operator*()); }
-  
-  move_iterator<Iterator> operator+(difference_type n) const { return move_iterator<Iterator>(current_ + n); }
-  move_iterator<Iterator> operator-(difference_type n) const { return move_iterator<Iterator>(current_ - n); }
-  move_iterator<Iterator>& operator+=(difference_type n) const { current_ += n; return *this; }
-  move_iterator<Iterator>& operator-=(difference_type n) const { current_ -= n; return *this; }
-  move_iterator<Iterator>& operator++() { ++current_; return *this; }
-  move_iterator<Iterator>& operator--() { --current_; return *this; }
-  move_iterator<Iterator>& operator++(int) { move_iterator<Iterator> tmp = *this; ++current_; return tmp; }
-  move_iterator<Iterator>& operator--(int) { move_iterator<Iterator> tmp = *this; --current_; return tmp; }
-  reference operator[](difference_type n) const { return *(*this + n); }
-      
- protected:
-  Iterator current_;
-};  
 
-// Non member relation operators
-template<typename Iterator1, typename Iterator2>
-bool operator==(const move_iterator<Iterator1>& lhs,
-                const move_iterator<Iterator2>& rhs) { return lhs.base() == rhs.base(); }  
+namespace __etl {
+// iterator_category only when the base iterator has one
+template <typename I> struct move_iterator_category {};
+template <typename I>
+    requires requires { typename iterator_traits<I>::iterator_category; }
+struct move_iterator_category<I> {
+    using iterator_category =
+        conditional_t<derived_from<typename iterator_traits<I>::iterator_category, random_access_iterator_tag>,
+                      random_access_iterator_tag, typename iterator_traits<I>::iterator_category>;
+};
+template <typename I>
+using move_concept = conditional_t<random_access_iterator<I>, random_access_iterator_tag,
+                                   conditional_t<bidirectional_iterator<I>, bidirectional_iterator_tag,
+                                                 conditional_t<forward_iterator<I>, forward_iterator_tag, input_iterator_tag>>>;
+} // namespace __etl
 
-template<typename Iterator1, typename Iterator2>
-bool operator!=(const move_iterator<Iterator1>& lhs,
-                const move_iterator<Iterator2>& rhs) { return lhs.base() =! rhs.base(); }  
+template <semiregular S> class move_sentinel {
+public:
+    constexpr move_sentinel() : last() {}
+    constexpr explicit move_sentinel(S s) : last(std::move(s)) {}
+    template <typename S2>
+        requires convertible_to<const S2 &, S>
+    constexpr move_sentinel(const move_sentinel<S2> &s) : last(s.base()) {}
+    template <typename S2>
+        requires assignable_from<S &, const S2 &>
+    constexpr move_sentinel &operator=(const move_sentinel<S2> &s) {
+        last = s.base();
+        return *this;
+    }
+    constexpr S base() const { return last; }
 
-template<typename Iterator1, typename Iterator2>
-bool operator<(const move_iterator<Iterator1>& lhs,
-               const move_iterator<Iterator2>& rhs) { return lhs.base() > rhs.base(); }  
+private:
+    S last;
+};
 
-template<typename Iterator1, typename Iterator2>
-bool operator<=(const move_iterator<Iterator1>& lhs,
-                const move_iterator<Iterator2>& rhs) { return lhs.base() >= rhs.base(); }  
+template <typename Iterator> class move_iterator : public __etl::move_iterator_category<Iterator> {
+public:
+    using iterator_type = Iterator;
+    using iterator_concept = __etl::move_concept<Iterator>;
+    using value_type = iter_value_t<Iterator>;
+    using difference_type = iter_difference_t<Iterator>;
+    using pointer = Iterator;
+    using reference = iter_rvalue_reference_t<Iterator>;
 
-template<typename Iterator1, typename Iterator2>
-bool operator>(const move_iterator<Iterator1>& lhs,
-               const move_iterator<Iterator2>& rhs) { return lhs.base() < rhs.base(); }  
+    constexpr move_iterator() : current() {}
+    constexpr explicit move_iterator(Iterator i) : current(std::move(i)) {}
+    template <typename U>
+        requires(!is_same_v<U, Iterator>) && convertible_to<const U &, Iterator>
+    constexpr move_iterator(const move_iterator<U> &u) : current(u.base()) {}
+    template <typename U>
+        requires(!is_same_v<U, Iterator>) && convertible_to<const U &, Iterator> && assignable_from<Iterator &, const U &>
+    constexpr move_iterator &operator=(const move_iterator<U> &u) {
+        current = u.base();
+        return *this;
+    }
 
-template<typename Iterator1, typename Iterator2>
-bool operator>=(const move_iterator<Iterator1>& lhs,
-                const move_iterator<Iterator2>& rhs) { return lhs.base() <= rhs.base(); }  
+    constexpr const Iterator &base() const & noexcept { return current; }
+    constexpr Iterator base() && { return std::move(current); }
 
-}; // namespace std
+    constexpr reference operator*() const { return ranges::iter_move(current); }
+    constexpr reference operator[](difference_type n) const { return ranges::iter_move(current + n); }
 
+    constexpr move_iterator &operator++() {
+        ++current;
+        return *this;
+    }
+    constexpr auto operator++(int) {
+        if constexpr (forward_iterator<Iterator>) {
+            move_iterator tmp = *this;
+            ++current;
+            return tmp;
+        } else {
+            ++current;
+        }
+    }
+    constexpr move_iterator &operator--() {
+        --current;
+        return *this;
+    }
+    constexpr move_iterator operator--(int) {
+        move_iterator tmp = *this;
+        --current;
+        return tmp;
+    }
+    constexpr move_iterator operator+(difference_type n) const { return move_iterator(current + n); }
+    constexpr move_iterator &operator+=(difference_type n) {
+        current += n;
+        return *this;
+    }
+    constexpr move_iterator operator-(difference_type n) const { return move_iterator(current - n); }
+    constexpr move_iterator &operator-=(difference_type n) {
+        current -= n;
+        return *this;
+    }
+
+    template <sentinel_for<Iterator> S> friend constexpr bool operator==(const move_iterator &x, const move_sentinel<S> &y) {
+        return x.base() == y.base();
+    }
+    template <sized_sentinel_for<Iterator> S>
+    friend constexpr iter_difference_t<Iterator> operator-(const move_sentinel<S> &x, const move_iterator &y) {
+        return x.base() - y.base();
+    }
+    template <sized_sentinel_for<Iterator> S>
+    friend constexpr iter_difference_t<Iterator> operator-(const move_iterator &x, const move_sentinel<S> &y) {
+        return x.base() - y.base();
+    }
+    friend constexpr iter_rvalue_reference_t<Iterator>
+    iter_move(const move_iterator &i) noexcept(noexcept(ranges::iter_move(i.base()))) {
+        return ranges::iter_move(i.base());
+    }
+    template <indirectly_swappable<Iterator> Iterator2>
+    friend constexpr void
+    iter_swap(const move_iterator &x,
+              const move_iterator<Iterator2> &y) noexcept(noexcept(ranges::iter_swap(x.base(), y.base()))) {
+        ranges::iter_swap(x.base(), y.base());
+    }
+
+private:
+    Iterator current;
+};
+
+template <typename I1, typename I2>
+constexpr bool operator==(const move_iterator<I1> &x, const move_iterator<I2> &y)
+    requires requires {
+        { x.base() == y.base() } -> convertible_to<bool>;
+    }
+{
+    return x.base() == y.base();
+}
+template <typename I1, typename I2>
+constexpr bool operator<(const move_iterator<I1> &x, const move_iterator<I2> &y)
+    requires requires {
+        { x.base() < y.base() } -> convertible_to<bool>;
+    }
+{
+    return x.base() < y.base();
+}
+template <typename I1, typename I2>
+constexpr bool operator>(const move_iterator<I1> &x, const move_iterator<I2> &y)
+    requires requires {
+        { y.base() < x.base() } -> convertible_to<bool>;
+    }
+{
+    return y.base() < x.base();
+}
+template <typename I1, typename I2>
+constexpr bool operator<=(const move_iterator<I1> &x, const move_iterator<I2> &y)
+    requires requires {
+        { y.base() < x.base() } -> convertible_to<bool>;
+    }
+{
+    return !(y.base() < x.base());
+}
+template <typename I1, typename I2>
+constexpr bool operator>=(const move_iterator<I1> &x, const move_iterator<I2> &y)
+    requires requires {
+        { x.base() < y.base() } -> convertible_to<bool>;
+    }
+{
+    return !(x.base() < y.base());
+}
+template <typename I1, three_way_comparable_with<I1> I2>
+constexpr compare_three_way_result_t<I1, I2> operator<=>(const move_iterator<I1> &x, const move_iterator<I2> &y) {
+    return x.base() <=> y.base();
+}
+
+template <typename I1, typename I2>
+constexpr auto operator-(const move_iterator<I1> &x, const move_iterator<I2> &y) -> decltype(x.base() - y.base()) {
+    return x.base() - y.base();
+}
+template <typename Iterator>
+constexpr move_iterator<Iterator> operator+(iter_difference_t<Iterator> n, const move_iterator<Iterator> &x)
+    requires requires {
+        { x.base() + n } -> same_as<Iterator>;
+    }
+{
+    return x + n;
+}
+
+template <typename Iterator> constexpr move_iterator<Iterator> make_move_iterator(Iterator i) {
+    return move_iterator<Iterator>(std::move(i));
+}
+
+template <typename I1, typename I2>
+    requires(!sized_sentinel_for<I1, I2>)
+inline constexpr bool disable_sized_sentinel_for<move_iterator<I1>, move_iterator<I2>> = true;
+
+} // namespace std
