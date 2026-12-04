@@ -286,12 +286,13 @@ public:
     array_block(unit_pointer s, unit_count u, const element_allocator &a, Flat *e, size_t n)
         : self(s), units(u), alloc(a), elements(e), count(n) {}
 
-    // source: nullptr, or the stride elements copied into each element of the array
-    void construct(const Flat *source, size_t stride) {
+    // Fill: the stride elements of source are copied into each element of the array. Chosen at compile time, so that
+    // an overload only requires the construction it performs.
+    template <bool Fill> void construct([[maybe_unused]] const Flat *source, [[maybe_unused]] size_t stride) {
         for (; built != count; ++built) {
             if constexpr (Overwrite)
                 ::new (__etl::voidify(elements[built])) Flat;
-            else if (source != nullptr)
+            else if constexpr (Fill)
                 allocator_traits<element_allocator>::construct(alloc, elements + built, source[built % stride]);
             else
                 allocator_traits<element_allocator>::construct(alloc, elements + built);
@@ -320,7 +321,7 @@ private:
 
 public:
     // Allocates the block and builds the count elements; a size which cannot be represented is rejected
-    static array_block *create(const A &a, size_t n, const Flat *source, size_t stride) {
+    template <bool Fill> static array_block *create(const A &a, size_t n, const Flat *source, size_t stride) {
         static_assert(alignof(array_block) <= alignof(unit), "unsupported alignment of the allocator pointer");
         using traits = allocator_traits<unit_allocator>;
         constexpr size_t offset = (sizeof(array_block) + alignof(Flat) - 1) / alignof(Flat) * alignof(Flat);
@@ -336,7 +337,7 @@ public:
         auto *block = ::new (static_cast<void *>(storage))
             array_block(guard.memory, count_of_units, element_allocator(a), reinterpret_cast<Flat *>(storage + offset), n);
         construction rollback{block};
-        block->construct(source, stride);
+        block->template construct<Fill>(source, stride);
         rollback.block = nullptr;
         guard.dismissed = true;
         return block;
@@ -816,8 +817,8 @@ template <typename T, bool Overwrite, typename A, typename... Args> shared_ptr<T
     return owner;
 }
 
-// The n elements of an array type T, each of them possibly an array itself, initialized from *value if not null
-template <typename T, bool Overwrite, typename A>
+// The n elements of an array type T, each of them possibly an array itself, initialized from *value if Fill
+template <typename T, bool Overwrite, bool Fill = false, typename A>
 shared_ptr<T> allocate_array(const A &a, size_t n, const remove_extent_t<T> *value) {
     using element = remove_extent_t<T>;
     using flat = remove_cv_t<remove_all_extents_t<element>>;
@@ -826,7 +827,7 @@ shared_ptr<T> allocate_array(const A &a, size_t n, const remove_extent_t<T> *val
     if (n > static_cast<size_t>(-1) / sizeof(element))
         __etl::throw_bad_array_length();
     block *result =
-        block::create(a, n * stride, reinterpret_cast<const flat *>(const_cast<const remove_cv_t<element> *>(value)), stride);
+        block::template create<Fill>(a, n * stride, reinterpret_cast<const flat *>(const_cast<const remove_cv_t<element> *>(value)), stride);
     return shared_access::adopt<T>(result, reinterpret_cast<element *>(result->elements));
 }
 } // namespace __etl
@@ -850,7 +851,7 @@ shared_ptr<T> allocate_shared(const A &a, size_t n) {
 template <typename T, typename A>
     requires is_unbounded_array_v<T>
 shared_ptr<T> allocate_shared(const A &a, size_t n, const remove_extent_t<T> &value) {
-    return __etl::allocate_array<T, false>(a, n, __builtin_addressof(value));
+    return __etl::allocate_array<T, false, true>(a, n, __builtin_addressof(value));
 }
 template <typename T, typename A>
     requires is_bounded_array_v<T>
@@ -860,7 +861,7 @@ shared_ptr<T> allocate_shared(const A &a) {
 template <typename T, typename A>
     requires is_bounded_array_v<T>
 shared_ptr<T> allocate_shared(const A &a, const remove_extent_t<T> &value) {
-    return __etl::allocate_array<T, false>(a, extent_v<T>, __builtin_addressof(value));
+    return __etl::allocate_array<T, false, true>(a, extent_v<T>, __builtin_addressof(value));
 }
 template <typename T, typename... Args>
     requires(!is_array_v<T>)
@@ -875,7 +876,7 @@ shared_ptr<T> make_shared(size_t n) {
 template <typename T>
     requires is_unbounded_array_v<T>
 shared_ptr<T> make_shared(size_t n, const remove_extent_t<T> &value) {
-    return __etl::allocate_array<T, false>(allocator<unsigned char>(), n, __builtin_addressof(value));
+    return __etl::allocate_array<T, false, true>(allocator<unsigned char>(), n, __builtin_addressof(value));
 }
 template <typename T>
     requires is_bounded_array_v<T>
@@ -885,7 +886,7 @@ shared_ptr<T> make_shared() {
 template <typename T>
     requires is_bounded_array_v<T>
 shared_ptr<T> make_shared(const remove_extent_t<T> &value) {
-    return __etl::allocate_array<T, false>(allocator<unsigned char>(), extent_v<T>, __builtin_addressof(value));
+    return __etl::allocate_array<T, false, true>(allocator<unsigned char>(), extent_v<T>, __builtin_addressof(value));
 }
 template <typename T, typename A>
     requires(!is_unbounded_array_v<T>)

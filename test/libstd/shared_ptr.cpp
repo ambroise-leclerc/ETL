@@ -303,3 +303,21 @@ TEST_CASE("shared_ptr terminates instead of wrapping a reference count", "[libst
     long expired = 0;
     CHECK(!std::__etl::add_reference(expired, true));
 }
+
+namespace {
+struct default_only {
+    default_only() = default;
+    default_only(const default_only &) = delete;
+};
+struct copy_only {
+    int value;
+    explicit copy_only(int v) : value(v) {}
+    copy_only(const copy_only &) = default;
+};
+} // namespace
+TEST_CASE("shared array factories require only the construction they perform", "[libstd][shared_ptr]") {
+    CHECK(std::make_shared<default_only[]>(3).use_count() == 1);
+    CHECK(std::make_shared<default_only[2]>().use_count() == 1);
+    CHECK(std::make_shared<copy_only[]>(3, copy_only(7))[2].value == 7);
+    CHECK(std::make_shared<copy_only[2]>(copy_only(5))[1].value == 5);
+}
