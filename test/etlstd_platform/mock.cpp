@@ -27,11 +27,13 @@ TEST_CASE("allocation reaches the backend, with its alignment") {
     CHECK_EQ(state.deallocations, 2u);
 }
 
+// NOLINTBEGIN(clang-analyzer-cplusplus.NewDeleteLeaks): this allocation fails
 TEST_CASE("injected allocation failure") {
     state.failAllocation = true;
     CHECK(::operator new(4, std::nothrow) == nullptr);
     state.failAllocation = false;
 }
+// NOLINTEND(clang-analyzer-cplusplus.NewDeleteLeaks)
 
 TEST_CASE("injected time") {
     CHECK_EQ(etlstd_ticks_per_second(), 0u);
