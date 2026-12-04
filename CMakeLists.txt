@@ -130,9 +130,11 @@ set(ETL_LIBSTD_C_HEADER_TESTS cassert cctype cerrno cfenv cfloat climits clocale
 # Core-support headers: each alone and in both inclusion orders, then their suites (also compiled for AVR)
 set(ETL_LIBSTD_CORE_HEADER_TESTS bit cfloat climits compare concepts cstdarg cstddef cstdint cstdlib initializer_list limits
                                  version order_forward order_reverse
-                                 coroutine exception new source_location typeinfo)
+                                 coroutine exception new source_location typeinfo type_traits utility ratio)
 set(ETL_LIBSTD_CORE_SUITES core_bit core_compare core_concepts core_cstddef core_limits support_cstdlib support_version
-                           support_coroutine support_exception support_new support_source_location support_typeinfo)
+                           support_coroutine support_exception support_new support_source_location support_typeinfo
+                           traits_categories traits_operations traits_transformations traits_invocation
+                           utility_functions utility_pair utility_ratio)
 
 if (ETL_BUILD_HOST_TESTS)
     add_executable(TestsETL
@@ -212,6 +214,11 @@ if (ETL_BUILD_HOST_TESTS)
                          -I${CMAKE_CURRENT_SOURCE_DIR}/libstd/include/c++/v1 -fsyntax-only
                          ${CMAKE_CURRENT_SOURCE_DIR}/test/libstd_headers/core/bit_ceil_overflow.cpp)
         set_tests_properties(libstd-core-bit-ceil-overflow PROPERTIES WILL_FAIL TRUE)
+        add_test(NAME libstd-utility-ratio-overflow
+                 COMMAND ${CMAKE_CXX_COMPILER} ${CMAKE_CXX${ETL_CXX_STANDARD}_STANDARD_COMPILE_OPTION} -nostdinc++ ${ETL_LIBSTD_ISOLATED_OPTIONS}
+                         -I${CMAKE_CURRENT_SOURCE_DIR}/libstd/include/c++/v1 -fsyntax-only
+                         ${CMAKE_CURRENT_SOURCE_DIR}/test/libstd_headers/ratio_overflow.cpp)
+        set_tests_properties(libstd-utility-ratio-overflow PROPERTIES PASS_REGULAR_EXPRESSION "the ratio is not representable")
         foreach (header array memory tuple)
             add_test(NAME libstd-header-${header}
                      COMMAND ${CMAKE_CXX_COMPILER} ${CMAKE_CXX${ETL_CXX_STANDARD}_STANDARD_COMPILE_OPTION} -nostdinc++ ${ETL_LIBSTD_ISOLATED_OPTIONS}

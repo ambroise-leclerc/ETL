@@ -33,52 +33,68 @@
 //  POSSIBILITY OF SUCH DAMAGE.
 #pragma once
 
+#include "traits_operations.h"
 #include "traits_primary_types.h"
 #include "traits_references.h"
 
 namespace std {
 
 namespace __etl {
-  template<typename T, bool b> struct rvalue_reference_type { using type = T; };
-  template<typename T> struct rvalue_reference_type<T, true> { using type = T&&; }; 
+template <typename T, typename = void> struct add_references {
+    using lvalue = T;
+    using rvalue = T;
+};
+// The referenceable types: neither void nor a cv or ref qualified function type
+template <typename T> struct add_references<T, decltype(void(sizeof(T & (*)())))> {
+    using lvalue = T &;
+    using rvalue = T &&;
+};
+template <typename T, typename = void> struct add_pointer {
+    using type = T;
+};
+template <typename T> struct add_pointer<T, decltype(void(sizeof(typename remove_reference<T>::type *)))> {
+    using type = typename remove_reference<T>::type *;
+};
 } // namespace __etl
 
-// Obtains a pointer on type T or on the referred type.
-template<typename T> struct add_pointer {
-  using type = typename remove_reference<T>::type*;
+template <typename T> struct add_lvalue_reference {
+    using type = typename __etl::add_references<T>::lvalue;
 };
-template<typename T> using add_pointer_t = typename add_pointer<T>::type;
-
-  
-template<typename T> struct add_rvalue_reference {
-  typedef typename __etl::rvalue_reference_type< 
-    T, (is_void<T>::value == false && is_reference<T>::value == false)>::type type;
+template <typename T> struct add_rvalue_reference {
+    using type = typename __etl::add_references<T>::rvalue;
 };
-template<typename T> struct add_lvalue_reference   { using type = T; };
-    
-template<typename T> using add_rvalue_reference_t = typename add_rvalue_reference<T>::type;
-template<typename T> using add_lvalue_reference_t = typename add_lvalue_reference<T>::type;
+template <typename T> using add_lvalue_reference_t = typename add_lvalue_reference<T>::type;
+template <typename T> using add_rvalue_reference_t = typename add_rvalue_reference<T>::type;
 
-/// Handles array decay and reference deferencing.
-template<typename T> struct decay {
-  using U = typename remove_reference<T>::type;
-  using type =  typename conditional<is_array<U>::value,
-                                     typename remove_extent<U>::type*,
-                                     typename conditional<  is_function<U>::value,
-                                                            typename add_pointer<U>::type,
-                                                            typename remove_cv<U>::type     >::type
-                                    >::type;
+template <typename T> struct add_pointer : __etl::add_pointer<T> {};
+template <typename T> using add_pointer_t = typename add_pointer<T>::type;
+
+template <typename T> struct add_const {
+    using type = const T;
 };
+template <typename T> struct add_volatile {
+    using type = volatile T;
+};
+template <typename T> struct add_cv {
+    using type = const volatile T;
+};
+template <typename T> using add_const_t = typename add_const<T>::type;
+template <typename T> using add_volatile_t = typename add_volatile<T>::type;
+template <typename T> using add_cv_t = typename add_cv<T>::type;
 
-template<typename T> using decay_t = typename decay<T>::type;
-template<typename T> using add_pointer_t = typename add_pointer<T>::type;
+namespace __etl {
+template <typename U, bool = is_array<U>::value, bool = is_function<U>::value> struct decay_impl {
+    using type = typename remove_cv<U>::type;
+};
+template <typename U> struct decay_impl<U, true, false> {
+    using type = typename remove_extent<U>::type *;
+};
+template <typename U> struct decay_impl<U, false, true> {
+    using type = typename std::add_pointer<U>::type;
+};
+} // namespace __etl
 
-template<typename T> struct add_const     { using type = const T; };
-template<typename T> struct add_volatile  { using type = volatile T; };
-template<typename T> struct add_cv        { using type = typename add_volatile<typename add_const<T>::type>::type; };
-template<typename T> using add_cv_t = typename add_cv<T>::type;
-template<typename T> using add_const_t = typename add_const<T>::type;
-template<typename T> using add_volatile_t = typename add_volatile<T>::type;
+template <typename T> struct decay : __etl::decay_impl<typename remove_reference<T>::type> {};
+template <typename T> using decay_t = typename decay<T>::type;
 
 } // namespace std
-

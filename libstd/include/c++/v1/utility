@@ -32,38 +32,119 @@
 //  POSSIBILITY OF SUCH DAMAGE.
 #pragma once
 
-#include "__etl/traits_operations.h"
-#include "__etl/traits_add.h"
+#include "compare"
+#include "initializer_list"
+#include "type_traits"
 
 #define __cpp_lib_integer_sequence 201304L
+#define __cpp_lib_as_const 201510L
+#define __cpp_lib_exchange_function 201304L
+#define __cpp_lib_forward_like 202207L
+#define __cpp_lib_integer_comparison_functions 202002L
+#define __cpp_lib_to_underlying 202102L
+#define __cpp_lib_unreachable 202202L
 
 namespace std {
 
-/// Returns an rvalue reference to arg and converts arg to an xvalue.
-/// @param arg object to be moved
-/// @return rvalue reference to arg
-template<typename T>
-typename remove_reference<T>::type&& move(T&& arg) noexcept {
-    return static_cast<typename remove_reference<T>::type&&>(arg);
+template <typename... Types> class tuple;
+
+// Exchange and value category utilities
+template <typename T, typename U = T>
+constexpr T exchange(T &object, U &&value) noexcept(is_nothrow_move_constructible_v<T> && is_nothrow_assignable_v<T &, U>) {
+    T old = std::move(object);
+    object = std::forward<U>(value);
+    return old;
 }
 
-/// Forwards arg to another function exactly as it was passed to the calling function
-/// @param arg object to be forwarded
-template<typename T>
-constexpr T&& forward(typename remove_reference<T>::type& arg) noexcept {
-    return static_cast<T&&>(arg);
+template <typename T, typename U> [[nodiscard]] constexpr auto &&forward_like(U &&x) noexcept {
+    constexpr bool is_adding_const = is_const_v<remove_reference_t<T>>;
+    using Base = remove_reference_t<U>;
+    using Qualified = conditional_t<is_adding_const, const Base, Base>;
+    if constexpr (is_lvalue_reference_v<T &&>) {
+        return static_cast<Qualified &>(x);
+    } else {
+        return static_cast<Qualified &&>(x);
+    }
 }
 
-/// Forwards arg to another function exactly as it was passed to the calling function
-/// @param arg object to be forwarded
-template<typename T>
-constexpr T&& forward(typename remove_reference<T>::type&& arg) noexcept {
-    static_assert(!is_lvalue_reference<T>::value, "not a rvalue reference");
-    return static_cast<T&&>(arg);
+template <typename T>
+[[nodiscard]] constexpr conditional_t<!is_nothrow_move_constructible_v<T> && is_copy_constructible_v<T>, const T &, T &&>
+move_if_noexcept(T &x) noexcept {
+    return std::move(x);
 }
 
-template <typename T, T... Ints>
-struct integer_sequence {
+template <typename T> [[nodiscard]] constexpr add_const_t<T> &as_const(T &t) noexcept { return t; }
+template <typename T> void as_const(const T &&) = delete;
+
+// Integer comparisons
+namespace __etl {
+template <typename T> inline constexpr bool comparable_integer = false;
+template <> inline constexpr bool comparable_integer<signed char> = true;
+template <> inline constexpr bool comparable_integer<unsigned char> = true;
+template <> inline constexpr bool comparable_integer<short> = true;
+template <> inline constexpr bool comparable_integer<unsigned short> = true;
+template <> inline constexpr bool comparable_integer<int> = true;
+template <> inline constexpr bool comparable_integer<unsigned int> = true;
+template <> inline constexpr bool comparable_integer<long> = true;
+template <> inline constexpr bool comparable_integer<unsigned long> = true;
+template <> inline constexpr bool comparable_integer<long long> = true;
+template <> inline constexpr bool comparable_integer<unsigned long long> = true;
+
+template <typename T>
+concept standard_integer = comparable_integer<typename std::remove_cv<T>::type>;
+
+// The largest value, without <limits>
+template <typename T>
+inline constexpr T integer_max =
+    static_cast<T>(static_cast<typename std::make_unsigned<T>::type>(-1) >> (std::is_signed<T>::value ? 1 : 0));
+template <typename T>
+inline constexpr T integer_min = std::is_signed<T>::value ? static_cast<T>(-integer_max<T> - 1) : static_cast<T>(0);
+} // namespace __etl
+
+template <__etl::standard_integer T, __etl::standard_integer U> constexpr bool cmp_equal(T t, U u) noexcept {
+    if constexpr (is_signed_v<T> == is_signed_v<U>) {
+        return t == u;
+    } else if constexpr (is_signed_v<T>) {
+        return t >= 0 && static_cast<make_unsigned_t<T>>(t) == u;
+    } else {
+        return u >= 0 && t == static_cast<make_unsigned_t<U>>(u);
+    }
+}
+template <__etl::standard_integer T, __etl::standard_integer U> constexpr bool cmp_not_equal(T t, U u) noexcept {
+    return !cmp_equal(t, u);
+}
+template <__etl::standard_integer T, __etl::standard_integer U> constexpr bool cmp_less(T t, U u) noexcept {
+    if constexpr (is_signed_v<T> == is_signed_v<U>) {
+        return t < u;
+    } else if constexpr (is_signed_v<T>) {
+        return t < 0 || static_cast<make_unsigned_t<T>>(t) < u;
+    } else {
+        return u >= 0 && t < static_cast<make_unsigned_t<U>>(u);
+    }
+}
+template <__etl::standard_integer T, __etl::standard_integer U> constexpr bool cmp_greater(T t, U u) noexcept {
+    return cmp_less(u, t);
+}
+template <__etl::standard_integer T, __etl::standard_integer U> constexpr bool cmp_less_equal(T t, U u) noexcept {
+    return !cmp_less(u, t);
+}
+template <__etl::standard_integer T, __etl::standard_integer U> constexpr bool cmp_greater_equal(T t, U u) noexcept {
+    return !cmp_less(t, u);
+}
+template <__etl::standard_integer R, __etl::standard_integer T> constexpr bool in_range(T t) noexcept {
+    return cmp_greater_equal(t, __etl::integer_min<R>) && cmp_less_equal(t, __etl::integer_max<R>);
+}
+
+template <typename T>
+    requires is_enum_v<T>
+[[nodiscard]] constexpr underlying_type_t<T> to_underlying(T value) noexcept {
+    return static_cast<underlying_type_t<T>>(value);
+}
+
+[[noreturn]] inline void unreachable() { __builtin_unreachable(); }
+
+// Compile-time integer sequences
+template <typename T, T... Ints> struct integer_sequence {
     static_assert(is_integral<T>::value, "not an integral type");
     using type = integer_sequence;
     using value_type = T;
@@ -71,97 +152,427 @@ struct integer_sequence {
 };
 
 namespace __etl {
-    template<typename T, typename Sequence1, typename Sequence2> struct merge_integer_seq;
-    template<typename T, T... I1, T... I2>
-    struct merge_integer_seq<T, integer_sequence<T, I1...>, integer_sequence<T, I2...>>
-        : integer_sequence<T, I1..., (sizeof...(I1)+I2)...>
-    { };
+template <typename T, typename Sequence1, typename Sequence2> struct merge_integer_seq;
+template <typename T, T... I1, T... I2>
+struct merge_integer_seq<T, integer_sequence<T, I1...>, integer_sequence<T, I2...>>
+    : integer_sequence<T, I1..., (sizeof...(I1) + I2)...> {};
 
-    // Leaf selects the end of the recursion for N == 0 and N == 1, whatever the integral type.
-    template<typename T, T N, int Leaf = (N == T(0) ? 0 : N == T(1) ? 1 : 2)>
-    struct make_integer_seq : merge_integer_seq<T, typename make_integer_seq<T, T(N / 2)>::type,
-                                                   typename make_integer_seq<T, T(N - N / 2)>::type> {
-        static_assert(!(N < T(0)), "negative integer sequence size");
-    };
-    template<typename T, T N> struct make_integer_seq<T, N, 0> : integer_sequence<T> { };
-    template<typename T, T N> struct make_integer_seq<T, N, 1> : integer_sequence<T, T(0)> { };
+// Leaf selects the end of the recursion for N == 0 and N == 1, whatever the integral type.
+template <typename T, T N,
+          int Leaf = (N == T(0)   ? 0
+                      : N == T(1) ? 1
+                                  : 2)>
+struct make_integer_seq
+    : merge_integer_seq<T, typename make_integer_seq<T, T(N / 2)>::type, typename make_integer_seq<T, T(N - N / 2)>::type> {
+    static_assert(!(N < T(0)), "negative integer sequence size");
+};
+template <typename T, T N> struct make_integer_seq<T, N, 0> : integer_sequence<T> {};
+template <typename T, T N> struct make_integer_seq<T, N, 1> : integer_sequence<T, T(0)> {};
 } // namespace __etl
-template<typename T, T N> using make_integer_sequence = typename __etl::make_integer_seq<T, N>::type;
+template <typename T, T N> using make_integer_sequence = typename __etl::make_integer_seq<T, N>::type;
 
-template<size_t... Ints> using index_sequence = integer_sequence<size_t, Ints...>;
-template<size_t N> using make_index_sequence = make_integer_sequence<size_t, N>;
-template<typename... T> using index_sequence_for = make_index_sequence<sizeof...(T)>;
+template <size_t... Ints> using index_sequence = integer_sequence<size_t, Ints...>;
+template <size_t N> using make_index_sequence = make_integer_sequence<size_t, N>;
+template <typename... T> using index_sequence_for = make_index_sequence<sizeof...(T)>;
 
+// Tags
+struct piecewise_construct_t {
+    explicit piecewise_construct_t() = default;
+};
+inline constexpr piecewise_construct_t piecewise_construct{};
 
-template<typename T> void swap(T& a, T& b) {
-    T tmp = move(a);
-    a = move(b);
-    b = move(tmp);
+struct in_place_t {
+    explicit in_place_t() = default;
+};
+inline constexpr in_place_t in_place{};
+template <typename T> struct in_place_type_t {
+    explicit in_place_type_t() = default;
+};
+template <typename T> inline constexpr in_place_type_t<T> in_place_type{};
+template <size_t I> struct in_place_index_t {
+    explicit in_place_index_t() = default;
+};
+template <size_t I> inline constexpr in_place_index_t<I> in_place_index{};
+
+// The tuple protocol
+template <typename T> struct tuple_size;
+template <typename T>
+    requires requires { tuple_size<T>::value; }
+struct tuple_size<const T> : integral_constant<size_t, tuple_size<T>::value> {};
+template <typename T>
+    requires requires { tuple_size<T>::value; }
+struct tuple_size<volatile T> : integral_constant<size_t, tuple_size<T>::value> {};
+template <typename T>
+    requires requires { tuple_size<T>::value; }
+struct tuple_size<const volatile T> : integral_constant<size_t, tuple_size<T>::value> {};
+
+template <size_t I, typename T> struct tuple_element;
+template <size_t I, typename T> struct tuple_element<I, const T> {
+    using type = add_const_t<typename tuple_element<I, T>::type>;
+};
+template <size_t I, typename T> struct tuple_element<I, volatile T> {
+    using type = add_volatile_t<typename tuple_element<I, T>::type>;
+};
+template <size_t I, typename T> struct tuple_element<I, const volatile T> {
+    using type = add_cv_t<typename tuple_element<I, T>::type>;
+};
+
+template <typename T1, typename T2> struct pair;
+
+template <typename T1, typename T2> struct tuple_size<pair<T1, T2>> : integral_constant<size_t, 2> {};
+template <size_t I, typename T1, typename T2> struct tuple_element<I, pair<T1, T2>> {
+    static_assert(I < 2, "pair index out of range");
+    using type = conditional_t<I == 0, T1, T2>;
+};
+
+template <size_t I, typename T1, typename T2>
+constexpr typename tuple_element<I, pair<T1, T2>>::type &get(pair<T1, T2> &p) noexcept;
+template <size_t I, typename T1, typename T2>
+constexpr const typename tuple_element<I, pair<T1, T2>>::type &get(const pair<T1, T2> &p) noexcept;
+template <size_t I, typename T1, typename T2>
+constexpr typename tuple_element<I, pair<T1, T2>>::type &&get(pair<T1, T2> &&p) noexcept;
+template <size_t I, typename T1, typename T2>
+constexpr const typename tuple_element<I, pair<T1, T2>>::type &&get(const pair<T1, T2> &&p) noexcept;
+
+namespace __etl {
+// The tuple-like templates ([tuple.like]); a header adding a tuple interface specializes this, with its own get
+template <typename T> inline constexpr bool tuple_like_template = false;
+template <typename T1, typename T2> inline constexpr bool tuple_like_template<std::pair<T1, T2>> = true;
+template <typename... Types> inline constexpr bool tuple_like_template<std::tuple<Types...>> = true;
+
+template <typename P>
+concept pair_like = tuple_like_template<typename std::remove_cvref<P>::type> &&
+                    requires { requires std::tuple_size<typename std::remove_cvref<P>::type>::value == 2; };
+
+template <size_t I, typename P> using element_of = decltype(get<I>(std::declval<P>()));
+
+template <typename T> void implicit_default(const T &) noexcept;
+template <typename T>
+concept implicitly_default_constructible = requires { implicit_default<T>({}); };
+
+template <typename T, typename U> consteval bool binds_temporary() {
+#if __has_builtin(__reference_constructs_from_temporary)
+    return __reference_constructs_from_temporary(T, U);
+#else
+    return __reference_binds_to_temporary(T, U);
+#endif
 }
 
-template<typename T1, typename T2>
-struct pair {
+template <typename T1, typename T2, typename A1, typename A2>
+concept pair_constructible = std::is_constructible<T1, A1>::value && std::is_constructible<T2, A2>::value;
+template <typename T1, typename T2, typename A1, typename A2>
+concept pair_dangles = binds_temporary<T1, A1>() || binds_temporary<T2, A2>();
+template <typename T1, typename T2, typename A1, typename A2>
+concept pair_implicit = std::is_convertible<A1, T1>::value && std::is_convertible<A2, T2>::value;
+template <typename T1, typename T2, typename A1, typename A2>
+concept pair_assignable = std::is_assignable<T1, A1>::value && std::is_assignable<T2, A2>::value;
+} // namespace __etl
+
+template <typename T1, typename T2> struct pair {
     using first_type = T1;
     using second_type = T2;
 
-    constexpr pair() : first(T1()), second(T2()) {}
-    constexpr pair(const T1& x, const T2& y) : first(x), second(y) {}
-
-    template<typename U1, typename U2>
-    constexpr pair(U1&& x, U2&& y) : first(forward<U1>(x)), second(forward<U2>(y)) {}
-
-    template<typename U1, typename U2>
-    constexpr pair(const pair<U1, U2>& p) : first(p.first), second(p.second) {}
-
-    template<typename U1, typename U2>
-    constexpr pair(pair<U1, U2>&& p) : first(move<U1>(p.first)), second(move<U2>(p.second)) {}
-
-    /*template<typename... Args1, typename... Args2 >
-    pair( piecewise_construct_t, tuple<Args1...> first_args, tuple<Args2...> second_args );*/
-
-    pair(const pair& p) = default;
-
-    pair(pair&& p) = default;
-
     T1 first;
     T2 second;
+
+    pair(const pair &) = default;
+    pair(pair &&) = default;
+
+    template <typename A = T1, typename B = T2>
+        requires(is_default_constructible_v<A> && is_default_constructible_v<B>)
+    explicit(!(__etl::implicitly_default_constructible<A> && __etl::implicitly_default_constructible<B>)) constexpr pair()
+        : first(), second() {}
+
+    template <typename A = T1, typename B = T2>
+        requires(is_copy_constructible_v<A> && is_copy_constructible_v<B>)
+    explicit(!__etl::pair_implicit<A, B, const A &, const B &>) constexpr pair(const T1 &x, const T2 &y)
+        : first(x), second(y) {}
+
+    template <typename U1 = T1, typename U2 = T2>
+        requires(__etl::pair_constructible<T1, T2, U1 &&, U2 &&> && !__etl::pair_dangles<T1, T2, U1 &&, U2 &&>)
+    explicit(!__etl::pair_implicit<T1, T2, U1 &&, U2 &&>) constexpr pair(U1 &&x, U2 &&y)
+        : first(std::forward<U1>(x)), second(std::forward<U2>(y)) {}
+
+    template <typename U1 = T1, typename U2 = T2>
+        requires(__etl::pair_constructible<T1, T2, U1 &&, U2 &&> && __etl::pair_dangles<T1, T2, U1 &&, U2 &&>)
+    pair(U1 &&, U2 &&) = delete;
+
+    template <typename U1, typename U2>
+        requires(__etl::pair_constructible<T1, T2, U1 &, U2 &> && !__etl::pair_dangles<T1, T2, U1 &, U2 &>)
+    explicit(!__etl::pair_implicit<T1, T2, U1 &, U2 &>) constexpr pair(pair<U1, U2> &p)
+        : first(static_cast<U1 &>(p.first)), second(static_cast<U2 &>(p.second)) {}
+
+    template <typename U1, typename U2>
+        requires(__etl::pair_constructible<T1, T2, U1 &, U2 &> && __etl::pair_dangles<T1, T2, U1 &, U2 &>)
+    pair(pair<U1, U2> &) = delete;
+
+    template <typename U1, typename U2>
+        requires(__etl::pair_constructible<T1, T2, const U1 &, const U2 &> &&
+                 !__etl::pair_dangles<T1, T2, const U1 &, const U2 &>)
+    explicit(!__etl::pair_implicit<T1, T2, const U1 &, const U2 &>) constexpr pair(const pair<U1, U2> &p)
+        : first(static_cast<const U1 &>(p.first)), second(static_cast<const U2 &>(p.second)) {}
+
+    template <typename U1, typename U2>
+        requires(__etl::pair_constructible<T1, T2, const U1 &, const U2 &> &&
+                 __etl::pair_dangles<T1, T2, const U1 &, const U2 &>)
+    pair(const pair<U1, U2> &) = delete;
+
+    template <typename U1, typename U2>
+        requires(__etl::pair_constructible<T1, T2, U1 &&, U2 &&> && !__etl::pair_dangles<T1, T2, U1 &&, U2 &&>)
+    explicit(!__etl::pair_implicit<T1, T2, U1 &&, U2 &&>) constexpr pair(pair<U1, U2> &&p)
+        : first(static_cast<U1 &&>(p.first)), second(static_cast<U2 &&>(p.second)) {}
+
+    template <typename U1, typename U2>
+        requires(__etl::pair_constructible<T1, T2, U1 &&, U2 &&> && __etl::pair_dangles<T1, T2, U1 &&, U2 &&>)
+    pair(pair<U1, U2> &&) = delete;
+
+    template <typename U1, typename U2>
+        requires(__etl::pair_constructible<T1, T2, const U1 &&, const U2 &&> &&
+                 !__etl::pair_dangles<T1, T2, const U1 &&, const U2 &&>)
+    explicit(!__etl::pair_implicit<T1, T2, const U1 &&, const U2 &&>) constexpr pair(const pair<U1, U2> &&p)
+        : first(static_cast<const U1 &&>(p.first)), second(static_cast<const U2 &&>(p.second)) {}
+
+    template <typename U1, typename U2>
+        requires(__etl::pair_constructible<T1, T2, const U1 &&, const U2 &&> &&
+                 __etl::pair_dangles<T1, T2, const U1 &&, const U2 &&>)
+    pair(const pair<U1, U2> &&) = delete;
+
+    template <__etl::pair_like P>
+        requires(__etl::pair_constructible<T1, T2, __etl::element_of<0, P &&>, __etl::element_of<1, P &&>> &&
+                 !__etl::pair_dangles<T1, T2, __etl::element_of<0, P &&>, __etl::element_of<1, P &&>>)
+    explicit(!__etl::pair_implicit<T1, T2, __etl::element_of<0, P &&>, __etl::element_of<1, P &&>>) constexpr pair(P &&p)
+        : first(get<0>(std::forward<P>(p))), second(get<1>(std::forward<P>(p))) {}
+
+    template <__etl::pair_like P>
+        requires(__etl::pair_constructible<T1, T2, __etl::element_of<0, P &&>, __etl::element_of<1, P &&>> &&
+                 __etl::pair_dangles<T1, T2, __etl::element_of<0, P &&>, __etl::element_of<1, P &&>>)
+    pair(P &&) = delete;
+
+    // Defined in <tuple>, which a caller needs to build the arguments
+    template <typename... Args1, typename... Args2>
+    constexpr pair(piecewise_construct_t, tuple<Args1...> first_args, tuple<Args2...> second_args);
+
+    constexpr pair &operator=(const pair &p)
+        requires(is_copy_assignable_v<T1> && is_copy_assignable_v<T2>)
+    {
+        first = p.first;
+        second = p.second;
+        return *this;
+    }
+    pair &operator=(const pair &)
+        requires(!(is_copy_assignable_v<T1> && is_copy_assignable_v<T2>))
+    = delete;
+
+    constexpr const pair &operator=(const pair &p) const
+        requires(is_copy_assignable_v<const T1> && is_copy_assignable_v<const T2>)
+    {
+        first = p.first;
+        second = p.second;
+        return *this;
+    }
+
+    template <typename U1, typename U2>
+        requires __etl::pair_assignable<T1 &, T2 &, const U1 &, const U2 &>
+    constexpr pair &operator=(const pair<U1, U2> &p) {
+        first = p.first;
+        second = p.second;
+        return *this;
+    }
+
+    template <typename U1, typename U2>
+        requires __etl::pair_assignable<const T1 &, const T2 &, const U1 &, const U2 &>
+    constexpr const pair &operator=(const pair<U1, U2> &p) const {
+        first = p.first;
+        second = p.second;
+        return *this;
+    }
+
+    constexpr pair &operator=(pair &&p) noexcept(is_nothrow_move_assignable_v<T1> && is_nothrow_move_assignable_v<T2>)
+        requires(is_move_assignable_v<T1> && is_move_assignable_v<T2>)
+    {
+        first = std::forward<T1>(p.first);
+        second = std::forward<T2>(p.second);
+        return *this;
+    }
+
+    constexpr const pair &operator=(pair &&p) const
+        requires __etl::pair_assignable<const T1 &, const T2 &, T1, T2>
+    {
+        first = std::forward<T1>(p.first);
+        second = std::forward<T2>(p.second);
+        return *this;
+    }
+
+    template <typename U1, typename U2>
+        requires __etl::pair_assignable<T1 &, T2 &, U1, U2>
+    constexpr pair &operator=(pair<U1, U2> &&p) {
+        first = std::forward<U1>(p.first);
+        second = std::forward<U2>(p.second);
+        return *this;
+    }
+
+    template <typename U1, typename U2>
+        requires __etl::pair_assignable<const T1 &, const T2 &, U1, U2>
+    constexpr const pair &operator=(pair<U1, U2> &&p) const {
+        first = std::forward<U1>(p.first);
+        second = std::forward<U2>(p.second);
+        return *this;
+    }
+
+    template <__etl::pair_like P>
+        requires(!is_same_v<remove_cvref_t<P>, pair> &&
+                 __etl::pair_assignable<T1 &, T2 &, __etl::element_of<0, P>, __etl::element_of<1, P>>)
+    constexpr pair &operator=(P &&p) {
+        first = get<0>(std::forward<P>(p));
+        second = get<1>(std::forward<P>(p));
+        return *this;
+    }
+
+    template <__etl::pair_like P>
+        requires(!is_same_v<remove_cvref_t<P>, pair> &&
+                 __etl::pair_assignable<const T1 &, const T2 &, __etl::element_of<0, P>, __etl::element_of<1, P>>)
+    constexpr const pair &operator=(P &&p) const {
+        first = get<0>(std::forward<P>(p));
+        second = get<1>(std::forward<P>(p));
+        return *this;
+    }
+
+    constexpr void swap(pair &p) noexcept(is_nothrow_swappable_v<T1> && is_nothrow_swappable_v<T2>) {
+        using std::swap;
+        swap(first, p.first);
+        swap(second, p.second);
+    }
+
+    constexpr void swap(const pair &p) const noexcept(is_nothrow_swappable_v<const T1> && is_nothrow_swappable_v<const T2>) {
+        using std::swap;
+        swap(first, p.first);
+        swap(second, p.second);
+    }
+
+private:
+    template <typename Tuple1, typename Tuple2, size_t... I1, size_t... I2>
+    constexpr pair(Tuple1 &first_args, Tuple2 &second_args, index_sequence<I1...>, index_sequence<I2...>);
 };
 
+template <typename T1, typename T2> pair(T1, T2) -> pair<T1, T2>;
+
+template <typename T1, typename T2>
+    requires(is_swappable_v<T1> && is_swappable_v<T2>)
+constexpr void swap(pair<T1, T2> &x, pair<T1, T2> &y) noexcept(noexcept(x.swap(y))) {
+    x.swap(y);
+}
+
+template <typename T1, typename T2>
+    requires(is_swappable_v<const T1> && is_swappable_v<const T2>)
+constexpr void swap(const pair<T1, T2> &x, const pair<T1, T2> &y) noexcept(noexcept(x.swap(y))) {
+    x.swap(y);
+}
+
+template <typename T1, typename T2>
+[[nodiscard]] constexpr pair<unwrap_ref_decay_t<T1>, unwrap_ref_decay_t<T2>> make_pair(T1 &&x, T2 &&y) {
+    return pair<unwrap_ref_decay_t<T1>, unwrap_ref_decay_t<T2>>(std::forward<T1>(x), std::forward<T2>(y));
+}
+
+template <typename T1, typename T2, typename U1, typename U2>
+constexpr bool operator==(const pair<T1, T2> &x, const pair<U1, U2> &y) {
+    return x.first == y.first && x.second == y.second;
+}
+
 namespace __etl {
-
-    // make_pair : The deduced types V1 and V2 are std::decay<T1>::type and std::decay<T2>::type (the
-    // usual type transformations applied to arguments of functions passed by value) unless application
-    // of std::decay results in std::reference_wrapper<X> for some type X, in which case the deduced type is X&.
-    template<typename T> struct make_pair_decay {
-        using type = T;
-    };
-    /*
-    template<typename T> struct make_pair_decay<reference_wrapper<T>> {
-        using type = T&;
-    };
-    */
-    template<typename T> struct make_pair_return_type {
-        using type = typename make_pair_decay<typename decay<T>::type>::type;
-    };
-
-    template<typename T> struct declval {
-        static const bool never_use = false;
-        static typename add_rvalue_reference<T>::type ret();
-    };
+struct synth_three_way {
+    template <typename T, typename U>
+    constexpr auto operator()(const T &t, const U &u) const
+        requires requires {
+            { t < u } -> boolean_testable;
+            { u < t } -> boolean_testable;
+        }
+    {
+        if constexpr (std::three_way_comparable_with<T, U>) {
+            return t <=> u;
+        } else {
+            if (t < u) {
+                return std::weak_ordering::less;
+            }
+            if (u < t) {
+                return std::weak_ordering::greater;
+            }
+            return std::weak_ordering::equivalent;
+        }
+    }
+};
+template <typename T, typename U = T>
+using synth_three_way_result = decltype(synth_three_way{}(std::declval<T &>(), std::declval<U &>()));
 } // namespace __etl
 
-template<typename T1, typename T2> constexpr auto make_pair(T1&& x, T2&& y)
--> pair<typename __etl::make_pair_return_type<T1>::type, typename __etl::make_pair_return_type<T2>::type> {
-    return pair<typename __etl::make_pair_return_type<T1>::type,
-        typename __etl::make_pair_return_type<T2>::type>(forward<T1>(x), forward<T2>(y));
+template <typename T1, typename T2, typename U1, typename U2>
+constexpr common_comparison_category_t<__etl::synth_three_way_result<T1, U1>, __etl::synth_three_way_result<T2, U2>>
+operator<=>(const pair<T1, T2> &x, const pair<U1, U2> &y) {
+    if (auto c = __etl::synth_three_way{}(x.first, y.first); c != 0) {
+        return c;
+    }
+    return __etl::synth_three_way{}(x.second, y.second);
 }
 
-template<typename T> typename add_rvalue_reference<T>::type declval() noexcept {
-    static_assert(__etl::declval<T>::never_use, "std::declval() return value must never be used (ISO 20.2.4).");
-    return __etl::declval<T>::ret();
+template <typename T1, typename T2, typename U1, typename U2, template <typename> class TQual, template <typename> class UQual>
+    requires requires { typename pair<common_reference_t<TQual<T1>, UQual<U1>>, common_reference_t<TQual<T2>, UQual<U2>>>; }
+struct basic_common_reference<pair<T1, T2>, pair<U1, U2>, TQual, UQual> {
+    using type = pair<common_reference_t<TQual<T1>, UQual<U1>>, common_reference_t<TQual<T2>, UQual<U2>>>;
+};
+
+template <typename T1, typename T2, typename U1, typename U2>
+    requires requires { typename pair<common_type_t<T1, U1>, common_type_t<T2, U2>>; }
+struct common_type<pair<T1, T2>, pair<U1, U2>> {
+    using type = pair<common_type_t<T1, U1>, common_type_t<T2, U2>>;
+};
+
+template <size_t I, typename T1, typename T2>
+constexpr typename tuple_element<I, pair<T1, T2>>::type &get(pair<T1, T2> &p) noexcept {
+    if constexpr (I == 0) {
+        return std::forward<T1 &>(p.first);
+    } else {
+        return std::forward<T2 &>(p.second);
+    }
+}
+template <size_t I, typename T1, typename T2>
+constexpr const typename tuple_element<I, pair<T1, T2>>::type &get(const pair<T1, T2> &p) noexcept {
+    if constexpr (I == 0) {
+        return std::forward<const T1 &>(p.first);
+    } else {
+        return std::forward<const T2 &>(p.second);
+    }
+}
+template <size_t I, typename T1, typename T2>
+constexpr typename tuple_element<I, pair<T1, T2>>::type &&get(pair<T1, T2> &&p) noexcept {
+    if constexpr (I == 0) {
+        return std::forward<T1>(p.first);
+    } else {
+        return std::forward<T2>(p.second);
+    }
+}
+template <size_t I, typename T1, typename T2>
+constexpr const typename tuple_element<I, pair<T1, T2>>::type &&get(const pair<T1, T2> &&p) noexcept {
+    if constexpr (I == 0) {
+        return std::forward<const T1>(p.first);
+    } else {
+        return std::forward<const T2>(p.second);
+    }
 }
 
-template<typename T> constexpr add_const_t<T>& as_const(T& t) noexcept { return t; }
-template<typename T> void as_const(const T&&) = delete;
+template <typename T, typename U> constexpr T &get(pair<T, U> &p) noexcept { return std::forward<T &>(p.first); }
+template <typename T, typename U> constexpr const T &get(const pair<T, U> &p) noexcept {
+    return std::forward<const T &>(p.first);
+}
+template <typename T, typename U> constexpr T &&get(pair<T, U> &&p) noexcept { return std::forward<T>(p.first); }
+template <typename T, typename U> constexpr const T &&get(const pair<T, U> &&p) noexcept {
+    return std::forward<const T>(p.first);
+}
+template <typename T, typename U> constexpr T &get(pair<U, T> &p) noexcept { return std::forward<T &>(p.second); }
+template <typename T, typename U> constexpr const T &get(const pair<U, T> &p) noexcept {
+    return std::forward<const T &>(p.second);
+}
+template <typename T, typename U> constexpr T &&get(pair<U, T> &&p) noexcept { return std::forward<T>(p.second); }
+template <typename T, typename U> constexpr const T &&get(const pair<U, T> &&p) noexcept {
+    return std::forward<const T>(p.second);
+}
 
 } // namespace std

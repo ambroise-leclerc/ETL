@@ -33,19 +33,20 @@
 //  POSSIBILITY OF SUCH DAMAGE.
 #pragma once
 
+#include "traits_operations.h"
+
 namespace std {
-template<typename T> struct is_reference             : false_type { };
-template<typename T> struct is_reference<T&>         : true_type  { };
-template<typename T> struct is_reference<T&&>        : true_type  { };
 
-namespace __etl {
-    template<typename T> struct is_referenceable
-    : integral_constant<bool, (is_object<T>::value == true || is_reference<T>::value == true)>::type { };     
-} // namespace __etl
+template <typename T> struct is_lvalue_reference : false_type {};
+template <typename T> struct is_lvalue_reference<T &> : true_type {};
+template <typename T> struct is_rvalue_reference : false_type {};
+template <typename T> struct is_rvalue_reference<T &&> : true_type {};
+template <typename T> struct is_reference : false_type {};
+template <typename T> struct is_reference<T &> : true_type {};
+template <typename T> struct is_reference<T &&> : true_type {};
 
-template<typename T> struct is_rvalue_reference      : false_type { };
-template<typename T> struct is_rvalue_reference<T&&> : true_type  { };
-template<typename T> struct is_lvalue_reference      : false_type { };
-template<typename T> struct is_lvalue_reference<T&>  : true_type  { };
-  
-} // namespace std 
+template <typename T> inline constexpr bool is_lvalue_reference_v = is_lvalue_reference<T>::value;
+template <typename T> inline constexpr bool is_rvalue_reference_v = is_rvalue_reference<T>::value;
+template <typename T> inline constexpr bool is_reference_v = is_reference<T>::value;
+
+} // namespace std
