@@ -121,7 +121,8 @@ function(etl_add_etlstd_sim_test scenario profile)
     target_link_options(${target} PRIVATE -Wl,--gc-sections -Wl,--undefined=_mmcu -Wl,--section-start=.mmcu=0x910000
         "-Wl,-Map,${PROJECT_BINARY_DIR}/${target}.map")
     if (profile STREQUAL "full")
-        target_link_options(${target} PRIVATE "-Wl,-T,${ETL_SIM_LINKER_SCRIPT}")
+        # LINK_FLAGS precedes the inherited options: profile.ld inserts into this script, which must come first
+        set_property(TARGET ${target} APPEND_STRING PROPERTY LINK_FLAGS " -Wl,-T,${ETL_SIM_LINKER_SCRIPT}")
     endif()
     set_target_properties(${target} PROPERTIES SUFFIX .elf)
     add_test(NAME etlstd-sim-${scenario}-${profile}
