@@ -67,14 +67,16 @@ set(LIBSTD_TESTS test/libstd/bitset.cpp test/libstd/chrono.cpp test/libstd/excep
                  test/libstd/limits.cpp test/libstd/memory.cpp test/libstd/random.cpp test/libstd/thread.cpp test/libstd/tuple.cpp
                  test/libstd/queue.cpp test/libstd/string.cpp test/libstd/vector.cpp)
                  
-set(ETL_TESTS test/test.cpp test/SetClearTest.cpp test/InterruptsTest.cpp test/InterruptVectorTest.cpp test/AdcTest.cpp)
+set(ETL_TESTS test/test.cpp test/SetClearTest.cpp test/InterruptsTest.cpp test/InterruptVectorTest.cpp test/AdcTest.cpp
+              test/DisplayTest.cpp)
 if (ETL_BUILD_LIBSTD_HOST_TESTS)
     list(APPEND ETL_TESTS test/CircularBuffer.cpp)
 else ()
     set(LIBSTD_TESTS)
 endif ()
 set(ETL_ARCHITECTURE include/etl/architecture/MockCore.h include/etl/architecture/adc_Mock.h)
-set(ETL_DRIVERS include/etl/drivers/hd44780.h include/etl/drivers/tm1638.h include/etl/drivers/gfx/win32gdi.hpp)
+set(ETL_DRIVERS include/etl/drivers/hd44780.h include/etl/drivers/tm1638.h include/etl/drivers/gfx/win32gdi.hpp
+                include/etl/drivers/gfx/bitmap.hpp include/etl/drivers/gfx/display.hpp)
 
 set(HEADERS ${ETL_HEADERS} ${ETL_ARCHITECTURE} ${LIBSTD_HEADERS} ${ETL_DRIVERS} test/MockDevice.h)
 
@@ -382,6 +384,7 @@ if (ETL_BUILD_AVR_SMOKE)
     etl_add_avr_smoke_target(etl_avr_multi_tu_smoke examples/avr/multi_tu_main.cpp examples/avr/multi_tu_other.cpp)
     etl_add_avr_smoke_target(etl_avr_interrupt_smoke examples/avr/interrupt_smoke.cpp)
     etl_add_avr_smoke_target(etl_avr_adc_smoke examples/avr/adc_smoke.cpp)
+    etl_add_avr_smoke_target(etl_avr_display_smoke examples/avr/display_smoke.cpp)
     etl_add_avr_smoke_target(etl_avr_isr_equivalence_etl examples/avr/isr_equivalence_etl.cpp)
     etl_add_avr_smoke_target(etl_avr_isr_equivalence_libc examples/avr/isr_equivalence_libc.cpp)
     etl_add_avr_smoke_target(etl_avr_custom_new_smoke examples/avr/custom_new_main.cpp examples/avr/custom_new_allocator.cpp)

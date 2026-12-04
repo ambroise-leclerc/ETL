@@ -197,6 +197,7 @@ That produces:
 - `build-avr/etl_avr_multi_tu_smoke.elf` / `.hex` (ETL included from two translation units)
 - `build-avr/etl_avr_custom_new_smoke.elf` / `.hex` (user replacement of `operator new` / `operator delete`)
 - `build-avr/etl_avr_interrupt_smoke.elf` / `.hex` (handlers attached with `etl::Interrupt`)
+- `build-avr/etl_avr_display_smoke.elf` / `.hex` (display contract with a driver without framebuffer)
 - `build-avr/etl_avr_isr_equivalence_etl.elf` / `etl_avr_isr_equivalence_libc.elf` (same handlers with `etl::Interrupt` and avr-libc `ISR()`, compared by CI)
 
 You can override `ETL_AVR_MCU` to validate another supported MCU such as `attiny84`.
@@ -467,6 +468,30 @@ Sensor::disable();
 - The prescaler is the smallest one keeping the ADC clock at most at 200 kHz (10 bits) or 1 MHz (8 bits). A clock outside of the range from 50 kHz to this maximum does not compile.
 - `enable()` sets the prescaler: call it again when switching between configurations with different resolutions.
 - Discard the first conversion after a reference change, and let the bandgap or temperature sensor settle.
+
+Displays
+--------
+
+`<etl/drivers/gfx/display.hpp>` is the contract shared by display drivers: the `etl::gfx::Display` concept (`selectWindow`, `setPixel`, `fill`, 1 bit blit of a `Bitmask`), implemented by deriving from `etl::gfx::DisplayBase` (CRTP, no virtual call, no storage, drawing clipped to the screen). The origin is the top-left pixel. The color and bitmap types are in `<etl/drivers/gfx/bitmap.hpp>`.
+
+A driver only has to provide `writePixel`; `writeRect` and `writeWindow` are optional, for panel controllers which can do better. No framebuffer is needed:
+
+```cpp
+class Panel : public etl::gfx::DisplayBase<Panel, 128, 64> {
+public:
+    void writePixel(uint16_t x, uint16_t y, uint8_t r, uint8_t g, uint8_t b); // send to the panel
+};
+
+constexpr etl::gfx::Bitmask<5, 3> arrow{"  *  "
+                                        " *** "
+                                        "*****"};
+
+Panel panel;
+panel.fill(0, 0, 128, 64, etl::gfx::RGB24{0, 0, 0});
+panel.fill(10, 10, etl::gfx::RGB24{255, 0, 0}, arrow);
+```
+
+On AVR, a `constexpr` bitmask is still copied to SRAM. `<etl/drivers/gfx/win32gdi.hpp>` implements the same contract in a Windows window.
 
 Interrupts
 ----------
