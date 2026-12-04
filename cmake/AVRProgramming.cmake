@@ -50,6 +50,12 @@ function(etl_avr_add_programming_targets target)
     if (NOT CMAKE_OBJCOPY)
         message(FATAL_ERROR "etl_avr_add_programming_targets needs avr-objcopy (CMAKE_OBJCOPY)")
     endif()
+    # The toolchain file sets -mmcu at the first configuration only: changing ETL_AVR_MCU afterwards
+    # would send an image built for one device to another
+    if (CMAKE_CXX_FLAGS MATCHES "-mmcu=([A-Za-z0-9]+)" AND NOT CMAKE_MATCH_1 STREQUAL ETL_AVR_MCU)
+        message(FATAL_ERROR "ETL_AVR_MCU is ${ETL_AVR_MCU} but this build directory compiles for ${CMAKE_MATCH_1}. "
+                            "Configure a new build directory to change the device.")
+    endif()
     set(prefix "${CMAKE_CURRENT_BINARY_DIR}/${target}")
     set(elf "$<TARGET_FILE:${target}>")
 

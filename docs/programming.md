@@ -38,7 +38,8 @@ SerialUPDI needs the adapter's TX and RX both connected to the UPDI pin, with a 
 (1 kΩ) on TX, and common GND and supply voltage.
 
 - Verification after writing is automatic (`-V` disables it: do not, in production).
-- `-n` goes through the operations without writing, to rehearse a script.
+- `-n` goes through the `-U` operations without writing, to rehearse a script. It does not protect against
+  the terminal commands: `-n -T erase` still erases the chip.
 - Since 8.0 one `-U` can name several memories of a multi-memory file (ELF or Intel HEX), for
   instance `-U flash,eeprom:w:app.elf:e`.
 
@@ -78,7 +79,7 @@ versioned and reviewed with the firmware
 
 FUSES = {
     .low = 0xFF,       // ATmega328P, external crystal of 8-16 MHz
-    .high = 0xD9,      // factory value
+    .high = 0xD1,      // factory value 0xD9, plus EESAVE: a chip erase keeps the EEPROM
     .extended = 0xFD,  // brown-out detection at 2.7 V
 };
 LOCKBITS = LB_MODE_3;  // no further reading or writing without a chip erase
@@ -160,6 +161,11 @@ avrdude -c <programmer> -p <mcu> -U eeprom:r:board.eep:i
 cmake --build build-avr --target application-flash
 avrdude -c <programmer> -p <mcu> -U eeprom:w:board.eep:i
 ```
+
+The backup only works on an unlocked board: with `LB_MODE_3` the EEPROM cannot be read nor `EESAVE`
+programmed any more, and the chip erase needed to reprogram deletes the data unless `EESAVE` was
+programmed before locking. Set `EESAVE` in the production fuses of any board holding data to keep, or
+keep that data off the board too.
 
 Do not work around it with `-D` (no erase): on these parts flash bits cannot be set again without
 an erase, and the new image would be corrupted.

@@ -78,6 +78,12 @@ class AVRProgrammingTargets(unittest.TestCase):
             self.assertIn(f"-c usbasp -p atmega328p -P usb -B 4 -U flash:{operation}:", result.stdout)
             self.assertIn("firmware.flash.hex:i", result.stdout)
 
+    def test_device_change_is_refused(self):
+        self.configure()
+        result = self.cmake(str(self.build), "-DETL_AVR_MCU=attiny84")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("compiles for atmega328p", " ".join(result.stderr.split()))
+
     def test_replacement_command(self):
         self.configure("-DETL_AVR_FLASH_COMMAND=echo;tool;@MCU@;@HEX@;@ELF@")
         result = self.target("firmware-flash")
