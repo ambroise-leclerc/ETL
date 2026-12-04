@@ -69,6 +69,24 @@ def main():
                 if not section or any(flag in section[1] for flag in ("ALLOC", "LOAD", "CODE")):
                     raise RuntimeError(f"Profile identity is missing or allocated/executable: {binary}")
 
+        # The direct avr-g++ commands documented in README.md, without CMake
+        def tool_output(*options):
+            return run(args.compiler, f"-mmcu={args.mcu}", *options).strip()
+
+        include = relocated / "include" / "ETLStd"
+        profile_script = next(relocated.rglob("profile.ld"))
+        library_dir = profile_script.parent / tool_output("-print-multi-directory")
+        standard = next(relocated.rglob("ETLStdConfig.cmake")).read_text()
+        standard = re.search(r'ETLStd_CXX_STANDARD_OPTION "([^"]*)"', standard)[1]
+        c_compiler = avr_tool("avr-gcc")
+        helper = temp / "helper.o"
+        run(c_compiler, f"-mmcu={args.mcu}", "-Os", "-std=c11", "-c", ROOT / "test/package_consumer/helper.c", "-o", helper)
+        for profile, flags in (("minimal", ("-fno-exceptions", "-fno-rtti")), ("full", ("-fexceptions", "-frtti"))):
+            run(args.compiler, standard, f"-mmcu={args.mcu}", "-Os", "-ffreestanding", *flags, "-nostdinc++",
+                "-isystem", include / profile, "-isystem", include / "c++/v1", "-include", "__etl/config",
+                ROOT / "test/package_consumer/main.cpp", helper, "-nostdlib++", f"-Wl,-T,{profile_script}",
+                f"-L{library_dir}", f"-letlstd_{profile}", "-o", temp / f"direct-{profile}.elf")
+
         version_probe = temp / "versions.cmake"
         version_probe.write_text('''foreach(minor 1 2 3 9)
     set(PACKAGE_FIND_VERSION "0.${minor}")

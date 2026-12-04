@@ -1,5 +1,8 @@
 #include <array>
+#include <type_traits>
 #include <utility>
+
+static_assert(std::is_same_v<std::array<int, 2>::value_type, int>);
 
 extern "C" int c_value(void);
 

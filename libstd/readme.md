@@ -15,6 +15,11 @@ The canonical standard headers live in `libstd/include/c++/v1/` and their reserv
 
 The canonical headers declare their facilities directly in `std` (the former `ETLSTD` macro survives only as a deprecated alias set by the legacy wrappers, through `libstd/include/c++/compat/etlstd.h`). They therefore cannot be compiled next to the host standard library, which Catch loads. The Catch suites under `test/libstd/` and `test/CircularBuffer.cpp` are disabled by default (`-DETL_BUILD_LIBSTD_HOST_TESTS=ON` re-enables them, but they do not compile) until they are converted to isolated test executables. `array`, `type_traits` and `string_view` are already converted (see below). `libstd-source-policy` (`tools/check_libstd_namespace.py`, self-tested by `libstd-source-policy-self-test`) rejects `ETLSTD`/`etlstd`, `namespace etlstd` and `<libstd/include/...>` includes in `libstd/include/c++`, `include/`, `examples/` and `test/`, except for the 0.2 compatibility files listed in `tools/libstd_source_policy_allowlist.txt` (stale entries fail; the allowlist becomes empty when 0.3 removes the bridge), and `libstd-header-*` compile `<array>`, `<memory>` and `<tuple>` with `-nostdinc++` against the canonical include root only.
 
+Using it, and migrating
+=======================
+
+See the README of the repository: [ETLStd CMake package](../README.md#etlstd-cmake-package), [direct `avr-g++` use](../README.md#using-etlstd-without-cmake), [migration from `ETLSTD` and `<libstd/include/X>`](../README.md#migrating-from-01-to-02-and-03) and [troubleshooting](../README.md#troubleshooting). Both profiles, `ETL::StdMinimal` and `ETL::StdFull`, are built for the [supported AVR devices](../README.md#supported-avr-devices).
+
 Support policy
 ==============
 
