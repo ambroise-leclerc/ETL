@@ -1,5 +1,5 @@
 /// @file libstd/src/adapters/freestore/hooks.cpp
-/// @brief Strong platform hooks forwarding to etl::FreeStore and to the ETL device
+/// @brief Strong platform hooks forwarding to etl::FreeStore, and to the clock of the device when it has one
 
 #include "backend.h"
 
@@ -23,15 +23,15 @@ extern "C" void etlstd_deallocate(void* ptr, size_t) noexcept {
     }
 }
 
-#ifdef ETLSTD_ADAPTER_HAS_DEVICE
-// The ETL device can wait, but counts no time: etlstd_ticks() keeps its default. A tick is one millisecond.
-extern "C" uint32_t etlstd_ticks_per_second() noexcept { return 1000; }
+#ifdef ETLSTD_ADAPTER_HAS_CLOCK
+// The three hooks go together: a frequency without a ticking counter would freeze the callers' deadlines
+using etlstd_adapter::Device;
+
+extern "C" uint32_t etlstd_ticks_per_second() noexcept { return Device::TicksPerSecond; }
+extern "C" uint32_t etlstd_ticks() noexcept { return Device::ticks(); }
 
 extern "C" bool etlstd_sleep_ticks(uint32_t ticks) noexcept {
-    for (; ticks != 0; --ticks) {
-        // delayTicks() counts CPU cycles and needs a constant
-        etlstd_adapter::Device::delayTicks(etlstd_adapter::Device::McuFrequency / 1000);
-    }
+    Device::sleepTicks(ticks);
     return true;
 }
 #endif

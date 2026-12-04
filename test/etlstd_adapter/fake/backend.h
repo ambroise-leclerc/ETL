@@ -4,7 +4,7 @@
 #include <stddef.h>
 #include <stdint.h>
 
-#define ETLSTD_ADAPTER_HAS_DEVICE 1
+#define ETLSTD_ADAPTER_HAS_CLOCK 1
 
 namespace etlstd_adapter {
 
@@ -28,11 +28,12 @@ struct Heap {
 };
 
 struct Device {
-    static constexpr uint32_t McuFrequency = 8000000;
-    static inline uint32_t delays = 0, lastDelay = 0;
-    static void delayTicks(uint32_t ticks) {
-        ++delays;
-        lastDelay = ticks;
+    static constexpr uint32_t TicksPerSecond = 500;
+    static inline uint32_t now = 0, slept = 0;
+    static uint32_t ticks() { return now; }
+    static void sleepTicks(uint32_t count) {
+        slept += count;
+        now += count;
     }
 };
 

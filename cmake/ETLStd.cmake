@@ -80,7 +80,7 @@ target_compile_options(etlstd_platform_avr PRIVATE ${ETLSTD_CXX_STANDARD_OPTION}
 install(TARGETS etlstd_platform_avr EXPORT ETLStdTargets
     ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR}/ETLStd/${ETLSTD_MULTILIB} COMPONENT ETLStd)
 
-# Opt-in adapter: platform hooks on etl::FreeStore and the ETL device. Linked by no profile.
+# Opt-in adapter: platform hooks on etl::FreeStore. Linked by no profile.
 # An object library: its strong hooks are always linked, and replace the weak defaults whatever the link order
 add_library(etlstd_platform_freestore OBJECT ${PROJECT_SOURCE_DIR}/libstd/src/adapters/freestore/hooks.cpp)
 add_library(ETL::StdPlatformFreeStore ALIAS etlstd_platform_freestore)
@@ -89,10 +89,6 @@ target_include_directories(etlstd_platform_freestore SYSTEM PRIVATE
     ${PROJECT_SOURCE_DIR}/libstd/include/c++/v1 ${PROJECT_SOURCE_DIR}/include)
 target_compile_options(etlstd_platform_freestore PRIVATE ${ETLSTD_CXX_STANDARD_OPTION} -ffreestanding -fno-exceptions
     -fno-rtti -nostdinc++ -Os -ffunction-sections -fdata-sections -Wno-literal-suffix)
-# Without a CPU frequency the device cannot count time: the clock hooks are left to the defaults
-if (DEFINED ETL_AVR_F_CPU)
-    target_compile_definitions(etlstd_platform_freestore PRIVATE F_CPU=${ETL_AVR_F_CPU})
-endif()
 install(TARGETS etlstd_platform_freestore EXPORT ETLStdTargets
     OBJECTS DESTINATION ${CMAKE_INSTALL_LIBDIR}/ETLStd/${ETLSTD_MULTILIB} COMPONENT ETLStd)
 

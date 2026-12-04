@@ -39,7 +39,7 @@ void etlstd_deallocate(void* ptr, size_t alignment) ETLSTD_NOEXCEPT;
 __attribute__((__noreturn__)) void etlstd_panic(etlstd_panic_reason_t reason) ETLSTD_NOEXCEPT;
 /* Ticks per second of the monotonic clock, 0 when the platform provides none. */
 uint32_t etlstd_ticks_per_second(void) ETLSTD_NOEXCEPT;
-/* Monotonic tick count, wrapping around; 0 when the platform counts none. */
+/* Monotonic tick count, wrapping around; 0 without a clock. */
 uint32_t etlstd_ticks(void) ETLSTD_NOEXCEPT;
 /* Waits at least ticks ticks. false, without waiting, when the platform cannot. */
 bool etlstd_sleep_ticks(uint32_t ticks) ETLSTD_NOEXCEPT;

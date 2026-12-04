@@ -1,4 +1,4 @@
-/// @brief The adapter forwards exactly: operator new / delete to the free store, sleep to the device
+/// @brief The adapter forwards exactly: operator new / delete to the free store, the clock to the device
 #include "../libstd_harness/harness.h"
 
 #include "backend.h"
@@ -29,10 +29,11 @@ TEST_CASE("failures follow the profile policy") {
     CHECK_EQ(Heap::allocations, 1u);
 }
 
-TEST_CASE("sleep forwards to the device") {
-    CHECK_EQ(etlstd_ticks_per_second(), 1000u);
-    CHECK_EQ(etlstd_ticks(), 0u);
+TEST_CASE("the clock forwards to the device") {
+    Device::now = 41;
+    CHECK_EQ(etlstd_ticks_per_second(), 500u);
+    CHECK_EQ(etlstd_ticks(), 41u);
     CHECK(etlstd_sleep_ticks(3));
-    CHECK_EQ(Device::delays, 3u);
-    CHECK_EQ(Device::lastDelay, 8000u);
+    CHECK_EQ(Device::slept, 3u);
+    CHECK_EQ(etlstd_ticks(), 44u);
 }
