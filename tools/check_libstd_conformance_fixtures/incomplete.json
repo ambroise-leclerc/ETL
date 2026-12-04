@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "metadata": {
+    "standard": "C++23",
+    "baseline": "N4950",
+    "baseline_url": "https://raw.githubusercontent.com/cplusplus/draft/n4950/source/lib-intro.tex",
+    "paper": "P1642R11",
+    "paper_url": "https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2022/p1642r11.html",
+    "freeze_date": "2026-07-22",
+    "inventory_policy": "Manual inventory from N4950 [headers.cpp.fs] and synopsis annotations, closed over alias targets and friends by [freestanding.item]. A class entry covers its entire public/member/nested-type contract, deduction guides and constraints; separate friend entries cover non-members. A function entry covers all freestanding overloads, never hosted overloads. Namespaces are required transitively. Conditional C/SI/atomic aliases remain recorded and require documented target applicability. No record is initially verified. Defect-report list records freestanding-boundary corrections incorporated in N4950 and explicit post-baseline amendments; it does not import C++26 feature expansion.",
+    "defect_reports": [
+      {
+        "id": "LWG3841",
+        "adopted": "2023-02-13",
+        "url": "https://cplusplus.github.io/LWG/issue3841",
+        "effect": "Synthetic fixture: <version> availability.",
+        "affected_ids": [
+          "fs.fixture.version"
+        ]
+      }
+    ],
+    "excluded_changes": "C++26 additions P2013R5, P2198R7, P2338R4, P2407R5, P2833R2 and P2976R1 are not C++23 requirements. LWG 4126/4286 mark C++26 feature macros and are not imported wholesale into the N4950 boundary. Feature macro values are N4950 values, not current-draft values."
+  },
+  "mandatory": [
+    {
+      "id": "fs.fixture.version",
+      "header": "<version>",
+      "entity": "header availability",
+      "status": "missing",
+      "profile": "both",
+      "feature_test_macro": null,
+      "source_paths": [],
+      "test_paths": [],
+      "notes": "No feature-test macro: the header need not advertise hosted features.",
+      "normative_reference": {
+        "document": "N4950",
+        "section": "version.syn",
+        "url": "https://raw.githubusercontent.com/cplusplus/draft/n4950/source/support.tex"
+      }
+    }
+  ],
+  "extensions": []
+}

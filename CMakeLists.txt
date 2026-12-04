@@ -150,6 +150,13 @@ if (ETL_BUILD_HOST_TESTS)
                      COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tools/check_libstd_namespace.py --self-test)
             add_test(NAME libstd-source-policy
                      COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tools/check_libstd_namespace.py)
+            add_test(NAME libstd-conformance-self-test
+                     COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tools/check_libstd_conformance.py --self-test)
+            add_test(NAME libstd-conformance
+                     COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tools/check_libstd_conformance.py)
+            add_custom_target(check-libstd-conformance
+                              COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tools/check_libstd_conformance.py
+                              VERBATIM)
         endif()
 
         # Canonical headers, compiled in isolation (no host C++ library) with direct std:: names
