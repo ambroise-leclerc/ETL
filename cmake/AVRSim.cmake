@@ -84,6 +84,24 @@ add_test(NAME avr-sim-size
     COMMAND ${Python3_EXECUTABLE} ${PROJECT_SOURCE_DIR}/tools/check_avr_sizes.py --size ${ETL_AVR_SIZE}
         --budgets ${sim}/size_budgets.json --mcu ${ETL_AVR_MCU} ${sim_elfs})
 
+# simavr 1.6 loads .text followed by .data and ignores any other flash section. The default linker script
+# leaves the exception tables of the full profile in a section of their own, between the two: the initial
+# values of .data would be loaded at the wrong address. These programs are linked with a copy of the
+# default script that places the tables in .text.
+execute_process(COMMAND ${CMAKE_CXX_COMPILER} -mmcu=${ETL_AVR_MCU} -nostartfiles -nostdlib -Wl,--verbose
+                        -o ${CMAKE_CURRENT_BINARY_DIR}/etl_sim_probe.elf
+                OUTPUT_VARIABLE linker_output ERROR_QUIET)
+string(REGEX REPLACE "^.*\n=+\n(.*)\n=+\n.*$" "\\1" linker_script "${linker_output}")
+set(progmem_rule "*(.progmem.gcc*)")
+string(FIND "${linker_script}" "${progmem_rule}" progmem_position)
+if (linker_script STREQUAL linker_output OR progmem_position EQUAL -1)
+    message(FATAL_ERROR "Cannot derive the simulator linker script from the default one.")
+endif()
+string(REPLACE "${progmem_rule}" "${progmem_rule}\n    *(.gcc_except_table .gcc_except_table.*)" linker_script
+       "${linker_script}")
+set(ETL_SIM_LINKER_SCRIPT ${CMAKE_CURRENT_BINARY_DIR}/etl_sim.ld)
+file(WRITE ${ETL_SIM_LINKER_SCRIPT} "${linker_script}\n")
+
 # ETLStd scenarios (test/avr/std), linked to one profile only: etlstd-sim-<scenario>-<profile>
 function(etl_add_etlstd_sim_test scenario profile)
     if (profile STREQUAL "minimal")
@@ -102,6 +120,9 @@ function(etl_add_etlstd_sim_test scenario profile)
         $<$<COMPILE_LANGUAGE:CXX>:-Wno-literal-suffix>)
     target_link_options(${target} PRIVATE -Wl,--gc-sections -Wl,--undefined=_mmcu -Wl,--section-start=.mmcu=0x910000
         "-Wl,-Map,${PROJECT_BINARY_DIR}/${target}.map")
+    if (profile STREQUAL "full")
+        target_link_options(${target} PRIVATE "-Wl,-T,${ETL_SIM_LINKER_SCRIPT}")
+    endif()
     set_target_properties(${target} PROPERTIES SUFFIX .elf)
     add_test(NAME etlstd-sim-${scenario}-${profile}
         COMMAND ${Python3_EXECUTABLE} ${PROJECT_SOURCE_DIR}/tools/run_avr_sim.py --simavr ${ETL_SIMAVR}

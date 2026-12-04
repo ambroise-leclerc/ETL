@@ -21,7 +21,7 @@ jobs:
       - run: >
           cmake -S . -B build-sim -DCMAKE_TOOLCHAIN_FILE=cmake/avr-gcc-toolchain.cmake -DETL_BUILD_HOST_TESTS=OFF
           -DETL_BUILD_AVR_SIM=ON -DETL_AVR_MCU=atmega328p -DETL_STD_FULL=ON
-      - run: >
-          cmake --build build-sim --target etlstd_sim_allocation_minimal etlstd_sim_allocation_full
-          etlstd_sim_ownership_full etlstd_sim_exception_rtti_full
-      - run: sh diag/run.sh
+      - run: cmake --build build-sim
+      - run: ctest --test-dir build-sim -R '^(avr|etlstd)-sim' --output-on-failure --timeout 60
+      - if: always()
+        run: sh diag/run.sh
