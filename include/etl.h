@@ -36,6 +36,7 @@
 #include <etl/debug_policies.h>
 #include <etl/metautils.h>
 #include <etl/ioports.h>
+#include <etl/adc.h>
 #include <memory>
 #include <new>
 #include <etl/freestore.h>

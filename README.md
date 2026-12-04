@@ -439,6 +439,35 @@ Using ETL in your own AVR project
 
 4. Add `#include <etl.h>` in your source file.
 
+Analog to digital converter
+---------------------------
+
+`etl::Adc<Reference, Resolution, CpuFrequency>` drives the converter in single conversion mode. All its methods are static, and the settings are checked at compile time. By default it uses the AVcc reference, 10 bits and `F_CPU`.
+
+```cpp
+using Sensor = etl::Adc<>;
+using Thermometer = etl::Adc<etl::AdcReference::Internal1V1, etl::AdcResolution::Bits8>;
+
+Sensor::disableDigitalInput<etl::PinC0>();             // optional, saves power
+Sensor::enable();
+uint16_t value = Sensor::read<etl::PinC0>();           // blocking
+
+Sensor::select<etl::PinC1>();                          // non-blocking
+Sensor::start();
+while (!Sensor::ready()) { /* ... */ }
+value = Sensor::result();
+
+etl::Interrupt<Sensor::ConversionComplete>::attach<[] { /* Sensor::result() */ }>();
+Sensor::enableInterrupt();                             // then sei() and Sensor::start()
+Sensor::disable();
+```
+
+- Sources are the analog port pins, `AdcInput<N>` (ADCN, e.g. ADC6 and ADC7 of the 32-pin ATmega328P), `AdcBandgap`, `AdcGround` and `AdcTemperature` (not on the ATmega644). Differential inputs and auto triggering are not supported.
+- References: `Vcc` and `External` on all devices; `Internal1V1` on the ATmega48/88/168/328, ATmega644 and ATtiny84; `Internal2V56` on the ATmega644 and ATmega32U4. Never select another reference than `External` while a voltage drives the AREF pin.
+- The prescaler is the smallest one keeping the ADC clock at most at 200 kHz (10 bits) or 1 MHz (8 bits). A clock outside of the range from 50 kHz to this maximum does not compile.
+- `enable()` sets the prescaler: call it again when switching between configurations with different resolutions.
+- Discard the first conversion after a reference change, and let the bandgap or temperature sensor settle.
+
 Interrupts
 ----------
 
