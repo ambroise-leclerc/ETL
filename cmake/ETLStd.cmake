@@ -26,10 +26,37 @@ endforeach()
 
 set(ETLSTD_CXX_STANDARD_OPTION "${CMAKE_CXX${ETL_CXX_STANDARD}_STANDARD_COMPILE_OPTION}")
 include(${CMAKE_CURRENT_LIST_DIR}/ETLStdRuntimeSources.cmake)
-# Throwing std::bad_alloc needs the C++ ABI of libsupc++, which only some toolchains ship. Without it,
-# an allocation failure of the full profile calls std::terminate.
-execute_process(COMMAND "${CMAKE_CXX_COMPILER}" "-mmcu=${ETL_AVR_MCU}" -print-file-name=libsupc++.a
-                OUTPUT_VARIABLE ETLSTD_LIBSUPCXX OUTPUT_STRIP_TRAILING_WHITESPACE)
+include(${CMAKE_CURRENT_LIST_DIR}/ETLStdToolchain.cmake)
+etlstd_find_gcc_runtime(libgcc.a ETLSTD_LIBGCC)
+if (ETLSTD_LIBGCC STREQUAL "")
+    message(FATAL_ERROR "ETLStd cannot locate libgcc.a for ETL_AVR_MCU=${ETL_AVR_MCU} with ${CMAKE_CXX_COMPILER}.")
+endif()
+# libgcc.a is installed in lib/gcc/<target>/<version>: another version means a mixed toolchain
+string(REPLACE "." "\\." version_pattern "${CMAKE_CXX_COMPILER_VERSION}")
+string(REGEX MATCH "^[0-9]+" gcc_major "${CMAKE_CXX_COMPILER_VERSION}")
+if (NOT ETLSTD_LIBGCC MATCHES "/(${version_pattern}|${gcc_major})/")
+    message(FATAL_ERROR "ETLStd: ${ETLSTD_LIBGCC} does not belong to GCC ${CMAKE_CXX_COMPILER_VERSION}.")
+endif()
+set(ETL_STD_FULL "AUTO" CACHE STRING "Build the full ETLStd profile: AUTO (when libsupc++ is available), ON or OFF")
+set_property(CACHE ETL_STD_FULL PROPERTY STRINGS AUTO ON OFF)
+etlstd_find_gcc_runtime(libsupc++.a ETLSTD_LIBSUPCXX)
+set(ETLSTD_PROFILES minimal)
+set(libsupcxx_missing "ETLStd full profile needs libsupc++.a, which ${CMAKE_CXX_COMPILER} does not provide for \
+ETL_AVR_MCU=${ETL_AVR_MCU}. Use an AVR toolchain shipping it (see libstd/toolchain.md), or configure with \
+-DETL_STD_FULL=OFF to build the minimal profile only.")
+if (ETL_STD_FULL STREQUAL "AUTO")
+    if (ETLSTD_LIBSUPCXX STREQUAL "")
+        message(STATUS "${libsupcxx_missing}")
+    else()
+        list(APPEND ETLSTD_PROFILES full)
+    endif()
+elseif (ETL_STD_FULL)
+    if (ETLSTD_LIBSUPCXX STREQUAL "")
+        message(FATAL_ERROR "${libsupcxx_missing}")
+    endif()
+    list(APPEND ETLSTD_PROFILES full)
+endif()
+set_property(GLOBAL PROPERTY ETLSTD_PROFILES "${ETLSTD_PROFILES}")
 
 add_library(etlstd_headers INTERFACE)
 set_target_properties(etlstd_headers PROPERTIES EXPORT_NAME StdHeaders)
@@ -49,7 +76,7 @@ target_compile_options(etlstd_platform_avr PRIVATE ${ETLSTD_CXX_STANDARD_OPTION}
 install(TARGETS etlstd_platform_avr EXPORT ETLStdTargets
     ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR}/ETLStd/${ETLSTD_MULTILIB} COMPONENT ETLStd)
 
-foreach(ETL_PROFILE minimal full)
+foreach(ETL_PROFILE IN LISTS ETLSTD_PROFILES)
     if (ETL_PROFILE STREQUAL "minimal")
         set(export_name StdMinimal)
         set(ETL_PROFILE_EXCEPTIONS 0)
@@ -66,17 +93,15 @@ foreach(ETL_PROFILE minimal full)
     configure_file(${PROJECT_SOURCE_DIR}/libstd/runtime/profile.cpp.in ${config_dir}/profile.cpp @ONLY)
     add_library(etlstd_${ETL_PROFILE} STATIC ${config_dir}/profile.cpp ${ETLSTD_RUNTIME_SOURCES})
     target_compile_options(etlstd_${ETL_PROFILE} PRIVATE -Os -ffunction-sections -fdata-sections -Wno-literal-suffix)
-    if (ETL_PROFILE STREQUAL "full")
-        if (IS_ABSOLUTE "${ETLSTD_LIBSUPCXX}")
-            target_link_libraries(etlstd_full INTERFACE supc++)
-        else()
-            target_compile_definitions(etlstd_full PRIVATE ETLSTD_NO_THROWING_NEW)
-        endif()
-    endif()
     add_library(ETL::${export_name} ALIAS etlstd_${ETL_PROFILE})
     set_target_properties(etlstd_${ETL_PROFILE} PROPERTIES
         EXPORT_NAME ${export_name} OUTPUT_NAME etlstd_${ETL_PROFILE})
-    target_link_libraries(etlstd_${ETL_PROFILE} PUBLIC etlstd_headers etlstd_platform_avr)
+    # The order matters to the static libraries: runtime, hooks, C++ ABI, C library, compiler runtime
+    set(abi_library "")
+    if (ETL_PROFILE STREQUAL "full")
+        set(abi_library supc++)
+    endif()
+    target_link_libraries(etlstd_${ETL_PROFILE} PUBLIC etlstd_headers etlstd_platform_avr ${abi_library} c gcc)
     target_include_directories(etlstd_${ETL_PROFILE} SYSTEM BEFORE PUBLIC
         $<BUILD_INTERFACE:${config_dir}>
         $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}/ETLStd/${ETL_PROFILE}>)
@@ -106,6 +131,10 @@ configure_file(${CMAKE_CURRENT_LIST_DIR}/ETLStdValidate.cmake
     ${PROJECT_BINARY_DIR}/ETLStdValidate.cmake COPYONLY)
 install(FILES ${PROJECT_BINARY_DIR}/ETLStdValidate.cmake
     DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/ETLStd COMPONENT ETLStd)
+set(ETLSTD_HAS_FULL FALSE)
+if ("full" IN_LIST ETLSTD_PROFILES)
+    set(ETLSTD_HAS_FULL TRUE)
+endif()
 set(package_dir ${CMAKE_INSTALL_LIBDIR}/cmake/ETLStd)
 set(ETLSTD_BUILD_TREE TRUE)
 configure_package_config_file(${CMAKE_CURRENT_LIST_DIR}/ETLStdConfig.cmake.in
@@ -116,7 +145,8 @@ configure_package_config_file(${CMAKE_CURRENT_LIST_DIR}/ETLStdConfig.cmake.in
 # Keep 0.x package compatibility within a minor release.
 write_basic_package_version_file(${PROJECT_BINARY_DIR}/ETLStdConfigVersion.cmake
     VERSION ${PROJECT_VERSION} COMPATIBILITY SameMinorVersion)
-export(TARGETS etlstd_headers etlstd_platform_avr etlstd_minimal etlstd_full
+list(TRANSFORM ETLSTD_PROFILES PREPEND etlstd_ OUTPUT_VARIABLE profile_targets)
+export(TARGETS etlstd_headers etlstd_platform_avr ${profile_targets}
     NAMESPACE ETL:: FILE ${PROJECT_BINARY_DIR}/ETLStdTargets.cmake)
 install(EXPORT ETLStdTargets NAMESPACE ETL:: DESTINATION ${package_dir} COMPONENT ETLStd)
 install(FILES ${PROJECT_BINARY_DIR}/install/ETLStdConfig.cmake ${PROJECT_BINARY_DIR}/ETLStdConfigVersion.cmake
@@ -129,11 +159,16 @@ if (PROJECT_IS_TOP_LEVEL AND BUILD_TESTING)
     find_package(Python3 REQUIRED COMPONENTS Interpreter)
     add_test(NAME etlstd-profile-package
         COMMAND ${Python3_EXECUTABLE} ${PROJECT_SOURCE_DIR}/tools/test_etlstd_profiles.py
-            --build ${PROJECT_BINARY_DIR} --compiler ${CMAKE_CXX_COMPILER} --mcu ${ETL_AVR_MCU})
+            --build ${PROJECT_BINARY_DIR} --compiler ${CMAKE_CXX_COMPILER} --mcu ${ETL_AVR_MCU}
+            --profiles ${ETLSTD_PROFILES})
+    add_test(NAME etlstd-abi
+        COMMAND ${Python3_EXECUTABLE} ${PROJECT_SOURCE_DIR}/tools/test_etlstd_abi.py
+            --build ${PROJECT_BINARY_DIR} --compiler ${CMAKE_CXX_COMPILER}
+            --mcu ${ETL_AVR_MCU} --standard=${ETLSTD_CXX_STANDARD_OPTION} --profiles ${ETLSTD_PROFILES})
     add_test(NAME etlstd-runtime-symbols
         COMMAND ${Python3_EXECUTABLE} ${PROJECT_SOURCE_DIR}/tools/test_etlstd_runtime.py
             --build ${PROJECT_BINARY_DIR} --compiler ${CMAKE_CXX_COMPILER} --nm ${CMAKE_NM}
-            --mcu ${ETL_AVR_MCU} --standard=${ETLSTD_CXX_STANDARD_OPTION})
+            --mcu ${ETL_AVR_MCU} --standard=${ETLSTD_CXX_STANDARD_OPTION} --profiles ${ETLSTD_PROFILES})
     add_test(NAME etlstd-platform-symbols
         COMMAND ${Python3_EXECUTABLE} ${PROJECT_SOURCE_DIR}/tools/check_etlstd_platform_abi.py
             --nm ${CMAKE_NM} --archive $<TARGET_FILE:etlstd_platform_avr>)

@@ -37,7 +37,7 @@
 // With exceptions, this calls the throwing form. Without them, the default throwing form cannot report a
 // failure, so the heap is used directly; a replaced throwing form is still called, and handles its failures.
 [[gnu::weak]] void* operator new(std::size_t size, std::align_val_t alignment, const std::nothrow_t&) noexcept {
-#if defined(__EXCEPTIONS) && !defined(ETLSTD_NO_THROWING_NEW)
+#if defined(__EXCEPTIONS)
     try {
         return ::operator new(size, alignment);
     } catch (...) {

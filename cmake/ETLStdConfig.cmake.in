@@ -14,13 +14,28 @@ execute_process(COMMAND "${CMAKE_CXX_COMPILER}" "-mmcu=${ETL_AVR_MCU}" -print-mu
 if (NOT result EQUAL 0 OR NOT multilib STREQUAL "@ETLSTD_MULTILIB@")
     message(FATAL_ERROR "ETLStd has no runtime for MCU ${ETL_AVR_MCU} (multilib '${multilib}'); rebuild/install ETLStd for this MCU.")
 endif()
+# ABI assumptions of the runtime archives: the GCC (hence libgcc and libsupc++) that built them
+set(ETLStd_GCC_VERSION "@CMAKE_CXX_COMPILER_VERSION@")
+set(ETLStd_HAS_FULL @ETLSTD_HAS_FULL@)
+string(REGEX MATCH "^[0-9]+\\.[0-9]+" built_with "${ETLStd_GCC_VERSION}")
+string(REGEX MATCH "^[0-9]+\\.[0-9]+" used_with "${CMAKE_CXX_COMPILER_VERSION}")
+if (NOT built_with STREQUAL used_with)
+    message(FATAL_ERROR "ETLStd was built with AVR GCC ${ETLStd_GCC_VERSION}, not ${CMAKE_CXX_COMPILER_VERSION}: "
+                        "rebuild/install ETLStd with this toolchain.")
+endif()
+set(ETLStd_Minimal_FOUND TRUE)
+set(ETLStd_Full_FOUND ${ETLStd_HAS_FULL})
 # The language standard option the profile targets carry, for code built next to them without a profile
 set(ETLStd_CXX_STANDARD_OPTION "@ETLSTD_CXX_STANDARD_OPTION@")
 include("${CMAKE_CURRENT_LIST_DIR}/ETLStdTargets.cmake")
 # Install-tree exports already verify their files. Build-tree exports do not, so only they need
 # an explicit configure-time diagnostic when the runtime has not been built yet.
 if (@ETLSTD_BUILD_TREE@)
-    foreach(profile Minimal Full)
+    set(profiles Minimal)
+    if (ETLStd_HAS_FULL)
+        list(APPEND profiles Full)
+    endif()
+    foreach(profile IN LISTS profiles)
         get_target_property(configs ETL::Std${profile} IMPORTED_CONFIGURATIONS)
         foreach(config IN LISTS configs)
             get_target_property(archive ETL::Std${profile} IMPORTED_LOCATION_${config})

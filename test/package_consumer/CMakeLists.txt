@@ -9,7 +9,8 @@ target_link_options(consumer PRIVATE -Wl,--gc-sections)
 
 # A reference binary with the same compiler flags, but no profile identity, measures its cost.
 add_executable(unprofiled main.cpp helper.c)
-target_link_libraries(unprofiled PRIVATE ETL::StdHeaders)
+# Same libraries as the profile targets, in the same order
+target_link_libraries(unprofiled PRIVATE ETL::StdHeaders c gcc)
 if (ETLSTD_TEST_TARGET STREQUAL "ETL::StdMinimal")
     set(profile_flags -fno-exceptions -fno-rtti)
 else()
