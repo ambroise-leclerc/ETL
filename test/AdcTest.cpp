@@ -88,6 +88,25 @@ SCENARIO("ADC conversions", "[adc]") {
             etl::Interrupt<Adc10::ConversionComplete>::detach();
         }
 
+        WHEN("a conversion completes while interrupts are masked, and another one is started") {
+            conversions = 0;
+            etl::Interrupt<Adc10::ConversionComplete>::attach<onConversion>();
+            Adc10::enableInterrupt();
+            etl::Interrupts::disable();
+            Adc10::select<etl::Pin3>();
+            Adc10::start();
+            MockAdc::complete();
+            Adc10::start();
+            REQUIRE(conversions == 0);
+
+            THEN("the pending interrupt is delivered when they are enabled again") {
+                etl::Interrupts::enable();
+                REQUIRE(conversions == 1);
+            }
+            etl::Interrupts::enable();
+            etl::Interrupt<Adc10::ConversionComplete>::detach();
+        }
+
         WHEN("the converter is disabled") {
             Adc10::enableInterrupt();
             Adc10::start();

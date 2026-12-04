@@ -167,7 +167,7 @@ public:
     }
 
     /// Starts a conversion of the selected source and returns immediately.
-    static void start() { AdcHardware::control() |= AdcControl::startConversion; }
+    static void start() { writeControl(AdcControl::startConversion, 0); }
 
     /// @return true when no conversion is running
     static bool ready() { return (AdcHardware::control() & AdcControl::startConversion) == 0; }
@@ -200,7 +200,7 @@ public:
     /// handler with etl::Interrupt<ConversionComplete>::attach() and enable interrupts globally.
     static void enableInterrupt() { AdcHardware::control() |= AdcControl::interruptEnable | AdcControl::interruptFlag; }
 
-    static void disableInterrupt() { AdcHardware::control() &= static_cast<uint8_t>(~AdcControl::interruptEnable); }
+    static void disableInterrupt() { writeControl(0, AdcControl::interruptEnable); }
 
     /// Turns off the digital input buffers of analog pins, to save power. The pins then read as zero.
     template <AdcSource... Sources> static void disableDigitalInput() {
@@ -212,6 +212,13 @@ public:
     }
 
 private:
+    /// Read-modify-write of ADCSRA. ADIF is written as zero, which leaves it unchanged: writing back a
+    /// set flag would clear it and lose a pending interrupt.
+    static void writeControl(uint8_t set, uint8_t clear) {
+        AdcHardware::control() = static_cast<uint8_t>(
+            (AdcHardware::control() & ~(clear | AdcControl::interruptFlag)) | set);
+    }
+
     template <typename... Sources> static constexpr uint16_t digitalInputs() {
         static_assert(((AdcTraits<Sources>::digitalInput >= 0) && ...), "source without digital input buffer");
         return static_cast<uint16_t>(((1U << AdcTraits<Sources>::digitalInput) | ... | 0U));

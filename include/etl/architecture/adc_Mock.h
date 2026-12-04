@@ -37,18 +37,26 @@
 
 namespace etl {
 
+/// ADCSRA: ADIF is set by the converter only, and cleared by writing one to it.
+struct MockAdcControl {
+    uint8_t value = 0;
+    operator uint8_t() const { return value; }
+    MockAdcControl &operator=(uint8_t written);
+    MockAdcControl &operator|=(uint8_t bits) { return *this = static_cast<uint8_t>(value | bits); }
+};
+
 /// Registers of the simulated converter. Tests set the 10-bit value of each multiplexer setting in
 /// inputs, and complete a conversion with complete().
 struct MockAdc {
     inline static volatile uint8_t admux = 0;
-    inline static volatile uint8_t adcsra = 0;
+    inline static MockAdcControl adcsra{};
     inline static volatile uint8_t didr0 = 0;
     inline static uint16_t data = 0; ///< ADCH:ADCL
     inline static std::array<uint16_t, 16> inputs{};
 
     static void reset() {
         admux = 0;
-        adcsra = 0;
+        adcsra.value = 0;
         didr0 = 0;
         data = 0;
         inputs = {};
@@ -56,6 +64,9 @@ struct MockAdc {
 
     /// Ends the running conversion, if any, and raises its interrupt when enabled.
     static void complete();
+
+    /// Runs the handler of a pending interrupt, if the converter and the global mask allow it.
+    static void deliver();
 };
 
 struct AdcHardware {
@@ -75,7 +86,7 @@ struct AdcHardware {
         MockAdc::admux = reference | (leftAdjust ? 0x20 : 0) | mux;
     }
 
-    static volatile uint8_t &control() { return MockAdc::adcsra; }
+    static MockAdcControl &control() { return MockAdc::adcsra; }
     static uint16_t result() { return MockAdc::data; }
     static uint8_t resultHigh() { return static_cast<uint8_t>(MockAdc::data >> 8); }
     static void wait() { MockAdc::complete(); }
@@ -84,18 +95,34 @@ struct AdcHardware {
     template <uint16_t mask> static void enableDigitalInputs() { MockAdc::didr0 &= static_cast<uint8_t>(~mask); }
 };
 
+inline MockAdcControl &MockAdcControl::operator=(uint8_t written) {
+    const uint8_t flag = (written & AdcControl::interruptFlag) != 0 ? 0 : (value & AdcControl::interruptFlag);
+    value = static_cast<uint8_t>((written & ~AdcControl::interruptFlag) | flag);
+    MockAdc::deliver();
+    return *this;
+}
+
 inline void MockAdc::complete() {
     if ((adcsra & AdcControl::startConversion) == 0) {
         return;
     }
     const uint16_t value = inputs[admux & 0x0f] & 0x3ff;
     data = (admux & 0x20) != 0 ? static_cast<uint16_t>(value << 6) : value;
-    adcsra &= static_cast<uint8_t>(~AdcControl::startConversion);
-    adcsra |= AdcControl::interruptFlag;
-    if ((adcsra & AdcControl::interruptEnable) != 0 && Interrupts::enabled()) {
-        adcsra &= static_cast<uint8_t>(~AdcControl::interruptFlag);
-        Interrupt<AdcHardware::ConversionComplete>::raise();
+    adcsra.value = static_cast<uint8_t>((adcsra.value & ~AdcControl::startConversion) | AdcControl::interruptFlag);
+    deliver();
+}
+
+inline void MockAdc::deliver() {
+    constexpr uint8_t pending = AdcControl::interruptEnable | AdcControl::interruptFlag;
+    // Re-enabling interrupts globally delivers what happened while they were masked
+    Interrupts::onEnable = &MockAdc::deliver;
+    if ((adcsra & pending) != pending || !Interrupts::enabled()) {
+        return;
     }
+    adcsra.value &= static_cast<uint8_t>(~AdcControl::interruptFlag);
+    Interrupts::disable();
+    Interrupt<AdcHardware::ConversionComplete>::raise();
+    Interrupts::enable();
 }
 
 template <uint8_t N>

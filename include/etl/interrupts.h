@@ -79,7 +79,15 @@ public:
         return val;
     }
 
-    static void enable()    { enabled(true, true); }
+    /// Run after interrupts are re-enabled, for the simulated peripherals holding a pending interrupt.
+    inline static void (*onEnable)() = nullptr;
+
+    static void enable() {
+        enabled(true, true);
+        if (onEnable != nullptr) {
+            onEnable();
+        }
+    }
     static void disable() { enabled(true, false); }
 };
 
