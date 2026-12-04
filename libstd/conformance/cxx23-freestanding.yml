@@ -31924,22 +31924,24 @@
       "id": "ext.memory.make-unique",
       "header": "<memory>",
       "entity": "make_unique",
-      "status": "partial",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_make_unique",
         "value": 201304
       },
       "source_paths": [
-        "libstd/include/c++/v1/memory"
+        "libstd/include/c++/v1/memory",
+        "libstd/include/c++/v1/__etl/unique_ptr.h"
       ],
       "test_paths": [
+        "test/libstd/shared_ptr.cpp",
         "test/libstd/memory.cpp"
       ],
-      "notes": "ETL extension beyond the N4950 freestanding subset; current support classification is not a conformance claim. Existing subset requires full contract and feature-macro audit. The legacy test/libstd suite runs as an isolated executable; not recorded as verification evidence.",
+      "notes": "ETL extension beyond the N4950 freestanding subset. Checked against N4950, tested on the host; compiled for AVR, not run there. Both forms, constexpr, and the deleted bounded array form.",
       "normative_reference": {
         "document": "ETL extension",
-        "section": "memory.syn",
+        "section": "unique.ptr.create",
         "url": "https://github.com/ambroise-leclerc/ETL/tree/master/libstd"
       }
     },
@@ -31947,22 +31949,23 @@
       "id": "ext.memory.make-unique-for-overwrite",
       "header": "<memory>",
       "entity": "make_unique_for_overwrite",
-      "status": "partial",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_smart_ptr_for_overwrite",
         "value": 202002
       },
       "source_paths": [
-        "libstd/include/c++/v1/memory"
+        "libstd/include/c++/v1/memory",
+        "libstd/include/c++/v1/__etl/unique_ptr.h"
       ],
       "test_paths": [
-        "test/libstd/memory.cpp"
+        "test/libstd/shared_ptr.cpp"
       ],
-      "notes": "ETL extension beyond the N4950 freestanding subset; current support classification is not a conformance claim. Existing subset requires full contract and feature-macro audit. The legacy test/libstd suite runs as an isolated executable; not recorded as verification evidence.",
+      "notes": "ETL extension beyond the N4950 freestanding subset. Checked against N4950, tested on the host; compiled for AVR, not run there. Both forms, constexpr, and the deleted bounded array form.",
       "normative_reference": {
         "document": "ETL extension",
-        "section": "memory.syn",
+        "section": "unique.ptr.create",
         "url": "https://github.com/ambroise-leclerc/ETL/tree/master/libstd"
       }
     },
@@ -32112,20 +32115,37 @@
       "id": "ext.vector.vector",
       "header": "<vector>",
       "entity": "vector",
-      "status": "partial",
+      "status": "verified",
       "profile": "both",
-      "feature_test_macro": null,
+      "feature_test_macro": {
+        "name": "__cpp_lib_constexpr_vector",
+        "value": 201907
+      },
       "source_paths": [
         "libstd/include/c++/v1/vector"
       ],
       "test_paths": [
-        "test/libstd/vector.cpp"
+        "test/libstd/vector.cpp",
+        "test/libstd/allocator_propagation.cpp",
+        "test/libstd_headers/containers.cpp",
+        "test/libstd_headers/vector_availability.cpp"
       ],
-      "notes": "ETL extension beyond the N4950 freestanding subset; current support classification is not a conformance claim. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract. Existing subset requires full contract and feature-macro audit. The legacy test/libstd suite runs as an isolated executable; not recorded as verification evidence.",
+      "notes": "ETL extension beyond the N4950 freestanding subset. Checked against N4950, tested on the host; compiled for AVR, not run there. Class, comparisons, swap, erase, erase_if and deduction guides. max_size() keeps sizes in bytes within difference_type. The vector<bool> specialization is declared and not defined (rejected); std::pmr is absent.",
       "normative_reference": {
         "document": "ETL extension",
         "section": "vector.syn",
         "url": "https://github.com/ambroise-leclerc/ETL/tree/master/libstd"
+      },
+      "api_matrix": {
+        "constructors and deduction guides": "verified",
+        "assignment": "verified",
+        "iterators and capacity": "verified",
+        "element access": "verified",
+        "modifiers": "verified",
+        "ranges": "verified",
+        "allocators and fancy pointers": "verified",
+        "failure guarantees": "verified",
+        "comparisons, swap and erasure": "verified"
       }
     },
     {
@@ -32507,6 +32527,450 @@
       "normative_reference": {
         "document": "ETL extension",
         "section": "char.traits",
+        "url": "https://github.com/ambroise-leclerc/ETL/tree/master/libstd"
+      }
+    },
+    {
+      "id": "ext.memory.shared-ptr",
+      "header": "<memory>",
+      "entity": "shared_ptr",
+      "status": "verified",
+      "profile": "both",
+      "feature_test_macro": {
+        "name": "__cpp_lib_shared_ptr_arrays",
+        "value": 201707
+      },
+      "source_paths": [
+        "libstd/include/c++/v1/memory",
+        "libstd/include/c++/v1/__etl/shared_ptr.h"
+      ],
+      "test_paths": [
+        "test/libstd/shared_ptr.cpp",
+        "test/libstd/memory.cpp",
+        "test/libstd_headers/vector_availability.cpp",
+        "test/libstd/shared_ptr_threads.cpp",
+        "test/libstd/allocator_propagation.cpp"
+      ],
+      "notes": "ETL extension beyond the N4950 freestanding subset. Checked against N4950, tested on the host; compiled for AVR, not run there. Class and deduction guides. Counts use __atomic builtins, on AVR an SREG/cli critical section; an overflow calls std::terminate; no lock freedom is claimed. atomic<shared_ptr>, the deprecated atomic access functions and the stream inserter (no <ostream>) are not provided.",
+      "normative_reference": {
+        "document": "ETL extension",
+        "section": "util.smartptr.shared",
+        "url": "https://github.com/ambroise-leclerc/ETL/tree/master/libstd"
+      },
+      "api_matrix": {
+        "constructors": "verified",
+        "destructor and assignment": "verified",
+        "modifiers": "verified",
+        "observers": "verified",
+        "owner ordering": "verified",
+        "arrays and aliasing": "verified",
+        "unique_ptr conversion": "verified",
+        "failure guarantees": "verified",
+        "reference counting": "verified"
+      }
+    },
+    {
+      "id": "ext.memory.weak-ptr",
+      "header": "<memory>",
+      "entity": "weak_ptr",
+      "status": "verified",
+      "profile": "both",
+      "feature_test_macro": {
+        "name": "__cpp_lib_shared_ptr_weak_type",
+        "value": 201606
+      },
+      "source_paths": [
+        "libstd/include/c++/v1/memory",
+        "libstd/include/c++/v1/__etl/shared_ptr.h"
+      ],
+      "test_paths": [
+        "test/libstd/weak_ptr.cpp",
+        "test/libstd/shared_ptr_threads.cpp"
+      ],
+      "notes": "ETL extension beyond the N4950 freestanding subset. Checked against N4950, tested on the host; compiled for AVR, not run there. Class, deduction guide and swap.",
+      "normative_reference": {
+        "document": "ETL extension",
+        "section": "util.smartptr.weak",
+        "url": "https://github.com/ambroise-leclerc/ETL/tree/master/libstd"
+      }
+    },
+    {
+      "id": "ext.memory.enable-shared-from-this",
+      "header": "<memory>",
+      "entity": "enable_shared_from_this",
+      "status": "verified",
+      "profile": "both",
+      "feature_test_macro": {
+        "name": "__cpp_lib_enable_shared_from_this",
+        "value": 201603
+      },
+      "source_paths": [
+        "libstd/include/c++/v1/memory",
+        "libstd/include/c++/v1/__etl/shared_ptr.h"
+      ],
+      "test_paths": [
+        "test/libstd/weak_ptr.cpp",
+        "test/libstd_headers/vector_availability.cpp"
+      ],
+      "notes": "ETL extension beyond the N4950 freestanding subset. Checked against N4950, tested on the host; compiled for AVR, not run there. Initialized only when no live owner exists; ambiguous and inaccessible bases are ignored.",
+      "normative_reference": {
+        "document": "ETL extension",
+        "section": "util.smartptr.enab",
+        "url": "https://github.com/ambroise-leclerc/ETL/tree/master/libstd"
+      }
+    },
+    {
+      "id": "ext.memory.bad-weak-ptr",
+      "header": "<memory>",
+      "entity": "bad_weak_ptr",
+      "status": "verified",
+      "profile": "both",
+      "feature_test_macro": null,
+      "source_paths": [
+        "libstd/include/c++/v1/memory",
+        "libstd/include/c++/v1/__etl/shared_ptr.h"
+      ],
+      "test_paths": [
+        "test/libstd/weak_ptr.cpp"
+      ],
+      "notes": "ETL extension beyond the N4950 freestanding subset. Checked against N4950, tested on the host; compiled for AVR, not run there. Complete N4950 overload set of this entry. No feature-test macro: N4950 defines none for this entry.",
+      "normative_reference": {
+        "document": "ETL extension",
+        "section": "util.smartptr.weak.bad",
+        "url": "https://github.com/ambroise-leclerc/ETL/tree/master/libstd"
+      }
+    },
+    {
+      "id": "ext.memory.owner-less",
+      "header": "<memory>",
+      "entity": "owner_less",
+      "status": "verified",
+      "profile": "both",
+      "feature_test_macro": null,
+      "source_paths": [
+        "libstd/include/c++/v1/memory",
+        "libstd/include/c++/v1/__etl/shared_ptr.h"
+      ],
+      "test_paths": [
+        "test/libstd/shared_ptr.cpp",
+        "test/libstd/weak_ptr.cpp"
+      ],
+      "notes": "ETL extension beyond the N4950 freestanding subset. Checked against N4950, tested on the host; compiled for AVR, not run there. Complete N4950 overload set of this entry. No feature-test macro: N4950 defines none for this entry.",
+      "normative_reference": {
+        "document": "ETL extension",
+        "section": "util.smartptr.ownerless",
+        "url": "https://github.com/ambroise-leclerc/ETL/tree/master/libstd"
+      }
+    },
+    {
+      "id": "ext.memory.make-shared",
+      "header": "<memory>",
+      "entity": "make_shared",
+      "status": "verified",
+      "profile": "both",
+      "feature_test_macro": {
+        "name": "__cpp_lib_shared_ptr_arrays",
+        "value": 201707
+      },
+      "source_paths": [
+        "libstd/include/c++/v1/memory",
+        "libstd/include/c++/v1/__etl/shared_ptr.h"
+      ],
+      "test_paths": [
+        "test/libstd/shared_ptr.cpp",
+        "test/libstd/memory.cpp",
+        "test/libstd_headers/vector_availability.cpp"
+      ],
+      "notes": "ETL extension beyond the N4950 freestanding subset. Checked against N4950, tested on the host; compiled for AVR, not run there. Complete N4950 overload set of this entry.",
+      "normative_reference": {
+        "document": "ETL extension",
+        "section": "util.smartptr.shared.create",
+        "url": "https://github.com/ambroise-leclerc/ETL/tree/master/libstd"
+      }
+    },
+    {
+      "id": "ext.memory.allocate-shared",
+      "header": "<memory>",
+      "entity": "allocate_shared",
+      "status": "verified",
+      "profile": "both",
+      "feature_test_macro": {
+        "name": "__cpp_lib_shared_ptr_arrays",
+        "value": 201707
+      },
+      "source_paths": [
+        "libstd/include/c++/v1/memory",
+        "libstd/include/c++/v1/__etl/shared_ptr.h"
+      ],
+      "test_paths": [
+        "test/libstd/shared_ptr.cpp",
+        "test/libstd/allocator_propagation.cpp"
+      ],
+      "notes": "ETL extension beyond the N4950 freestanding subset. Checked against N4950, tested on the host; compiled for AVR, not run there. Complete N4950 overload set of this entry.",
+      "normative_reference": {
+        "document": "ETL extension",
+        "section": "util.smartptr.shared.create",
+        "url": "https://github.com/ambroise-leclerc/ETL/tree/master/libstd"
+      }
+    },
+    {
+      "id": "ext.memory.make-shared-for-overwrite",
+      "header": "<memory>",
+      "entity": "make_shared_for_overwrite",
+      "status": "verified",
+      "profile": "both",
+      "feature_test_macro": {
+        "name": "__cpp_lib_smart_ptr_for_overwrite",
+        "value": 202002
+      },
+      "source_paths": [
+        "libstd/include/c++/v1/memory",
+        "libstd/include/c++/v1/__etl/shared_ptr.h"
+      ],
+      "test_paths": [
+        "test/libstd/shared_ptr.cpp",
+        "test/libstd/memory.cpp",
+        "test/libstd_headers/vector_availability.cpp"
+      ],
+      "notes": "ETL extension beyond the N4950 freestanding subset. Checked against N4950, tested on the host; compiled for AVR, not run there. Complete N4950 overload set of this entry.",
+      "normative_reference": {
+        "document": "ETL extension",
+        "section": "util.smartptr.shared.create",
+        "url": "https://github.com/ambroise-leclerc/ETL/tree/master/libstd"
+      }
+    },
+    {
+      "id": "ext.memory.allocate-shared-for-overwrite",
+      "header": "<memory>",
+      "entity": "allocate_shared_for_overwrite",
+      "status": "verified",
+      "profile": "both",
+      "feature_test_macro": {
+        "name": "__cpp_lib_smart_ptr_for_overwrite",
+        "value": 202002
+      },
+      "source_paths": [
+        "libstd/include/c++/v1/memory",
+        "libstd/include/c++/v1/__etl/shared_ptr.h"
+      ],
+      "test_paths": [
+        "test/libstd/shared_ptr.cpp"
+      ],
+      "notes": "ETL extension beyond the N4950 freestanding subset. Checked against N4950, tested on the host; compiled for AVR, not run there. Complete N4950 overload set of this entry.",
+      "normative_reference": {
+        "document": "ETL extension",
+        "section": "util.smartptr.shared.create",
+        "url": "https://github.com/ambroise-leclerc/ETL/tree/master/libstd"
+      }
+    },
+    {
+      "id": "ext.memory.static-pointer-cast",
+      "header": "<memory>",
+      "entity": "static_pointer_cast",
+      "status": "verified",
+      "profile": "both",
+      "feature_test_macro": null,
+      "source_paths": [
+        "libstd/include/c++/v1/memory",
+        "libstd/include/c++/v1/__etl/shared_ptr.h"
+      ],
+      "test_paths": [
+        "test/libstd/shared_ptr.cpp"
+      ],
+      "notes": "ETL extension beyond the N4950 freestanding subset. Checked against N4950, tested on the host; compiled for AVR, not run there. Complete N4950 overload set of this entry. No feature-test macro: N4950 defines none for this entry.",
+      "normative_reference": {
+        "document": "ETL extension",
+        "section": "util.smartptr.shared.cast",
+        "url": "https://github.com/ambroise-leclerc/ETL/tree/master/libstd"
+      }
+    },
+    {
+      "id": "ext.memory.dynamic-pointer-cast",
+      "header": "<memory>",
+      "entity": "dynamic_pointer_cast",
+      "status": "verified",
+      "profile": "both",
+      "feature_test_macro": null,
+      "source_paths": [
+        "libstd/include/c++/v1/memory",
+        "libstd/include/c++/v1/__etl/shared_ptr.h"
+      ],
+      "test_paths": [
+        "test/libstd/shared_ptr.cpp"
+      ],
+      "notes": "ETL extension beyond the N4950 freestanding subset. Checked against N4950, tested on the host; compiled for AVR, not run there. Complete N4950 overload set of this entry. dynamic_pointer_cast needs RTTI for a down cast. No feature-test macro: N4950 defines none for this entry.",
+      "normative_reference": {
+        "document": "ETL extension",
+        "section": "util.smartptr.shared.cast",
+        "url": "https://github.com/ambroise-leclerc/ETL/tree/master/libstd"
+      }
+    },
+    {
+      "id": "ext.memory.const-pointer-cast",
+      "header": "<memory>",
+      "entity": "const_pointer_cast",
+      "status": "verified",
+      "profile": "both",
+      "feature_test_macro": null,
+      "source_paths": [
+        "libstd/include/c++/v1/memory",
+        "libstd/include/c++/v1/__etl/shared_ptr.h"
+      ],
+      "test_paths": [
+        "test/libstd/shared_ptr.cpp"
+      ],
+      "notes": "ETL extension beyond the N4950 freestanding subset. Checked against N4950, tested on the host; compiled for AVR, not run there. Complete N4950 overload set of this entry. No feature-test macro: N4950 defines none for this entry.",
+      "normative_reference": {
+        "document": "ETL extension",
+        "section": "util.smartptr.shared.cast",
+        "url": "https://github.com/ambroise-leclerc/ETL/tree/master/libstd"
+      }
+    },
+    {
+      "id": "ext.memory.reinterpret-pointer-cast",
+      "header": "<memory>",
+      "entity": "reinterpret_pointer_cast",
+      "status": "verified",
+      "profile": "both",
+      "feature_test_macro": null,
+      "source_paths": [
+        "libstd/include/c++/v1/memory",
+        "libstd/include/c++/v1/__etl/shared_ptr.h"
+      ],
+      "test_paths": [
+        "test/libstd/shared_ptr.cpp"
+      ],
+      "notes": "ETL extension beyond the N4950 freestanding subset. Checked against N4950, tested on the host; compiled for AVR, not run there. Complete N4950 overload set of this entry. No feature-test macro: N4950 defines none for this entry.",
+      "normative_reference": {
+        "document": "ETL extension",
+        "section": "util.smartptr.shared.cast",
+        "url": "https://github.com/ambroise-leclerc/ETL/tree/master/libstd"
+      }
+    },
+    {
+      "id": "ext.memory.get-deleter",
+      "header": "<memory>",
+      "entity": "get_deleter",
+      "status": "verified",
+      "profile": "both",
+      "feature_test_macro": null,
+      "source_paths": [
+        "libstd/include/c++/v1/memory",
+        "libstd/include/c++/v1/__etl/shared_ptr.h"
+      ],
+      "test_paths": [
+        "test/libstd/shared_ptr.cpp",
+        "test/libstd_headers/vector_availability.cpp"
+      ],
+      "notes": "ETL extension beyond the N4950 freestanding subset. Checked against N4950, tested on the host; compiled for AVR, not run there. Complete N4950 overload set of this entry. No feature-test macro: N4950 defines none for this entry.",
+      "normative_reference": {
+        "document": "ETL extension",
+        "section": "util.smartptr.getdeleter",
+        "url": "https://github.com/ambroise-leclerc/ETL/tree/master/libstd"
+      }
+    },
+    {
+      "id": "ext.memory.hash-shared-ptr",
+      "header": "<memory>",
+      "entity": "hash of shared_ptr",
+      "status": "verified",
+      "profile": "both",
+      "feature_test_macro": null,
+      "source_paths": [
+        "libstd/include/c++/v1/memory",
+        "libstd/include/c++/v1/__etl/shared_ptr.h"
+      ],
+      "test_paths": [
+        "test/libstd/shared_ptr.cpp"
+      ],
+      "notes": "ETL extension beyond the N4950 freestanding subset. Checked against N4950, tested on the host; compiled for AVR, not run there. Complete N4950 overload set of this entry. No feature-test macro: N4950 defines none for this entry.",
+      "normative_reference": {
+        "document": "ETL extension",
+        "section": "util.smartptr.hash",
+        "url": "https://github.com/ambroise-leclerc/ETL/tree/master/libstd"
+      }
+    },
+    {
+      "id": "ext.memory.swap-shared-ptr",
+      "header": "<memory>",
+      "entity": "swap shared_ptr",
+      "status": "verified",
+      "profile": "both",
+      "feature_test_macro": null,
+      "source_paths": [
+        "libstd/include/c++/v1/memory",
+        "libstd/include/c++/v1/__etl/shared_ptr.h"
+      ],
+      "test_paths": [
+        "test/libstd/shared_ptr.cpp"
+      ],
+      "notes": "ETL extension beyond the N4950 freestanding subset. Checked against N4950, tested on the host; compiled for AVR, not run there. Complete N4950 overload set of this entry. No feature-test macro: N4950 defines none for this entry.",
+      "normative_reference": {
+        "document": "ETL extension",
+        "section": "util.smartptr.shared.spec",
+        "url": "https://github.com/ambroise-leclerc/ETL/tree/master/libstd"
+      }
+    },
+    {
+      "id": "ext.memory.swap-weak-ptr",
+      "header": "<memory>",
+      "entity": "swap weak_ptr",
+      "status": "verified",
+      "profile": "both",
+      "feature_test_macro": null,
+      "source_paths": [
+        "libstd/include/c++/v1/memory",
+        "libstd/include/c++/v1/__etl/shared_ptr.h"
+      ],
+      "test_paths": [
+        "test/libstd/weak_ptr.cpp"
+      ],
+      "notes": "ETL extension beyond the N4950 freestanding subset. Checked against N4950, tested on the host; compiled for AVR, not run there. Complete N4950 overload set of this entry. No feature-test macro: N4950 defines none for this entry.",
+      "normative_reference": {
+        "document": "ETL extension",
+        "section": "util.smartptr.weak.spec",
+        "url": "https://github.com/ambroise-leclerc/ETL/tree/master/libstd"
+      }
+    },
+    {
+      "id": "ext.memory.operator-equal-shared-ptr",
+      "header": "<memory>",
+      "entity": "operator== shared_ptr",
+      "status": "verified",
+      "profile": "both",
+      "feature_test_macro": null,
+      "source_paths": [
+        "libstd/include/c++/v1/memory",
+        "libstd/include/c++/v1/__etl/shared_ptr.h"
+      ],
+      "test_paths": [
+        "test/libstd/shared_ptr.cpp"
+      ],
+      "notes": "ETL extension beyond the N4950 freestanding subset. Checked against N4950, tested on the host; compiled for AVR, not run there. Complete N4950 overload set of this entry. No feature-test macro: N4950 defines none for this entry.",
+      "normative_reference": {
+        "document": "ETL extension",
+        "section": "util.smartptr.shared.cmp",
+        "url": "https://github.com/ambroise-leclerc/ETL/tree/master/libstd"
+      }
+    },
+    {
+      "id": "ext.memory.operator-spaceship-shared-ptr",
+      "header": "<memory>",
+      "entity": "operator<=> shared_ptr",
+      "status": "verified",
+      "profile": "both",
+      "feature_test_macro": null,
+      "source_paths": [
+        "libstd/include/c++/v1/memory",
+        "libstd/include/c++/v1/__etl/shared_ptr.h"
+      ],
+      "test_paths": [
+        "test/libstd/shared_ptr.cpp"
+      ],
+      "notes": "ETL extension beyond the N4950 freestanding subset. Checked against N4950, tested on the host; compiled for AVR, not run there. Complete N4950 overload set of this entry. No feature-test macro: N4950 defines none for this entry.",
+      "normative_reference": {
+        "document": "ETL extension",
+        "section": "util.smartptr.shared.cmp",
         "url": "https://github.com/ambroise-leclerc/ETL/tree/master/libstd"
       }
     }

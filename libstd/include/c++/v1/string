@@ -41,6 +41,7 @@
 #include "utility"
 
 #include "__etl/char_traits.h"
+#include "__etl/container.h"
 #include "__etl/from_range.h"
 #include "__etl/hash.h"
 #include "__etl/throw.h"
@@ -54,14 +55,6 @@ namespace std {
 namespace __etl {
 template <typename T, typename View, typename CharT>
 concept string_view_like = is_convertible_v<const T &, View> && !is_convertible_v<const T &, const CharT *>;
-template <typename It>
-concept legacy_input_iterator = requires { typename iterator_traits<It>::iterator_category; } &&
-                                derived_from<typename iterator_traits<It>::iterator_category, input_iterator_tag>;
-template <typename A>
-concept string_allocator = requires(A &a) {
-    typename A::value_type;
-    a.allocate(size_t{1});
-};
 } // namespace __etl
 
 // No small-string optimization: an empty string owns no memory and points to its own terminator.
@@ -133,7 +126,7 @@ public:
     }
     constexpr basic_string(const CharT *s, size_type n, const Allocator &a = Allocator()) : basic_string(a) { assign(s, n); }
     // Constrained so that class template argument deduction does not take a count for an allocator
-    template <__etl::string_allocator A = Allocator>
+    template <__etl::allocator_like A = Allocator>
     constexpr basic_string(const CharT *s, const Allocator &a = Allocator()) : basic_string(a) {
         assign(s);
     }
@@ -726,17 +719,17 @@ private:
 
 // Deduction guides
 template <__etl::legacy_input_iterator InputIt,
-          __etl::string_allocator Allocator = allocator<typename iterator_traits<InputIt>::value_type>>
+          __etl::allocator_like Allocator = allocator<typename iterator_traits<InputIt>::value_type>>
 basic_string(InputIt, InputIt, Allocator = Allocator())
     -> basic_string<typename iterator_traits<InputIt>::value_type, char_traits<typename iterator_traits<InputIt>::value_type>,
                     Allocator>;
-template <ranges::input_range R, __etl::string_allocator Allocator = allocator<ranges::range_value_t<R>>>
+template <ranges::input_range R, __etl::allocator_like Allocator = allocator<ranges::range_value_t<R>>>
 basic_string(from_range_t, R &&, Allocator = Allocator())
     -> basic_string<ranges::range_value_t<R>, char_traits<ranges::range_value_t<R>>, Allocator>;
-template <typename CharT, typename Traits, __etl::string_allocator Allocator = allocator<CharT>>
+template <typename CharT, typename Traits, __etl::allocator_like Allocator = allocator<CharT>>
 explicit basic_string(basic_string_view<CharT, Traits>, const Allocator & = Allocator())
     -> basic_string<CharT, Traits, Allocator>;
-template <typename CharT, typename Traits, __etl::string_allocator Allocator = allocator<CharT>>
+template <typename CharT, typename Traits, __etl::allocator_like Allocator = allocator<CharT>>
 basic_string(basic_string_view<CharT, Traits>, typename allocator_traits<Allocator>::size_type,
              typename allocator_traits<Allocator>::size_type, const Allocator & = Allocator())
     -> basic_string<CharT, Traits, Allocator>;

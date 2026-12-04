@@ -1,5 +1,5 @@
 /// @file __etl/wrap_iterator.h
-/// @brief Contiguous iterator of basic_string.
+/// @brief Contiguous iterator of basic_string and vector.
 //
 // Embedded Template Library
 // Copyright (c) 2026, Ambroise Leclerc

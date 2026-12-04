@@ -37,14 +37,20 @@ Current classification:
 
 | Header family | Status | Notes |
 | --- | --- | --- |
-| `memory`, `utility`, `type_traits`, `cstddef`, `cstdint`, `limits`, `ratio`, `chrono`, `iterator`, `array`, `bitset`, `charconv`, `string`, `functional`, `queue`, `string_view`, `exception`, `stdexcept`, `initializer_list`, `new`, `tuple`, `bit`, `compare`, `concepts`, `cstdarg`, `cstdlib` (freestanding part), `version`, `typeinfo`, `source_location`, `coroutine`, `atomic` | Supported | These headers are part of the maintained embedded subset and are expected to stay usable under the current C++23 baseline. |
-| `thread`, `vector`, `random` | Experimental | Present and exercised, but still evolving toward a clearer embedded contract and deeper validation. `random` currently offers only `xorshift32_engine` and `uniform_int_distribution`, a small modulo-biased embedded subset, not a full `<random>` implementation. |
+| `memory`, `utility`, `type_traits`, `cstddef`, `cstdint`, `limits`, `ratio`, `chrono`, `iterator`, `array`, `bitset`, `charconv`, `string`, `vector`, `functional`, `queue`, `string_view`, `exception`, `stdexcept`, `initializer_list`, `new`, `tuple`, `bit`, `compare`, `concepts`, `cstdarg`, `cstdlib` (freestanding part), `version`, `typeinfo`, `source_location`, `coroutine`, `atomic` | Supported | These headers are part of the maintained embedded subset and are expected to stay usable under the current C++23 baseline. |
+| `thread`, `random` | Experimental | Present and exercised, but still evolving toward a clearer embedded contract and deeper validation. `random` currently offers only `xorshift32_engine` and `uniform_int_distribution`, a small modulo-biased embedded subset, not a full `<random>` implementation. |
 
 `<version>` defines the feature-test macros of complete facilities only. `<cstdlib>` provides the freestanding part: `size_t`, `NULL` and the termination functions. On AVR, a `stdlib.h` wrapper next to the canonical headers declares `abort` `noexcept` and adds `_Exit`, `quick_exit` and `at_quick_exit`, which the runtime defines. avr-libc `exit` runs the `atexit` functions before the destructors of static objects, not interleaved with them.
 
 `<type_traits>` and `<ratio>` follow C++23. Traits that only the compiler can answer are declared when it has the builtin, with their feature-test macro: `is_implicit_lifetime` needs GCC 16 or a recent Clang (not the AVR baseline), and Clang has neither `is_corresponding_member` nor `is_pointer_interconvertible_with_class`. `<ratio>` declares the SI prefixes that a 64-bit `intmax_t` represents (`atto` to `exa`). The piecewise constructor of `pair`, declared by `<utility>`, is defined by `<tuple>`. `<array>` provides the tuple interface (`get`, `tuple_size`, `tuple_element`).
 
-`<tuple>`, `<functional>` and `<memory>` follow C++23, with these exceptions: `__cpp_lib_ranges` (see `<ranges>` below) and `__cpp_lib_boyer_moore_searcher` are not defined although `identity` and `default_searcher` are provided. The placeholders go up to `_10`. `<memory>` includes `<new>`. `shared_ptr` remains a partial subset.
+`<tuple>`, `<functional>` and `<memory>` follow C++23, with these exceptions: `__cpp_lib_ranges` (see `<ranges>` below) and `__cpp_lib_boyer_moore_searcher` are not defined although `identity` and `default_searcher` are provided. The placeholders go up to `_10`. `<memory>` includes `<new>`.
+
+Shared ownership (`shared_ptr`, `weak_ptr`, `enable_shared_from_this`, `owner_less` and the creation, cast and deleter functions) follows C++23 and allocates (full profile use). `atomic<shared_ptr>`, the deprecated atomic access functions, the stream inserter, `out_ptr` and `inout_ptr` are not provided. The reference counts use the compiler `__atomic_*` builtins; on AVR they are updated with the interrupts masked (the inline critical section of `<atomic>`, not the replaceable platform hooks), so nothing is lock-free. A count which would overflow calls `std::terminate`.
+
+`<vector>` follows C++23 and allocates, without the `vector<bool>` specialization (declared, never defined) nor `std::pmr`. `max_size()` keeps sizes in bytes within `ptrdiff_t` (32767 bytes on AVR).
+
+Migrating from the former subset: `shared_ptr::unique()` is gone (use `use_count() == 1`), `reset(nullptr)` no longer compiles (use `reset()`), a `shared_ptr` built from a null raw pointer owns it (`use_count()` is 1), vector iterators are no longer raw pointers, growth copies the elements whose move may throw and starts at the needed size instead of `etl::Device::defaultBufferSize`, and `<vector>` no longer includes `<etl/ETLDevice.h>`.
 
 `<iterator>` follows C++23, without the stream iterators, which are not freestanding.
 
@@ -148,6 +154,6 @@ To add a suite:
 
 `harness.h` is the single test core of the repository: `TestsETL` uses it too, next to the host standard library.
 
-`libstd-isolated-failing-fixture` and `libstd-isolated-failing-scenarios` fail on purpose (`WILL_FAIL`) to check that failures reach the exit status; `bdd-diagnostic-*` check their diagnostics and `bdd-selftest` the isolation of sibling branches. `test/libstd_harness/stubs/etl/` replaces the Mock device for `<string_view>`, `<vector>` and `<thread>` (delays are only logged); the executables still link the host runtime (exceptions) until runtime archives land separately.
+`libstd-isolated-failing-fixture` and `libstd-isolated-failing-scenarios` fail on purpose (`WILL_FAIL`) to check that failures reach the exit status; `bdd-diagnostic-*` check their diagnostics and `bdd-selftest` the isolation of sibling branches. `test/libstd_harness/stubs/etl/` replaces the Mock device for `<thread>` (delays are only logged); the executables still link the host runtime (exceptions) until runtime archives land separately.
 
 Some libstd gaps show in the suites, which work around them without dropping an assertion: there is no `std::to_string` (the tuple suite formats its integers); there is no `<cstring>` (`<string.h>` is used).

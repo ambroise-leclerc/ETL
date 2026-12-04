@@ -233,7 +233,7 @@ if (ETL_BUILD_HOST_TESTS)
                          ${ETL_LIBSTD_ISOLATED_OPTIONS} -Wall -Werror -I${CMAKE_CURRENT_SOURCE_DIR}/libstd/include/c++/v1
                          -fsyntax-only ${CMAKE_CURRENT_SOURCE_DIR}/test/libstd_headers/containers.cpp)
         # Entities that the standard puts in these headers and that are deliberately not provided
-        foreach (header queue string)
+        foreach (header queue string vector)
             add_test(NAME libstd-${header}-availability
                      COMMAND ${CMAKE_CXX_COMPILER} ${CMAKE_CXX${ETL_CXX_STANDARD}_STANDARD_COMPILE_OPTION} -ffreestanding -nostdinc++
                              ${ETL_LIBSTD_ISOLATED_OPTIONS} -Wall -Werror -I${CMAKE_CURRENT_SOURCE_DIR}/libstd/include/c++/v1
@@ -432,13 +432,23 @@ if (ETL_BUILD_HOST_TESTS)
     # The libstd suites with BDD scenarios (ctest -L libstd runs every libstd-* test)
     foreach (name bitset chrono exception functional limits memory queue random string thread tuple vector)
         set(variant "")
-        if (name MATCHES "^(bitset|queue|string)$")
+        if (name MATCHES "^(bitset|queue|string|vector)$")
             set(variant FULL)  # their failures are exceptions
         endif ()
         etl_add_libstd_isolated_test(${name} test/libstd/${name}.cpp TEST_NAME libstd-${name} ${variant})
         # ETL headers, searched after the stubs
         target_include_directories(libstd-isolated-${name} SYSTEM PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/include)
     endforeach ()
+    # Shared ownership and allocator propagation; their failures are exceptions
+    etl_add_libstd_isolated_test(shared-ptr test/libstd/shared_ptr.cpp TEST_NAME libstd-shared-ptr FULL)
+    etl_add_libstd_isolated_test(weak-ptr test/libstd/weak_ptr.cpp TEST_NAME libstd-weak-ptr FULL)
+    etl_add_libstd_isolated_test(allocator-propagation test/libstd/allocator_propagation.cpp
+                                 TEST_NAME libstd-allocator-propagation FULL)
+    etl_add_libstd_isolated_test(shared-ptr-threads test/libstd/shared_ptr_threads.cpp TEST_NAME libstd-shared-ptr-threads FULL)
+    target_link_libraries(libstd-isolated-shared-ptr-threads PRIVATE Threads::Threads)
+    if (ETL_ENABLE_COVERAGE)
+        target_compile_options(libstd-isolated-shared-ptr-threads PRIVATE -fprofile-update=atomic)
+    endif ()
     etl_add_libstd_isolated_test(circular-buffer test/CircularBuffer.cpp TEST_NAME libstd-circular-buffer)
     target_include_directories(libstd-isolated-circular-buffer SYSTEM PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/include)
 

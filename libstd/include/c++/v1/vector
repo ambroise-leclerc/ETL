@@ -1,311 +1,596 @@
-/// @file vector
-/// @data 17/04/2014 16:31:53
-/// @author Ambroise Leclerc
-/// @brief Vector container.
+/// @file <vector>
+/// @brief The vector class template ([vector]).
 //
-// Copyright (c) 2014, Ambroise Leclerc
-//   All rights reserved.
+// Embedded Template Library
+// Copyright (c) 2014-2026, Ambroise Leclerc
+//   All rights reserved. BSD license, see the LICENSE file of the repository.
 //
-//   Redistribution and use in source and binary forms, with or without
-//   modification, are permitted provided that the following conditions are met:
-//
-//   * Redistributions of source code must retain the above copyright
-//     notice, this list of conditions and the following disclaimer.
-//   * Redistributions in binary form must reproduce the above copyright
-//     notice, this list of conditions and the following disclaimer in
-//     the documentation and/or other materials provided with the
-//     distribution.
-//   * Neither the name of the copyright holders nor the names of
-//     contributors may be used to endorse or promote products derived
-//     from this software without specific prior written permission.
-//
-//  THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS 'AS IS'
-//  AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
-//  IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
-//  ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS BE
-//  LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
-//  CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
-//  SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
-//  INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
-//  CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
-//  ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
-//  POSSIBILITY OF SUCH DAMAGE.
+// Full profile facility: it allocates. The vector<bool> specialization is not provided: it is declared and never
+// defined, so that vector<bool> is rejected instead of silently behaving as an ordinary vector.
 #pragma once
 
+#include "algorithm"
+#include "compare"
 #include "initializer_list"
 #include "iterator"
 #include "memory"
-#include "type_traits"
 #include "utility"
 
-#include <etl/ETLDevice.h>
+#include "__etl/container.h"
+#include "__etl/from_range.h"
+#include "__etl/throw.h"
+#include "__etl/wrap_iterator.h"
+
+#define __cpp_lib_constexpr_vector 201907L
 
 namespace std {
+
 template <typename T, typename Allocator = allocator<T>> class vector {
+    static_assert(is_same_v<T, remove_cv_t<T>>, "vector of a cv-qualified type");
+    static_assert(is_same_v<T, typename Allocator::value_type>, "Allocator::value_type must be T");
+
+    using alloc_traits = allocator_traits<Allocator>;
+
 public:
     using value_type = T;
     using allocator_type = Allocator;
-    using size_type = size_t;
-    using difference_type = ptrdiff_t;
+    using pointer = typename alloc_traits::pointer;
+    using const_pointer = typename alloc_traits::const_pointer;
     using reference = value_type &;
     using const_reference = const value_type &;
-    using pointer = typename allocator_traits<Allocator>::pointer;
-    using const_pointer = typename allocator_traits<Allocator>::const_pointer;
-    using iterator = T *;
-    using const_iterator = const T *;
-    using const_reverse_iterator = std::reverse_iterator<const_iterator>;
+    using size_type = typename alloc_traits::size_type;
+    using difference_type = typename alloc_traits::difference_type;
+    using iterator = __etl::wrap_iterator<T, vector>;
+    using const_iterator = __etl::wrap_iterator<const T, vector>;
     using reverse_iterator = std::reverse_iterator<iterator>;
+    using const_reverse_iterator = std::reverse_iterator<const_iterator>;
 
-    vector() : vector(Allocator()) {}
-
-    explicit vector(const Allocator &alloc) : allocator_(alloc), size_(0), capacity_(0), buffer_(nullptr) {}
-
-    vector(size_type count, const T &value, const Allocator &alloc = Allocator()) : vector(alloc) { assign(count, value); }
-
-    explicit vector(size_type count, const Allocator &alloc = Allocator()) : vector(alloc) { resize(count); }
-
-    vector(const vector &other) : vector(other, other.allocator_) {}
-
-    vector(const vector &other, const Allocator &alloc) : vector(alloc) {
-        reserve(other.size_);
-        for (const auto &value : other) {
-            emplace_back(value);
+    // [vector.cons]
+    constexpr vector() noexcept(noexcept(Allocator())) : vector(Allocator()) {}
+    constexpr explicit vector(const Allocator &a) noexcept : alloc_(a) {}
+    // The delegated constructor has completed: if an element throws, the destructor releases what was built
+    constexpr explicit vector(size_type n, const Allocator &a = Allocator()) : vector(a) {
+        append_n(checked(n), [this](T *to) { alloc_traits::construct(alloc_, to); });
+    }
+    constexpr vector(size_type n, const T &value, const Allocator &a = Allocator()) : vector(a) {
+        append_n(checked(n), [this, &value](T *to) { alloc_traits::construct(alloc_, to, value); });
+    }
+    template <__etl::legacy_input_iterator InputIt>
+    constexpr vector(InputIt first, InputIt last, const Allocator &a = Allocator()) : vector(a) {
+        if constexpr (derived_from<typename iterator_traits<InputIt>::iterator_category, forward_iterator_tag>) {
+            const size_type n = checked(std::distance(first, last));
+            append_n(n, from(first));
+        } else {
+            for (; first != last; ++first)
+                emplace_back(*first);
         }
     }
-
-    vector(vector &&other)
-        : allocator_(move(other.allocator_)), size_(other.size_), capacity_(other.capacity_), buffer_(other.buffer_) {
-        other.size_ = 0;
-        other.capacity_ = 0;
-        other.buffer_ = nullptr;
+    template <__etl::container_compatible_range<T> R>
+    constexpr vector(from_range_t, R &&rg, const Allocator &a = Allocator()) : vector(a) {
+        append_range(std::forward<R>(rg));
     }
-
-    vector(vector &&other, const Allocator &alloc) : vector(alloc) {
-        reserve(other.size_);
-        for (auto &value : other) {
-            emplace_back(move(value));
+    constexpr vector(const vector &other) : vector(alloc_traits::select_on_container_copy_construction(other.alloc_)) {
+        copy_from(other);
+    }
+    constexpr vector(vector &&other) noexcept : alloc_(std::move(other.alloc_)) { steal(other); }
+    constexpr vector(const vector &other, const type_identity_t<Allocator> &a) : vector(a) { copy_from(other); }
+    constexpr vector(vector &&other, const type_identity_t<Allocator> &a) : vector(a) {
+        if (alloc_traits::is_always_equal::value || alloc_ == other.alloc_) {
+            steal(other);
+        } else {
+            T *source = other.raw();
+            append_n(checked(other.size_),
+                     [this, &source](T *to) { alloc_traits::construct(alloc_, to, std::move(*source++)); });
         }
-        other.clear();
     }
+    constexpr vector(initializer_list<T> il, const Allocator &a = Allocator()) : vector(il.begin(), il.end(), a) {}
 
-    vector(initializer_list<T> init, const Allocator &alloc = Allocator()) : vector(alloc) { assign(init.begin(), init.end()); }
+    constexpr ~vector() { release(); }
 
-    template <typename InputIt, typename = enable_if_t<!is_integral<InputIt>::value>>
-    vector(InputIt first, InputIt last, const Allocator &alloc = Allocator()) : vector(alloc) {
-        assign(first, last);
+    constexpr vector &operator=(const vector &other) {
+        if (__builtin_addressof(other) == this)
+            return *this;
+        if constexpr (alloc_traits::propagate_on_container_copy_assignment::value) {
+            if (!alloc_traits::is_always_equal::value && !(alloc_ == other.alloc_)) {
+                // Built with the new allocator before anything is released: a failure leaves *this unchanged
+                vector copy(other, other.alloc_);
+                release();
+                alloc_ = other.alloc_;
+                steal(copy);
+                return *this;
+            }
+            alloc_ = other.alloc_;
+        }
+        assign_counted(other.begin(), checked(other.size_));
+        return *this;
     }
-
-    ~vector() {
-        clear();
-        release_storage();
-    }
-
-    vector &operator=(const vector &other) {
-        if (this != &other) {
-            assign(other.begin(), other.end());
+    // NOLINTNEXTLINE(bugprone-exception-escape): moves element by element with unequal allocators which do not propagate
+    constexpr vector &operator=(vector &&other) noexcept(alloc_traits::propagate_on_container_move_assignment::value ||
+                                                         alloc_traits::is_always_equal::value) {
+        if (__builtin_addressof(other) == this)
+            return *this;
+        if constexpr (alloc_traits::propagate_on_container_move_assignment::value) {
+            release();
+            alloc_ = std::move(other.alloc_);
+            steal(other);
+        } else if constexpr (alloc_traits::is_always_equal::value) {
+            release();
+            steal(other);
+        } else {
+            if (alloc_ == other.alloc_) {
+                release();
+                steal(other);
+            } else {
+                assign_counted(std::make_move_iterator(other.begin()), checked(other.size_));
+            }
         }
         return *this;
     }
-
-    vector &operator=(vector &&other) {
-        if (this != &other) {
-            clear();
-            release_storage();
-            allocator_ = move(other.allocator_);
-            size_ = other.size_;
-            capacity_ = other.capacity_;
-            buffer_ = other.buffer_;
-            other.size_ = 0;
-            other.capacity_ = 0;
-            other.buffer_ = nullptr;
-        }
+    constexpr vector &operator=(initializer_list<T> il) {
+        assign(il.begin(), il.end());
         return *this;
     }
 
-    vector &operator=(initializer_list<value_type> ilist) {
-        assign(ilist.begin(), ilist.end());
-        return *this;
-    }
-
-    template <typename InputIt, typename = enable_if_t<!is_integral<InputIt>::value>> void assign(InputIt first, InputIt last) {
-        vector replacement(allocator_);
-        for (; first != last; ++first) {
-            replacement.emplace_back(*first);
-        }
-        swap(replacement);
-    }
-
-    void assign(size_type count, const value_type &value) {
-        clear();
-        reserve(count);
-        while (size_ < count) {
-            construct_at_end(value);
+    template <__etl::legacy_input_iterator InputIt> constexpr void assign(InputIt first, InputIt last) {
+        if constexpr (derived_from<typename iterator_traits<InputIt>::iterator_category, forward_iterator_tag>) {
+            const size_type n = checked(std::distance(first, last));
+            assign_counted(std::move(first), n);
+        } else {
+            assign_single_pass(std::move(first), std::move(last));
         }
     }
-
-    void assign(initializer_list<value_type> ilist) { assign(ilist.begin(), ilist.end()); }
-
-    reference operator[](size_type index) { return buffer_[index]; }
-    const_reference operator[](size_type index) const { return buffer_[index]; }
-
-    reference front() { return buffer_[0]; }
-    const_reference front() const { return buffer_[0]; }
-    reference back() { return buffer_[size_ - 1]; }
-    const_reference back() const { return buffer_[size_ - 1]; }
-    pointer data() noexcept { return buffer_; }
-    const_pointer data() const noexcept { return buffer_; }
-
-    iterator begin() noexcept { return buffer_; }
-    const_iterator begin() const noexcept { return buffer_; }
-    const_iterator cbegin() const noexcept { return buffer_; }
-    iterator end() noexcept { return buffer_ != nullptr ? buffer_ + size_ : nullptr; }
-    const_iterator end() const noexcept { return buffer_ != nullptr ? buffer_ + size_ : nullptr; }
-    const_iterator cend() const noexcept { return buffer_ != nullptr ? buffer_ + size_ : nullptr; }
-
-    reverse_iterator rbegin() noexcept { return reverse_iterator(end()); }
-    const_reverse_iterator rbegin() const noexcept { return const_reverse_iterator(end()); }
-    const_reverse_iterator crbegin() const noexcept { return const_reverse_iterator(cend()); }
-    reverse_iterator rend() noexcept { return reverse_iterator(begin()); }
-    const_reverse_iterator rend() const noexcept { return const_reverse_iterator(begin()); }
-    const_reverse_iterator crend() const noexcept { return const_reverse_iterator(cbegin()); }
-
-    bool empty() const noexcept { return size_ == 0; }
-    size_type size() const noexcept { return size_; }
-    size_type capacity() const noexcept { return capacity_; }
-
-    void clear() noexcept {
-        while (size_ > 0) {
-            --size_;
-            destroy_at(buffer_ + size_);
+    template <__etl::container_compatible_range<T> R>
+        requires assignable_from<T &, ranges::range_reference_t<R>>
+    constexpr void assign_range(R &&rg) {
+        if constexpr (ranges::forward_range<R> || ranges::sized_range<R>) {
+            const size_type n = checked(ranges::distance(rg));
+            assign_counted(ranges::begin(rg), n);
+        } else {
+            assign_single_pass(ranges::begin(rg), ranges::end(rg));
         }
     }
-
-    void reserve(size_type new_cap) {
-        if (new_cap <= capacity_) {
+    constexpr void assign(size_type n, const T &value) {
+        if (n > capacity_) {
+            // value may be an element of *this: the new buffer is complete before the old one goes
+            vector replacement(n, value, alloc_);
+            exchange_storage(replacement);
             return;
         }
-        reallocate(new_cap);
+        T *elements = raw();
+        const size_type common = n < size_ ? n : size_;
+        for (size_type i = 0; i < common; ++i)
+            elements[i] = value;
+        if (n > size_)
+            append_n(static_cast<size_type>(n - size_), [this, &value](T *to) { alloc_traits::construct(alloc_, to, value); });
+        else
+            truncate(n);
     }
+    constexpr void assign(initializer_list<T> il) { assign(il.begin(), il.end()); }
 
-    void resize(size_type count) {
-        if (count < size_) {
-            shrink_to(count);
+    constexpr allocator_type get_allocator() const noexcept { return alloc_; }
+
+    // [vector.iterators]
+    constexpr iterator begin() noexcept { return iterator(raw()); }
+    constexpr const_iterator begin() const noexcept { return const_iterator(raw()); }
+    constexpr iterator end() noexcept { return iterator(raw() + size_); }
+    constexpr const_iterator end() const noexcept { return const_iterator(raw() + size_); }
+    constexpr reverse_iterator rbegin() noexcept { return reverse_iterator(end()); }
+    constexpr const_reverse_iterator rbegin() const noexcept { return const_reverse_iterator(end()); }
+    constexpr reverse_iterator rend() noexcept { return reverse_iterator(begin()); }
+    constexpr const_reverse_iterator rend() const noexcept { return const_reverse_iterator(begin()); }
+    constexpr const_iterator cbegin() const noexcept { return begin(); }
+    constexpr const_iterator cend() const noexcept { return end(); }
+    constexpr const_reverse_iterator crbegin() const noexcept { return rbegin(); }
+    constexpr const_reverse_iterator crend() const noexcept { return rend(); }
+
+    // [vector.capacity]
+    [[nodiscard]] constexpr bool empty() const noexcept { return size_ == 0; }
+    constexpr size_type size() const noexcept { return size_; }
+    // Sizes in bytes fit in difference_type, so that iterator differences are computable (32767 bytes on AVR)
+    constexpr size_type max_size() const noexcept {
+        const auto addressable =
+            static_cast<unsigned long long>(__etl::integer_max<difference_type>) / static_cast<unsigned long long>(sizeof(T));
+        const auto allocatable = static_cast<unsigned long long>(alloc_traits::max_size(alloc_));
+        return static_cast<size_type>(allocatable < addressable ? allocatable : addressable);
+    }
+    constexpr size_type capacity() const noexcept { return capacity_; }
+    constexpr void resize(size_type n) {
+        if (n <= size_)
+            truncate(n);
+        else
+            append_n(static_cast<size_type>(checked(n) - size_), [this](T *to) { alloc_traits::construct(alloc_, to); });
+    }
+    constexpr void resize(size_type n, const T &value) {
+        if (n <= size_)
+            truncate(n);
+        else
+            append_n(static_cast<size_type>(checked(n) - size_),
+                     [this, &value](T *to) { alloc_traits::construct(alloc_, to, value); });
+    }
+    constexpr void reserve(size_type n) {
+        if (n <= capacity_)
+            return;
+        static_cast<void>(checked(n));
+        reallocate(n);
+    }
+    constexpr void shrink_to_fit() {
+        if (size_ == capacity_)
+            return;
+        if (size_ == 0) {
+            release();
             return;
         }
-        reserve(count);
-        while (size_ < count) {
-            construct_at_end();
+#if defined(__cpp_exceptions)
+        try {
+            reallocate(size_);
+        } catch (...) {} // non-binding request: the vector keeps its buffer
+#else
+        reallocate(size_);
+#endif
+    }
+
+    // element access
+    constexpr reference operator[](size_type n) { return raw()[n]; }
+    constexpr const_reference operator[](size_type n) const { return raw()[n]; }
+    constexpr reference at(size_type n) {
+        if (n >= size_)
+            __etl::throw_out_of_range("vector::at");
+        return raw()[n];
+    }
+    constexpr const_reference at(size_type n) const {
+        if (n >= size_)
+            __etl::throw_out_of_range("vector::at");
+        return raw()[n];
+    }
+    constexpr reference front() { return raw()[0]; }
+    constexpr const_reference front() const { return raw()[0]; }
+    constexpr reference back() { return raw()[size_ - 1]; }
+    constexpr const_reference back() const { return raw()[size_ - 1]; }
+
+    // [vector.data]
+    constexpr T *data() noexcept { return raw(); }
+    constexpr const T *data() const noexcept { return raw(); }
+
+    // [vector.modifiers]
+    template <typename... Args> constexpr reference emplace_back(Args &&...args) {
+        if (size_ < capacity_) {
+            alloc_traits::construct(alloc_, raw() + size_, std::forward<Args>(args)...);
+            ++size_;
+        } else {
+            // The new element is built first: args may refer to an element of *this
+            grow_insert(size_, 1, next_capacity(1),
+                        [&](T *to) { alloc_traits::construct(alloc_, to, std::forward<Args>(args)...); });
         }
-    }
-
-    void resize(size_type count, const value_type &value) {
-        if (count < size_) {
-            shrink_to(count);
-            return;
-        }
-        reserve(count);
-        while (size_ < count) {
-            construct_at_end(value);
-        }
-    }
-
-    void push_back(const value_type &value) {
-        ensure_capacity_for_one_more();
-        construct_at_end(value);
-    }
-
-    void push_back(value_type &&value) {
-        ensure_capacity_for_one_more();
-        construct_at_end(move(value));
-    }
-
-    template <typename... Args> reference emplace_back(Args &&...args) {
-        ensure_capacity_for_one_more();
-        allocator_traits<Allocator>::construct(allocator_, buffer_ + size_, forward<Args>(args)...);
-        ++size_;
         return back();
     }
-
-    void pop_back() {
-        if (size_ == 0) {
-            return;
+    constexpr void push_back(const T &value) { emplace_back(value); }
+    constexpr void push_back(T &&value) { emplace_back(std::move(value)); }
+    template <__etl::container_compatible_range<T> R> constexpr void append_range(R &&rg) {
+        if constexpr (ranges::forward_range<R> || ranges::sized_range<R>) {
+            const size_type n = checked(ranges::distance(rg));
+            auto it = ranges::begin(rg);
+            append_n(n, from(it));
+        } else {
+            const size_type old = size_;
+            truncation guard{*this, old};
+            auto last = ranges::end(rg);
+            for (auto it = ranges::begin(rg); it != last; ++it)
+                emplace_back(*it);
+            guard.complete = true;
         }
-        --size_;
-        destroy_at(buffer_ + size_);
+    }
+    constexpr void pop_back() { truncate(static_cast<size_type>(size_ - 1)); }
+
+    template <typename... Args> constexpr iterator emplace(const_iterator position, Args &&...args) {
+        const size_type at = offset(position);
+        if (at == size_) {
+            emplace_back(std::forward<Args>(args)...);
+        } else if (size_ == capacity_) {
+            grow_insert(at, 1, next_capacity(1),
+                        [&](T *to) { alloc_traits::construct(alloc_, to, std::forward<Args>(args)...); });
+        } else {
+            temporary value(alloc_, std::forward<Args>(args)...); // args may refer to an element which moves
+            T *elements = raw();
+            alloc_traits::construct(alloc_, elements + size_, std::move(elements[size_ - 1]));
+            ++size_;
+            std::move_backward(elements + at, elements + size_ - 2, elements + size_ - 1);
+            elements[at] = std::move(value.value);
+        }
+        return iterator_at(at);
+    }
+    constexpr iterator insert(const_iterator position, const T &value) { return emplace(position, value); }
+    constexpr iterator insert(const_iterator position, T &&value) { return emplace(position, std::move(value)); }
+    constexpr iterator insert(const_iterator position, size_type n, const T &value) {
+        return insert_n(offset(position), checked(n), [this, &value](T *to) { alloc_traits::construct(alloc_, to, value); });
+    }
+    template <__etl::legacy_input_iterator InputIt>
+    constexpr iterator insert(const_iterator position, InputIt first, InputIt last) {
+        const size_type at = offset(position);
+        if constexpr (derived_from<typename iterator_traits<InputIt>::iterator_category, forward_iterator_tag>) {
+            const size_type n = checked(std::distance(first, last));
+            return insert_n(at, n, from(first));
+        } else {
+            return insert_single_pass(at, std::move(first), std::move(last));
+        }
+    }
+    template <__etl::container_compatible_range<T> R> constexpr iterator insert_range(const_iterator position, R &&rg) {
+        const size_type at = offset(position);
+        if constexpr (ranges::forward_range<R> || ranges::sized_range<R>) {
+            const size_type n = checked(ranges::distance(rg));
+            auto it = ranges::begin(rg);
+            return insert_n(at, n, from(it));
+        } else {
+            return insert_single_pass(at, ranges::begin(rg), ranges::end(rg));
+        }
+    }
+    constexpr iterator insert(const_iterator position, initializer_list<T> il) {
+        return insert(position, il.begin(), il.end());
     }
 
-    void swap(vector &other) {
-        std::swap(allocator_, other.allocator_);
-        std::swap(size_, other.size_);
-        std::swap(capacity_, other.capacity_);
-        std::swap(buffer_, other.buffer_);
+    constexpr iterator erase(const_iterator position) { return erase(position, position + 1); }
+    constexpr iterator erase(const_iterator first, const_iterator last) {
+        const size_type at = offset(first);
+        const auto n = static_cast<size_type>(last - first);
+        if (n != 0) {
+            T *elements = raw();
+            std::move(elements + at + n, elements + size_, elements + at);
+            truncate(static_cast<size_type>(size_ - n));
+        }
+        return iterator_at(at);
     }
 
-protected:
-    Allocator allocator_;
-    size_type size_;
-    size_type capacity_;
-    pointer buffer_;
+    constexpr void swap(vector &other) noexcept(alloc_traits::propagate_on_container_swap::value ||
+                                                alloc_traits::is_always_equal::value) {
+        if constexpr (alloc_traits::propagate_on_container_swap::value) {
+            using std::swap;
+            swap(alloc_, other.alloc_);
+        }
+        exchange_storage(other);
+    }
+    constexpr void clear() noexcept { truncate(0); }
 
 private:
-    static constexpr size_type minimum_growth() {
-        return etl::Device::defaultBufferSize > 0 ? etl::Device::defaultBufferSize : 1;
-    }
-
-    size_type next_capacity(size_type requested) const {
-        size_type new_capacity =
-            capacity_ == 0 ? minimum_growth() : capacity_ + (capacity_ < minimum_growth() ? minimum_growth() : capacity_);
-        return new_capacity < requested ? requested : new_capacity;
-    }
-
-    void ensure_capacity_for_one_more() {
-        if (size_ == capacity_) {
-            reserve(next_capacity(size_ + 1));
+    // A new buffer being filled: the elements [low, high) are destroyed unless it is adopted
+    struct storage {
+        Allocator &alloc;
+        pointer buffer;
+        size_type capacity;
+        T *elements;
+        size_type low = 0;
+        size_type high = 0;
+        bool adopted = false;
+        constexpr storage(Allocator &a, size_type n)
+            : alloc(a), buffer(alloc_traits::allocate(a, n)), capacity(n), elements(std::to_address(buffer)) {}
+        storage(const storage &) = delete;
+        storage &operator=(const storage &) = delete;
+        constexpr ~storage() {
+            if (adopted)
+                return;
+            for (size_type i = low; i < high; ++i)
+                alloc_traits::destroy(alloc, elements + i);
+            alloc_traits::deallocate(alloc, buffer, capacity);
         }
+    };
+    // Destroys the elements appended since it was created, unless complete
+    struct truncation {
+        vector &owner;
+        size_type size;
+        bool complete = false;
+        constexpr ~truncation() {
+            if (!complete)
+                owner.truncate(size);
+        }
+    };
+    // An element built through the allocator, outside of the buffer
+    struct temporary {
+        Allocator &alloc;
+        union {
+            T value;
+        };
+        template <typename... Args> constexpr explicit temporary(Allocator &a, Args &&...args) : alloc(a) {
+            alloc_traits::construct(alloc, __builtin_addressof(value), std::forward<Args>(args)...);
+        }
+        temporary(const temporary &) = delete;
+        temporary &operator=(const temporary &) = delete;
+        constexpr ~temporary() { alloc_traits::destroy(alloc, __builtin_addressof(value)); }
+    };
+
+    constexpr T *raw() noexcept { return capacity_ == 0 ? nullptr : std::to_address(buffer_); }
+    constexpr const T *raw() const noexcept { return capacity_ == 0 ? nullptr : std::to_address(buffer_); }
+    constexpr iterator iterator_at(size_type n) noexcept { return iterator(raw() + n); }
+    constexpr size_type offset(const_iterator position) const noexcept { return static_cast<size_type>(position - begin()); }
+
+    // A count of any integer type, checked against max_size() before it is narrowed to size_type
+    template <typename Count> constexpr size_type checked(Count n) const {
+        if (static_cast<unsigned long long>(n) > static_cast<unsigned long long>(max_size()))
+            __etl::throw_length_error("vector");
+        return static_cast<size_type>(n);
+    }
+    constexpr size_type next_capacity(size_type extra) const {
+        const size_type limit = max_size();
+        if (size_ > limit || extra > static_cast<size_type>(limit - size_))
+            __etl::throw_length_error("vector");
+        const auto needed = static_cast<size_type>(size_ + extra);
+        if (capacity_ >= limit / 2)
+            return limit;
+        const auto doubled = static_cast<size_type>(capacity_ * 2);
+        return doubled < needed ? needed : doubled;
     }
 
-    void construct_at_end() {
-        allocator_traits<Allocator>::construct(allocator_, buffer_ + size_);
-        ++size_;
+    // Builds one element from *it, then advances
+    template <typename It> constexpr auto from(It &it) {
+        return [this, &it](T *to) {
+            alloc_traits::construct(alloc_, to, *it);
+            ++it;
+        };
     }
 
-    template <typename U> void construct_at_end(U &&value) {
-        allocator_traits<Allocator>::construct(allocator_, buffer_ + size_, forward<U>(value));
-        ++size_;
+    // Moves to a new buffer with n new elements at index at. The new ones are built first, since their source may be
+    // an element of *this; the others are moved if that cannot throw, copied otherwise.
+    template <typename Make> constexpr void grow_insert(size_type at, size_type n, size_type capacity, Make make) {
+        storage next(alloc_, capacity);
+        next.low = next.high = at;
+        for (size_type i = 0; i < n; ++i) {
+            make(next.elements + next.high);
+            ++next.high;
+        }
+        T *old = raw();
+        for (size_type i = at; i > 0; --i) {
+            alloc_traits::construct(alloc_, next.elements + (i - 1), std::move_if_noexcept(old[i - 1]));
+            --next.low;
+        }
+        for (size_type i = at; i < size_; ++i) {
+            alloc_traits::construct(alloc_, next.elements + next.high, std::move_if_noexcept(old[i]));
+            ++next.high;
+        }
+        const size_type size = next.high;
+        release();
+        buffer_ = next.buffer;
+        capacity_ = next.capacity;
+        size_ = size;
+        next.adopted = true;
+    }
+    constexpr void reallocate(size_type capacity) {
+        grow_insert(size_, 0, capacity, [](T *) {});
+    }
+    // n new elements at the end; on failure the vector is unchanged
+    template <typename Make> constexpr void append_n(size_type n, Make make) {
+        if (n == 0)
+            return;
+        if (n > static_cast<size_type>(capacity_ - size_)) {
+            grow_insert(size_, n, next_capacity(n), make);
+            return;
+        }
+        truncation guard{*this, size_};
+        for (size_type i = 0; i < n; ++i) {
+            make(raw() + size_);
+            ++size_;
+        }
+        guard.complete = true;
+    }
+    template <typename Make> constexpr iterator insert_n(size_type at, size_type n, Make make) {
+        if (n > static_cast<size_type>(capacity_ - size_)) {
+            grow_insert(at, n, next_capacity(n), make);
+        } else if (n != 0) {
+            const size_type old = size_;
+            append_n(n, make);
+            std::rotate(raw() + at, raw() + old, raw() + size_);
+        }
+        return iterator_at(at);
+    }
+    template <typename It, typename Sentinel> constexpr iterator insert_single_pass(size_type at, It first, Sentinel last) {
+        const size_type old = size_;
+        truncation guard{*this, old};
+        for (; first != last; ++first)
+            emplace_back(*first);
+        guard.complete = true;
+        std::rotate(raw() + at, raw() + old, raw() + size_);
+        return iterator_at(at);
     }
 
-    void destroy_at(pointer element) { element->~value_type(); }
+    template <typename It> constexpr void assign_counted(It first, size_type n) {
+        if (n > capacity_) {
+            storage next(alloc_, n);
+            for (; next.high < n; ++next.high, static_cast<void>(++first))
+                alloc_traits::construct(alloc_, next.elements + next.high, *first);
+            release();
+            buffer_ = next.buffer;
+            capacity_ = next.capacity;
+            size_ = n;
+            next.adopted = true;
+            return;
+        }
+        T *elements = raw();
+        const size_type common = n < size_ ? n : size_;
+        for (size_type i = 0; i < common; ++i, static_cast<void>(++first))
+            elements[i] = *first;
+        if (n > size_)
+            append_n(static_cast<size_type>(n - size_), from(first));
+        else
+            truncate(n);
+    }
+    template <typename It, typename Sentinel> constexpr void assign_single_pass(It first, Sentinel last) {
+        size_type i = 0;
+        for (; i < size_ && first != last; ++i, static_cast<void>(++first))
+            raw()[i] = *first;
+        truncate(i);
+        for (; first != last; ++first)
+            emplace_back(*first);
+    }
+    constexpr void copy_from(const vector &other) {
+        const T *source = other.raw();
+        append_n(checked(other.size_), [this, &source](T *to) { alloc_traits::construct(alloc_, to, *source++); });
+    }
 
-    void shrink_to(size_type new_size) {
-        while (size_ > new_size) {
+    constexpr void truncate(size_type n) noexcept {
+        while (size_ > n) {
             --size_;
-            destroy_at(buffer_ + size_);
+            alloc_traits::destroy(alloc_, raw() + size_);
         }
     }
-
-    void reallocate(size_type new_cap) {
-        pointer new_buffer = allocator_.allocate(new_cap);
-        for (size_type index = 0; index < size_; ++index) {
-            allocator_traits<Allocator>::construct(allocator_, new_buffer + index, move(buffer_[index]));
-        }
-        for (size_type index = size_; index > 0; --index) {
-            destroy_at(buffer_ + (index - 1));
-        }
-        if (buffer_ != nullptr) {
-            allocator_.deallocate(buffer_, capacity_);
-        }
-        buffer_ = new_buffer;
-        capacity_ = new_cap;
-    }
-
-    void release_storage() {
-        if (buffer_ != nullptr) {
-            allocator_.deallocate(buffer_, capacity_);
-            buffer_ = nullptr;
+    constexpr void release() noexcept {
+        truncate(0);
+        if (capacity_ != 0) {
+            alloc_traits::deallocate(alloc_, buffer_, capacity_);
+            buffer_ = pointer();
             capacity_ = 0;
         }
     }
+    // *this owns no storage
+    constexpr void steal(vector &other) noexcept {
+        buffer_ = other.buffer_;
+        size_ = other.size_;
+        capacity_ = other.capacity_;
+        other.buffer_ = pointer();
+        other.size_ = 0;
+        other.capacity_ = 0;
+    }
+    constexpr void exchange_storage(vector &other) noexcept {
+        using std::swap;
+        swap(buffer_, other.buffer_);
+        swap(size_, other.size_);
+        swap(capacity_, other.capacity_);
+    }
+
+    [[no_unique_address]] Allocator alloc_;
+    pointer buffer_ = pointer();
+    size_type size_ = 0;
+    size_type capacity_ = 0;
 };
 
-template <typename T, typename Allocator> void swap(vector<T, Allocator> &lhs, vector<T, Allocator> &rhs) { lhs.swap(rhs); }
+// Not provided
+template <typename Allocator> class vector<bool, Allocator>;
+
+template <__etl::legacy_input_iterator InputIt,
+          __etl::allocator_like Allocator = allocator<typename iterator_traits<InputIt>::value_type>>
+vector(InputIt, InputIt, Allocator = Allocator()) -> vector<typename iterator_traits<InputIt>::value_type, Allocator>;
+template <ranges::input_range R, __etl::allocator_like Allocator = allocator<ranges::range_value_t<R>>>
+vector(from_range_t, R &&, Allocator = Allocator()) -> vector<ranges::range_value_t<R>, Allocator>;
+
+template <typename T, typename Allocator>
+constexpr bool operator==(const vector<T, Allocator> &x, const vector<T, Allocator> &y) {
+    return x.size() == y.size() && std::equal(x.begin(), x.end(), y.begin());
+}
+template <typename T, typename Allocator>
+constexpr __etl::synth_three_way_result<T> operator<=>(const vector<T, Allocator> &x, const vector<T, Allocator> &y) {
+    return std::lexicographical_compare_three_way(x.begin(), x.end(), y.begin(), y.end(), __etl::synth_three_way{});
+}
+template <typename T, typename Allocator>
+constexpr void swap(vector<T, Allocator> &x, vector<T, Allocator> &y) noexcept(noexcept(x.swap(y))) {
+    x.swap(y);
+}
+
+// [vector.erasure]
+template <typename T, typename Allocator, typename Predicate>
+constexpr typename vector<T, Allocator>::size_type erase_if(vector<T, Allocator> &c, Predicate predicate) {
+    auto it = std::remove_if(c.begin(), c.end(), predicate);
+    const auto removed = static_cast<typename vector<T, Allocator>::size_type>(c.end() - it);
+    c.erase(it, c.end());
+    return removed;
+}
+template <typename T, typename Allocator, typename U>
+constexpr typename vector<T, Allocator>::size_type erase(vector<T, Allocator> &c, const U &value) {
+    return std::erase_if(c, [&value](const T &element) -> bool { return element == value; });
+}
+
 } // namespace std

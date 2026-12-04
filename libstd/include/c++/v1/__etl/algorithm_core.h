@@ -37,6 +37,7 @@ struct classic_ops {
             return *i;
     }
     // [alg.swap]
+    // NOLINTNEXTLINE(bugprone-exception-escape): throws what the swap of the elements throws
     template <typename I1, typename I2> static constexpr void swap(const I1 &a, const I2 &b) {
         using std::swap;
         swap(*a, *b);

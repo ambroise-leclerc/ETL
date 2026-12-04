@@ -8,6 +8,7 @@ namespace std {
 
 template <typename T>
     requires(is_move_constructible<T>::value && is_move_assignable<T>::value)
+// NOLINTNEXTLINE(bugprone-exception-escape): noexcept only when the moves are
 constexpr void swap(T &a, T &b) noexcept(is_nothrow_move_constructible<T>::value && is_nothrow_move_assignable<T>::value) {
     T tmp(std::move(a));
     a = std::move(b);

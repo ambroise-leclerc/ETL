@@ -1,8 +1,9 @@
-// <array>, <bitset>, <string> and <string_view> in constant evaluation, on every target
+// <array>, <bitset>, <string>, <string_view> and <vector> in constant evaluation, on every target
 #include <array>
 #include <bitset>
 #include <string>
 #include <string_view>
+#include <vector>
 
 using namespace std;
 
@@ -26,3 +27,16 @@ static_assert(bitset<9>("100000001").to_string() == "100000001");
 
 constexpr array<char, 3> letters = to_array("ab");
 static_assert(string_view(letters.begin(), letters.end() - 1) == "ab" && letters < array<char, 3>{'b'});
+
+constexpr bool vectors() {
+    vector<int> v{1, 2, 3};
+    v.insert(v.begin() + 1, 2, v[2]);
+    v.emplace(v.begin(), v.back());
+    erase(v, 3);
+    v.shrink_to_fit();
+    return v == vector<int>{1, 2} && v.capacity() == 2 && v < vector<int>{2};
+}
+static_assert(vectors());
+// Sizes in bytes fit in difference_type (32767 bytes on AVR)
+static_assert(vector<char>().max_size() == static_cast<size_t>(__PTRDIFF_MAX__));
+static_assert(vector<long>().max_size() == static_cast<size_t>(__PTRDIFF_MAX__) / sizeof(long));

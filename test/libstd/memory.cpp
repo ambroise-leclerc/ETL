@@ -93,7 +93,7 @@ const auto std_shared_ptr_scenario = bdd::scenario("std::shared_ptr", "[libstd][
 
                 obj3.reset();
                 bdd::require(!obj3);
-                bdd::require(obj2.unique());
+                bdd::require(obj2.use_count() == 1);
             });
         });
 
@@ -127,17 +127,17 @@ const auto std_shared_ptr_scenario = bdd::scenario("std::shared_ptr", "[libstd][
 
             bdd::then("ownership stays unchanged", [&] {
                 bdd::require(obj);
-                bdd::require(obj.unique());
+                bdd::require(obj.use_count() == 1);
                 bdd::require(obj.use_count() == 1);
                 bdd::require(MyClass::instances == 1);
             });
         });
 
-        bdd::when("ptr is reset to nullptr", [&] {
+        bdd::when("ptr is reset", [&] {
             auto obj2 = obj;
             bdd::require(obj.use_count() == 2);
 
-            obj.reset(nullptr);
+            obj.reset();
 
             bdd::then("only that owner releases its reference", [&] {
                 bdd::require(!obj);
@@ -193,7 +193,7 @@ const auto std_shared_ptr_scenario = bdd::scenario("std::shared_ptr", "[libstd][
 
             bdd::then("the managed object stays alive until the last owner releases it", [&] {
                 bdd::require(obj);
-                bdd::require(obj.unique());
+                bdd::require(obj.use_count() == 1);
                 bdd::require(obj.use_count() == 1);
                 bdd::require(MyClass::instances == 1);
             });
@@ -204,9 +204,9 @@ const auto std_shared_ptr_scenario = bdd::scenario("std::shared_ptr", "[libstd][
         MyClass::instances = 0;
         std::shared_ptr<MyClass> obj(static_cast<MyClass *>(nullptr));
 
-        bdd::then("it remains empty and does not create a control block", [&] {
+        bdd::then("it is empty but owns the null pointer", [&] {
             bdd::require(!obj);
-            bdd::require(obj.use_count() == 0);
+            bdd::require(obj.use_count() == 1);
             bdd::require(MyClass::instances == 0);
         });
     });

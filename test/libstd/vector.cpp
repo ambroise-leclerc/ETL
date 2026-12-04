@@ -35,6 +35,14 @@
 #define __Mock_Mock__
 #include <new> // placement new, which <memory> uses without including <new>
 
+#include "iterator_fixtures.h"
+#include "ownership_fixtures.h"
+
+#include <algorithm>
+#include <memory>
+#include <ranges>
+#include <stdexcept>
+#include <string>
 #include <vector>
 
 using namespace std;
@@ -187,5 +195,252 @@ const auto vector_manages_non_trivial_element_lifetimes_scenario =
 
         bdd::require(CountingObject::liveObjects == 0);
         bdd::require(CountingObject::copyCount > 0);
-        bdd::require(CountingObject::moveCount > 0);
+        // Growth copies elements whose move may throw
+        bdd::require(CountingObject::moveCount == 0);
     });
+
+namespace {
+
+using fixtures::Item;
+using fixtures::fuse;
+using fixtures::live;
+
+bool holds_items(const vector<Item> &v, std::initializer_list<int> expected) {
+    return std::equal(v.begin(), v.end(), expected.begin(), expected.end(),
+                      [](const Item &item, int value) { return item.value == value; });
+}
+bool holds_ints(const vector<int> &v, std::initializer_list<int> expected) {
+    return std::equal(v.begin(), v.end(), expected.begin(), expected.end());
+}
+
+constexpr bool in_constant_evaluation() {
+    vector<int> v{1, 2, 3};
+    v.insert(v.begin() + 1, 2, v[2]); // 1 3 3 2 3, the value aliases an element
+    v.emplace(v.begin(), v.back());   // 3 1 3 3 2 3
+    v.erase(v.begin());               // 1 3 3 2 3
+    erase(v, 3);                      // 1 2
+    v.append_range(std::views::iota(7, 9));
+    v.shrink_to_fit();
+    vector<int> w = v;
+    w.reserve(16);
+    w.insert(w.begin() + 1, {5, 6});
+    return v.size() == 4 && v[3] == 8 && w.size() == 6 && w[1] == 5 && w > v && v == vector<int>{1, 2, 7, 8} &&
+           *v.rbegin() == 8 && v.capacity() == 4;
+}
+static_assert(in_constant_evaluation());
+
+// Incomplete element types
+struct Tree {
+    vector<Tree> children;
+};
+static_assert(std::contiguous_iterator<vector<int>::iterator> && std::contiguous_iterator<vector<int>::const_iterator>);
+static_assert(std::ranges::contiguous_range<vector<int>>);
+static_assert(std::is_nothrow_move_constructible_v<vector<Item>> && std::is_nothrow_move_assignable_v<vector<Item>>);
+static_assert(std::is_nothrow_swappable_v<vector<Item>>);
+template <typename V> concept complete = requires { sizeof(V); };
+static_assert(!complete<vector<bool>>);
+
+template <typename T> struct Tiny {
+    using value_type = T;
+    using size_type = unsigned char;
+    T *allocate(size_type n) { return std::allocator<T>().allocate(n); }
+    void deallocate(T *p, size_type n) { std::allocator<T>().deallocate(p, n); }
+    size_type max_size() const { return 10; }
+    friend bool operator==(const Tiny &, const Tiny &) { return true; }
+};
+
+// Runs operation on a new vector with the n-th operation failing, for every n: no element nor buffer may be lost,
+// and with strong, the vector keeps its value
+template <typename Operation> void fail_everywhere(bool strong, size_t reserved, Operation operation) {
+    for (int n = 0;; ++n) {
+        bool failed = false;
+        {
+            vector<Item> v;
+            v.reserve(reserved);
+            v.emplace_back(1);
+            v.emplace_back(2);
+            v.emplace_back(3);
+            fuse = n;
+            try {
+                operation(v);
+            } catch (const fixtures::failure &) {
+                failed = true;
+            }
+            fuse = -1;
+            if (failed && strong)
+                CHECK(holds_items(v, {1, 2, 3}));
+            CHECK_EQ(live, static_cast<int>(v.size()));
+        }
+        CHECK_EQ(live, 0);
+        if (!failed)
+            break;
+    }
+}
+
+} // namespace
+
+TEST_CASE("vector constructors and deduction guides", "[libstd][vector]") {
+    CHECK(holds_ints(vector<int>(3), {0, 0, 0}));
+    CHECK(holds_ints(vector<int>(2, 7), {7, 7}));
+    int source[] = {1, 2, 3};
+    vector deduced(source, source + 3);
+    static_assert(std::is_same_v<decltype(deduced), vector<int>>);
+    vector from(std::from_range, source);
+    static_assert(std::is_same_v<decltype(from), vector<int>>);
+    CHECK(from == deduced);
+    vector<int> single(fixtures::legacy_input{source}, fixtures::legacy_input{source + 3});
+    CHECK(single == deduced);
+    vector<int> moved(std::move(single), std::allocator<int>());
+    CHECK(moved == deduced);
+    CHECK(moved.get_allocator() == std::allocator<int>());
+    Tree tree;
+    tree.children.emplace_back();
+    tree.children.front().children.emplace_back();
+    CHECK_EQ(tree.children.size(), 1U);
+}
+
+TEST_CASE("vector assignment", "[libstd][vector]") {
+    vector<int> v{1, 2, 3};
+    v = v;
+    CHECK(holds_ints(v, {1, 2, 3}));
+    v = std::move(v); // NOLINT(clang-diagnostic-self-move)
+    CHECK(holds_ints(v, {1, 2, 3}));
+    v.assign(2, v[2]);
+    CHECK(holds_ints(v, {3, 3}));
+    v.assign(5, v[0]);
+    CHECK(holds_ints(v, {3, 3, 3, 3, 3}));
+    int source[] = {4, 5, 6};
+    v.assign(fixtures::legacy_input{source}, fixtures::legacy_input{source + 3});
+    CHECK(holds_ints(v, {4, 5, 6}));
+    v.assign_range(std::views::iota(0, 2));
+    CHECK(holds_ints(v, {0, 1}));
+    v = {9};
+    CHECK(holds_ints(v, {9}));
+}
+
+TEST_CASE("vector access, capacity and iterators", "[libstd][vector]") {
+    vector<int> v{1, 2, 3};
+    CHECK_EQ(v.at(2), 3);
+    CHECK_THROWS_AS(static_cast<void>(v.at(3)), std::out_of_range);
+    CHECK_THROWS_AS(static_cast<void>(std::as_const(v).at(3)), std::out_of_range);
+    CHECK_EQ(v.data(), std::to_address(v.begin()));
+    CHECK_EQ(*v.crbegin(), 3);
+    CHECK_EQ(v.cend() - v.begin(), 3);
+    vector<int> empty;
+    CHECK(empty.data() == nullptr);
+    CHECK(empty.begin() == empty.end());
+    v.reserve(20);
+    CHECK_EQ(v.capacity(), 20U);
+    v.shrink_to_fit();
+    CHECK_EQ(v.capacity(), 3U);
+    v.clear();
+    v.shrink_to_fit();
+    CHECK_EQ(v.capacity(), 0U);
+}
+
+TEST_CASE("vector sizes are checked before they are narrowed", "[libstd][vector]") {
+    vector<char, Tiny<char>> v;
+    CHECK_EQ(v.max_size(), 10);
+    CHECK_THROWS_AS(v.reserve(11), std::length_error);
+    CHECK_THROWS_AS(v.resize(11), std::length_error);
+    // 257 would be 1 once narrowed
+    CHECK_THROWS_AS(v.assign_range(std::views::iota(0, 257)), std::length_error);
+    CHECK_THROWS_AS(v.append_range(std::views::iota(0, 257)), std::length_error);
+    CHECK_THROWS_AS(v.insert_range(v.begin(), std::views::iota(0, 257)), std::length_error);
+    v.resize(7);
+    v.push_back('a');
+    CHECK_EQ(v.capacity(), 10);
+    v.resize(10);
+    CHECK_THROWS_AS(v.push_back('b'), std::length_error);
+    CHECK_THROWS_AS(v.insert(v.begin(), 1, 'b'), std::length_error);
+    CHECK_EQ(v.size(), 10);
+    vector<char> w;
+    CHECK_THROWS_AS(w.reserve(static_cast<size_t>(-1)), std::length_error);
+    CHECK_THROWS_AS(vector<int>(static_cast<size_t>(-1)), std::length_error);
+}
+
+TEST_CASE("vector insertion and erasure", "[libstd][vector]") {
+    for (size_t reserved : {size_t{0}, size_t{16}}) {
+        vector<int> v;
+        v.reserve(reserved);
+        v = {1, 2, 3};
+        CHECK_EQ(*v.insert(v.begin() + 1, v[2]), 3);
+        CHECK(holds_ints(v, {1, 3, 2, 3}));
+        v.emplace(v.end(), v[0]);
+        CHECK(holds_ints(v, {1, 3, 2, 3, 1}));
+        int source[] = {7, 8};
+        v.insert(v.begin(), source, source + 2);
+        v.insert(v.begin() + 1, fixtures::legacy_input{source}, fixtures::legacy_input{source + 2});
+        CHECK(holds_ints(v, {7, 7, 8, 8, 1, 3, 2, 3, 1}));
+        v.insert_range(v.begin() + 1, std::views::iota(4, 6));
+        v.insert(v.end(), 2, v.front());
+        CHECK(holds_ints(v, {7, 4, 5, 7, 8, 8, 1, 3, 2, 3, 1, 7, 7}));
+        CHECK_EQ(erase_if(v, [](int i) { return i > 3; }), 8U);
+        CHECK(holds_ints(v, {1, 3, 2, 3, 1}));
+        CHECK_EQ(erase(v, 3), 2U);
+        CHECK(v.erase(v.begin(), v.begin()) == v.begin());
+        CHECK_EQ(*v.erase(v.begin()), 2);
+        v.pop_back();
+        CHECK(holds_ints(v, {2}));
+    }
+}
+
+TEST_CASE("vector comparisons and swap", "[libstd][vector]") {
+    vector<int> a{1, 2};
+    vector<int> b{1, 3};
+    CHECK(a < b && a != b && (a <=> a) == std::strong_ordering::equal);
+    swap(a, b);
+    CHECK(holds_ints(a, {1, 3}) && holds_ints(b, {1, 2}));
+    vector<string> words{"b", "a"};
+    words.insert(words.begin(), words[1]);
+    CHECK(words.size() == 3 && words[0] == "a" && words[1] == "b" && words[2] == "a");
+}
+
+TEST_CASE("vector never leaks and keeps its value when it must", "[libstd][vector]") {
+    for (size_t reserved : {size_t{3}, size_t{8}}) {
+        const bool full = reserved == 3;
+        const Item extra(9);
+        --live; // not an element of the vectors under test
+        fail_everywhere(true, reserved, [&](vector<Item> &v) { v.push_back(extra); });
+        fail_everywhere(true, reserved, [](vector<Item> &v) { v.emplace_back(4); });
+        fail_everywhere(true, reserved, [](vector<Item> &v) { v.reserve(32); });
+        fail_everywhere(true, reserved, [](vector<Item> &v) { v.resize(6); });
+        fail_everywhere(true, reserved, [](vector<Item> &v) { v.resize(6, v[0]); });
+        fail_everywhere(true, reserved, [](vector<Item> &v) { v.shrink_to_fit(); });
+        fail_everywhere(full, reserved, [&](vector<Item> &v) { v.insert(v.begin() + 1, extra); });
+        fail_everywhere(false, reserved, [&](vector<Item> &v) { v.insert(v.begin() + 1, 3, extra); });
+        fail_everywhere(false, reserved, [](vector<Item> &v) {
+            int source[] = {7, 8};
+            v.insert(v.begin(), fixtures::legacy_input{source}, fixtures::legacy_input{source + 2});
+        });
+        fail_everywhere(false, reserved, [](vector<Item> &v) { v.append_range(std::views::iota(0, 4)); });
+        fail_everywhere(false, reserved, [](vector<Item> &v) { v.assign(6, v[1]); });
+        fail_everywhere(false, reserved, [](vector<Item> &v) { v.erase(v.begin()); });
+        // NOLINTNEXTLINE(performance-unnecessary-copy-initialization): the copy is what may fail
+        fail_everywhere(true, reserved, [](vector<Item> &v) { vector<Item> copy(v); });
+        ++live;
+    }
+    CHECK_EQ(live, 0);
+}
+
+TEST_CASE("vector from single pass ranges", "[libstd][vector]") {
+    int source[] = {1, 2, 3};
+    const auto range = [&source] { return std::ranges::subrange(fixtures::input{source}, fixtures::end_at{source + 3}); };
+    vector<int> v(std::from_range, range());
+    CHECK(holds_ints(v, {1, 2, 3}));
+    v.append_range(range());
+    CHECK(holds_ints(v, {1, 2, 3, 1, 2, 3}));
+    v.insert_range(v.begin() + 1, range());
+    CHECK(holds_ints(v, {1, 1, 2, 3, 2, 3, 1, 2, 3}));
+    v.assign_range(range());
+    CHECK(holds_ints(v, {1, 2, 3}));
+    v.resize(1);
+    v.assign_range(range());
+    CHECK(holds_ints(v, {1, 2, 3}));
+    vector deduced(std::from_range, source, std::allocator<int>());
+    CHECK(deduced == v);
+    int value = 4;
+    v.insert(v.begin(), std::move(value)); // NOLINT(performance-move-const-arg): the rvalue overload
+    v.push_back(5);
+    CHECK(holds_ints(v, {4, 1, 2, 3, 5}));
+}

@@ -266,6 +266,16 @@ template <typename T> constexpr typename __etl::unique_if<T>::unbounded_array ma
 template <typename T, typename... Args>
     requires is_bounded_array_v<T>
 void make_unique(Args &&...) = delete;
+// Default-initialization: trivial objects are left with indeterminate values
+template <typename T> constexpr typename __etl::unique_if<T>::non_array make_unique_for_overwrite() {
+    return unique_ptr<T>(new T);
+}
+template <typename T> constexpr typename __etl::unique_if<T>::unbounded_array make_unique_for_overwrite(size_t n) {
+    return unique_ptr<T>(new remove_extent_t<T>[n]);
+}
+template <typename T, typename... Args>
+    requires is_bounded_array_v<T>
+void make_unique_for_overwrite(Args &&...) = delete;
 
 // Specialized algorithms and comparisons ([unique.ptr.special])
 template <typename T, typename D>
