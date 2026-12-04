@@ -421,7 +421,17 @@ private:
     template <typename It> constexpr auto from(It &it) {
         return [this, &it](T *to) {
             alloc_traits::construct(alloc_, to, *it);
+            // The caller counts the element only on return: it is destroyed here if the iterator throws
+            struct guard {
+                vector *self;
+                T *element;
+                constexpr ~guard() {
+                    if (element != nullptr)
+                        alloc_traits::destroy(self->alloc_, element);
+                }
+            } pending{this, to};
             ++it;
+            pending.element = nullptr;
         };
     }
 

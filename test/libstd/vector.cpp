@@ -299,6 +299,58 @@ TEST_CASE("vector constructors and deduction guides", "[libstd][vector]") {
     CHECK_EQ(tree.children.size(), 1U);
 }
 
+namespace {
+struct counted_element {
+    static inline int alive = 0;
+    counted_element(int) { ++alive; }
+    counted_element(const counted_element &) { ++alive; }
+    counted_element &operator=(const counted_element &) = default;
+    ~counted_element() { --alive; }
+};
+// An iterator whose increment past a read element throws, so that std::distance() succeeds
+template <typename Category> struct throwing_increment {
+    using iterator_category = Category;
+    using value_type = int;
+    using difference_type = std::ptrdiff_t;
+    using pointer = const int *;
+    using reference = const int &;
+    const int *p;
+    const int *bad;
+    static inline bool read = false;
+    const int &operator*() const {
+        read = p == bad;
+        return *p;
+    }
+    throwing_increment &operator++() {
+        if (read && p == bad)
+            throw 1;
+        ++p;
+        return *this;
+    }
+    throwing_increment operator++(int) {
+        auto old = *this;
+        ++*this;
+        return old;
+    }
+    friend bool operator==(const throwing_increment &a, const throwing_increment &b) { return a.p == b.p; }
+};
+template <typename Category> bool destroys_what_it_built() {
+    const int values[3] = {1, 2, 3};
+    bool thrown = false;
+    try {
+        const std::vector<counted_element> v(throwing_increment<Category>{values, values + 1},
+                                             throwing_increment<Category>{values + 3, values + 1});
+    } catch (int) {
+        thrown = true;
+    }
+    return thrown && counted_element::alive == 0;
+}
+} // namespace
+TEST_CASE("vector destroys an element when the source iterator then throws", "[libstd][vector]") {
+    CHECK(destroys_what_it_built<std::input_iterator_tag>());
+    CHECK(destroys_what_it_built<std::forward_iterator_tag>());
+}
+
 TEST_CASE("vector assignment", "[libstd][vector]") {
     vector<int> v{1, 2, 3};
     v = v;
