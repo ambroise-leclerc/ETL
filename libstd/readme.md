@@ -37,8 +37,12 @@ Current classification:
 
 | Header family | Status | Notes |
 | --- | --- | --- |
-| `memory`, `utility`, `type_traits`, `cstddef`, `cstdint`, `limits`, `ratio`, `chrono`, `iterator`, `array`, `bitset`, `functional`, `queue`, `string_view`, `exception`, `stdexcept`, `initializer_list`, `new` | Supported | These headers are part of the maintained embedded subset and are expected to stay usable under the current C++23 baseline. |
+| `memory`, `utility`, `type_traits`, `cstddef`, `cstdint`, `limits`, `ratio`, `chrono`, `iterator`, `array`, `bitset`, `charconv`, `functional`, `queue`, `string_view`, `exception`, `stdexcept`, `initializer_list`, `new` | Supported | These headers are part of the maintained embedded subset and are expected to stay usable under the current C++23 baseline. |
 | `thread`, `vector`, `random`, `string`, `tuple` | Experimental | Present and exercised, but still evolving toward a clearer embedded contract and deeper validation. `random` currently offers only `xorshift32_engine` and `uniform_int_distribution`, a small modulo-biased embedded subset, not a full `<random>` implementation. `string` and `tuple` have real, tested implementations (see below for `string`'s documented scope) but are narrower than the hosted standard library. |
+
+`<charconv>` provides the integer `to_chars` / `from_chars` with their whole C++23 contract (`constexpr`, `__cpp_lib_constexpr_charconv`), `to_chars_result` and `from_chars_result`. The floating-point overloads and `chars_format` are not provided, and `__cpp_lib_to_chars` is not defined. `std::errc` is complete and declared by `<charconv>`; there is no `<system_error>` header. Enumerators whose POSIX macro avr-libc lacks have implementation values. `<charconv>` has no deprecated `<libstd/include/charconv>` wrapper.
+
+There is no `<ostream>` nor `<iostream>`: a small subset would not meet the contract of the standard classes. Text output is the ETL facility [`etl::TextStream`](../README.md#text-output), in `namespace etl`.
 
 Any header not present in the classification table above should be treated as non-contractual until it is added and given a status.
 

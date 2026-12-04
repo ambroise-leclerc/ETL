@@ -1,0 +1,221 @@
+/// @file charconv
+/// @author Ambroise Leclerc
+/// @brief Primitive numeric conversions, [charconv]: the integer conversions of C++23
+//
+// Copyright (c) 2026, Ambroise Leclerc
+//   All rights reserved.
+//
+//   Redistribution and use in source and binary forms, with or without
+//   modification, are permitted provided that the following conditions are met:
+//
+//   * Redistributions of source code must retain the above copyright
+//     notice, this list of conditions and the following disclaimer.
+//   * Redistributions in binary form must reproduce the above copyright
+//     notice, this list of conditions and the following disclaimer in
+//     the documentation and/or other materials provided with the
+//     distribution.
+//   * Neither the name of the copyright holders nor the names of
+//     contributors may be used to endorse or promote products derived
+//     from this software without specific prior written permission.
+//
+//  THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS 'AS IS'
+//  AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+//  IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
+//  ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS BE
+//  LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
+//  CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
+//  SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
+//  INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
+//  CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
+//  ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
+//  POSSIBILITY OF SUCH DAMAGE.
+#pragma once
+#include "__etl/errc.h"
+#include "climits"
+#include "type_traits"
+
+// The floating-point overloads and std::chars_format are not provided.
+
+#define __cpp_lib_constexpr_charconv 202207L
+
+namespace std {
+
+struct to_chars_result {
+    char *ptr;
+    errc ec;
+    friend bool operator==(const to_chars_result &, const to_chars_result &) = default;
+};
+
+struct from_chars_result {
+    const char *ptr;
+    errc ec;
+    friend bool operator==(const from_chars_result &, const from_chars_result &) = default;
+};
+
+namespace __etl {
+
+// Narrow types share the instantiation of the native one, and use no wider arithmetic than needed
+template <typename T>
+using charconv_unsigned_t =
+    conditional_t<(sizeof(T) <= sizeof(unsigned)), unsigned,
+                  conditional_t<(sizeof(T) <= sizeof(unsigned long)), unsigned long, unsigned long long>>;
+
+template <typename U>
+constexpr to_chars_result to_chars_unsigned(char *first, char *last, U value, unsigned base, bool negative) {
+    char buffer[sizeof(U) * CHAR_BIT]; // base 2 is the longest
+    char *const end = buffer + sizeof(buffer);
+    char *digits = end;
+    do {
+        const auto digit = static_cast<unsigned>(value % base);
+        value = static_cast<U>(value / base);
+        *--digits = static_cast<char>(digit < 10 ? '0' + digit : 'a' + (digit - 10));
+    } while (value != 0);
+
+    if (last - first < (end - digits) + (negative ? 1 : 0))
+        return {last, errc::value_too_large};
+    if (negative)
+        *first++ = '-';
+    while (digits != end)
+        *first++ = *digits++;
+    return {first, errc{}};
+}
+
+template <typename T> constexpr to_chars_result to_chars_integer(char *first, char *last, T value, int base) {
+    using U = charconv_unsigned_t<T>;
+    auto magnitude = static_cast<U>(value);
+    bool negative = false;
+    if constexpr (static_cast<T>(-1) < static_cast<T>(0)) {
+        if (value < 0) {
+            negative = true;
+            magnitude = static_cast<U>(U{0} - magnitude); // also right for the minimum value
+        }
+    }
+    return to_chars_unsigned<U>(first, last, magnitude, static_cast<unsigned>(base), negative);
+}
+
+/// Value of a digit, or 36 if the character is not a digit of any base
+constexpr unsigned charconv_digit(char c) {
+    if (c >= '0' && c <= '9')
+        return static_cast<unsigned>(c - '0');
+    if (c >= 'a' && c <= 'z')
+        return static_cast<unsigned>(c - 'a') + 10U;
+    if (c >= 'A' && c <= 'Z')
+        return static_cast<unsigned>(c - 'A') + 10U;
+    return 36;
+}
+
+/// Parses the digits of a magnitude of at most limit. value is only written on success.
+template <typename U>
+constexpr from_chars_result from_chars_unsigned(const char *first, const char *last, U &value, unsigned base, U limit) {
+    const U threshold = static_cast<U>(limit / base);
+    const auto lastDigit = static_cast<unsigned>(limit % base);
+    U result = 0;
+    bool overflow = false;
+    const char *next = first;
+    for (; next != last; ++next) {
+        const unsigned digit = charconv_digit(*next);
+        if (digit >= base)
+            break;
+        if (result > threshold || (result == threshold && digit > lastDigit))
+            overflow = true; // the whole pattern is still consumed
+        else
+            result = static_cast<U>(result * base + digit);
+    }
+    if (next == first)
+        return {first, errc::invalid_argument};
+    if (overflow)
+        return {next, errc::result_out_of_range};
+    value = result;
+    return {next, errc{}};
+}
+
+template <typename T> constexpr from_chars_result from_chars_integer(const char *first, const char *last, T &value, int base) {
+    using U = charconv_unsigned_t<T>;
+    constexpr bool isSigned = static_cast<T>(-1) < static_cast<T>(0);
+    constexpr auto bits = sizeof(T) * CHAR_BIT;
+    constexpr auto maximum = static_cast<U>(static_cast<U>(~U{0}) >> (sizeof(U) * CHAR_BIT - bits + (isSigned ? 1 : 0)));
+
+    const bool negative = isSigned && first != last && *first == '-';
+    U magnitude = 0;
+    const auto result = from_chars_unsigned<U>(negative ? first + 1 : first, last, magnitude, static_cast<unsigned>(base),
+                                               static_cast<U>(maximum + (negative ? 1U : 0U)));
+    if (result.ec == errc::invalid_argument)
+        return {first, result.ec};
+    if (result.ec == errc{})
+        value = static_cast<T>(negative ? static_cast<U>(U{0} - magnitude) : magnitude);
+    return result;
+}
+
+} // namespace __etl
+
+// [charconv.syn]: one overload for char and for each signed and unsigned integer type, 2 <= base <= 36
+constexpr to_chars_result to_chars(char *first, char *last, char value, int base = 10) {
+    return __etl::to_chars_integer(first, last, value, base);
+}
+constexpr to_chars_result to_chars(char *first, char *last, signed char value, int base = 10) {
+    return __etl::to_chars_integer(first, last, value, base);
+}
+constexpr to_chars_result to_chars(char *first, char *last, unsigned char value, int base = 10) {
+    return __etl::to_chars_integer(first, last, value, base);
+}
+constexpr to_chars_result to_chars(char *first, char *last, short value, int base = 10) {
+    return __etl::to_chars_integer(first, last, value, base);
+}
+constexpr to_chars_result to_chars(char *first, char *last, unsigned short value, int base = 10) {
+    return __etl::to_chars_integer(first, last, value, base);
+}
+constexpr to_chars_result to_chars(char *first, char *last, int value, int base = 10) {
+    return __etl::to_chars_integer(first, last, value, base);
+}
+constexpr to_chars_result to_chars(char *first, char *last, unsigned int value, int base = 10) {
+    return __etl::to_chars_integer(first, last, value, base);
+}
+constexpr to_chars_result to_chars(char *first, char *last, long value, int base = 10) {
+    return __etl::to_chars_integer(first, last, value, base);
+}
+constexpr to_chars_result to_chars(char *first, char *last, unsigned long value, int base = 10) {
+    return __etl::to_chars_integer(first, last, value, base);
+}
+constexpr to_chars_result to_chars(char *first, char *last, long long value, int base = 10) {
+    return __etl::to_chars_integer(first, last, value, base);
+}
+constexpr to_chars_result to_chars(char *first, char *last, unsigned long long value, int base = 10) {
+    return __etl::to_chars_integer(first, last, value, base);
+}
+to_chars_result to_chars(char *first, char *last, bool value, int base = 10) = delete;
+
+constexpr from_chars_result from_chars(const char *first, const char *last, char &value, int base = 10) {
+    return __etl::from_chars_integer(first, last, value, base);
+}
+constexpr from_chars_result from_chars(const char *first, const char *last, signed char &value, int base = 10) {
+    return __etl::from_chars_integer(first, last, value, base);
+}
+constexpr from_chars_result from_chars(const char *first, const char *last, unsigned char &value, int base = 10) {
+    return __etl::from_chars_integer(first, last, value, base);
+}
+constexpr from_chars_result from_chars(const char *first, const char *last, short &value, int base = 10) {
+    return __etl::from_chars_integer(first, last, value, base);
+}
+constexpr from_chars_result from_chars(const char *first, const char *last, unsigned short &value, int base = 10) {
+    return __etl::from_chars_integer(first, last, value, base);
+}
+constexpr from_chars_result from_chars(const char *first, const char *last, int &value, int base = 10) {
+    return __etl::from_chars_integer(first, last, value, base);
+}
+constexpr from_chars_result from_chars(const char *first, const char *last, unsigned int &value, int base = 10) {
+    return __etl::from_chars_integer(first, last, value, base);
+}
+constexpr from_chars_result from_chars(const char *first, const char *last, long &value, int base = 10) {
+    return __etl::from_chars_integer(first, last, value, base);
+}
+constexpr from_chars_result from_chars(const char *first, const char *last, unsigned long &value, int base = 10) {
+    return __etl::from_chars_integer(first, last, value, base);
+}
+constexpr from_chars_result from_chars(const char *first, const char *last, long long &value, int base = 10) {
+    return __etl::from_chars_integer(first, last, value, base);
+}
+constexpr from_chars_result from_chars(const char *first, const char *last, unsigned long long &value, int base = 10) {
+    return __etl::from_chars_integer(first, last, value, base);
+}
+
+} // namespace std

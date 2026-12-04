@@ -48,11 +48,11 @@ if (ETL_BUILD_STD)
 endif()
 
 set(ETL_HEADERS include/etl/adc.h include/etl/debug_policies.h include/etl/freestore.h include/etl/interrupts.h include/etl/ioports.h
-                include/etl/metautils.h include/etl/watchdog.h)
+                include/etl/metautils.h include/etl/text_stream.h include/etl/watchdog.h)
                 
 set(LIBSTD_HEADERS libstd/include/c++/v1/algorithm libstd/include/c++/v1/array libstd/include/c++/v1/bitset libstd/include/c++/v1/cassert
         libstd/include/c++/v1/cctype libstd/include/c++/v1/cerrno libstd/include/c++/v1/cfenv libstd/include/c++/v1/cfloat
-        libstd/include/c++/v1/chrono libstd/include/c++/v1/climits libstd/include/c++/v1/clocale libstd/include/c++/v1/cstddef
+        libstd/include/c++/v1/charconv libstd/include/c++/v1/chrono libstd/include/c++/v1/climits libstd/include/c++/v1/clocale libstd/include/c++/v1/cstddef
         libstd/include/c++/v1/cstdint libstd/include/c++/v1/exception libstd/include/c++/v1/functional libstd/include/c++/v1/initializer_list
         libstd/include/c++/v1/iterator libstd/include/c++/v1/limits libstd/include/c++/v1/memory libstd/include/c++/v1/new
         libstd/include/c++/v1/queue libstd/include/c++/v1/random libstd/include/c++/v1/ratio libstd/include/c++/v1/stdexcept
@@ -76,7 +76,8 @@ else ()
 endif ()
 set(ETL_ARCHITECTURE include/etl/architecture/MockCore.h include/etl/architecture/adc_Mock.h)
 set(ETL_DRIVERS include/etl/drivers/hd44780.h include/etl/drivers/tm1638.h include/etl/drivers/gfx/win32gdi.hpp
-                include/etl/drivers/gfx/bitmap.hpp include/etl/drivers/gfx/display.hpp)
+                include/etl/drivers/gfx/bitmap.hpp include/etl/drivers/gfx/display.hpp
+                include/etl/drivers/gfx/font5x7.hpp include/etl/drivers/gfx/text_sink.hpp)
 
 set(HEADERS ${ETL_HEADERS} ${ETL_ARCHITECTURE} ${LIBSTD_HEADERS} ${ETL_DRIVERS} test/MockDevice.h)
 
@@ -254,6 +255,11 @@ if (ETL_BUILD_HOST_TESTS)
 
     etl_add_libstd_isolated_test(size-data test/libstd/size_data.cpp TEST_NAME libstd-size-data)
 
+    etl_add_libstd_isolated_test(charconv test/libstd/charconv.cpp TEST_NAME libstd-charconv)
+    etl_add_libstd_isolated_test(text-stream test/libstd/text_stream.cpp TEST_NAME libstd-text-stream)
+    # ETL headers, searched after the stubs
+    target_include_directories(libstd-isolated-text-stream SYSTEM PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/include)
+
     # AddressSanitizer brings its own operator new / delete, which would be tested in place of the runtime's
     set(ETL_RUNTIME_TEST_VARIANTS minimal full)
     if (ETL_SANITIZERS MATCHES "address")
@@ -385,6 +391,7 @@ if (ETL_BUILD_AVR_SMOKE)
     etl_add_avr_smoke_target(etl_avr_interrupt_smoke examples/avr/interrupt_smoke.cpp)
     etl_add_avr_smoke_target(etl_avr_adc_smoke examples/avr/adc_smoke.cpp)
     etl_add_avr_smoke_target(etl_avr_display_smoke examples/avr/display_smoke.cpp)
+    etl_add_avr_smoke_target(etl_avr_text_smoke examples/avr/text_smoke.cpp)
     etl_add_avr_smoke_target(etl_avr_isr_equivalence_etl examples/avr/isr_equivalence_etl.cpp)
     etl_add_avr_smoke_target(etl_avr_isr_equivalence_libc examples/avr/isr_equivalence_libc.cpp)
     etl_add_avr_smoke_target(etl_avr_custom_new_smoke examples/avr/custom_new_main.cpp examples/avr/custom_new_allocator.cpp)

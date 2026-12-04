@@ -493,6 +493,34 @@ panel.fill(10, 10, etl::gfx::RGB24{255, 0, 0}, arrow);
 
 On AVR, a `constexpr` bitmask is still copied to SRAM. `<etl/drivers/gfx/win32gdi.hpp>` implements the same contract in a Windows window.
 
+Text output
+-----------
+
+`<charconv>` provides the C++23 integer `std::to_chars` and `std::from_chars` (no floating point). On top of it, `<etl/text_stream.h>` formats text into any type with a `put(char)` member, without heap, virtual call nor stream state:
+
+```cpp
+#include <etl/drivers/gfx/text_sink.hpp>
+#include <etl/text_stream.h>
+
+using Serial = etl::Uart0<9600, etl::FrameFormat::_8N1, char>;
+etl::TextStream<etl::UartSink<Serial>> log;                // diagnostics, in the role of std::clog
+
+Panel panel;                                               // any etl::gfx::Display, see above
+etl::TextStream screen{etl::gfx::DisplayTextSink<Panel>{panel}};
+
+Serial::start();
+sei();                                                     // Uart0::write waits for its interrupt
+log << "ADC " << value << " 0x" << etl::hex(value) << '\n';
+screen.sink().moveTo(0, 8);
+screen << "ready";
+```
+
+- This is deliberately not `std::ostream` / `std::cout`. Those names carry a large contract (`ios_base` state, locales, `streambuf`, manipulators) that this facility does not meet, and a partial class under a standard name would break code expecting it. The stream and its sinks are therefore in `namespace etl`, no `<ostream>` nor `<iostream>` header is provided, and only `<charconv>` adds to `std`. There are no global stream objects: the program declares the ones it needs, with its own USART settings.
+- As with `std::ostream` defaults, `char`, `signed char` and `unsigned char` (so `uint8_t`) are printed as characters: write `+value` for a number. `bool` prints `0` or `1`. `etl::hex` and `etl::bin` select the base of one value. Floating point and non-text pointers do not compile.
+- To print your own type, write `template <typename Sink> etl::TextStream<Sink> &operator<<(etl::TextStream<Sink> &, const Type &)`.
+- `UartSink` works with `Uart0` / `Uart1`, which exist on the ATmega328P and ATmega644. `write` blocks while the queue is full, so do not use it with interrupts disabled or from an interrupt handler.
+- `DisplayTextSink` draws 6x8 opaque cells with a 5x7 ASCII font (475 bytes, kept in flash on AVR). Lines wrap; there is no scrolling, text returns to the top after the last line.
+
 Interrupts
 ----------
 
