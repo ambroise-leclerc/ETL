@@ -1,0 +1,3 @@
+[ok] allocation and exhaustion
+1 test cases, 4 checks, 0 failed
+PASS

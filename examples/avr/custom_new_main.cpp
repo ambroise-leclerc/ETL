@@ -1,6 +1,6 @@
 // A program replacing the scalar allocation functions (see custom_new_allocator.cpp): its
-// definitions must take precedence over the weak ones provided by ETL, while the array forms
-// it does not replace keep allocating from, and releasing to, the ETL free store.
+// definitions must take precedence over the weak ones of the ETL runtime, and the array forms
+// it does not replace forward to them.
 #include <etl.h>
 
 struct Tracked {

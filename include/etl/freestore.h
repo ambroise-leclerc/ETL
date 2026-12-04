@@ -79,6 +79,28 @@ class FreeStore : public FreeStoreTracePolicy {
     return second_choice->AllocateData(size);
   }
 
+  /// Tells whether Allocate(size) fits: in a free chunk, or below limit when it extends the free store.
+  /// Allocate() itself does not check anything.
+  /// @param[in] size number of bytes to allocate
+  /// @param[in] limit first address the free store must not reach
+  static bool CanAllocate(std::size_t size, const void* limit) noexcept {
+    if (size >= 0b1111111111111u) return false;   // does not fit in a chunk descriptor
+    auto chunk_parser = FirstFreeChunk();
+    while (!chunk_parser->IsLastChunk()) {
+      if (!chunk_parser->IsAllocated() &&
+          (chunk_parser->ChunkSize() == size || chunk_parser->ChunkSize() > size + 1)) {
+        return true;
+      }
+      chunk_parser = chunk_parser->NextChunk();
+    }
+    // The last chunk describes what is left of the free store. It must keep some of it, to stay free and last.
+    if (size >= chunk_parser->ChunkSize()) return false;
+    const auto begin = reinterpret_cast<uintptr_t>(&chunk_parser->data);
+    const auto end = reinterpret_cast<uintptr_t>(limit);
+    // the descriptor of the next chunk follows the data
+    return end > begin && end - begin >= size + sizeof(Chunk::descriptor);
+  }
+
   /// Deallocates the memory space pointed to by ptr, which must have been
   /// returned by a previous call to FreeStore::Allocate(). Otherwise undefined
   /// behaviors occurs.

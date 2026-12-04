@@ -2,7 +2,7 @@
 // a translation unit including etl.h already contains ETL's (weak) definitions.
 #include <stddef.h>
 
-static unsigned char arena[16];
+static unsigned char arena[32];
 static unsigned char used;
 
 void* operator new(size_t size) {

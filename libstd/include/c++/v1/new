@@ -32,66 +32,63 @@
 //  POSSIBILITY OF SUCH DAMAGE.
 #pragma once
 
-#include <etl/freestore.h>
+#include "cstddef"
+#include "exception"
 
-// The replaceable allocation functions must not be inline ([replacement.functions]), yet every
-// translation unit including this header defines them. They are weak instead: the linker keeps
-// one copy, and a program can still replace them with its own (strong) definitions.
+// Declarations only: the replaceable allocation functions are defined by the ETLStd runtime
+// (libstd/src/runtime). Only the placement forms, which cannot be replaced, are inline.
 
-/// Allocates requested number of bytes.
-/// @param[in] size number of bytes to allocate
-/// @return pointer to allocated memory
-[[gnu::weak]] void* operator new(std::size_t size) {
-  return etl::FreeStore::Allocate(size);
-}
+namespace std {
 
-/// Allocates requested number of bytes.
-/// @param[in] size number of bytes to allocate
-/// @return pointer to allocated memory
-[[gnu::weak]] void* operator new[](std::size_t size) {
-  return etl::FreeStore::Allocate(size);
-}
+struct nothrow_t {
+    explicit nothrow_t() = default;
+};
+extern const nothrow_t nothrow;
 
-/// Deallocates memory space previously allocated by a matching operator new.
-/// @param[in] ptr pointer to the memory to deallocate, or nullptr
-[[gnu::weak]] void operator delete(void* ptr) noexcept {
-  if (ptr != nullptr) {
-    etl::FreeStore::Deallocate(ptr);
-  }
-}
+enum class align_val_t : size_t {};
 
-/// Deallocates memory space previously allocated by a matching operator new[].
-/// Releases to FreeStore directly, like operator new[] allocates from it: forwarding to the
-/// scalar operator delete would hand the block to a program replacing only the scalar forms.
-/// @param[in] ptr pointer to the memory to deallocate, or nullptr
-[[gnu::weak]] void operator delete[](void* ptr) noexcept {
-  if (ptr != nullptr) {
-    etl::FreeStore::Deallocate(ptr);
-  }
-}
+class bad_alloc : public exception {
+public:
+    bad_alloc() noexcept : exception("bad_alloc") {}
+    ~bad_alloc() noexcept override;
+};
 
-/// Sized deallocation, called by delete-expressions on complete types (C++14).
-/// @param[in] ptr pointer to the memory to deallocate, or nullptr
-[[gnu::weak]] void operator delete(void* ptr, std::size_t) noexcept {
-  operator delete(ptr);
-}
+class bad_array_new_length : public bad_alloc {
+public:
+    bad_array_new_length() noexcept { what_arg_ = "bad_array_new_length"; }
+    ~bad_array_new_length() noexcept override;
+};
 
-/// Sized deallocation, called by delete[]-expressions on complete types (C++14).
-/// @param[in] ptr pointer to the memory to deallocate, or nullptr
-[[gnu::weak]] void operator delete[](void* ptr, std::size_t) noexcept {
-  operator delete[](ptr);
-}
+using new_handler = void (*)();
+new_handler set_new_handler(new_handler handler) noexcept;
+new_handler get_new_handler() noexcept;
 
-/// Placement new for allocating the object inside a given memory buffer.
-/// These forms are not replaceable ([new.delete.placement]), so they can be inline.
-/// @param[in] buf pointer to a memory area to initialize the object at
-[[nodiscard]] inline void* operator new(std::size_t, void* buf) noexcept {
-  return buf;
-}
-[[nodiscard]] inline void* operator new[](std::size_t, void* buf) noexcept {
-  return buf;
-}
+} // namespace std
 
-/// Placement delete called automatically on "placement new" failure.
-inline void operator delete(void*, void*) noexcept { }
-inline void operator delete[](void*, void*) noexcept { }
+[[nodiscard]] void* operator new(std::size_t size);
+[[nodiscard]] void* operator new(std::size_t size, std::align_val_t alignment);
+[[nodiscard]] void* operator new(std::size_t size, const std::nothrow_t&) noexcept;
+[[nodiscard]] void* operator new(std::size_t size, std::align_val_t alignment, const std::nothrow_t&) noexcept;
+[[nodiscard]] void* operator new[](std::size_t size);
+[[nodiscard]] void* operator new[](std::size_t size, std::align_val_t alignment);
+[[nodiscard]] void* operator new[](std::size_t size, const std::nothrow_t&) noexcept;
+[[nodiscard]] void* operator new[](std::size_t size, std::align_val_t alignment, const std::nothrow_t&) noexcept;
+
+void operator delete(void* ptr) noexcept;
+void operator delete(void* ptr, std::size_t size) noexcept;
+void operator delete(void* ptr, std::align_val_t alignment) noexcept;
+void operator delete(void* ptr, std::size_t size, std::align_val_t alignment) noexcept;
+void operator delete(void* ptr, const std::nothrow_t&) noexcept;
+void operator delete(void* ptr, std::align_val_t alignment, const std::nothrow_t&) noexcept;
+void operator delete[](void* ptr) noexcept;
+void operator delete[](void* ptr, std::size_t size) noexcept;
+void operator delete[](void* ptr, std::align_val_t alignment) noexcept;
+void operator delete[](void* ptr, std::size_t size, std::align_val_t alignment) noexcept;
+void operator delete[](void* ptr, const std::nothrow_t&) noexcept;
+void operator delete[](void* ptr, std::align_val_t alignment, const std::nothrow_t&) noexcept;
+
+[[nodiscard]] inline void* operator new(std::size_t, void* buf) noexcept { return buf; }
+[[nodiscard]] inline void* operator new[](std::size_t, void* buf) noexcept { return buf; }
+
+inline void operator delete(void*, void*) noexcept {}
+inline void operator delete[](void*, void*) noexcept {}

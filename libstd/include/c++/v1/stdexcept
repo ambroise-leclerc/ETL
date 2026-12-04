@@ -40,63 +40,63 @@ class logic_error : public exception {
 public:
     logic_error() noexcept : exception("") {}
     explicit logic_error(const char *what_arg) noexcept : exception(what_arg) {}
-    virtual ~logic_error() noexcept = default;
+    virtual ~logic_error() noexcept;
 };
 
 class domain_error : public logic_error {
 public:
     domain_error() noexcept : logic_error() {}
     explicit domain_error(const char *what_arg) noexcept : logic_error(what_arg) {}
-    virtual ~domain_error() noexcept = default;
+    virtual ~domain_error() noexcept;
 };
 
 class invalid_argument : public logic_error {
 public:
     invalid_argument() noexcept : logic_error() {}
     explicit invalid_argument(const char *what_arg) noexcept : logic_error(what_arg) {}
-    virtual ~invalid_argument() noexcept = default;
+    virtual ~invalid_argument() noexcept;
 };
 
 class length_error : public logic_error {
 public:
     length_error() noexcept : logic_error() {}
     explicit length_error(const char *what_arg) noexcept : logic_error(what_arg) {}
-    virtual ~length_error() noexcept = default;
+    virtual ~length_error() noexcept;
 };
 
 class out_of_range : public logic_error {
 public:
     out_of_range() noexcept : logic_error("") {}
     explicit out_of_range(const char *what_arg) noexcept : logic_error(what_arg) {}
-    virtual ~out_of_range() noexcept = default;
+    virtual ~out_of_range() noexcept;
 };
 
 class runtime_error : public exception {
 public:
     runtime_error() noexcept : exception("") {}
     explicit runtime_error(const char *what_arg) noexcept : exception(what_arg) {}
-    virtual ~runtime_error() noexcept = default;
+    virtual ~runtime_error() noexcept;
 };
 
 class range_error : public runtime_error {
 public:
     range_error() noexcept : runtime_error() {}
     explicit range_error(const char *what_arg) noexcept : runtime_error(what_arg) {}
-    virtual ~range_error() noexcept = default;
+    virtual ~range_error() noexcept;
 };
 
 class overflow_error : public runtime_error {
 public:
     overflow_error() noexcept : runtime_error() {}
     explicit overflow_error(const char *what_arg) noexcept : runtime_error(what_arg) {}
-    virtual ~overflow_error() noexcept = default;
+    virtual ~overflow_error() noexcept;
 };
 
 class underflow_error : public runtime_error {
 public:
     underflow_error() noexcept : runtime_error() {}
     explicit underflow_error(const char *what_arg) noexcept : runtime_error(what_arg) {}
-    virtual ~underflow_error() noexcept = default;
+    virtual ~underflow_error() noexcept;
 };
 
 } // namespace std

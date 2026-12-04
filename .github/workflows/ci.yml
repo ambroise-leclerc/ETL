@@ -265,7 +265,7 @@ jobs:
         run: cmake --build build-avr
 
       - name: Check ETLStd package and profile boundaries
-        run: ctest --test-dir build-avr -R etlstd-profile --output-on-failure
+        run: ctest --test-dir build-avr -R 'etlstd-(profile|runtime)' --output-on-failure
 
       - name: Check HEX outputs
         run: |
@@ -301,19 +301,18 @@ jobs:
 
       - name: Check allocation functions
         run: |
-          # ETL provides weak allocation functions, shared by all translation units
+          # The ETL runtime provides weak allocation functions, shared by all translation units
           avr-nm build-avr/etl_avr_multi_tu_smoke.elf | grep -q ' W _Znwj$'
           # A user definition replaces them
           avr-nm build-avr/etl_avr_custom_new_smoke.elf | grep -q ' T _Znwj$'
-          # Array forms the user did not replace stay on FreeStore: delete[] must not reach the
-          # user's scalar operator delete
+          # Array forms the user did not replace forward to the user's scalar functions
           avr-objdump -d build-avr/etl_avr_custom_new_smoke.elf > custom_new.lst
-          for f in _ZdaPv _ZdaPvj; do
-            grep -q "<${f}>:" custom_new.lst
-            if awk -v f="<${f}>:" '$2 == f {on = 1; next} on && /^$/ {exit} on' custom_new.lst | grep -qE '<_ZdlPvj?>'; then
-              echo "${f} reaches the user's scalar operator delete"; exit 1
-            fi
-          done
+          # (the default operator new[] is an alias: it is listed under either of its names)
+          reaches() {
+            awk -v f="^<($1)>:$" '$2 ~ f {on = 1; next} on && /^$/ {exit} on' custom_new.lst | grep -qE "<($2)>"
+          }
+          reaches '_Znaj|__etl_default_new_array' '_Znwj' || { echo "operator new[] misses the user's operator new"; exit 1; }
+          reaches _ZdaPv '_ZdlPv' || { echo "operator delete[] misses the user's operator delete"; exit 1; }
 
       - name: Check USART vectors
         if: matrix.target.mcu == 'atmega328p'
