@@ -106,6 +106,7 @@ function(etl_add_etlstd_sim_test scenario profile)
     add_test(NAME etlstd-sim-${scenario}-${profile}
         COMMAND ${Python3_EXECUTABLE} ${PROJECT_SOURCE_DIR}/tools/run_avr_sim.py --simavr ${ETL_SIMAVR}
             --mcu ${ETL_AVR_MCU} --frequency ${ETL_AVR_F_CPU} --elf $<TARGET_FILE:${target}>
+            --timeout 30 # below the CTest timeout of CI, so that the partial output of a hung program is printed
             --expected ${sim}/expected/std_${scenario}.txt --link-map ${PROJECT_BINARY_DIR}/${target}.map)
 endfunction()
 

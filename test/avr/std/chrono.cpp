@@ -26,7 +26,10 @@ extern "C" uint32_t etlstd_ticks() noexcept {
         ++overflows;
         low = TCNT1;
     }
-    const uint32_t ticks = (static_cast<uint32_t>(overflows) << 16) | low;
+    // Copied rather than shifted and or-ed: avr-gcc 15.2 fails with an internal error on that expression
+    const uint16_t halves[2] = {low, overflows};
+    uint32_t ticks;
+    __builtin_memcpy(&ticks, halves, sizeof(ticks));
     etlstd_critical_leave(state);
     return ticks;
 }
