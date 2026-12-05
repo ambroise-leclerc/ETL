@@ -166,7 +166,8 @@ would leave about 200 B for the whole IPv6 stack. Each further pipeline also cos
   `-Os -fno-exceptions -fno-rtti`, section garbage collection.
 * **Flash**: `.text + .data` of the whole program.
 * **SRAM**: `.data + .bss`, minus the application payload buffers (read by symbol with `avr-nm`).
-  Operation states and the context count. The CPU stack does not.
+  Operation states and the context count: the reference programs must give them static storage, so that
+  they appear there (a local one would escape the figure). The CPU stack does not count.
 * **Stack**: measured separately, by painting the SRAM in simavr; hypothesis: <= 128 B. A static
   estimate (`-fcallgraph-info=su`) is only a cross-check.
 * **No allocation**: the reference programs must not link `malloc`, `operator new` or `FreeStore`.
