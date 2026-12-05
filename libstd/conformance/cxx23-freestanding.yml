@@ -32143,7 +32143,7 @@
         "test/libstd_headers/time_random.cpp",
         "test/libstd_headers/chrono_literal_overflow.cpp"
       ],
-      "notes": "ETL extension beyond the N4950 freestanding subset. Checked against N4950, tested on the host; compiled for AVR. The suffixes h, min, s, ms, us and ns; an integer literal which does not fit is rejected. The calendar suffixes d and y are not provided. Diverges from N4950: the integer forms are literal operator templates, not operator(unsigned long long), so a direct call of an operator with an integer argument is ill-formed.",
+      "notes": "ETL extension beyond the N4950 freestanding subset. Checked against N4950, tested on the host; compiled for AVR. The suffixes h, min, s, ms, us and ns; an integer literal which does not fit is rejected. The calendar suffixes d and y are not provided. Diverges from N4950: the integer forms are literal operator templates, not operator(unsigned long long), so a direct call of an operator with an integer argument selects the long double overload.",
       "normative_reference": {
         "document": "ETL extension",
         "section": "time.duration.literals",

@@ -104,9 +104,9 @@ Migrating from the former subset: `string::view()` is gone (the string converts 
 
 `<random>` provides `uniform_int_distribution` only, unbiased (rejection sampling), usable with any uniform random bit generator. No standard engine is provided, hence no `default_random_engine`. The xorshift generator is the ETL facility `etl::xorshift32_engine` of `<etl/random.h>`.
 
-`floor`, `ceil` and `round` give the nearest bound of an integral destination for a count beyond it (`floor` of a value below every destination value, and `ceil` above, have no exact answer and give the bound too). `floor` and `ceil` to `float` or `double` give the adjacent representable value.
+`floor`, `ceil` and `round` give the nearest bound of an integral destination for a count beyond it (`floor` of a value below every destination value, and `ceil` above, have no exact answer and give the bound too). This holds for periods which are multiples of one another; between other ratios, a count near the limits of the representation may still overflow. `floor` and `ceil` to `float` or `double` give the adjacent representable value.
 
-The integer duration literals diverge from N4950: they are literal operator templates (`template <char...>`), as in libstdc++, so that a literal which does not fit is rejected. The declared `operator""s(unsigned long long)` and its five siblings do not exist: a direct call such as `operator""s(1ULL)` does not compile. Write `seconds(n)` for a computed count.
+The integer duration literals diverge from N4950: they are literal operator templates (`template <char...>`), as in libstdc++, so that a literal which does not fit is rejected. The declared `operator""s(unsigned long long)` and its five siblings do not exist: beware that a direct call such as `operator""s(1ULL)` still compiles, selects the `long double` overload and gives a floating duration. Write `seconds(n)` for a computed count.
 
 Migrating from the former subset:
 

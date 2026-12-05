@@ -92,9 +92,9 @@ public:
     constexpr explicit duration(const Rep2 &r) : ticks_(static_cast<rep>(r)) {}
 
     template <typename Rep2, typename Period2>
-        requires(std::__etl::period_quotient_representable<Period2, period>()) &&
-                (treat_as_floating_point_v<rep> ||
-                 (ratio_divide<Period2, period>::den == 1 && !treat_as_floating_point_v<Rep2>))
+        requires is_convertible_v<const Rep2 &, rep> && (std::__etl::period_quotient_representable<Period2, period>()) &&
+                 (treat_as_floating_point_v<rep> ||
+                  (ratio_divide<Period2, period>::den == 1 && !treat_as_floating_point_v<Rep2>))
     constexpr duration(const duration<Rep2, Period2> &d) : ticks_(std::chrono::duration_cast<duration>(d).count()) {}
 
     constexpr rep count() const { return ticks_; }
@@ -229,7 +229,24 @@ constexpr To saturating_duration_cast(const chrono::duration<Rep, Period> &d) {
     using ToRep = typename To::rep;
     if constexpr (is_integral_v<ToRep> && is_arithmetic_v<Rep>) {
         using CR = common_type_t<ToRep, Rep, intmax_t>;
-        const CR wide = std::chrono::duration_cast<chrono::duration<CR, typename To::period>>(d).count();
+        CR wide{};
+        if constexpr (is_integral_v<Rep>) {
+            // As duration_cast, in two parts so that no intermediate product can overflow before the bounds are checked
+            using CF = ratio_divide<Period, typename To::period>;
+            const CR count = static_cast<CR>(d.count());
+            const CR num = static_cast<CR>(CF::num), den = static_cast<CR>(CF::den);
+            CR whole{};
+            if (__builtin_mul_overflow(count / den, num, &whole) ||
+                __builtin_add_overflow(whole, count % den * num / den, &wide)) {
+                if constexpr (is_signed_v<CR>) {
+                    if (count < 0)
+                        return To::min();
+                }
+                return To::max();
+            }
+        } else {
+            wide = std::chrono::duration_cast<chrono::duration<CR, typename To::period>>(d).count();
+        }
         if (wide > static_cast<CR>(numeric_limits<ToRep>::max()))
             return To::max();
         if constexpr (is_signed_v<CR>) {
@@ -257,6 +274,12 @@ template <typename T> constexpr T next_below(T value) {
     return __builtin_bit_cast(T, bits);
 }
 
+// Whether every count of the source is a whole number of ticks of the integral destination: nothing to round, and
+// comparing the result with the source could overflow
+template <typename To, typename Rep, typename Period>
+inline constexpr bool is_exact_conversion_v =
+    is_integral_v<Rep> && is_integral_v<typename To::rep> && ratio_divide<Period, typename To::period>::den == 1;
+
 // One step down, or up, from a conversion which went past the source: the adjacent value of a floating
 // representation, one tick otherwise. An integral count never steps beyond its bounds
 template <bool Up, typename To> constexpr To step_duration(const To &d) {
@@ -279,29 +302,41 @@ template <typename To, typename Rep, typename Period>
     requires std::__etl::is_duration_v<To>
 constexpr To floor(const duration<Rep, Period> &d) {
     const To result = std::__etl::saturating_duration_cast<To>(d);
-    return result > d ? std::__etl::step_duration<false>(result) : result;
+    if constexpr (std::__etl::is_exact_conversion_v<To, Rep, Period>)
+        return result;
+    else
+        return result > d ? std::__etl::step_duration<false>(result) : result;
 }
 template <typename To, typename Rep, typename Period>
     requires std::__etl::is_duration_v<To>
 constexpr To ceil(const duration<Rep, Period> &d) {
     const To result = std::__etl::saturating_duration_cast<To>(d);
-    return result < d ? std::__etl::step_duration<true>(result) : result;
+    if constexpr (std::__etl::is_exact_conversion_v<To, Rep, Period>)
+        return result;
+    else
+        return result < d ? std::__etl::step_duration<true>(result) : result;
 }
 // To the nearest value, to the even one on a tie
 template <typename To, typename Rep, typename Period>
     requires std::__etl::is_duration_v<To> && (!treat_as_floating_point_v<typename To::rep>)
 constexpr To round(const duration<Rep, Period> &d) {
-    const To low = std::chrono::floor<To>(d);
-    if (low >= d)
-        return low; // exact, or d is below every value of To
-    const To high = std::__etl::step_duration<true>(low);
-    if (high == low)
-        return low; // d is above every value of To
-    const auto below = d - low;
-    const auto above = high - d;
-    if (below == above)
-        return (low.count() & 1) != 0 ? high : low;
-    return below < above ? low : high;
+    // From the conversion towards zero: it never exceeds the source in magnitude, so that no operation below overflows
+    const To near = std::__etl::saturating_duration_cast<To>(d);
+    if constexpr (std::__etl::is_exact_conversion_v<To, Rep, Period>) {
+        return near;
+    } else {
+        if (near == d)
+            return near;
+        const bool up = near < d;
+        const To far = up ? std::__etl::step_duration<true>(near) : std::__etl::step_duration<false>(near);
+        if (far == near)
+            return near; // d is beyond every value of To
+        const auto distance = up ? d - near : near - d;
+        const auto remaining = To(up ? far - near : near - far) - distance;
+        if (distance == remaining)
+            return (near.count() & 1) != 0 ? far : near;
+        return distance < remaining ? near : far;
+    }
 }
 template <typename Rep, typename Period>
     requires numeric_limits<Rep>::is_signed
