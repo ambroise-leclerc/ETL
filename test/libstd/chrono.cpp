@@ -60,6 +60,10 @@ static_assert(!is_convertible_v<int, seconds> && is_constructible_v<seconds, int
 static_assert(is_convertible_v<seconds, milliseconds> && !is_constructible_v<seconds, milliseconds>);
 static_assert(is_constructible_v<duration<double>, milliseconds> && !is_constructible_v<seconds, duration<double>>);
 static_assert(!is_constructible_v<duration<int, atto>, duration<int, exa>>); // the factor is not representable
+struct explicit_ticks {
+    explicit operator int() const;
+};
+static_assert(!is_constructible_v<duration<int>, duration<explicit_ticks>>);
 static_assert(seconds::zero().count() == 0 && seconds::max().count() == numeric_limits<seconds::rep>::max());
 
 // Arithmetic
@@ -162,6 +166,15 @@ static_assert(time_point_cast<seconds>(test_clock::time_point(1500ms)) == second
 static_assert(floor<seconds>(test_clock::time_point(-1500ms)) == seconds_point(-2s));
 static_assert(ceil<seconds>(test_clock::time_point(1500ms)) == seconds_point(2s));
 static_assert(round<seconds>(seconds::max()) == seconds::max() && round<seconds>(seconds::min()) == seconds::min());
+// The ends of the source, and a finer destination which cannot hold the value
+static_assert(round<seconds>(milliseconds::max()).count() == milliseconds::max().count() / 1000 + 1);
+static_assert(round<seconds>(milliseconds::min()).count() == milliseconds::min().count() / 1000 - 1);
+static_assert(floor<nanoseconds>(seconds(10000000000LL)) == nanoseconds::max() &&
+              ceil<nanoseconds>(seconds(10000000000LL)) == nanoseconds::max() &&
+              round<nanoseconds>(seconds(10000000000LL)) == nanoseconds::max());
+static_assert(floor<nanoseconds>(seconds(-10000000000LL)) == nanoseconds::min() &&
+              ceil<nanoseconds>(seconds(-10000000000LL)) == nanoseconds::min() &&
+              round<nanoseconds>(seconds(-10000000000LL)) == nanoseconds::min());
 static_assert(round<seconds>(test_clock::time_point(2500ms)) == seconds_point(2s));
 static_assert(seconds_point::min().time_since_epoch() == seconds::min() &&
               seconds_point::max().time_since_epoch() == seconds::max());
