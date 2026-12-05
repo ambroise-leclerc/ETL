@@ -361,7 +361,8 @@ jobs:
       - name: Install simavr
         run: |
           sudo apt-get update
-          sudo apt-get install -y simavr libsimavr-dev
+          # Pinned: the expected outputs and timing checks are those of this simulator
+          sudo apt-get install -y simavr=1.6+dfsg-3build2 libsimavr-dev=1.6+dfsg-3build2
 
       - name: Set up AVR toolchain
         uses: ./.github/actions/setup-avr
@@ -376,13 +377,14 @@ jobs:
           -DETL_BUILD_HOST_TESTS=OFF
           -DETL_BUILD_AVR_SIM=ON
           -DETL_AVR_MCU=${{ matrix.mcu }}
+          -DETL_STD_FULL=${{ matrix.toolchain.libsupcxx && 'ON' || 'OFF' }}
 
       - name: Build target tests
         run: cmake --build build-sim
 
       # Includes the sbi / cbi code generation check and the flash budgets
       - name: Run target tests
-        run: ctest --test-dir build-sim --output-on-failure --timeout 60
+        run: ctest --test-dir build-sim -R '^(avr|etlstd)-sim' --output-on-failure --timeout 60
 
   avr-matrix:
     name: AVR profile matrix

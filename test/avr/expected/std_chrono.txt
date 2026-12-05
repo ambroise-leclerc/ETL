@@ -1,0 +1,4 @@
+[ok] sleep_for waits at least the duration
+[ok] sleep_for leaves the interrupt state
+2 test cases, 7 checks, 0 failed
+PASS

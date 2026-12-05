@@ -1,10 +1,8 @@
 #pragma once
 //#include <string>
-#include <thread>
-#include <chrono>
+#include <etl/delay.h>
 
 using namespace std;
-using namespace chrono_literals;
 
 namespace etl {
 //mode 4 pins pour le moment
@@ -24,18 +22,18 @@ public:
         D5::setOutput();
         D6::setOutput();
         D7::setOutput();
-        std::this_thread::sleep_for(45ms);
+        etl::delayMicroseconds<45000>();
 			
         RS::clear();
         ENABLE::clear();
 
         // Only for 4 bits mode
         writeInit(0x30);
-		std::this_thread::sleep_for(45ms);
+		etl::delayMicroseconds<45000>();
         writeInit(0x30);
-		std::this_thread::sleep_for(1ms);
+		etl::delayMicroseconds<1000>();
         writeInit(0x30);
-	    std::this_thread::sleep_for(150us);
+	    etl::delayMicroseconds<150>();
         write(0x02);
 			
 			
@@ -110,7 +108,7 @@ public:
         currentCol = 0;
         currentRow = 0;
         ddRamddr = true;
-	    std::this_thread::sleep_for(2000ms);
+	    etl::delayMicroseconds<2000000>();
 	}
 
     void home() {
@@ -118,7 +116,7 @@ public:
         currentCol = 0;
         currentRow = 0;
         ddRamddr = true;
-		 std::this_thread::sleep_for(2000ms);
+		 etl::delayMicroseconds<2000000>();
     }
 
     void setDirection(bool writeRight,bool shiftAdress) {
@@ -242,19 +240,19 @@ private:
 		void issueCommand(Mode mode, uint8_t arg) {
         RS::clear();
 		write(mode | arg);
-		std::this_thread::sleep_for(2ms);
+		etl::delayMicroseconds<2000>();
 	}
 		
 		void issueCommand(Commands command) {
         RS::clear();
 		write(command);
-		std::this_thread::sleep_for(2ms);
+		etl::delayMicroseconds<2000>();
 	}
 		
 		void issueCommand(Commands command,uint8_t arg) {
         RS::clear();
 		write(command | arg);
-		std::this_thread::sleep_for(2ms);
+		etl::delayMicroseconds<2000>();
 	}
 
     void write(uint8_t data) {
@@ -279,13 +277,12 @@ private:
     }
 		
     void pulseEnable() {
-	    using namespace std::chrono;
 		ENABLE::clear();
-		std::this_thread::sleep_for(1us);
+		etl::delayMicroseconds<1>();
 		ENABLE::set();
-        std::this_thread::sleep_for(1us);
+        etl::delayMicroseconds<1>();
 		ENABLE::clear();
-        std::this_thread::sleep_for(1ms);
+        etl::delayMicroseconds<1000>();
 	}
 
    

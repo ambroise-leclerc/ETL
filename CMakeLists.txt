@@ -38,14 +38,18 @@ if (ETL_BUILD_AVR_SMOKE OR ETL_BUILD_AVR_SIM)
     include(cmake/AVRMatrixDefaults.cmake)
 endif()
 
-option(ETL_BUILD_STD "Build and export AVR ETLStd runtime profiles" ${ETL_BUILD_AVR_SMOKE})
+set(etl_build_std_default ${ETL_BUILD_AVR_SMOKE})
+if (ETL_BUILD_AVR_SIM)
+    set(etl_build_std_default ON)  # the simulator scenarios of both profiles
+endif()
+option(ETL_BUILD_STD "Build and export AVR ETLStd runtime profiles" ${etl_build_std_default})
 if (ETL_BUILD_STD)
     include(cmake/ETLStd.cmake)
 endif()
 
-set(ETL_HEADERS include/etl/adc.h include/etl/debug_policies.h include/etl/freestore.h include/etl/gpio.h
+set(ETL_HEADERS include/etl/adc.h include/etl/debug_policies.h include/etl/delay.h include/etl/freestore.h include/etl/gpio.h
                 include/etl/interrupt.h include/etl/interrupts.h include/etl/ioports.h include/etl/metautils.h include/etl/pin_change.h
-                include/etl/spi.h include/etl/text_stream.h include/etl/timers.h include/etl/uart.h include/etl/watchdog.h)
+                include/etl/random.h include/etl/spi.h include/etl/text_stream.h include/etl/timers.h include/etl/uart.h include/etl/watchdog.h)
 # Each of these headers is compiled alone, to check that it is self-contained
 set(ETL_HEADER_CHECKS test/headers/gpio.cpp test/headers/ioports.cpp test/headers/pin_change.cpp test/headers/spi.cpp
                       test/headers/timers.cpp test/headers/uart.cpp)
@@ -232,14 +236,38 @@ if (ETL_BUILD_HOST_TESTS)
                  COMMAND ${CMAKE_CXX_COMPILER} ${CMAKE_CXX${ETL_CXX_STANDARD}_STANDARD_COMPILE_OPTION} -ffreestanding -nostdinc++
                          ${ETL_LIBSTD_ISOLATED_OPTIONS} -Wall -Werror -I${CMAKE_CURRENT_SOURCE_DIR}/libstd/include/c++/v1
                          -fsyntax-only ${CMAKE_CURRENT_SOURCE_DIR}/test/libstd_headers/containers.cpp)
+        add_test(NAME libstd-chrono-random-instantiation
+                 COMMAND ${CMAKE_CXX_COMPILER} ${CMAKE_CXX${ETL_CXX_STANDARD}_STANDARD_COMPILE_OPTION} -ffreestanding -nostdinc++
+                         ${ETL_LIBSTD_ISOLATED_OPTIONS} -Wall -Werror -I${CMAKE_CURRENT_SOURCE_DIR}/libstd/include/c++/v1
+                         -I${CMAKE_CURRENT_SOURCE_DIR}/include -fsyntax-only
+                         ${CMAKE_CURRENT_SOURCE_DIR}/test/libstd_headers/time_random.cpp)
+        # Must not compile: a duration literal that overflows
+        add_test(NAME libstd-chrono-literal-overflow
+                 COMMAND ${CMAKE_CXX_COMPILER} ${CMAKE_CXX${ETL_CXX_STANDARD}_STANDARD_COMPILE_OPTION} -ffreestanding -nostdinc++
+                         ${ETL_LIBSTD_ISOLATED_OPTIONS} -I${CMAKE_CURRENT_SOURCE_DIR}/libstd/include/c++/v1 -fsyntax-only
+                         ${CMAKE_CURRENT_SOURCE_DIR}/test/libstd_headers/chrono_literal_overflow.cpp)
+        set_tests_properties(libstd-chrono-literal-overflow PROPERTIES PASS_REGULAR_EXPRESSION "not representable")
         # Entities that the standard puts in these headers and that are deliberately not provided
-        foreach (header queue string vector)
+        foreach (header chrono queue string vector)
             add_test(NAME libstd-${header}-availability
                      COMMAND ${CMAKE_CXX_COMPILER} ${CMAKE_CXX${ETL_CXX_STANDARD}_STANDARD_COMPILE_OPTION} -ffreestanding -nostdinc++
                              ${ETL_LIBSTD_ISOLATED_OPTIONS} -Wall -Werror -I${CMAKE_CURRENT_SOURCE_DIR}/libstd/include/c++/v1
                              -I${CMAKE_CURRENT_SOURCE_DIR}/include -I${CMAKE_CURRENT_SOURCE_DIR}/test/libstd_harness/stubs
                              -fsyntax-only ${CMAKE_CURRENT_SOURCE_DIR}/test/libstd_headers/${header}_availability.cpp)
         endforeach ()
+        # The availability probe must see what a configured clock declares
+        add_test(NAME libstd-chrono-availability-detects
+                 COMMAND ${CMAKE_CXX_COMPILER} ${CMAKE_CXX${ETL_CXX_STANDARD}_STANDARD_COMPILE_OPTION} -ffreestanding -nostdinc++
+                         ${ETL_LIBSTD_ISOLATED_OPTIONS} -DETLSTD_CLOCK_FREQUENCY=1000000
+                         -I${CMAKE_CURRENT_SOURCE_DIR}/libstd/include/c++/v1 -I${CMAKE_CURRENT_SOURCE_DIR}/include
+                         -fsyntax-only ${CMAKE_CURRENT_SOURCE_DIR}/test/libstd_headers/chrono_availability.cpp)
+        set_tests_properties(libstd-chrono-availability-detects PROPERTIES
+                             PASS_REGULAR_EXPRESSION "steady_clock[^\n]*ambiguous|ambiguous[^\n]*steady_clock")
+        # The drivers need nothing but the public include paths of the etl target
+        add_test(NAME drivers-public-include-paths
+                 COMMAND ${CMAKE_CXX_COMPILER} ${CMAKE_CXX${ETL_CXX_STANDARD}_STANDARD_COMPILE_OPTION} -Wall -fsyntax-only
+                         -I${CMAKE_CURRENT_SOURCE_DIR}/include -I${CMAKE_CURRENT_SOURCE_DIR}
+                         ${CMAKE_CURRENT_SOURCE_DIR}/test/headers/drivers_public_paths.cpp)
         foreach (header array memory tuple)
             add_test(NAME libstd-header-${header}
                      COMMAND ${CMAKE_CXX_COMPILER} ${CMAKE_CXX${ETL_CXX_STANDARD}_STANDARD_COMPILE_OPTION} -nostdinc++ ${ETL_LIBSTD_ISOLATED_OPTIONS}
@@ -438,6 +466,10 @@ if (ETL_BUILD_HOST_TESTS)
         etl_add_libstd_isolated_test(${name} test/libstd/${name}.cpp TEST_NAME libstd-${name} ${variant})
         # ETL headers, searched after the stubs
         target_include_directories(libstd-isolated-${name} SYSTEM PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/include)
+    endforeach ()
+    # A mocked platform clock of one tick per microsecond: steady_clock and this_thread::sleep_for are declared
+    foreach (name chrono thread)
+        target_compile_definitions(libstd-isolated-${name} PRIVATE ETLSTD_CLOCK_FREQUENCY=1000000)
     endforeach ()
     # Shared ownership and allocator propagation; their failures are exceptions
     etl_add_libstd_isolated_test(shared-ptr test/libstd/shared_ptr.cpp TEST_NAME libstd-shared-ptr FULL)

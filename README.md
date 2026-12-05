@@ -238,6 +238,13 @@ ctest --test-dir build-sim --output-on-failure
 - `avr-sim-*` compare what the program prints (simulator console, or USART0) with
   `test/avr/expected`; `avr-sim-gpio` also checks the `PORTB` trace. They cover `ioports`,
   `CircularBuffer`, Timer0 interrupts, USART0 transmission (ATmega328P) and some `libstd` suites.
+- `etlstd-sim-<scenario>-<profile>` run the programs of `test/avr/std` against `ETL::StdMinimal` and
+  `ETL::StdFull` (the full profile only with a toolchain shipping `libsupc++`): atomic critical sections,
+  `steady_clock` / `sleep_for`, termination, allocation, `vector` / shared ownership. The full profile
+  of allocation and `vector` does not run on ATtiny84, and that of allocation skips the exhaustion
+  checks. The exceptions and RTTI program is built on ATmega328P but disabled, as exceptions do not
+  work on AVR (#188). A link map mentioning libstdc++ fails the test. CI pins simavr 1.6+dfsg-3build2 and selects
+  these tests with `ctest -R '^(avr|etlstd)-sim'`.
 - `avr-sim-codegen` checks that single-bit pin operations compile to `sbi` / `cbi`.
 - `avr-sim-size` fails when a program exceeds its flash budget in `test/avr/size_budgets.json`
   (about 10 % above the largest of the CI toolchains). Raise a budget only for an intended growth.
@@ -337,6 +344,8 @@ handler, and the exception classes. A program links only what it references.
 - Full: a failing `operator new` throws `std::bad_alloc`. The profile needs the `libsupc++` of the
   toolchain ([requirements](libstd/toolchain.md)) and only exists with such a toolchain. A program using
   the exception support does not fit in 4 KiB of flash.
+- **Exceptions do not work on AVR** with the pinned toolchain which provides `libsupc++` (#188): do not
+  rely on `throw` / `catch`, nor on an exhausted `new` of the full profile.
 
 **One heap per program.** `etl::FreeStore` manages the same memory as the C library heap, without
 knowing about it. A profile program uses either `new` / `malloc`, or the `etl::FreeStore` functions,

@@ -33,19 +33,28 @@
 #pragma once
 #include "../limits"
 #include "../type_traits"
+#include "algorithm_random.h"
 
 namespace std {
 
-template <typename IntType = int> struct uniform_int_distribution {
+/// Uniform integers in [a, b], by rejection sampling: no value of the range is favoured.
+/// The generator has to meet the uniform random bit generator requirements.
+template <typename IntType = int> class uniform_int_distribution {
+    static_assert(is_integral_v<IntType> && !is_same_v<remove_cv_t<IntType>, bool>,
+                  "uniform_int_distribution needs an integer type");
+
+public:
     using result_type = IntType;
-    struct param_type {
+
+    class param_type {
+    public:
         using distribution_type = uniform_int_distribution;
 
-        explicit param_type(IntType a = 0, IntType b = numeric_limits<IntType>::max()) : a_(a), b_(b) {}
+        param_type() : param_type(0) {}
+        explicit param_type(IntType a, IntType b = numeric_limits<IntType>::max()) : a_(a), b_(b) {}
         result_type a() const { return a_; }
         result_type b() const { return b_; }
         friend bool operator==(const param_type &x, const param_type &y) { return x.a_ == y.a_ && x.b_ == y.b_; }
-        friend bool operator!=(const param_type &x, const param_type &y) { return !(x == y); }
 
     private:
         IntType a_, b_;
@@ -56,28 +65,14 @@ template <typename IntType = int> struct uniform_int_distribution {
     explicit uniform_int_distribution(const param_type &parm) : param_(parm) {}
     void reset() {}
 
-    template <typename UniformRandomNumberGenerator> result_type operator()(UniformRandomNumberGenerator &g) {
-        return (*this)(g, param_);
-    }
+    template <typename URBG> result_type operator()(URBG &g) { return (*this)(g, param_); }
 
-    // Modulo-based mapping: simple and adequate for an embedded 8/32-bit
-    // target, at the cost of a small bias when the generator's range isn't a
-    // multiple of the requested span. Not suitable for cryptographic use.
-    template <typename UniformRandomNumberGenerator>
-    result_type operator()(UniformRandomNumberGenerator &g, const param_type &parm) {
-        using UResult = typename UniformRandomNumberGenerator::result_type;
+    template <typename URBG> result_type operator()(URBG &g, const param_type &parm) {
         using UInt = make_unsigned_t<IntType>;
-        // static_cast to an unsigned type wraps modulo 2^N (well-defined), which correctly
-        // biases signed a()/b() (including negative bounds) into an unsigned span.
-        const UInt range = static_cast<UInt>(parm.b()) - static_cast<UInt>(parm.a());
-        // Normalize the generator's output onto a zero-based range before applying modulo:
-        // g() is only guaranteed to lie within [g.min(), g.max()], not [0, g.max()].
-        const UResult generated = static_cast<UResult>(g()) - static_cast<UResult>(UniformRandomNumberGenerator::min());
-        if (range == numeric_limits<UInt>::max())
-            return static_cast<result_type>(static_cast<UInt>(generated));
-        const UInt span = range + 1;
-        const UInt drawn = static_cast<UInt>(generated % static_cast<UResult>(span));
-        return static_cast<result_type>(static_cast<UInt>(parm.a()) + drawn);
+        // Unsigned arithmetic wraps: signed bounds and the whole range of the type need no special case
+        const UInt largest = static_cast<UInt>(static_cast<UInt>(parm.b()) - static_cast<UInt>(parm.a()));
+        const UInt drawn = std::__etl::uniform_up_to<UInt>(g, largest);
+        return static_cast<result_type>(static_cast<UInt>(static_cast<UInt>(parm.a()) + drawn));
     }
 
     result_type a() const { return param_.a(); }
@@ -86,13 +81,12 @@ template <typename IntType = int> struct uniform_int_distribution {
     param_type param() const { return param_; }
     void param(const param_type &parm) { param_ = parm; }
 
-    result_type min() const { return this->a(); }
-    result_type max() const { return this->b(); }
+    result_type min() const { return a(); }
+    result_type max() const { return b(); }
 
     friend bool operator==(const uniform_int_distribution &x, const uniform_int_distribution &y) {
         return x.param_ == y.param_;
     }
-    friend bool operator!=(const uniform_int_distribution &x, const uniform_int_distribution &y) { return !(x == y); }
 
 private:
     param_type param_;

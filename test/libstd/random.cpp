@@ -32,9 +32,11 @@
 //  POSSIBILITY OF SUCH DAMAGE.
 #include "../libstd_harness/bdd.h"
 
+#include <etl/random.h>
 #include <random>
 
 using namespace std;
+using etl::xorshift32_engine;
 
 const auto xorshift32_engine_scenario = bdd::scenario("xorshift32_engine", [] {
     bdd::given("two engines seeded identically", [&] {
@@ -146,5 +148,105 @@ const auto uniform_int_distribution_stays_within_bounds_scenario =
                     bdd::require(dist1(gen1) == dist2(gen2));
                 }
             });
+        });
+    });
+
+namespace {
+// A uniform bit generator going through all its values in turn, so that a whole period maps exactly
+template <typename R, R Min, R Max> struct cycle {
+    using result_type = R;
+    static constexpr R min() { return Min; }
+    static constexpr R max() { return Max; }
+    R next = Min;
+    unsigned long long calls = 0;
+    R operator()() {
+        const R value = next;
+        next = value == Max ? Min : static_cast<R>(value + 1);
+        ++calls;
+        return value;
+    }
+};
+
+// Every value of the domain is drawn exactly as often: no modulo bias
+template <typename Generator, int Size> bool evenly_mapped() {
+    uniform_int_distribution<int> distribution(-2, -2 + Size - 1);
+    Generator generator;
+    unsigned counts[Size] = {};
+    // The values drawn from 100 whole periods of the generator
+    const unsigned long long limit = (static_cast<unsigned long long>(Generator::max() - Generator::min()) + 1) * 100;
+    while (generator.calls < limit) {
+        const int value = distribution(generator);
+        if (generator.calls <= limit)
+            ++counts[value + 2];
+    }
+    for (unsigned count : counts)
+        if (count != counts[0])
+            return false;
+    return counts[0] != 0;
+}
+
+template <typename T> bool covers_extremes() {
+    xorshift32_engine generator(17u);
+    uniform_int_distribution<T> whole(numeric_limits<T>::min(), numeric_limits<T>::max());
+    bool low = false, high = false;
+    const T middle = static_cast<T>(numeric_limits<T>::min() / 2 + numeric_limits<T>::max() / 2);
+    for (int i = 0; i < 200; ++i) {
+        const T value = whole(generator);
+        (value < middle ? low : high) = true;
+    }
+    return low && high;
+}
+} // namespace
+
+const auto uniform_int_distribution_is_unbiased_scenario =
+    bdd::scenario("uniform_int_distribution is unbiased", "[libstd][random]", [] {
+        bdd::then("small domains are mapped evenly, whatever the range of the generator", [&] {
+            bdd::require(evenly_mapped<cycle<unsigned, 0, 255>, 6>());
+            bdd::require(evenly_mapped<cycle<unsigned, 0, 255>, 7>());
+            bdd::require(evenly_mapped<cycle<unsigned, 0, 255>, 200>());
+            bdd::require(evenly_mapped<cycle<unsigned, 1, 6>, 3>());
+        });
+        bdd::then("whole ranges of signed and unsigned types are reached", [&] {
+            bdd::require(covers_extremes<short>());
+            bdd::require(covers_extremes<int>());
+            bdd::require(covers_extremes<long>());
+            bdd::require(covers_extremes<long long>());
+            bdd::require(covers_extremes<unsigned long long>());
+        });
+        bdd::then("a degenerate range does not draw from the generator", [&] {
+            cycle<unsigned, 0, 255> generator;
+            uniform_int_distribution<long long> distribution(numeric_limits<long long>::min(),
+                                                             numeric_limits<long long>::min());
+            bdd::require(distribution(generator) == numeric_limits<long long>::min());
+            bdd::require(generator.calls == 0);
+        });
+        bdd::then("a rough chi-square of a seeded generator is plausible", [&] {
+            xorshift32_engine generator(2026u);
+            uniform_int_distribution<int> die(1, 6);
+            long counts[6] = {};
+            for (int i = 0; i < 60000; ++i)
+                ++counts[die(generator) - 1];
+            double statistic = 0;
+            for (long count : counts) {
+                const double deviation = static_cast<double>(count) - 10000.0;
+                statistic += deviation * deviation / 10000.0;
+            }
+            bdd::require(statistic < 20.5); // 5 degrees of freedom, p = 0.001
+        });
+        bdd::then("parameters and equality follow the distribution requirements", [&] {
+            using distribution = uniform_int_distribution<int>;
+            static_assert(is_same_v<distribution::param_type::distribution_type, distribution>);
+            static_assert(is_same_v<uniform_int_distribution<>::result_type, int>);
+            const distribution::param_type defaulted = {};
+            bdd::require(defaulted.a() == 0 && defaulted.b() == numeric_limits<int>::max());
+            distribution d;
+            bdd::require(d == distribution(0) && d != distribution(1));
+            d.param(distribution::param_type(3, 4));
+            d.reset();
+            bdd::require(d.a() == 3 && d.b() == 4 && d.min() == 3 && d.max() == 4);
+            bdd::require(d.param() != defaulted && d == distribution(distribution::param_type(3, 4)));
+            xorshift32_engine generator(5u);
+            const int value = d(generator, distribution::param_type(-7, -7));
+            bdd::require(value == -7 && d.a() == 3);
         });
     });

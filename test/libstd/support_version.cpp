@@ -9,6 +9,7 @@ static_assert(__cpp_lib_bit_cast == 201806L);
 static_assert(__cpp_lib_bitops == 201907L);
 static_assert(__cpp_lib_byte == 201603L);
 static_assert(__cpp_lib_byteswap == 202110L);
+static_assert(__cpp_lib_chrono_udls == 201304L);
 static_assert(__cpp_lib_concepts == 202207L);
 static_assert(__cpp_lib_constexpr_charconv == 202207L);
 #if defined(__AVR__)
