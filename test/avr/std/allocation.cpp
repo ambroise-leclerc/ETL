@@ -17,6 +17,9 @@ TEST_CASE("allocation, exhaustion and reuse") {
     auto bytes = std::make_unique<unsigned char[]>(16);
     CHECK_EQ(bytes[15], 0);
     value.reset();
+    // An exhausted std::nothrow new throws and catches std::bad_alloc in the full profile, which does not
+    // work on AVR (#188)
+#ifndef __cpp_exceptions
     unsigned char *volatile whole = new (std::nothrow) unsigned char[RAMEND - RAMSTART];
     CHECK(whole == nullptr);
 
@@ -37,6 +40,7 @@ TEST_CASE("allocation, exhaustion and reuse") {
         delete last;
         last = previous;
     }
+#endif
     Block *volatile again = new (std::nothrow) Block;
     CHECK(again != nullptr);
     delete again;
