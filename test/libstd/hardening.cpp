@@ -49,8 +49,8 @@ template <typename F> bool traps(F f) {
 }
 
 // The result is used, so that the call is not removed
-const void *volatile sink;
-template <typename T> void use(const T &value) { sink = __builtin_addressof(value); }
+volatile unsigned char sink;
+template <typename T> void use(const T &value) { sink = *reinterpret_cast<const unsigned char *>(__builtin_addressof(value)); }
 
 // A violation in a constant expression is a compilation error
 template <auto F>
@@ -135,8 +135,8 @@ TEST_CASE("hardened containers") {
     CHECK(traps([&] { use(view.back()); }));
 
     bitset<4> bits;
-    CHECK(!traps([&] { use(bits[3]); }));
-    CHECK(traps([&] { use(bits[4]); }));
+    CHECK(!traps([&] { use(static_cast<bool>(bits[3])); }));
+    CHECK(traps([&] { use(static_cast<bool>(bits[4])); }));
 
     shared_ptr<int[]> dynamic(new int[2]{});
     shared_ptr<int[2]> fixed(new int[2]{});
