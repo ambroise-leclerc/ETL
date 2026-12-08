@@ -43,6 +43,9 @@
 #define __cpp_lib_integer_comparison_functions 202002L
 #define __cpp_lib_to_underlying 202102L
 #define __cpp_lib_unreachable 202202L
+#if __cplusplus > 202302L
+#define __cpp_lib_observable_checkpoint 202506L
+#endif
 #define __cpp_lib_tuple_element_t 201402L
 #define __cpp_lib_tuples_by_type 201304L
 #define __cpp_lib_tuple_like 202207L
@@ -145,6 +148,18 @@ template <typename T>
 }
 
 [[noreturn]] inline void unreachable() { __builtin_unreachable(); }
+
+#if __cplusplus > 202302L
+// What the program did before the checkpoint stays observable, even if undefined behavior follows (P1494)
+inline void observable_checkpoint() noexcept {
+#if defined(__has_builtin) && __has_builtin(__builtin_observable_checkpoint)
+    __builtin_observable_checkpoint();
+#else
+    // Without the builtin: a compiler barrier, which the optimizer cannot move accesses to memory across
+    asm volatile("" : : : "memory"); // NOLINT(portability-no-assembler,hicpp-no-assembler)
+#endif
+}
+#endif
 
 // Compile-time integer sequences
 template <typename T, T... Ints> struct integer_sequence {

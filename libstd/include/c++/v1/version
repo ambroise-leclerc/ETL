@@ -46,6 +46,7 @@
 // C++26
 #if __cplusplus > 202302L
 #define __cpp_lib_debugging 202403L
+#define __cpp_lib_observable_checkpoint 202506L
 #define __cpp_lib_saturation_arithmetic 202603L
 #endif
 #define __cpp_lib_constexpr_string 201907L

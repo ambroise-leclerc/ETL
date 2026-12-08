@@ -147,7 +147,7 @@ set(ETL_LIBSTD_CORE_SUITES core_bit core_compare core_concepts core_cstddef core
                            ranges_protocols ranges_audit span
                            algorithm_nonmodifying algorithm_modifying algorithm_sorting memory_ranges
                            atomic_types atomic_integral atomic_ref atomic_flag contracts
-                           numeric debugging)
+                           numeric debugging utility_checkpoint)
 
 if (ETL_BUILD_HOST_TESTS)
     add_executable(TestsETL
