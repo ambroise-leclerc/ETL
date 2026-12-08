@@ -59,7 +59,7 @@ Migrating from the former subset: `shared_ptr::unique()` is gone (use `use_count
 
 `<ranges>` follows C++23, without the stream views, with these exceptions: there are no integer-class types, so the difference type of `iota_view` over a 64-bit type and of `cartesian_product_view` is `long long`. `__cpp_lib_ranges` and the macros of the individual views are defined; the ledger keeps the entities not yet audited against N4950 as `implemented`.
 
-`<algorithm>` provides the C++23 `std` and `std::ranges` algorithms, without the execution policies. `ranges::fold_left_first`, `ranges::fold_left_first_with_iter` and `ranges::fold_right_last` are not provided yet (`__cpp_lib_ranges_fold` is not defined). Nothing allocates: `stable_sort` and `inplace_merge` merge in place (O(N log^2 N) and O(N log N) comparisons) and `stable_partition` partitions by rotations. `shuffle` and `sample` draw unbiased indices from the generator. `std::random_shuffle`, removed in C++17, is gone. `<numeric>` is not provided.
+`<algorithm>` provides the C++23 `std` and `std::ranges` algorithms, without the execution policies. Nothing allocates: `stable_sort` and `inplace_merge` merge in place (O(N log^2 N) and O(N log N) comparisons) and `stable_partition` partitions by rotations. `shuffle` and `sample` draw unbiased indices from the generator. `std::random_shuffle`, removed in C++17, is gone. `<numeric>` is not provided.
 
 `<atomic>` follows C++23. The `atomic_signed_lock_free` and `atomic_unsigned_lock_free` aliases, optional in a freestanding implementation, are not provided, and neither are the deprecated `atomic_init` and `ATOMIC_VAR_INIT`.
 
