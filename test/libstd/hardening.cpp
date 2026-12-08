@@ -72,7 +72,49 @@ struct two : ranges::view_interface<two> {
     int *end() const { return data_ + count; }
 };
 
+// Records that something was done with it
+bool touched;
+struct touching_range {
+    int *first;
+    int *data() {
+        touched = true;
+        return first;
+    }
+    int *begin() { return first; }
+    int *end() { return first + 2; }
+    int size() const { return 2; }
+};
+struct touching_pointer {
+    using value_type = int;
+    using difference_type = ptrdiff_t;
+    int *p = nullptr;
+    touching_pointer() = default;
+    explicit touching_pointer(int *at) : p(at) {}
+    touching_pointer(const touching_pointer &) = default;
+    touching_pointer(touching_pointer &&other) noexcept : p(other.p) { touched = true; }
+    touching_pointer &operator=(const touching_pointer &) = default;
+    int &operator*() const { return *p; }
+    touching_pointer &operator++() {
+        ++p;
+        return *this;
+    }
+    touching_pointer operator++(int) { return touching_pointer(p++); }
+};
+
 } // namespace
+
+TEST_CASE("a violation is reported before anything is done with the arguments") {
+    int values[4]{1, 2, 3, 4};
+    touching_range range{values};
+    touched = false;
+    CHECK(traps([&] { use(span<int, 3>(range)); }));
+    CHECK(!touched);
+
+    touching_pointer pointer(values);
+    CHECK(traps([&] { use(counted_iterator<touching_pointer>(pointer, -1)); }));
+    // The copy into the parameter is done by the caller; the constructor has moved nothing
+    CHECK(!touched);
+}
 
 TEST_CASE("hardened span") {
     int values[4]{1, 2, 3, 4};
