@@ -175,4 +175,14 @@ TEST_CASE("hardened iterators and views") {
     CHECK(traps([&] { use(view.back()); }));
     view.count = 1;
     CHECK(!traps([&] { use(view.back()); }));
+
+    // The precondition uses the empty() of view_interface: a member of the view which hides it changes nothing
+    struct named : ranges::view_interface<named> {
+        int *data_;
+        bool empty;
+        int *begin() const { return data_; }
+        int *end() const { return data_ + 1; }
+    } shadowed{{}, values, false};
+    CHECK(!traps([&] { use(shadowed.front()); }));
+    CHECK(!traps([&] { use(as_const(shadowed).back()); }));
 }
