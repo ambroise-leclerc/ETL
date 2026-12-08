@@ -35,7 +35,8 @@ IGNORED = re.compile('|'.join((
 
 
 def count(text):
-    code = IGNORED.sub(' ', text)
+    # As the compiler does first: a backslash at the end of a line joins it to the next one
+    code = IGNORED.sub(' ', re.sub(r'\\[ \t]*\r?\n', '', text))
     return {name: n for name, pattern in PATTERNS.items() if (n := len(pattern.findall(code)))}
 
 
@@ -67,6 +68,8 @@ asm volatile("nop");
     assert count("int n = 1'000; const_cast<int &>(x); int m = 2'000;") == {'const_cast': 1}
     assert count('''auto s = R"x(" const_cast ")x"; auto t = u8R"(asm("x"))";''') == {}
     assert count('asm inline ("nop"); asm __volatile ("nop"); __asm__("nop");') == {'asm': 3}
+    assert count('// a comment which goes on \\\nconst_cast') == {}
+    assert count('reinterpret_\\\ncast<int *>(p)') == {'reinterpret_cast': 1}
     assert list(differences({}, {'f': {'asm': 1}})) == ['f: asm used 1 times, 0 listed']
 
 

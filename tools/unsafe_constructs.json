@@ -101,9 +101,6 @@
   "libstd/include/c++/v1/typeinfo": {
     "reinterpret_cast": 3
   },
-  "libstd/include/c++/v1/utility": {
-    "asm": 1
-  },
   "libstd/src/platform/allocation.cpp": {
     "reinterpret_cast": 2
   },
