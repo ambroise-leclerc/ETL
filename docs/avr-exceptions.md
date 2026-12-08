@@ -64,6 +64,20 @@ int main() {
 }
 ```
 
+Saved as `eh.cpp` and built from the root of this repository, with the exception tables moved to `.data` (see
+[below](#a-second-obstacle-the-exception-tables)); `$SIMAVR` is the directory of the simavr headers, `/usr/include/simavr`
+on Debian and Ubuntu:
+
+```sh
+avr-g++ -mmcu=atmega328p -nostartfiles -nostdlib -Wl,--verbose -o /dev/null 2>/dev/null |
+    sed -n '/^====/,/^====/p' | sed '1d;$d' |
+    sed 's/_edata = \. ;/*(.gcc_except_table .gcc_except_table.*)\n    _edata = . ;/' > eh.ld
+avr-gcc -mmcu=atmega328p -Os -DF_CPU=16000000UL -DETL_SIM_MCU='"atmega328p"' -I$SIMAVR -c test/avr/sim_mcu.c
+avr-g++ -mmcu=atmega328p -Os -fexceptions eh.cpp sim_mcu.o -lsupc++ -o eh.elf \
+    -Wl,--undefined=_mmcu -Wl,--section-start=.mmcu=0x910000 -Wl,-T,eh.ld
+simavr -m atmega328p -f 16000000 eh.elf
+```
+
 It prints `throwing` and never stops. Wrapping `__gxx_personality_sj0` (`-Wl,--wrap`) to log its calls shows:
 
 | Pass | `actions` received | Result |
@@ -76,12 +90,15 @@ The unwinder then reaches the end of the stack, and `__cxa_throw` calls `std::te
 ## Proposed GCC fix
 
 **Not verified: no compiler has been built with it.** It gives AVR what msp430, rl78 and pru already do through the
-same hook.
+same hook. The patch applies to GCC 14.3.0 with `patch -p1`.
 
 ```diff
 --- a/gcc/config/avr/avr.cc
 +++ b/gcc/config/avr/avr.cc
-@@
+@@ -16497,6 +16497,18 @@
+ #undef  TARGET_HAVE_SPECULATION_SAFE_VALUE
+ #define TARGET_HAVE_SPECULATION_SAFE_VALUE speculation_safe_value_not_needed
+ 
 +/* Implement TARGET_UNWIND_WORD_MODE.  The default, word_mode, is QImode: the SjLj unwinder keeps pointers in
 +   _Unwind_Word.  */
 +
@@ -95,6 +112,8 @@ same hook.
 +#define TARGET_UNWIND_WORD_MODE avr_unwind_word_mode
 +
  struct gcc_target targetm = TARGET_INITIALIZER;
+ 
+ 
 ```
 
 The hook changes the layout of `_Unwind_Exception` and of the SjLj function context: the compiler, `libgcc` and
@@ -118,9 +137,12 @@ fixed.
 Do not rely on `throw` / `catch` on AVR, nor on anything of the full profile which needs them: an exhausted `new`,
 `at()`, `std::exception_ptr`. Use the minimal profile, where a failed check calls `std::terminate`.
 
-To tell whether a toolchain is affected:
+To tell whether a compiler is affected:
 
 ```cpp
 #include <unwind.h>
 static_assert(sizeof(_Unwind_Word) >= sizeof(void *), "SjLj exceptions truncate pointers");
 ```
+
+Passing it does not show that exceptions work: it only looks at the compiler. `libgcc` and `libsupc++` must have been
+built with the same width, the exception tables must be in data memory, and a program like the one above must be run.
