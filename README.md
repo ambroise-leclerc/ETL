@@ -142,7 +142,7 @@ On a microcontroller, `-fcontract-evaluation-semantic=quick_enforce` gives the s
 
 ### Hardened ETLStd
 
-Define `ETLSTD_HARDENED=1` to check the hardened preconditions of the C++26 library (P3471) in the ETLStd headers: element access and views of `array`, `span`, `string`, `string_view`, `vector`, `bitset`, `shared_ptr<T[]>`, `counted_iterator`, `common_iterator` and `view_interface`. `-DETL_ENABLE_HARDENING=ON` defines it for the host tests.
+Define `ETLSTD_HARDENED=1` to check the hardened preconditions of the C++26 library (P3471) in the ETLStd headers: element access and views of `array`, `span`, `string`, `string_view`, `vector`, `inplace_vector`, `bitset`, `shared_ptr<T[]>`, `counted_iterator`, `common_iterator` and `view_interface`. `-DETL_ENABLE_HARDENING=ON` defines it for the host tests.
 
 - A violation terminates the program with `__builtin_trap()` (the quick-enforce semantic of contracts): no handler, no message. On AVR the trap calls `abort()`.
 - In a constant expression, a violation is a compilation error.
