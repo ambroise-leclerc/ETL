@@ -1,6 +1,7 @@
 # Sources of the ETLStd runtime, one object per replaceable function. The platform hooks come
 # from ETLSTD_PLATFORM_SOURCES, or from another allocation backend with ETLSTD_PLATFORM_COMMON_SOURCES.
 set(ETLSTD_RUNTIME_SOURCES
+    ${CMAKE_CURRENT_LIST_DIR}/../libstd/src/runtime/abort.cpp
     ${CMAKE_CURRENT_LIST_DIR}/../libstd/src/runtime/bad_alloc.cpp
     ${CMAKE_CURRENT_LIST_DIR}/../libstd/src/runtime/contracts.cpp
     ${CMAKE_CURRENT_LIST_DIR}/../libstd/src/runtime/debugging.cpp

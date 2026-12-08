@@ -1913,18 +1913,20 @@
       "id": "fs.cstdlib.abort",
       "header": "<cstdlib>",
       "entity": "abort",
-      "status": "implemented",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
       "source_paths": [
         "libstd/include/c++/v1/cstdlib",
-        "libstd/include/c++/v1/stdlib.h"
+        "libstd/include/c++/v1/stdlib.h",
+        "libstd/src/runtime/abort.cpp"
       ],
       "test_paths": [
         "test/libstd/support_cstdlib.cpp",
-        "test/libstd_headers/core/cstdlib.cpp"
+        "test/libstd_headers/core/cstdlib.cpp",
+        "test/avr/std/program_exit.cpp"
       ],
-      "notes": "Declared with its N4950 signature. The cited tests only check the declaration (noexcept(std::abort()) is unevaluated): the termination, provided by the C library of the toolchain, is not executed by them, on the host or on AVR. On AVR the stdlib.h wrapper declares it noexcept, which avr-libc omits. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "notes": "Run on simulated AVR (ATmega328P and ATtiny84): the runtime replaces the abort of avr-libc, which runs the atexit functions and the static destructors. On the host, the C library of the system provides it. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstdlib.syn",
@@ -1935,7 +1937,7 @@
       "id": "fs.cstdlib.atexit",
       "header": "<cstdlib>",
       "entity": "atexit",
-      "status": "implemented",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
       "source_paths": [
@@ -1944,9 +1946,11 @@
       ],
       "test_paths": [
         "test/libstd/support_cstdlib.cpp",
-        "test/libstd_headers/core/cstdlib.cpp"
+        "test/libstd_headers/core/cstdlib.cpp",
+        "test/avr/std/program_exit.cpp",
+        "test/avr/std/exit_handlers.cpp"
       ],
-      "notes": "Declared with its N4950 signature. Compiled and linked on AVR, but its run-time behaviour has not been executed on the target. GCC does not make the language linkage part of the callback type: one declaration serves both overloads. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "notes": "Run on simulated AVR (ATmega328P and ATtiny84): 32 registrations, and a function registered by a handler runs next. On the host, the C library of the system provides it. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstdlib.syn",
@@ -1957,7 +1961,7 @@
       "id": "fs.cstdlib.at-quick-exit",
       "header": "<cstdlib>",
       "entity": "at_quick_exit",
-      "status": "implemented",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
       "source_paths": [
@@ -1968,9 +1972,11 @@
       "test_paths": [
         "test/libstd/support_cstdlib.cpp",
         "test/libstd_headers/core/cstdlib.cpp",
-        "tools/test_etlstd_runtime.py"
+        "tools/test_etlstd_runtime.py",
+        "test/avr/std/program_exit.cpp",
+        "test/avr/std/quick_exit_handlers.cpp"
       ],
-      "notes": "Declared with its N4950 signature. Compiled and linked on AVR, but its run-time behaviour has not been executed on the target. GCC does not make the language linkage part of the callback type: one declaration serves both overloads. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "notes": "Run on simulated AVR (ATmega328P and ATtiny84): 32 registrations, and a function registered by a handler runs next. On the host, the C library of the system provides it. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstdlib.syn",
@@ -1990,9 +1996,11 @@
       ],
       "test_paths": [
         "test/libstd/support_cstdlib.cpp",
-        "test/libstd_headers/core/cstdlib.cpp"
+        "test/libstd_headers/core/cstdlib.cpp",
+        "test/avr/std/program_exit.cpp",
+        "test/avr/std/exit_handlers.cpp"
       ],
-      "notes": "Declared with its N4950 signature. avr-libc runs every atexit function before every destructor of static objects: the interleaved reverse order of [support.start.term] is not met for registrations made during dynamic initialization. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "notes": "Declared with its N4950 signature, and run on simulated AVR (atexit functions in reverse order, then static destructors). avr-libc runs every atexit function before every destructor of static objects: the interleaved reverse order of [support.start.term] is not met for registrations made during dynamic initialization. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstdlib.syn",
@@ -2003,7 +2011,7 @@
       "id": "fs.cstdlib.underscore-exit",
       "header": "<cstdlib>",
       "entity": "_Exit",
-      "status": "implemented",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
       "source_paths": [
@@ -2014,9 +2022,10 @@
       "test_paths": [
         "test/libstd/support_cstdlib.cpp",
         "test/libstd_headers/core/cstdlib.cpp",
-        "tools/test_etlstd_runtime.py"
+        "tools/test_etlstd_runtime.py",
+        "test/avr/std/program_exit.cpp"
       ],
-      "notes": "Declared with its N4950 signature. Compiled and linked on AVR, but its run-time behaviour has not been executed on the target. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "notes": "Run on simulated AVR (ATmega328P and ATtiny84): no atexit function, at_quick_exit function or static destructor runs. On the host, the C library of the system provides it. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstdlib.syn",
@@ -2027,7 +2036,7 @@
       "id": "fs.cstdlib.quick-exit",
       "header": "<cstdlib>",
       "entity": "quick_exit",
-      "status": "implemented",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
       "source_paths": [
@@ -2038,9 +2047,11 @@
       "test_paths": [
         "test/libstd/support_cstdlib.cpp",
         "test/libstd_headers/core/cstdlib.cpp",
-        "tools/test_etlstd_runtime.py"
+        "tools/test_etlstd_runtime.py",
+        "test/avr/std/program_exit.cpp",
+        "test/avr/std/quick_exit_handlers.cpp"
       ],
-      "notes": "Declared with its N4950 signature. Compiled and linked on AVR, but its run-time behaviour has not been executed on the target. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "notes": "Run on simulated AVR (ATmega328P and ATtiny84): the at_quick_exit functions run in reverse order, then _Exit, without atexit functions or static destructors. On the host, the C library of the system provides it. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstdlib.syn",
