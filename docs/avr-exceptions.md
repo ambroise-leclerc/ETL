@@ -87,9 +87,9 @@ It prints `throwing` and never stops. Wrapping `__gxx_personality_sj0` (`-Wl,--w
 
 The unwinder then reaches the end of the stack, and `__cxa_throw` calls `std::terminate`.
 
-## Proposed GCC fix
+## GCC fix
 
-**Not verified: no compiler has been built with it.** It gives AVR what msp430, rl78 and pru already do through the
+It gives AVR what msp430, rl78 and pru already do through the
 same hook. The patch applies to GCC 14.3.0 with `patch -p1`.
 
 ```diff
@@ -119,6 +119,25 @@ same hook. The patch applies to GCC 14.3.0 with `patch -p1`.
 The hook changes the layout of `_Unwind_Exception` and of the SjLj function context: the compiler, `libgcc` and
 `libsupc++` must all be rebuilt together. Devices with more than 64 KiB of flash have not been considered.
 
+### Verification
+
+GCC 14.3.0 was built with the patch (`--target=avr`, compiler and `libgcc`), and `libsupc++` was compiled from the same
+sources with that compiler. GCC does not build `libstdc++` for AVR unless configured with `--enable-libstdcxx`. On a
+simulated ATmega328P, linked with `--gc-sections` and the tables in `.data`:
+
+| Program | Unpatched (modern-avr 14.2.0) | Patched (14.3.0) |
+|---|---|---|
+| the reproducer above | never stops | `caught 42` |
+| destructors, catch by base class, rethrow | stops responding after the destructors | all handlers and destructors run |
+| `test/avr/std/exception_rtti.cpp`, full profile | disabled | passes, 6 checks |
+| exhaustion checks of `test/avr/std/allocation.cpp`, full profile | skipped | pass with a larger heap margin, see below |
+
+The other simulator tests of the repository pass with the patched compiler too. Nothing was run on hardware.
+
+**Heap margin.** `malloc` of avr-libc lets the heap grow up to `__malloc_margin` bytes from the stack pointer, 32 by
+default. Unwinding needs more stack than that: after the heap is exhausted, throwing `std::bad_alloc` overwrites the
+heap. The exhaustion checks pass with `__malloc_margin = 128`.
+
 ## Why ETL does not work around it
 
 The truncation is compiled into every landing pad, in user code as well. Restoring the pointer would need link-time
@@ -132,7 +151,7 @@ memory. The simulator tests link with a copy of the default script which places 
 (`cmake/AVRSim.cmake`). `ETL::StdFull` does not do it for its consumers; it is only useful once the compiler is
 fixed.
 
-## Until then
+## Until a fixed toolchain
 
 Do not rely on `throw` / `catch` on AVR, nor on anything of the full profile which needs them: an exhausted `new`,
 `at()`, `std::exception_ptr`. Use the minimal profile, where a failed check calls `std::terminate`.
