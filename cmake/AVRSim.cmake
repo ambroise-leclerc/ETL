@@ -84,31 +84,14 @@ add_test(NAME avr-sim-size
     COMMAND ${Python3_EXECUTABLE} ${PROJECT_SOURCE_DIR}/tools/check_avr_sizes.py --size ${ETL_AVR_SIZE}
         --budgets ${sim}/size_budgets.json --mcu ${ETL_AVR_MCU} ${sim_elfs})
 
-# The default linker script leaves the exception tables of the full profile in a flash section of their own,
-# between .text and the initial values of .data. simavr only loads .text followed by .data, so it would load
-# the latter at the wrong address; and the unwinder reads the tables from data memory. The full profile
-# programs are linked with a copy of the default script which places the tables in .data. Exceptions still
-# do not work with the pinned toolchain (#188).
-if (TARGET ETL::StdFull)
-    execute_process(COMMAND ${CMAKE_CXX_COMPILER} -mmcu=${ETL_AVR_MCU} -nostartfiles -nostdlib -Wl,--verbose
-                            -o ${CMAKE_CURRENT_BINARY_DIR}/etl_sim_probe.elf
-                    OUTPUT_VARIABLE linker_output ERROR_QUIET)
-    string(REGEX REPLACE "^.*\n=+\n(.*)\n=+\n.*$" "\\1" linker_script "${linker_output}")
-    set(data_end "_edata = . ;")
-    string(FIND "${linker_script}" "${data_end}" data_end_position)
-    if (linker_script STREQUAL linker_output OR data_end_position EQUAL -1)
-        message(FATAL_ERROR "Cannot derive the simulator linker script from the default one.")
-    endif()
-    string(REPLACE "${data_end}" "*(.gcc_except_table .gcc_except_table.*)\n    ${data_end}" linker_script
-           "${linker_script}")
+# simavr only loads .text followed by .data, so a flash section of its own for the exception tables would make it load
+# the latter at the wrong address. ETL::StdFull places them in .data when the toolchain supports exceptions; the full
+# profile programs of the other toolchains are linked with the same script.
+get_property(exceptions_usable GLOBAL PROPERTY ETLSTD_EXCEPTIONS_USABLE)
+if (TARGET ETL::StdFull AND NOT exceptions_usable)
     set(ETL_SIM_LINKER_SCRIPT ${CMAKE_CURRENT_BINARY_DIR}/etl_sim.ld)
-    file(WRITE ${ETL_SIM_LINKER_SCRIPT} "${linker_script}\n")
+    etlstd_write_exception_linker_script(${ETL_SIM_LINKER_SCRIPT})
 endif()
-
-# The runtime archives of the minimal profile, without its compile options
-add_library(etlstd_minimal_archives INTERFACE)
-target_link_libraries(etlstd_minimal_archives INTERFACE $<TARGET_FILE:etlstd_minimal> $<TARGET_FILE:etlstd_platform_avr>
-    $<TARGET_FILE:etlstd_abort> c gcc)
 
 # ETLStd scenarios (test/avr/std), linked to one profile only: etlstd-sim-<scenario>-<profile>
 function(etl_add_etlstd_sim_test scenario profile)
@@ -121,7 +104,11 @@ function(etl_add_etlstd_sim_test scenario profile)
         return()
     endif()
     set(target etlstd_sim_${scenario}_${profile})
-    add_executable(${target} ${sim}/std/${scenario}.cpp ${ARGN} ${sim}/sim_mcu.c)
+    set(source ${sim}/std/${scenario}.cpp)
+    if (NOT EXISTS ${source})
+        set(source ${PROJECT_SOURCE_DIR}/test/libstd/${scenario}.cpp) # a suite shared with the host
+    endif()
+    add_executable(${target} ${source} ${ARGN} ${sim}/sim_mcu.c)
     target_link_libraries(${target} PRIVATE ${library})
     target_compile_definitions(${target} PRIVATE F_CPU=${ETL_AVR_F_CPU} ETL_HARNESS_SIM ETL_SIM_MCU="${ETL_AVR_MCU}")
     target_compile_options(${target} PRIVATE -Os -ffunction-sections -fdata-sections
@@ -129,7 +116,9 @@ function(etl_add_etlstd_sim_test scenario profile)
     target_link_options(${target} PRIVATE -Wl,--gc-sections -Wl,--undefined=_mmcu -Wl,--section-start=.mmcu=0x910000
         "-Wl,-Map,${PROJECT_BINARY_DIR}/${target}.map")
     set(expected std_${scenario})
-    if (profile STREQUAL "full")
+    if (profile STREQUAL "full" AND exceptions_usable)
+        target_compile_definitions(${target} PRIVATE ETL_SIM_EXCEPTIONS)
+    elseif (profile STREQUAL "full")
         # As a library, to follow the inherited -T profile.ld: ld rejects the reverse order
         target_link_libraries(${target} PRIVATE "-Wl,-T,${ETL_SIM_LINKER_SCRIPT}")
         if (scenario STREQUAL "allocation")
@@ -161,32 +150,24 @@ foreach(profile minimal full)
         etl_add_etlstd_sim_test(ownership ${profile} ${harness_main})
     endif()
 endforeach()
-# The ETLStd RTTI and dynamic_cast, against the expectations of the host run of the same program. No profile enables
-# RTTI without exceptions: the program takes the runtime archives of the minimal one, and adds the RTTI sources.
+# The C++ ABI suites of test/libstd, against the expectations of their host run. The exception ones need a toolchain
+# whose exceptions work.
 if (ETL_AVR_MCU STREQUAL "atmega328p")
-    foreach (name access dynamic_cast typeid)
-        set(target etlstd_sim_abi_${name})
-        add_executable(${target} ${PROJECT_SOURCE_DIR}/test/libstd/abi_${name}.cpp ${harness_main} ${sim}/sim_mcu.c ${ETLSTD_RTTI_SOURCES})
-        target_include_directories(${target} SYSTEM BEFORE PRIVATE ${PROJECT_SOURCE_DIR}/libstd/include/c++/v1)
-        target_include_directories(${target} PRIVATE ${PROJECT_SOURCE_DIR}/include)
-        target_compile_definitions(${target} PRIVATE F_CPU=${ETL_AVR_F_CPU} ETL_HARNESS_SIM ETL_SIM_MCU="${ETL_AVR_MCU}")
-        target_compile_options(${target} PRIVATE -Os -ffunction-sections -fdata-sections
-            "$<$<COMPILE_LANGUAGE:CXX>:${ETLSTD_CXX_STANDARD_OPTION};-ffreestanding;-fno-exceptions;-frtti;-nostdinc++>")
-        target_link_libraries(${target} PRIVATE etlstd_minimal_archives)
-        target_link_options(${target} PRIVATE -nostdlib++ -Wl,--gc-sections -Wl,--undefined=_mmcu
-            -Wl,--section-start=.mmcu=0x910000 "-Wl,-Map,${PROJECT_BINARY_DIR}/${target}.map")
-        set_target_properties(${target} PROPERTIES SUFFIX .elf)
-        add_dependencies(${target} etlstd_minimal etlstd_platform_avr etlstd_abort)
-        add_test(NAME etlstd-sim-abi_${name}
-            COMMAND ${Python3_EXECUTABLE} ${PROJECT_SOURCE_DIR}/tools/run_avr_sim.py --simavr ${ETL_SIMAVR}
-                --mcu ${ETL_AVR_MCU} --frequency ${ETL_AVR_F_CPU} --elf $<TARGET_FILE:${target}> --timeout 30
-                --expected ${sim}/expected/std_abi_${name}.txt --link-map ${PROJECT_BINARY_DIR}/${target}.map)
+    foreach (scenario abi_access abi_dynamic_cast abi_typeid)
+        etl_add_etlstd_sim_test(${scenario} full ${harness_main})
     endforeach()
+    if (exceptions_usable)
+        foreach (scenario abi_catch abi_catch_member abi_catch_pointer abi_exception_ptr)
+            etl_add_etlstd_sim_test(${scenario} full ${harness_main})
+        endforeach()
+        etl_add_etlstd_sim_test(uncaught full)
+        etl_add_etlstd_sim_test(noexcept_violation full)
+    endif()
 endif()
 if (ETL_AVR_MCU STREQUAL "atmega328p")
     etl_add_etlstd_sim_test(exception_rtti full ${harness_main})
-    # Built and linked, not run: exceptions do not work with the pinned toolchain (#188)
-    if (TEST etlstd-sim-exception_rtti-full)
+    # Built and linked, not run, with a toolchain whose exceptions do not work (#188)
+    if (TEST etlstd-sim-exception_rtti-full AND NOT exceptions_usable)
         set_tests_properties(etlstd-sim-exception_rtti-full PROPERTIES DISABLED TRUE)
     endif()
 endif()

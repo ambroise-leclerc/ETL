@@ -56,7 +56,7 @@ def main():
         for profile, flags in (("minimal", ["-fno-exceptions", "-fno-rtti"]), ("full", ["-fexceptions", "-frtti"])):
             archive = args.build / f"libetlstd_{profile}.a"
             if profile not in args.profiles:
-                continue  # the toolchain has no libsupc++
+                continue
             # Mangled names: the variants of a destructor demangle to the same text
             definitions = {}
             member = None
@@ -80,7 +80,7 @@ def main():
                                "-nostdinc++", "-isystem", args.build / "etlstd" / profile,
                                "-isystem", ROOT / "libstd/include/c++/v1", "-include", "__etl/config"]
             link = ["-nostdlib++", f"-Wl,-T,{ROOT / 'cmake/etlstd/profile.ld'}", archive,
-                    args.build / "libetlstd_platform_avr.a"]
+                    args.build / "libetlstd_platform_avr.a", args.build / "libetlstd_abort.a"]
             empty = temp / "empty.cpp"
             empty.write_text("int main() { return 0; }\n")
             link_map = temp / f"empty-{profile}.map"
@@ -92,8 +92,8 @@ def main():
             program = temp / "program.cpp"
             program.write_text(PROGRAM)
             try:
-                run(*compile_command, "-ffunction-sections", program, *link,
-                    *(["-lsupc++"] if profile == "full" else []), "-Wl,--gc-sections", "-o", temp / f"program-{profile}.elf")
+                run(*compile_command, "-ffunction-sections", program, *link, "-Wl,--gc-sections",
+                    "-o", temp / f"program-{profile}.elf")
             except RuntimeError as error:
                 # The exception support does not fit in the flash of the smallest devices
                 others = re.search("undefined reference|multiple definition|cannot find", str(error))

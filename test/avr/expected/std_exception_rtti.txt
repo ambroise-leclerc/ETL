@@ -1,4 +1,5 @@
 [ok] exceptions unwind the stack
+[ok] rethrow
 [ok] RTTI
-2 test cases, 6 checks, 0 failed
+3 test cases, 8 checks, 0 failed
 PASS

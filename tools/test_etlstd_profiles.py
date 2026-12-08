@@ -25,7 +25,6 @@ def main():
     parser.add_argument("--compiler", required=True)
     parser.add_argument("--mcu", required=True)
     parser.add_argument("--profiles", nargs="+", default=["minimal", "full"], help="the profiles of the build")
-    parser.add_argument("--libsupcxx", default="", help="libsupc++.a of the toolchain, empty without one")
     args = parser.parse_args()
     compiler_bin = Path(args.compiler).resolve().parent
 
@@ -49,6 +48,8 @@ def main():
                 raise RuntimeError(f"Non-relocatable package: {path}")
         config = next(relocated.rglob("ETLStdConfig.cmake")).parent
         has_full = "full" in args.profiles
+        exception_scripts = list(relocated.rglob("exceptions.ld"))
+        exceptions = bool(exception_scripts)
         profiles = ("Minimal", "Full") if has_full else ("Minimal",)
 
         def configure(source, name, package, *extra, success=True, diagnostic=None):
@@ -66,7 +67,9 @@ def main():
                                   f"-DETLSTD_TEST_TARGET=ETL::Std{profile}")
                 run("cmake", "--build", build)
                 binary = build / "consumer"
-                if loaded_sizes(binary) != loaded_sizes(build / "unprofiled"):
+                # With exceptions, the full profile moves their tables to .data and sets the heap margin. The full
+                # reference program has no C++ ABI of its own.
+                if profile == "Minimal" and loaded_sizes(binary) != loaded_sizes(build / "unprofiled"):
                     raise RuntimeError(f"Profile identity adds flash/SRAM cost: {binary}")
                 sections = run(avr_tool("avr-objdump"), "-h", binary)
                 section = re.search(r"^\s*\d+ \.etl\.profile\s+[^\n]+\n([^\n]+)", sections, re.MULTILINE)
@@ -87,10 +90,12 @@ def main():
         run(c_compiler, f"-mmcu={args.mcu}", "-Os", "-std=c11", "-c", ROOT / "test/package_consumer/helper.c", "-o", helper)
         for profile, flags in (("minimal", ("-fno-exceptions", "-fno-rtti")),
                                ("full", ("-fexceptions", "-frtti")))[:len(profiles)]:
+            exception_options = ([f"-Wl,-T,{exception_scripts[0]}", "-Wl,--undefined=__etl_exception_heap_margin"]
+                                 if profile == "full" and exceptions else [])
             run(args.compiler, standard, f"-mmcu={args.mcu}", "-Os", "-ffreestanding", *flags, "-nostdinc++",
                 "-isystem", include / profile, "-isystem", include / "c++/v1", "-include", "__etl/config",
                 ROOT / "test/package_consumer/main.cpp", helper, "-nostdlib++", f"-Wl,-T,{profile_script}",
-                f"-L{library_dir}", f"-letlstd_{profile}", "-letlstd_platform_avr", *(["-lsupc++"] if profile == "full" else []), "-letlstd_abort", "-o", temp / f"direct-{profile}.elf")
+                *exception_options, f"-L{library_dir}", f"-letlstd_{profile}", "-letlstd_platform_avr", "-letlstd_abort", "-o", temp / f"direct-{profile}.elf")
 
         version_probe = temp / "versions.cmake"
         version_probe.write_text('''foreach(minor 1 2 3 9)
@@ -178,11 +183,6 @@ endif()
                           f"-DPROFILE=ETL::Std{profile}", f"-DBAD_FLAG={valid_flag}",
                           f"-DTRANSITIVE_BAD_FLAG={bad_flag}", success=False,
                           diagnostic="compiler flags on bad_transitive")
-        elif not args.libsupcxx:
-            # Requiring the unavailable profile fails with the remediation
-            run("cmake", "-S", ROOT, "-B", temp / "full-required", f"-DCMAKE_TOOLCHAIN_FILE={ROOT / 'cmake/avr-gcc-toolchain.cmake'}",
-                f"-DCMAKE_CXX_COMPILER={args.compiler}", f"-DETL_AVR_MCU={args.mcu}", "-DETL_BUILD_HOST_TESTS=OFF",
-                "-DETL_BUILD_STD=ON", "-DETL_STD_FULL=ON", success=False, diagnostic="full profile needs libsupc++")
         (source / "CMakeLists.txt").write_text('''cmake_minimum_required(VERSION 3.25)
 project(MissingMCU LANGUAGES CXX)
 unset(ETL_AVR_MCU CACHE)
@@ -196,7 +196,8 @@ find_package(ETLStd CONFIG REQUIRED)
                   success=False, diagnostic="ETLStd has no runtime for MCU")
         incomplete = temp / "incomplete-build-tree"
         incomplete.mkdir()
-        for name in ("ETLStdConfig.cmake", "ETLStdConfigVersion.cmake", "ETLStdTargets.cmake", "ETLStdValidate.cmake"):
+        for name in ("ETLStdConfig.cmake", "ETLStdConfigVersion.cmake", "ETLStdTargets.cmake", "ETLStdValidate.cmake",
+                     "ETLStdExceptions.cmake"):
             shutil.copyfile(args.build / name, incomplete / name)
         targets = incomplete / "ETLStdTargets.cmake"
         rewritten, count = re.subn(r'(IMPORTED_LOCATION_\w+ ")[^"]*libetlstd_minimal\.a(")',

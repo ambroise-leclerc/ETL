@@ -1,4 +1,4 @@
-// Full profile: what needs the C++ ABI of libsupc++
+// Full profile: what needs the C++ ABI with exceptions and RTTI
 #include <exception>
 #include <new>
 #include <stdexcept>

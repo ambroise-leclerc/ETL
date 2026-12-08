@@ -34,6 +34,22 @@ TEST_CASE("exceptions unwind the stack") {
     CHECK_EQ(std::uncaught_exceptions(), 0);
 }
 
+TEST_CASE("rethrow") {
+    volatile int input = 1;
+    unsigned char caught = 0;
+    destroyed = 0;
+    try {
+        try {
+            fail(input);
+        } catch (const std::out_of_range &) {
+            ++caught;
+            throw;
+        }
+    } catch (const std::exception &) { ++caught; }
+    CHECK_EQ(caught, 2);
+    CHECK_EQ(destroyed, 1);
+}
+
 TEST_CASE("RTTI") {
     Triangle triangle;
     Shape *volatile shape = &triangle;

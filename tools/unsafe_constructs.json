@@ -101,12 +101,21 @@
   "libstd/include/c++/v1/typeinfo": {
     "reinterpret_cast": 3
   },
+  "libstd/src/abi/catch_match.cpp": {
+    "const_cast": 1
+  },
   "libstd/src/abi/dynamic_cast.cpp": {
     "reinterpret_cast": 1,
     "const_cast": 2
   },
+  "libstd/src/abi/exception.h": {
+    "reinterpret_cast": 1
+  },
   "libstd/src/abi/guard.cpp": {
     "reinterpret_cast": 3
+  },
+  "libstd/src/abi/personality.cpp": {
+    "reinterpret_cast": 2
   },
   "libstd/src/abi/type_info.h": {
     "reinterpret_cast": 2

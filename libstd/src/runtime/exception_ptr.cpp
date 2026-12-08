@@ -28,13 +28,12 @@
 //  CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
 //  ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
 //  POSSIBILITY OF SUCH DAMAGE.
-// Every definition of the runtime is weak: a program may replace it, and libsupc++ takes precedence over it
-// when the full profile pulls in one of its objects defining the same symbol.
+// Every definition of the runtime is weak: a program may replace it.
 
 #include <exception>
 
-// Only without exceptions: otherwise these symbols are those of libsupc++, which a definition of this archive,
-// searched first, would hide. No exception is ever in flight, so every exception_ptr is null.
+// Without exceptions, none is ever in flight: every exception_ptr is null. The definitions of the full profile are in
+// src/abi.
 #if !defined(__EXCEPTIONS)
 namespace std {
 

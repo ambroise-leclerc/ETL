@@ -1,5 +1,5 @@
 # Locates the GCC runtime archives of the toolchain. -nostdlib++ removes libstdc++ only: ETLStd names the
-# libraries it needs, and the full profile adds the libsupc++ of the same toolchain.
+# libraries it needs, and provides the C++ ABI itself.
 function(etlstd_find_gcc_runtime library output)
     execute_process(COMMAND "${CMAKE_CXX_COMPILER}" "-mmcu=${ETL_AVR_MCU}" "-print-file-name=${library}"
                     RESULT_VARIABLE result OUTPUT_VARIABLE path OUTPUT_STRIP_TRAILING_WHITESPACE)

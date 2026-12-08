@@ -7,9 +7,22 @@
 #include <stddef.h>
 #include <typeinfo>
 
+namespace __etl::abi {
+
+/// What the matching of a handler needs to know about a type
+enum class Kind : unsigned char { other, class_type, pointer, member_pointer, function };
+
+} // namespace __etl::abi
+
 namespace __cxxabiv1 {
 
 class __class_type_info;
+
+/// The base of every descriptor the compiler builds: it only adds a virtual function to std::type_info.
+class __etl_type_info : public std::type_info {
+public:
+    virtual __etl::abi::Kind __kind() const;
+};
 
 struct __base_class_type_info {
     const __class_type_info *__base_type;
@@ -21,30 +34,32 @@ struct __base_class_type_info {
     ptrdiff_t offset() const { return static_cast<ptrdiff_t>(__offset_flags >> 8); }
 };
 
-class __fundamental_type_info : public std::type_info {
+class __fundamental_type_info : public __etl_type_info {
 public:
     ~__fundamental_type_info() override;
 };
 
-class __array_type_info : public std::type_info {
+class __array_type_info : public __etl_type_info {
 public:
     ~__array_type_info() override;
 };
 
-class __function_type_info : public std::type_info {
+class __function_type_info : public __etl_type_info {
 public:
     ~__function_type_info() override;
+    __etl::abi::Kind __kind() const override;
 };
 
-class __enum_type_info : public std::type_info {
+class __enum_type_info : public __etl_type_info {
 public:
     ~__enum_type_info() override;
 };
 
 /// A class without base class
-class __class_type_info : public std::type_info {
+class __class_type_info : public __etl_type_info {
 public:
     ~__class_type_info() override;
+    __etl::abi::Kind __kind() const override;
     /// Gives the direct base class of this index, if there is one.
     virtual bool __direct_base(unsigned index, __base_class_type_info &base) const;
 };
@@ -69,8 +84,12 @@ public:
     bool __direct_base(unsigned index, __base_class_type_info &base) const override;
 };
 
-class __pbase_type_info : public std::type_info {
+class __pbase_type_info : public __etl_type_info {
 public:
+    // The qualifiers of the pointee, and whether the function it designates is noexcept
+    static constexpr unsigned int __const_mask = 0x1, __volatile_mask = 0x2, __restrict_mask = 0x4,
+                                  __transaction_safe_mask = 0x20, __noexcept_mask = 0x40;
+
     unsigned int __flags;
     const std::type_info *__pointee;
 
@@ -80,6 +99,7 @@ public:
 class __pointer_type_info : public __pbase_type_info {
 public:
     ~__pointer_type_info() override;
+    __etl::abi::Kind __kind() const override;
 };
 
 class __pointer_to_member_type_info : public __pbase_type_info {
@@ -87,6 +107,7 @@ public:
     const __class_type_info *__context;
 
     ~__pointer_to_member_type_info() override;
+    __etl::abi::Kind __kind() const override;
 };
 
 } // namespace __cxxabiv1

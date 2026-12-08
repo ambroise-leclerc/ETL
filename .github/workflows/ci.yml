@@ -380,7 +380,11 @@ jobs:
           -DETL_BUILD_HOST_TESTS=OFF
           -DETL_BUILD_AVR_SIM=ON
           -DETL_AVR_MCU=${{ matrix.mcu }}
-          -DETL_STD_FULL=${{ matrix.toolchain.libsupcxx && 'ON' || 'OFF' }}
+
+      # The exception tests depend on a detection: they must not disappear silently
+      - name: Check that the exception tests are registered
+        if: matrix.mcu == 'atmega328p' && matrix.toolchain.exceptions
+        run: ctest --test-dir build-sim -N | grep -q etlstd-sim-abi_catch-full
 
       - name: Build target tests
         run: cmake --build build-sim
@@ -426,18 +430,7 @@ jobs:
           url: ${{ matrix.toolchain.url }}
           sha256: ${{ matrix.toolchain.sha256 }}
 
-      # A toolchain without libsupc++ cannot provide the full profile: requiring it must say why
-      - name: Check the missing libsupc++ diagnostic
-        if: matrix.target.profile == 'full' && !matrix.toolchain.libsupcxx
-        run: |
-          if cmake -S . -B build-full -DCMAKE_TOOLCHAIN_FILE=cmake/avr-gcc-toolchain.cmake -DETL_BUILD_HOST_TESTS=OFF \
-              -DETL_BUILD_STD=ON -DETL_STD_FULL=ON -DETL_AVR_MCU=${{ matrix.target.mcu }} > full.log 2>&1; then
-            echo "The full profile was configured without libsupc++"; exit 1
-          fi
-          grep -q "full profile needs libsupc++" full.log
-
       - name: Configure profile smoke
-        if: matrix.target.profile != 'full' || matrix.toolchain.libsupcxx
         run: >
           cmake -S . -B build-avr
           -DCMAKE_TOOLCHAIN_FILE=cmake/avr-gcc-toolchain.cmake
@@ -447,11 +440,9 @@ jobs:
           -DETL_AVR_F_CPU=${{ matrix.target.f_cpu }}
 
       - name: Compile, link and check profile artifacts
-        if: matrix.target.profile != 'full' || matrix.toolchain.libsupcxx
         run: cmake --build build-avr --target etl_avr_std_${{ matrix.target.profile }}_smoke_check --parallel 2
 
       - name: Upload ELF, HEX and link map
-        if: matrix.target.profile != 'full' || matrix.toolchain.libsupcxx
         uses: actions/upload-artifact@v7
         with:
           name: avr-${{ matrix.toolchain.name }}-${{ matrix.target.mcu }}-${{ matrix.target.profile }}

@@ -1,0 +1,7 @@
+[ok] an exception_ptr keeps the exception alive
+[ok] rethrow_exception while the exception is handled
+[ok] the current exception is that of the innermost handler
+[ok] nested exceptions
+[ok] uncaught_exceptions counts the exceptions in flight
+5 test cases, 22 checks, 0 failed
+PASS

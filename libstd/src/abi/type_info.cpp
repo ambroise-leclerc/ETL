@@ -21,6 +21,14 @@ __pbase_type_info::~__pbase_type_info() = default;
 __pointer_type_info::~__pointer_type_info() = default;
 __pointer_to_member_type_info::~__pointer_to_member_type_info() = default;
 
+using __etl::abi::Kind;
+
+Kind __etl_type_info::__kind() const { return Kind::other; }
+Kind __function_type_info::__kind() const { return Kind::function; }
+Kind __class_type_info::__kind() const { return Kind::class_type; }
+Kind __pointer_type_info::__kind() const { return Kind::pointer; }
+Kind __pointer_to_member_type_info::__kind() const { return Kind::member_pointer; }
+
 bool __class_type_info::__direct_base(unsigned, __base_class_type_info &) const { return false; }
 
 bool __si_class_type_info::__direct_base(unsigned index, __base_class_type_info &base) const {

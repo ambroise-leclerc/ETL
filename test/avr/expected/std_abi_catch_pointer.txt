@@ -1,0 +1,4 @@
+[ok] pointers convert to their bases
+[ok] qualification conversions
+2 test cases, 14 checks, 0 failed
+PASS

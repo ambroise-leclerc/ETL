@@ -334,7 +334,7 @@ if (ETL_BUILD_HOST_TESTS)
 
     etl_add_libstd_isolated_test(logical-traits test/libstd/logical_traits.cpp TEST_NAME libstd-logical-traits)
     # RTTI and dynamic_cast against the host C++ ABI: the reference for the AVR run of the same program
-    foreach (name access dynamic_cast typeid)
+    foreach (name access catch catch_member catch_pointer dynamic_cast exception_ptr typeid)
         string(REPLACE "_" "-" test_name ${name})
         etl_add_libstd_isolated_test(abi-${test_name} test/libstd/abi_${name}.cpp TEST_NAME libstd-abi-${test_name} FULL)
     endforeach ()

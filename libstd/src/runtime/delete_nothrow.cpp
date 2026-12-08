@@ -28,8 +28,7 @@
 //  CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
 //  ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
 //  POSSIBILITY OF SUCH DAMAGE.
-// Every definition of the runtime is weak: a program may replace it, and libsupc++ takes precedence over it
-// when the full profile pulls in one of its objects defining the same symbol.
+// Every definition of the runtime is weak: a program may replace it.
 
 #include <new>
 

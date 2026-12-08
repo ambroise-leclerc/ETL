@@ -43,10 +43,8 @@ def main():
         for profile, flags in (("minimal", ["-fno-exceptions", "-fno-rtti"]), ("full", ["-fexceptions", "-frtti"])):
             archive = args.build / f"libetlstd_{profile}.a"
             if profile not in args.profiles:
-                print("[skip] full profile: this toolchain has no libsupc++")
                 continue
-            libraries = [archive, args.build / "libetlstd_platform_avr.a", *(["-lsupc++"] if profile == "full" else []),
-                         "-lc", "-lgcc"]
+            libraries = [archive, args.build / "libetlstd_platform_avr.a", args.build / "libetlstd_abort.a", "-lc", "-lgcc"]
             link_map = temp / f"{profile}.map"
             command = [args.compiler, args.standard, f"-mmcu={args.mcu}", "-Os", "-ffreestanding", *flags,
                        "-nostdinc++", "-isystem", args.build / "etlstd" / profile,
@@ -68,9 +66,9 @@ def main():
                 raise
             contents = link_map.read_text()
             check_clean(contents, f"{profile} link map")
-            if ("libsupc++.a(" in contents) != (profile == "full"):
-                raise RuntimeError(f"{profile}: unexpected use of libsupc++")
-            print(f"[ok] {profile}: ABI probes link without libstdc++")
+            if "libsupc++" in contents:
+                raise RuntimeError(f"{profile}: the C++ ABI is that of ETLStd, but libsupc++ was used")
+            print(f"[ok] {profile}: ABI probes link without libstdc++ nor libsupc++")
 
 
 if __name__ == "__main__":
