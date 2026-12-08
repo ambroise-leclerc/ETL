@@ -3,6 +3,9 @@
 Diagnosis of [#188](https://github.com/ambroise-leclerc/ETL/issues/188). The defect is in GCC, not in ETL: the
 program below fails without any ETL code.
 
+GCC 15 fixed it ([PR 117681](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=117681), committed to remove a build
+warning); the `releases/gcc-14` branch, up to 14.4.0, does not have the fix.
+
 Observed with the modern-avr GCC 14.2.0 toolchain (the pinned one which provides `libsupc++`) on a simulated
 ATmega328P (simavr 1.6), not on hardware. The source references are those of GCC 14.3.0.
 
@@ -89,41 +92,15 @@ The unwinder then reaches the end of the stack, and `__cxa_throw` calls `std::te
 
 ## GCC fix
 
-It gives AVR what msp430, rl78 and pru already do through the
-same hook. The patch applies to GCC 14.3.0 with `patch -p1`.
-
-```diff
---- a/gcc/config/avr/avr.cc
-+++ b/gcc/config/avr/avr.cc
-@@ -16497,6 +16497,18 @@
- #undef  TARGET_HAVE_SPECULATION_SAFE_VALUE
- #define TARGET_HAVE_SPECULATION_SAFE_VALUE speculation_safe_value_not_needed
- 
-+/* Implement TARGET_UNWIND_WORD_MODE.  The default, word_mode, is QImode: the SjLj unwinder keeps pointers in
-+   _Unwind_Word.  */
-+
-+static scalar_int_mode
-+avr_unwind_word_mode (void)
-+{
-+  return HImode;
-+}
-+
-+#undef TARGET_UNWIND_WORD_MODE
-+#define TARGET_UNWIND_WORD_MODE avr_unwind_word_mode
-+
- struct gcc_target targetm = TARGET_INITIALIZER;
- 
- 
-```
-
-The hook changes the layout of `_Unwind_Exception` and of the SjLj function context: the compiler, `libgcc` and
-`libsupc++` must all be rebuilt together. Devices with more than 64 KiB of flash have not been considered.
+PR 117681 sets `TARGET_UNWIND_WORD_MODE` to `Pmode`. The hook changes the layout of `_Unwind_Exception` and of the
+SjLj function context: the compiler, `libgcc` and the C++ runtime must all be built with it. Devices with more than
+64 KiB of flash have not been considered.
 
 ### Verification
 
-GCC 14.3.0 was built with the patch (`--target=avr`, compiler and `libgcc`), and `libsupc++` was compiled from the same
-sources with that compiler. GCC does not build `libstdc++` for AVR unless configured with `--enable-libstdcxx`. On a
-simulated ATmega328P, linked with `--gc-sections` and the tables in `.data`:
+The same change, with `HImode`, was applied to GCC 14.3.0: that compiler was built (`--target=avr`, compiler and
+`libgcc`), and `libsupc++` was compiled from the same sources with it. GCC does not build `libstdc++` for AVR unless
+configured with `--enable-libstdcxx`. On a simulated ATmega328P, linked with `--gc-sections` and the tables in `.data`:
 
 | Program | Unpatched (modern-avr 14.2.0) | Patched (14.3.0) |
 |---|---|---|
@@ -151,7 +128,7 @@ memory. The simulator tests link with a copy of the default script which places 
 (`cmake/AVRSim.cmake`). `ETL::StdFull` does not do it for its consumers; it is only useful once the compiler is
 fixed.
 
-## Until a fixed toolchain
+## With AVR GCC 14
 
 Do not rely on `throw` / `catch` on AVR, nor on anything of the full profile which needs them: an exhausted `new`,
 `at()`, `std::exception_ptr`. Use the minimal profile, where a failed check calls `std::terminate`.
