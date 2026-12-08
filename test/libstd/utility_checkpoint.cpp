@@ -3,8 +3,14 @@
 
 #include <utility>
 
+#include <version>
+
 #if __cplusplus > 202302L
+#if __has_builtin(__builtin_observable_checkpoint)
 static_assert(__cpp_lib_observable_checkpoint == 202506L);
+#elif defined(__cpp_lib_observable_checkpoint)
+#error "the checkpoint macro is defined without the guarantee"
+#endif
 static_assert(noexcept(std::observable_checkpoint()));
 #endif
 
