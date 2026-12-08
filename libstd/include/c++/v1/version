@@ -32,6 +32,10 @@
 #define __cpp_lib_byteswap 202110L
 #define __cpp_lib_chrono_udls 201304L
 #define __cpp_lib_clamp 201603L
+// With a compiler which implements P2900
+#if defined(__cpp_contracts) && __cpp_contracts >= 202502L
+#define __cpp_lib_contracts 202502L
+#endif
 #define __cpp_lib_concepts 202207L
 #define __cpp_lib_constexpr_algorithms 201806L
 #define __cpp_lib_constexpr_bitset 202207L

@@ -35,6 +35,12 @@ public:
         return result;
     }
     constexpr source_location() noexcept = default;
+    // For the location of a contract violation, whose constant object the compiler fills in the same way
+    static source_location __from(const void *value) noexcept {
+        source_location result;
+        result.location_ = static_cast<const __impl *>(value);
+        return result;
+    }
 
     constexpr uint_least32_t line() const noexcept { return location_ != nullptr ? location_->_M_line : 0u; }
     constexpr uint_least32_t column() const noexcept { return location_ != nullptr ? location_->_M_column : 0u; }

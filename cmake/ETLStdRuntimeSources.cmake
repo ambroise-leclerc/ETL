@@ -2,6 +2,7 @@
 # from ETLSTD_PLATFORM_SOURCES, or from another allocation backend with ETLSTD_PLATFORM_COMMON_SOURCES.
 set(ETLSTD_RUNTIME_SOURCES
     ${CMAKE_CURRENT_LIST_DIR}/../libstd/src/runtime/bad_alloc.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/../libstd/src/runtime/contracts.cpp
     ${CMAKE_CURRENT_LIST_DIR}/../libstd/src/runtime/delete_aligned.cpp
     ${CMAKE_CURRENT_LIST_DIR}/../libstd/src/runtime/delete_array.cpp
     ${CMAKE_CURRENT_LIST_DIR}/../libstd/src/runtime/delete_array_aligned.cpp
