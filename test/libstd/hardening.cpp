@@ -49,7 +49,8 @@ template <typename F> bool traps(F f) {
 }
 
 // The result is used, so that the call is not removed
-template <typename T> void use(const T &value) { asm volatile("" : : "g"(__builtin_addressof(value)) : "memory"); }
+const void *volatile sink;
+template <typename T> void use(const T &value) { sink = __builtin_addressof(value); }
 
 // A violation in a constant expression is a compilation error
 template <auto F>
