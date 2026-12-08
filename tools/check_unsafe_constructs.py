@@ -20,10 +20,18 @@ SCANNED = ('include', 'libstd/include/c++', 'libstd/src')
 PATTERNS = {
     'reinterpret_cast': re.compile(r'\breinterpret_cast\b'),
     'const_cast': re.compile(r'\bconst_cast\b'),
-    'asm': re.compile(r'\b(?:asm|__asm__|__asm)\b(?=\s*(?:volatile\b|__volatile__\b|goto\b|\())'),
+    'asm': re.compile(r'\b(?:asm|__asm__|__asm)\b(?=\s*(?:\(|(?:volatile|__volatile__|__volatile|inline|__inline__|__inline|goto)\b))'),
 }
-# Comments and string literals, which may name a construct without using it
-IGNORED = re.compile(r'//[^\n]*|/\*.*?\*/|"(?:\\.|[^"\\\n])*"', re.S)
+# Comments and literals, which may name a construct without using it. A quote after a digit or a letter is a digit
+# separator, not the start of a character literal
+PREFIX = r'(?<![0-9A-Za-z_])(?:u8|u|U|L)?'
+IGNORED = re.compile('|'.join((
+    r'//[^\n]*',
+    r'/\*.*?\*/',
+    PREFIX + r'R"(?P<delimiter>[^ ()\\\n]*)\(.*?\)(?P=delimiter)"',
+    r'"(?:\\.|[^"\\\n])*"',
+    PREFIX + r"'(?:\\.|[^'\\\n])+'",
+)), re.S)
 
 
 def count(text):
@@ -49,8 +57,16 @@ def differences(expected, found):
 
 
 def self_test():
-    sample = 'auto *p = reinterpret_cast<int *>(a); // reinterpret_cast\nconst char *s = "const_cast";\nasm volatile("nop");'
+    sample = '''auto *p = reinterpret_cast<int *>(a); // reinterpret_cast
+const char *s = "const_cast";
+asm volatile("nop");
+'''
     assert count(sample) == {'reinterpret_cast': 1, 'asm': 1}, count(sample)
+    # A quote in a character literal does not open a string, and digit separators do not open a character literal
+    assert count('''char q = '"'; const_cast<int &>(x); f("");''') == {'const_cast': 1}
+    assert count("int n = 1'000; const_cast<int &>(x); int m = 2'000;") == {'const_cast': 1}
+    assert count('''auto s = R"x(" const_cast ")x"; auto t = u8R"(asm("x"))";''') == {}
+    assert count('asm inline ("nop"); asm __volatile ("nop"); __asm__("nop");') == {'asm': 3}
     assert list(differences({}, {'f': {'asm': 1}})) == ['f: asm used 1 times, 0 listed']
 
 
