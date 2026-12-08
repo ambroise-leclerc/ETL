@@ -1913,18 +1913,21 @@
       "id": "fs.cstdlib.abort",
       "header": "<cstdlib>",
       "entity": "abort",
-      "status": "implemented",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
       "source_paths": [
         "libstd/include/c++/v1/cstdlib",
-        "libstd/include/c++/v1/stdlib.h"
+        "libstd/include/c++/v1/stdlib.h",
+        "libstd/src/runtime/abort.cpp"
       ],
       "test_paths": [
         "test/libstd/support_cstdlib.cpp",
-        "test/libstd_headers/core/cstdlib.cpp"
+        "test/libstd_headers/core/cstdlib.cpp",
+        "test/avr/std/program_exit.cpp",
+        "test/avr/std/default_panic.cpp"
       ],
-      "notes": "Declared with its N4950 signature. The cited tests only check the declaration (noexcept(std::abort()) is unevaluated): the termination, provided by the C library of the toolchain, is not executed by them, on the host or on AVR. On AVR the stdlib.h wrapper declares it noexcept, which avr-libc omits. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "notes": "Run on simulated AVR (ATmega328P and ATtiny84): the runtime replaces the abort of avr-libc, which runs the atexit functions and the static destructors; only the callers inside avr-libc and libgcc may still get that one. On the host, the C library of the system provides it. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstdlib.syn",
@@ -1935,7 +1938,7 @@
       "id": "fs.cstdlib.atexit",
       "header": "<cstdlib>",
       "entity": "atexit",
-      "status": "implemented",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
       "source_paths": [
@@ -1944,9 +1947,11 @@
       ],
       "test_paths": [
         "test/libstd/support_cstdlib.cpp",
-        "test/libstd_headers/core/cstdlib.cpp"
+        "test/libstd_headers/core/cstdlib.cpp",
+        "test/avr/std/program_exit.cpp",
+        "test/avr/std/exit_handlers.cpp"
       ],
-      "notes": "Declared with its N4950 signature. Compiled and linked on AVR, but its run-time behaviour has not been executed on the target. GCC does not make the language linkage part of the callback type: one declaration serves both overloads. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "notes": "Run on simulated AVR (ATmega328P and ATtiny84): 32 registrations, and a function registered by a handler runs next. On the host, the C library of the system provides it. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstdlib.syn",
@@ -1957,7 +1962,7 @@
       "id": "fs.cstdlib.at-quick-exit",
       "header": "<cstdlib>",
       "entity": "at_quick_exit",
-      "status": "implemented",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
       "source_paths": [
@@ -1968,9 +1973,11 @@
       "test_paths": [
         "test/libstd/support_cstdlib.cpp",
         "test/libstd_headers/core/cstdlib.cpp",
-        "tools/test_etlstd_runtime.py"
+        "tools/test_etlstd_runtime.py",
+        "test/avr/std/program_exit.cpp",
+        "test/avr/std/quick_exit_handlers.cpp"
       ],
-      "notes": "Declared with its N4950 signature. Compiled and linked on AVR, but its run-time behaviour has not been executed on the target. GCC does not make the language linkage part of the callback type: one declaration serves both overloads. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "notes": "Run on simulated AVR (ATmega328P and ATtiny84): 32 registrations, and a function registered by a handler runs next. On the host, the C library of the system provides it. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstdlib.syn",
@@ -1990,9 +1997,11 @@
       ],
       "test_paths": [
         "test/libstd/support_cstdlib.cpp",
-        "test/libstd_headers/core/cstdlib.cpp"
+        "test/libstd_headers/core/cstdlib.cpp",
+        "test/avr/std/program_exit.cpp",
+        "test/avr/std/exit_handlers.cpp"
       ],
-      "notes": "Declared with its N4950 signature. avr-libc runs every atexit function before every destructor of static objects: the interleaved reverse order of [support.start.term] is not met for registrations made during dynamic initialization. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "notes": "Declared with its N4950 signature, and run on simulated AVR (atexit functions in reverse order, then static destructors). avr-libc runs every atexit function before every destructor of static objects: the interleaved reverse order of [support.start.term] is not met for registrations made during dynamic initialization. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstdlib.syn",
@@ -2003,7 +2012,7 @@
       "id": "fs.cstdlib.underscore-exit",
       "header": "<cstdlib>",
       "entity": "_Exit",
-      "status": "implemented",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
       "source_paths": [
@@ -2014,9 +2023,10 @@
       "test_paths": [
         "test/libstd/support_cstdlib.cpp",
         "test/libstd_headers/core/cstdlib.cpp",
-        "tools/test_etlstd_runtime.py"
+        "tools/test_etlstd_runtime.py",
+        "test/avr/std/program_exit.cpp"
       ],
-      "notes": "Declared with its N4950 signature. Compiled and linked on AVR, but its run-time behaviour has not been executed on the target. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "notes": "Run on simulated AVR (ATmega328P and ATtiny84): no atexit function, at_quick_exit function or static destructor runs. On the host, the C library of the system provides it. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstdlib.syn",
@@ -2027,7 +2037,7 @@
       "id": "fs.cstdlib.quick-exit",
       "header": "<cstdlib>",
       "entity": "quick_exit",
-      "status": "implemented",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
       "source_paths": [
@@ -2038,9 +2048,11 @@
       "test_paths": [
         "test/libstd/support_cstdlib.cpp",
         "test/libstd_headers/core/cstdlib.cpp",
-        "tools/test_etlstd_runtime.py"
+        "tools/test_etlstd_runtime.py",
+        "test/avr/std/program_exit.cpp",
+        "test/avr/std/quick_exit_handlers.cpp"
       ],
-      "notes": "Declared with its N4950 signature. Compiled and linked on AVR, but its run-time behaviour has not been executed on the target. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "notes": "Run on simulated AVR (ATmega328P and ATtiny84): the at_quick_exit functions run in reverse order, then _Exit, without atexit functions or static destructors. On the host, the C library of the system provides it. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstdlib.syn",
@@ -17330,7 +17342,7 @@
       "id": "fs.functional.identity",
       "header": "<functional>",
       "entity": "identity",
-      "status": "implemented",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_ranges",
@@ -17344,7 +17356,7 @@
       "test_paths": [
         "test/libstd/functional_objects.cpp"
       ],
-      "notes": "Complete and tested. Not yet audited clause by clause against N4950, so not verified.",
+      "notes": "Checked against N4950: host tests (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3.",
       "normative_reference": {
         "document": "N4950",
         "section": "functional.syn",
@@ -17571,7 +17583,7 @@
       "id": "fs.functional.default-searcher",
       "header": "<functional>",
       "entity": "default_searcher",
-      "status": "implemented",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_boyer_moore_searcher",
@@ -17584,7 +17596,7 @@
       "test_paths": [
         "test/libstd/functional_objects.cpp"
       ],
-      "notes": "Complete and tested. __cpp_lib_boyer_moore_searcher is not defined: the Boyer-Moore searchers, hosted, are not provided.",
+      "notes": "Checked against N4950: host tests (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3. __cpp_lib_boyer_moore_searcher is not defined: the Boyer-Moore searchers, hosted, are not provided.",
       "normative_reference": {
         "document": "N4950",
         "section": "functional.syn",
@@ -19989,7 +20001,7 @@
       "id": "fs.iterator.indirectly-unary-invocable",
       "header": "<iterator>",
       "entity": "indirectly_unary_invocable",
-      "status": "implemented",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_ranges",
@@ -20001,9 +20013,10 @@
         "libstd/include/c++/v1/__etl/iterator_concepts.h"
       ],
       "test_paths": [
-        "test/libstd/iterator_concepts.cpp"
+        "test/libstd/iterator_concepts.cpp",
+        "test/libstd/ranges_audit.cpp"
       ],
-      "notes": "N4950 also requires the callable to accept iter_common_reference_t, which these concepts do not check (as P2997 proposes, not part of this baseline).",
+      "notes": "Checked against N4950: host tests (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3.",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -20014,7 +20027,7 @@
       "id": "fs.iterator.indirectly-regular-unary-invocable",
       "header": "<iterator>",
       "entity": "indirectly_regular_unary_invocable",
-      "status": "implemented",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_ranges",
@@ -20026,9 +20039,10 @@
         "libstd/include/c++/v1/__etl/iterator_concepts.h"
       ],
       "test_paths": [
-        "test/libstd/iterator_concepts.cpp"
+        "test/libstd/iterator_concepts.cpp",
+        "test/libstd/ranges_audit.cpp"
       ],
-      "notes": "N4950 also requires the callable to accept iter_common_reference_t, which these concepts do not check (as P2997 proposes, not part of this baseline).",
+      "notes": "Checked against N4950: host tests (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3.",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -20039,7 +20053,7 @@
       "id": "fs.iterator.indirect-unary-predicate",
       "header": "<iterator>",
       "entity": "indirect_unary_predicate",
-      "status": "implemented",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_ranges",
@@ -20051,9 +20065,10 @@
         "libstd/include/c++/v1/__etl/iterator_concepts.h"
       ],
       "test_paths": [
-        "test/libstd/iterator_concepts.cpp"
+        "test/libstd/iterator_concepts.cpp",
+        "test/libstd/ranges_audit.cpp"
       ],
-      "notes": "N4950 also requires the callable to accept iter_common_reference_t, which these concepts do not check (as P2997 proposes, not part of this baseline).",
+      "notes": "Checked against N4950: host tests (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3.",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -20064,7 +20079,7 @@
       "id": "fs.iterator.indirect-binary-predicate",
       "header": "<iterator>",
       "entity": "indirect_binary_predicate",
-      "status": "implemented",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_ranges",
@@ -20076,9 +20091,10 @@
         "libstd/include/c++/v1/__etl/iterator_concepts.h"
       ],
       "test_paths": [
-        "test/libstd/iterator_concepts.cpp"
+        "test/libstd/iterator_concepts.cpp",
+        "test/libstd/ranges_audit.cpp"
       ],
-      "notes": "N4950 also requires the callable to accept iter_common_reference_t, which these concepts do not check (as P2997 proposes, not part of this baseline).",
+      "notes": "Checked against N4950: host tests (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3.",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -20089,7 +20105,7 @@
       "id": "fs.iterator.indirect-equivalence-relation",
       "header": "<iterator>",
       "entity": "indirect_equivalence_relation",
-      "status": "implemented",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_ranges",
@@ -20101,9 +20117,10 @@
         "libstd/include/c++/v1/__etl/iterator_concepts.h"
       ],
       "test_paths": [
-        "test/libstd/iterator_concepts.cpp"
+        "test/libstd/iterator_concepts.cpp",
+        "test/libstd/ranges_audit.cpp"
       ],
-      "notes": "N4950 also requires the callable to accept iter_common_reference_t, which these concepts do not check (as P2997 proposes, not part of this baseline).",
+      "notes": "Checked against N4950: host tests (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3.",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -20114,7 +20131,7 @@
       "id": "fs.iterator.indirect-strict-weak-order",
       "header": "<iterator>",
       "entity": "indirect_strict_weak_order",
-      "status": "implemented",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_ranges",
@@ -20126,9 +20143,10 @@
         "libstd/include/c++/v1/__etl/iterator_concepts.h"
       ],
       "test_paths": [
-        "test/libstd/iterator_concepts.cpp"
+        "test/libstd/iterator_concepts.cpp",
+        "test/libstd/ranges_audit.cpp"
       ],
-      "notes": "N4950 also requires the callable to accept iter_common_reference_t, which these concepts do not check (as P2997 proposes, not part of this baseline).",
+      "notes": "Checked against N4950: host tests (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3.",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -20333,7 +20351,7 @@
       "id": "fs.iterator.indirectly-comparable",
       "header": "<iterator>",
       "entity": "indirectly_comparable",
-      "status": "implemented",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_ranges",
@@ -20345,9 +20363,10 @@
         "libstd/include/c++/v1/__etl/iterator_concepts.h"
       ],
       "test_paths": [
-        "test/libstd/iterator_concepts.cpp"
+        "test/libstd/iterator_concepts.cpp",
+        "test/libstd/ranges_audit.cpp"
       ],
-      "notes": "Written as N4950 says, on concepts which omit the iter_common_reference_t requirements.",
+      "notes": "Checked against N4950: host tests (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3.",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -20383,7 +20402,7 @@
       "id": "fs.iterator.mergeable",
       "header": "<iterator>",
       "entity": "mergeable",
-      "status": "implemented",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_ranges",
@@ -20395,9 +20414,10 @@
         "libstd/include/c++/v1/__etl/iterator_concepts.h"
       ],
       "test_paths": [
-        "test/libstd/iterator_concepts.cpp"
+        "test/libstd/iterator_concepts.cpp",
+        "test/libstd/ranges_audit.cpp"
       ],
-      "notes": "Written as N4950 says, on concepts which omit the iter_common_reference_t requirements.",
+      "notes": "Checked against N4950: host tests (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3.",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -20408,7 +20428,7 @@
       "id": "fs.iterator.sortable",
       "header": "<iterator>",
       "entity": "sortable",
-      "status": "implemented",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_ranges",
@@ -20420,9 +20440,10 @@
         "libstd/include/c++/v1/__etl/iterator_concepts.h"
       ],
       "test_paths": [
-        "test/libstd/iterator_concepts.cpp"
+        "test/libstd/iterator_concepts.cpp",
+        "test/libstd/ranges_audit.cpp"
       ],
-      "notes": "Written as N4950 says, on concepts which omit the iter_common_reference_t requirements.",
+      "notes": "Checked against N4950: host tests (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3.",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -23860,7 +23881,7 @@
       "id": "fs.ranges.tuple-size",
       "header": "<ranges>",
       "entity": "tuple_size",
-      "status": "implemented",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_ranges",
@@ -23873,7 +23894,7 @@
       "test_paths": [
         "test/libstd/ranges_access.cpp"
       ],
-      "notes": "Not audited: its specification is outside the ranges clause.",
+      "notes": "Checked against N4950: host tests (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3.",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -23884,7 +23905,7 @@
       "id": "fs.ranges.tuple-element",
       "header": "<ranges>",
       "entity": "tuple_element",
-      "status": "implemented",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_ranges",
@@ -23897,7 +23918,7 @@
       "test_paths": [
         "test/libstd/ranges_access.cpp"
       ],
-      "notes": "Not audited: its specification is outside the ranges clause.",
+      "notes": "Checked against N4950: host tests (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3.",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -33232,6 +33253,198 @@
       "normative_reference": {
         "document": "ETL extension",
         "section": "span.syn",
+        "url": "https://github.com/ambroise-leclerc/ETL/tree/master/libstd"
+      }
+    },
+    {
+      "id": "ext.optional.optional",
+      "header": "<optional>",
+      "entity": "optional",
+      "status": "verified",
+      "profile": "both",
+      "feature_test_macro": {
+        "name": "__cpp_lib_optional",
+        "value": 202110
+      },
+      "source_paths": [
+        "libstd/include/c++/v1/optional"
+      ],
+      "test_paths": [
+        "test/libstd/optional.cpp",
+        "test/libstd_headers/core/optional.cpp"
+      ],
+      "notes": "ETL extension beyond the N4950 freestanding subset. Compared with N5046 clause by clause and tested by static assertions (GCC, Clang, avr-g++) and host tests; not run on a target. Without exceptions, value() is deleted.",
+      "normative_reference": {
+        "document": "ETL extension",
+        "section": "optional.optional",
+        "url": "https://github.com/ambroise-leclerc/ETL/tree/master/libstd"
+      }
+    },
+    {
+      "id": "ext.optional.nullopt-t",
+      "header": "<optional>",
+      "entity": "nullopt_t",
+      "status": "verified",
+      "profile": "both",
+      "feature_test_macro": {
+        "name": "__cpp_lib_optional",
+        "value": 202110
+      },
+      "source_paths": [
+        "libstd/include/c++/v1/optional"
+      ],
+      "test_paths": [
+        "test/libstd/optional.cpp",
+        "test/libstd_headers/core/optional.cpp"
+      ],
+      "notes": "ETL extension beyond the N4950 freestanding subset. Compared with N5046 clause by clause and tested by static assertions (GCC, Clang, avr-g++) and host tests; not run on a target.",
+      "normative_reference": {
+        "document": "ETL extension",
+        "section": "optional.nullopt",
+        "url": "https://github.com/ambroise-leclerc/ETL/tree/master/libstd"
+      }
+    },
+    {
+      "id": "ext.optional.nullopt",
+      "header": "<optional>",
+      "entity": "nullopt",
+      "status": "verified",
+      "profile": "both",
+      "feature_test_macro": {
+        "name": "__cpp_lib_optional",
+        "value": 202110
+      },
+      "source_paths": [
+        "libstd/include/c++/v1/optional"
+      ],
+      "test_paths": [
+        "test/libstd/optional.cpp",
+        "test/libstd_headers/core/optional.cpp"
+      ],
+      "notes": "ETL extension beyond the N4950 freestanding subset. Compared with N5046 clause by clause and tested by static assertions (GCC, Clang, avr-g++) and host tests; not run on a target.",
+      "normative_reference": {
+        "document": "ETL extension",
+        "section": "optional.nullopt",
+        "url": "https://github.com/ambroise-leclerc/ETL/tree/master/libstd"
+      }
+    },
+    {
+      "id": "ext.optional.bad-optional-access",
+      "header": "<optional>",
+      "entity": "bad_optional_access",
+      "status": "verified",
+      "profile": "both",
+      "feature_test_macro": {
+        "name": "__cpp_lib_optional",
+        "value": 202110
+      },
+      "source_paths": [
+        "libstd/include/c++/v1/optional"
+      ],
+      "test_paths": [
+        "test/libstd/optional.cpp",
+        "test/libstd_headers/core/optional.cpp"
+      ],
+      "notes": "ETL extension beyond the N4950 freestanding subset. Compared with N5046 clause by clause and tested by static assertions (GCC, Clang, avr-g++) and host tests; not run on a target.",
+      "normative_reference": {
+        "document": "ETL extension",
+        "section": "optional.bad.access",
+        "url": "https://github.com/ambroise-leclerc/ETL/tree/master/libstd"
+      }
+    },
+    {
+      "id": "ext.optional.make-optional",
+      "header": "<optional>",
+      "entity": "make_optional",
+      "status": "verified",
+      "profile": "both",
+      "feature_test_macro": {
+        "name": "__cpp_lib_optional",
+        "value": 202110
+      },
+      "source_paths": [
+        "libstd/include/c++/v1/optional"
+      ],
+      "test_paths": [
+        "test/libstd/optional.cpp",
+        "test/libstd_headers/core/optional.cpp"
+      ],
+      "notes": "ETL extension beyond the N4950 freestanding subset. Compared with N5046 clause by clause and tested by static assertions (GCC, Clang, avr-g++) and host tests; not run on a target.",
+      "normative_reference": {
+        "document": "ETL extension",
+        "section": "optional.specalg",
+        "url": "https://github.com/ambroise-leclerc/ETL/tree/master/libstd"
+      }
+    },
+    {
+      "id": "ext.optional.swap",
+      "header": "<optional>",
+      "entity": "swap",
+      "status": "verified",
+      "profile": "both",
+      "feature_test_macro": {
+        "name": "__cpp_lib_optional",
+        "value": 202110
+      },
+      "source_paths": [
+        "libstd/include/c++/v1/optional"
+      ],
+      "test_paths": [
+        "test/libstd/optional.cpp",
+        "test/libstd_headers/core/optional.cpp"
+      ],
+      "notes": "ETL extension beyond the N4950 freestanding subset. Compared with N5046 clause by clause and tested by static assertions (GCC, Clang, avr-g++) and host tests; not run on a target.",
+      "normative_reference": {
+        "document": "ETL extension",
+        "section": "optional.specalg",
+        "url": "https://github.com/ambroise-leclerc/ETL/tree/master/libstd"
+      }
+    },
+    {
+      "id": "ext.optional.operator-compare",
+      "header": "<optional>",
+      "entity": "optional comparison operators",
+      "status": "verified",
+      "profile": "both",
+      "feature_test_macro": {
+        "name": "__cpp_lib_optional",
+        "value": 202110
+      },
+      "source_paths": [
+        "libstd/include/c++/v1/optional"
+      ],
+      "test_paths": [
+        "test/libstd/optional.cpp",
+        "test/libstd_headers/core/optional.cpp"
+      ],
+      "notes": "ETL extension beyond the N4950 freestanding subset. Compared with N5046 clause by clause and tested by static assertions (GCC, Clang, avr-g++) and host tests; not run on a target.",
+      "normative_reference": {
+        "document": "ETL extension",
+        "section": "optional.relops",
+        "url": "https://github.com/ambroise-leclerc/ETL/tree/master/libstd"
+      }
+    },
+    {
+      "id": "ext.optional.hash",
+      "header": "<optional>",
+      "entity": "hash<optional<T>>",
+      "status": "verified",
+      "profile": "both",
+      "feature_test_macro": {
+        "name": "__cpp_lib_optional",
+        "value": 202110
+      },
+      "source_paths": [
+        "libstd/include/c++/v1/optional"
+      ],
+      "test_paths": [
+        "test/libstd/optional.cpp",
+        "test/libstd_headers/core/optional.cpp"
+      ],
+      "notes": "ETL extension beyond the N4950 freestanding subset. Compared with N5046 clause by clause and tested by static assertions (GCC, Clang, avr-g++) and host tests; not run on a target.",
+      "normative_reference": {
+        "document": "ETL extension",
+        "section": "optional.hash",
         "url": "https://github.com/ambroise-leclerc/ETL/tree/master/libstd"
       }
     }

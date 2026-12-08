@@ -28,6 +28,7 @@
 #define __cpp_lib_hardened_common_iterator 202506L
 #define __cpp_lib_hardened_counted_iterator 202506L
 #define __cpp_lib_hardened_inplace_vector 202502L
+#define __cpp_lib_hardened_optional 202502L
 #define __cpp_lib_hardened_shared_ptr_array 202506L
 #define __cpp_lib_hardened_span 202502L
 #define __cpp_lib_hardened_vector 202502L

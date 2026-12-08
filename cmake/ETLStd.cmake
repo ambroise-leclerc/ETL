@@ -80,6 +80,16 @@ target_compile_options(etlstd_platform_avr PRIVATE ${ETLSTD_CXX_STANDARD_OPTION}
 install(TARGETS etlstd_platform_avr EXPORT ETLStdTargets
     ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR}/ETLStd/${ETLSTD_MULTILIB} COMPONENT ETLStd)
 
+# abort, apart: the panic hooks call it, and the linker has read the runtime by then. It follows every library of the
+# profiles which refers to abort, and precedes the C library, whose abort runs the atexit functions and the static
+# destructors.
+add_library(etlstd_abort STATIC ${PROJECT_SOURCE_DIR}/libstd/src/runtime/abort.cpp)
+set_target_properties(etlstd_abort PROPERTIES EXPORT_NAME StdAbort)
+target_compile_options(etlstd_abort PRIVATE ${ETLSTD_CXX_STANDARD_OPTION} -ffreestanding -fno-exceptions -fno-rtti -Os
+    -ffunction-sections -fdata-sections)
+install(TARGETS etlstd_abort EXPORT ETLStdTargets
+    ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR}/ETLStd/${ETLSTD_MULTILIB} COMPONENT ETLStd)
+
 # Opt-in adapter: platform hooks and C heap on etl::FreeStore. Linked by no profile. Delivered as sources, built by
 # the consumer: etl::FreeStore depends on its definitions (ETL_FREESTORE_LOG_DEPTH), which must be the program's.
 set(adapter_dir ${PROJECT_SOURCE_DIR}/libstd/src/adapters/freestore)
@@ -116,12 +126,12 @@ foreach(ETL_PROFILE IN LISTS ETLSTD_PROFILES)
     add_library(ETL::${export_name} ALIAS etlstd_${ETL_PROFILE})
     set_target_properties(etlstd_${ETL_PROFILE} PROPERTIES
         EXPORT_NAME ${export_name} OUTPUT_NAME etlstd_${ETL_PROFILE})
-    # The order matters to the static libraries: runtime, hooks, C++ ABI, C library, compiler runtime
+    # The order matters to the static libraries: runtime, hooks, C++ ABI, abort, C library, compiler runtime
     set(abi_library "")
     if (ETL_PROFILE STREQUAL "full")
         set(abi_library supc++)
     endif()
-    target_link_libraries(etlstd_${ETL_PROFILE} PUBLIC etlstd_headers etlstd_platform_avr ${abi_library} c gcc)
+    target_link_libraries(etlstd_${ETL_PROFILE} PUBLIC etlstd_headers etlstd_platform_avr ${abi_library} etlstd_abort c gcc)
     target_include_directories(etlstd_${ETL_PROFILE} SYSTEM BEFORE PUBLIC
         $<BUILD_INTERFACE:${config_dir}>
         $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}/ETLStd/${ETL_PROFILE}>)
@@ -166,7 +176,7 @@ configure_package_config_file(${CMAKE_CURRENT_LIST_DIR}/ETLStdConfig.cmake.in
 write_basic_package_version_file(${PROJECT_BINARY_DIR}/ETLStdConfigVersion.cmake
     VERSION ${PROJECT_VERSION} COMPATIBILITY SameMinorVersion)
 list(TRANSFORM ETLSTD_PROFILES PREPEND etlstd_ OUTPUT_VARIABLE profile_targets)
-export(TARGETS etlstd_headers etlstd_platform_avr etlstd_platform_freestore ${profile_targets}
+export(TARGETS etlstd_headers etlstd_platform_avr etlstd_abort etlstd_platform_freestore ${profile_targets}
     NAMESPACE ETL:: FILE ${PROJECT_BINARY_DIR}/ETLStdTargets.cmake)
 install(EXPORT ETLStdTargets NAMESPACE ETL:: DESTINATION ${package_dir} COMPONENT ETLStd)
 install(FILES ${PROJECT_BINARY_DIR}/install/ETLStdConfig.cmake ${PROJECT_BINARY_DIR}/ETLStdConfigVersion.cmake

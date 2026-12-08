@@ -107,6 +107,9 @@
   "libstd/src/platform/critical.cpp": {
     "asm": 1
   },
+  "libstd/src/runtime/abort.cpp": {
+    "asm": 1
+  },
   "libstd/src/runtime/underscore_exit.cpp": {
     "asm": 1
   }

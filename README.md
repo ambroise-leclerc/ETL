@@ -142,7 +142,7 @@ On a microcontroller, `-fcontract-evaluation-semantic=quick_enforce` gives the s
 
 ### Hardened ETLStd
 
-Define `ETLSTD_HARDENED=1` to check the hardened preconditions of the C++26 library (P3471) in the ETLStd headers: element access and views of `array`, `span`, `string`, `string_view`, `vector`, `inplace_vector`, `bitset`, `shared_ptr<T[]>`, `counted_iterator`, `common_iterator` and `view_interface`. `-DETL_ENABLE_HARDENING=ON` defines it for the host tests.
+Define `ETLSTD_HARDENED=1` to check the hardened preconditions of the C++26 library (P3471) in the ETLStd headers: element access and views of `array`, `span`, `string`, `string_view`, `vector`, `inplace_vector`, `optional`, `bitset`, `shared_ptr<T[]>`, `counted_iterator`, `common_iterator` and `view_interface`. `-DETL_ENABLE_HARDENING=ON` defines it for the host tests.
 
 - A violation terminates the program with `__builtin_trap()` (the quick-enforce semantic of contracts): no handler, no message. On AVR the trap calls `abort()`.
 - In a constant expression, a violation is a compilation error.
@@ -387,11 +387,11 @@ avr-g++ -std=c++23 -mmcu=$MCU -Os $PROFILE_FLAGS \
   -include __etl/config \
   main.cpp \
   -nostdlib++ -Wl,-T,$P/lib/ETLStd/profile.ld \
-  -L$P/lib/ETLStd/$(avr-g++ -mmcu=$MCU -print-multi-directory) -letlstd_$PROFILE -letlstd_platform_avr \
+  -L$P/lib/ETLStd/$(avr-g++ -mmcu=$MCU -print-multi-directory) -letlstd_$PROFILE -letlstd_platform_avr -letlstd_abort \
   -o app.elf
 ```
 
-A full-profile program also needs `-lsupc++`, after `-letlstd_platform_avr`.
+A full-profile program also needs `-lsupc++`, between `-letlstd_platform_avr` and `-letlstd_abort`.
 Add `-isystem $P/include/ETLStd/vendor` to use ETL's own headers (`<etl.h>`). The runtime archive must
 come after the objects. `libgcc` and avr-libc are linked by the `avr-gcc` driver; `-nostdlib++` only
 removes libstdc++. These commands are exercised by the `etlstd-profile-package` test.

@@ -30,7 +30,9 @@
 #include "__etl/harden.h"
 #include "__etl/iterator_access.h"
 #include "__etl/iterator_reverse.h"
-#include "__etl/optional_ref.h"
+#if __cplusplus > 202302L
+#include "optional"
+#endif
 #include "__etl/throw.h"
 #include "__etl/wrap_iterator.h"
 

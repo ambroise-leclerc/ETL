@@ -135,7 +135,7 @@ set(ETL_LIBSTD_C_HEADER_TESTS cassert cctype cerrno cfenv cfloat climits clocale
 set(ETL_LIBSTD_CORE_HEADER_TESTS bit cfloat climits compare concepts cstdarg cstddef cstdint cstdlib initializer_list limits
                                  version order_forward order_reverse
                                  coroutine exception new source_location typeinfo type_traits utility ratio iterator ranges
-                                 algorithm atomic span contracts numeric debugging inplace_vector)
+                                 algorithm atomic span contracts numeric debugging inplace_vector optional)
 set(ETL_LIBSTD_CORE_SUITES core_bit core_compare core_concepts core_cstddef core_limits support_cstdlib support_version
                            support_coroutine support_exception support_new support_source_location support_typeinfo
                            traits_categories traits_operations traits_transformations traits_invocation
@@ -147,7 +147,7 @@ set(ETL_LIBSTD_CORE_SUITES core_bit core_compare core_concepts core_cstddef core
                            ranges_protocols ranges_audit span
                            algorithm_nonmodifying algorithm_modifying algorithm_sorting memory_ranges
                            atomic_types atomic_integral atomic_ref atomic_flag contracts
-                           numeric debugging utility_checkpoint inplace_vector)
+                           numeric debugging utility_checkpoint inplace_vector optional)
 
 if (ETL_BUILD_HOST_TESTS)
     add_executable(TestsETL

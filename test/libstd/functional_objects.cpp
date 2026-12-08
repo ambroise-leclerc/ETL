@@ -75,7 +75,9 @@ static_assert(constant_pointer_order());
 struct keyed_pointer {
     int key;
     constexpr operator int *() const { return nullptr; }
-    friend constexpr std::strong_ordering operator<=>(const keyed_pointer &a, const keyed_pointer &b) { return a.key <=> b.key; }
+    friend constexpr std::strong_ordering operator<=>(const keyed_pointer &a, const keyed_pointer &b) {
+        return a.key <=> b.key;
+    }
     friend constexpr bool operator==(const keyed_pointer &a, const keyed_pointer &b) { return a.key == b.key; }
 };
 TEST_CASE("ranges::less keeps the comparison rewritten from <=> at run time", "[libstd][functional]") {
@@ -141,3 +143,20 @@ TEST_CASE("ranges comparisons order unrelated pointers like their addresses") {
     CHECK(std::ranges::greater_equal()(p, q) != below);
     CHECK(!std::ranges::equal_to()(p, q) && std::ranges::not_equal_to()(p, q));
 }
+
+// [func.search.default]: the search runs on a copy of the predicate, which therefore need not be callable as const
+struct counting_equal {
+    int calls = 0;
+    constexpr bool operator()(int a, int b) {
+        ++calls;
+        return a == b;
+    }
+};
+constexpr bool searches_with_a_mutable_predicate() {
+    const int text[]{1, 2, 3, 2, 3};
+    const int pattern[]{2, 3};
+    const std::default_searcher searcher(pattern + 0, pattern + 2, counting_equal{});
+    const auto found = searcher(text + 0, text + 5);
+    return found.first == text + 1 && found.second == text + 3;
+}
+static_assert(searches_with_a_mutable_predicate());

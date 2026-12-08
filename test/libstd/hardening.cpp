@@ -11,6 +11,7 @@
 #include <iterator>
 #include <limits>
 #include <memory>
+#include <optional>
 #include <ranges>
 #include <span>
 #include <string>
@@ -220,6 +221,17 @@ TEST_CASE("hardened inplace_vector") {
     CHECK(traps([&] { use(address = nothing.operator->()); }));
 }
 #endif
+
+TEST_CASE("hardened optional") {
+    optional<int> none;
+    optional<int> one(1);
+    CHECK(!traps([&] { use(*one); }));
+    CHECK(traps([&] { use(*none); }));
+    CHECK(traps([&] { use(*as_const(none)); }));
+    CHECK(traps([&] { use(*std::move(none)); }));
+    static int *address; // static: its own address goes to the sink
+    CHECK(traps([&] { use(address = none.operator->()); }));
+}
 
 TEST_CASE("hardened iterators and views") {
     int values[4]{1, 2, 3, 4};
