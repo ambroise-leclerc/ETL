@@ -19,8 +19,8 @@ template <typename T> inline constexpr bool is_repeat_view = false;
 template <typename T, typename B> inline constexpr bool is_repeat_view<ranges::repeat_view<T, B>> = true;
 // The views which take and drop rebuild instead of wrapping
 template <typename T>
-concept rebuildable =
-    ranges::random_access_range<T> && ranges::sized_range<T> && (is_string_view<T> || is_subrange<T> || is_iota_view<T>);
+concept rebuildable = ranges::random_access_range<T> && ranges::sized_range<T> &&
+                      (is_span_v<T> || is_string_view<T> || is_subrange<T> || is_iota_view<T>);
 template <typename T> struct subrange_stores_size : false_type {};
 template <typename I, typename S>
 struct subrange_stores_size<ranges::subrange<I, S, ranges::subrange_kind::sized>> : bool_constant<!sized_sentinel_for<S, I>> {};
@@ -67,6 +67,10 @@ template <view V> class take_view : public view_interface<take_view<V>> {
                 auto n = static_cast<range_difference_t<Base>>(self.size());
                 return counted_iterator(ranges::begin(self.base_), n);
             }
+        } else if constexpr (sized_sentinel_for<sentinel_t<Base>, iterator_t<Base>>) {
+            auto it = ranges::begin(self.base_);
+            auto n = __etl::range_min<range_difference_t<Base>>(self.count_, ranges::end(self.base_) - it);
+            return counted_iterator(std::move(it), n);
         } else {
             return counted_iterator(ranges::begin(self.base_), self.count_);
         }
@@ -103,6 +107,8 @@ public:
                 return ranges::begin(base_) + static_cast<range_difference_t<V>>(size());
             else
                 return default_sentinel;
+        } else if constexpr (sized_sentinel_for<sentinel_t<V>, iterator_t<V>>) {
+            return default_sentinel;
         } else {
             return sentinel<false>{ranges::end(base_)};
         }
@@ -115,6 +121,8 @@ public:
                 return ranges::begin(base_) + static_cast<range_difference_t<const V>>(size());
             else
                 return default_sentinel;
+        } else if constexpr (sized_sentinel_for<sentinel_t<const V>, iterator_t<const V>>) {
+            return default_sentinel;
         } else {
             return sentinel<true>{ranges::end(base_)};
         }
@@ -349,21 +357,13 @@ public:
     }
     constexpr V base() && { return std::move(base_); }
 
-    constexpr auto begin()
-        requires(!__etl::simple_view<V>)
-    {
-        return begin_of(*this);
-    }
+    constexpr auto begin() { return begin_of(*this); }
     constexpr auto begin() const
         requires range<const V>
     {
         return begin_of(*this);
     }
-    constexpr auto end()
-        requires(!__etl::simple_view<V>)
-    {
-        return end_of(*this);
-    }
+    constexpr auto end() { return end_of(*this); }
     constexpr auto end() const
         requires range<const V>
     {
@@ -588,9 +588,9 @@ class stride_view : public view_interface<stride_view<V>> {
             if constexpr (forward_range<Base>)
                 return (n + x.missing_ - y.missing_) / x.stride_;
             else if (n < 0)
-                return -__etl::div_ceil(-n, x.stride_);
+                return -__etl::div_ceil(static_cast<difference_type>(-n), x.stride_);
             else
-                return __etl::div_ceil(n, x.stride_);
+                return __etl::div_ceil(static_cast<difference_type>(n), x.stride_);
         }
         friend constexpr difference_type operator-(default_sentinel_t, const iterator &x)
             requires sized_sentinel_for<sentinel_t<Base>, iterator_t<Base>>
@@ -687,7 +687,9 @@ struct views_take {
         } else if constexpr (rebuildable<T>) {
             const D n = range_min<D>(ranges::distance(r), static_cast<D>(std::forward<N>(count)));
             auto first = ranges::begin(r);
-            if constexpr (is_string_view<T>)
+            if constexpr (is_span_v<T>)
+                return std::span<typename T::element_type>(first, first + n);
+            else if constexpr (is_string_view<T>)
                 return T(first, static_cast<typename T::size_type>(n));
             else if constexpr (is_subrange<T>)
                 return ranges::subrange<ranges::iterator_t<T>>(first, first + n);
@@ -729,7 +731,9 @@ struct views_drop {
         } else if constexpr (rebuildable<T>) {
             const D size = static_cast<D>(ranges::distance(r));
             const D n = range_min<D>(size, static_cast<D>(std::forward<N>(count)));
-            if constexpr (is_string_view<T>)
+            if constexpr (is_span_v<T>)
+                return std::span<typename T::element_type>(ranges::begin(r) + n, ranges::end(r));
+            else if constexpr (is_string_view<T>)
                 return T(ranges::begin(r) + n, static_cast<typename T::size_type>(size - n));
             else if constexpr (is_subrange<T>) {
                 if constexpr (subrange_stores_size<T>::value)

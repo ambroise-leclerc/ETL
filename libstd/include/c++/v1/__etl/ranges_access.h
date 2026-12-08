@@ -217,7 +217,7 @@ struct ranges_ssize {
     [[nodiscard]] constexpr auto operator()(T &&t) const noexcept(noexcept(ranges::size(t))) {
         using size_type = decltype(ranges::size(t));
         using signed_type = make_signed_t<size_type>;
-        using result = conditional_t<(sizeof(signed_type) > sizeof(ptrdiff_t)), signed_type, ptrdiff_t>;
+        using result = conditional_t<(sizeof(ptrdiff_t) > sizeof(signed_type)), ptrdiff_t, signed_type>;
         return static_cast<result>(ranges::size(t));
     }
 };
@@ -462,8 +462,8 @@ concept contiguous_range = random_access_range<T> && contiguous_iterator<iterato
     { ranges::data(t) } -> same_as<add_pointer_t<range_reference_t<T>>>;
 };
 
-template <range R> using const_iterator_t = decltype(ranges::cbegin(std::declval<R &>()));
-template <range R> using const_sentinel_t = decltype(ranges::cend(std::declval<R &>()));
+template <range R> using const_iterator_t = const_iterator<iterator_t<R>>;
+template <range R> using const_sentinel_t = const_sentinel<sentinel_t<R>>;
 template <range R> using range_const_reference_t = iter_const_reference_t<iterator_t<R>>;
 } // namespace ranges
 

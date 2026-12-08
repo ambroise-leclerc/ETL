@@ -245,8 +245,19 @@ class cartesian_product_view : public view_interface<cartesian_product_view<Firs
         {
             return -(i - s);
         }
-        friend constexpr auto iter_move(const iterator &i) { return __etl::tuple_transform_all(ranges::iter_move, i.current); }
-        friend constexpr void iter_swap(const iterator &x, const iterator &y)
+        friend constexpr auto iter_move(const iterator &i) noexcept(
+            (noexcept(ranges::iter_move(std::declval<const iterator_t<__etl::maybe_const<Const, First>> &>())) && ... &&
+             noexcept(ranges::iter_move(std::declval<const iterator_t<__etl::maybe_const<Const, Vs>> &>()))) &&
+            (is_nothrow_move_constructible_v<range_rvalue_reference_t<__etl::maybe_const<Const, First>>> && ... &&
+             is_nothrow_move_constructible_v<range_rvalue_reference_t<__etl::maybe_const<Const, Vs>>>)) {
+            return __etl::tuple_transform_all(ranges::iter_move, i.current);
+        }
+        friend constexpr void iter_swap(const iterator &x, const iterator &y) noexcept(
+            (noexcept(ranges::iter_swap(std::declval<const iterator_t<__etl::maybe_const<Const, First>> &>(),
+                                        std::declval<const iterator_t<__etl::maybe_const<Const, First>> &>())) &&
+             ... &&
+             noexcept(ranges::iter_swap(std::declval<const iterator_t<__etl::maybe_const<Const, Vs>> &>(),
+                                        std::declval<const iterator_t<__etl::maybe_const<Const, Vs>> &>()))))
             requires(indirectly_swappable<iterator_t<__etl::maybe_const<Const, First>>> && ... &&
                      indirectly_swappable<iterator_t<__etl::maybe_const<Const, Vs>>>)
         {
@@ -305,7 +316,13 @@ public:
     {
         return end_of(*this);
     }
-    constexpr auto end() const {
+    static consteval bool end_is_sentinel() {
+        if constexpr ((range<const First> && ... && range<const Vs>))
+            return !__etl::cartesian_common_arg<const First>;
+        else
+            return true;
+    }
+    constexpr auto end() const noexcept(end_is_sentinel()) {
         if constexpr ((range<const First> && ... && range<const Vs>)) {
             if constexpr (__etl::cartesian_common_arg<const First>)
                 return end_of(*this);

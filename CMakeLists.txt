@@ -144,7 +144,7 @@ set(ETL_LIBSTD_CORE_SUITES core_bit core_compare core_concepts core_cstddef core
                            memory_facilities memory_unique_ptr memory_uninitialized
                            iterator_concepts iterator_operations iterator_adaptors iterator_sentinels iterator_access
                            ranges_access ranges_views ranges_adaptors ranges_combinations
-                           ranges_protocols span
+                           ranges_protocols ranges_audit span
                            algorithm_nonmodifying algorithm_modifying algorithm_sorting memory_ranges
                            atomic_types atomic_integral atomic_ref atomic_flag)
 

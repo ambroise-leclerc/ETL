@@ -510,7 +510,8 @@ class join_with_view : public view_interface<join_with_view<V, Pattern>> {
                 return *x.pattern_it == *y.pattern_it;
             if (x.inner_it && y.inner_it)
                 return *x.inner_it == *y.inner_it;
-            return false;
+            // Two iterators without a position, as value initialized ones
+            return !x.pattern_it && !y.pattern_it && !x.inner_it && !y.inner_it;
         }
         friend constexpr common_reference_t<iter_rvalue_reference_t<InnerIter>, iter_rvalue_reference_t<PatternIter>>
         iter_move(const iterator &x) {
@@ -564,10 +565,10 @@ public:
     join_with_view()
         requires default_initializable<V> && default_initializable<Pattern>
     = default;
-    constexpr join_with_view(V base, Pattern pattern) : base_(std::move(base)), pattern_(std::move(pattern)) {}
+    constexpr explicit join_with_view(V base, Pattern pattern) : base_(std::move(base)), pattern_(std::move(pattern)) {}
     template <input_range R>
         requires constructible_from<V, views::all_t<R>> && constructible_from<Pattern, single_view<range_value_t<InnerRng>>>
-    constexpr join_with_view(R &&r, range_value_t<InnerRng> e)
+    constexpr explicit join_with_view(R &&r, range_value_t<InnerRng> e)
         : base_(views::all(std::forward<R>(r))), pattern_(views::single(std::move(e))) {}
 
     constexpr V base() const &

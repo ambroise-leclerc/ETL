@@ -266,8 +266,9 @@ public:
         requires default_initializable<W>
     = default;
     constexpr explicit iota_view(W v) : value(std::move(v)) {}
-    constexpr iota_view(type_identity_t<W> v, type_identity_t<Bound> b) : value(std::move(v)), bound(std::move(b)) {}
-    constexpr iota_view(iterator first, last_type last) : value(std::move(first.value)), bound(unwrap(std::move(last))) {}
+    constexpr explicit iota_view(type_identity_t<W> v, type_identity_t<Bound> b) : value(std::move(v)), bound(std::move(b)) {}
+    constexpr explicit iota_view(iterator first, last_type last)
+        : value(std::move(first.value)), bound(unwrap(std::move(last))) {}
 
     constexpr iterator begin() const { return iterator{value}; }
     constexpr auto end() const {
@@ -278,18 +279,15 @@ public:
         else
             return sentinel{bound};
     }
-    constexpr bool empty() const { return value == bound; }
     constexpr auto size() const
         requires((same_as<W, Bound> && __etl::advanceable<W>) || (integral<W> && integral<Bound>) ||
                  sized_sentinel_for<Bound, W>)
     {
         if constexpr (__etl::integer_like<W> && __etl::integer_like<Bound>) {
-            if (value < 0) {
-                if (bound < 0)
-                    return __etl::to_unsigned_like(-value) - __etl::to_unsigned_like(-bound);
-                return __etl::to_unsigned_like(bound) + __etl::to_unsigned_like(-value);
-            }
-            return __etl::to_unsigned_like(bound) - __etl::to_unsigned_like(value);
+            // One expression: the branches have different types once a narrow type is promoted
+            return (value < 0) ? ((bound < 0) ? __etl::to_unsigned_like(-value) - __etl::to_unsigned_like(-bound)
+                                              : __etl::to_unsigned_like(bound) + __etl::to_unsigned_like(-value))
+                               : __etl::to_unsigned_like(bound) - __etl::to_unsigned_like(value);
         } else {
             return __etl::to_unsigned_like(bound - value);
         }

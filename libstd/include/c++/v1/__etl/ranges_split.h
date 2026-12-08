@@ -82,11 +82,12 @@ class lazy_split_view : public view_interface<lazy_split_view<V, Pattern>> {
 
         struct value_type : view_interface<value_type> {
         private:
-            outer_iterator i;
-            friend class outer_iterator;
-            constexpr explicit value_type(outer_iterator o) : i(std::move(o)) {}
+            outer_iterator i = outer_iterator();
 
         public:
+            value_type() = default;
+            constexpr explicit value_type(outer_iterator o) : i(std::move(o)) {}
+
             constexpr inner_iterator<Const> begin() const { return inner_iterator<Const>{i}; }
             constexpr default_sentinel_t end() const noexcept { return default_sentinel; }
         };

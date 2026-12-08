@@ -67,15 +67,23 @@ public:
         }
     }
 
-    constexpr auto cbegin() { return ranges::cbegin(derived()); }
-    constexpr auto cbegin() const
-        requires range<const D>
+    constexpr auto cbegin()
+        requires input_range<D>
     {
         return ranges::cbegin(derived());
     }
-    constexpr auto cend() { return ranges::cend(derived()); }
+    constexpr auto cbegin() const
+        requires input_range<const D>
+    {
+        return ranges::cbegin(derived());
+    }
+    constexpr auto cend()
+        requires input_range<D>
+    {
+        return ranges::cend(derived());
+    }
     constexpr auto cend() const
-        requires range<const D>
+        requires input_range<const D>
     {
         return ranges::cend(derived());
     }

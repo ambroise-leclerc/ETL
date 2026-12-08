@@ -77,7 +77,21 @@ concept indirectly_readable_impl =
 template <typename In>
 concept indirectly_readable = __etl::indirectly_readable_impl<remove_cvref_t<In>>;
 
-template <indirectly_readable T> using iter_common_reference_t = common_reference_t<iter_reference_t<T>, iter_value_t<T> &>;
+namespace __etl {
+/// indirect-value-t: the projections apply to the value type of the underlying iterator
+template <typename T> struct indirect_value {
+    using type = iter_value_t<T> &;
+};
+template <typename T>
+    requires requires { typename T::__projected_iterator; }
+struct indirect_value<T> {
+    using type = invoke_result_t<typename T::__projection &, typename indirect_value<typename T::__projected_iterator>::type>;
+};
+template <typename T> using indirect_value_t = typename indirect_value<T>::type;
+} // namespace __etl
+
+template <indirectly_readable T>
+using iter_common_reference_t = common_reference_t<iter_reference_t<T>, __etl::indirect_value_t<T>>;
 
 // [iterator.concept.writable]
 template <typename Out, typename T>
@@ -199,18 +213,6 @@ concept contiguous_iterator = random_access_iterator<I> && derived_from<__etl::i
                               };
 
 // [indirectcallable.indirectinvocable]
-namespace __etl {
-/// indirect-value-t: the projections apply to the value type of the underlying iterator
-template <typename T> struct indirect_value {
-    using type = iter_value_t<T> &;
-};
-template <typename T>
-    requires requires { typename T::__projected_iterator; }
-struct indirect_value<T> {
-    using type = invoke_result_t<typename T::__projection &, typename indirect_value<typename T::__projected_iterator>::type>;
-};
-template <typename T> using indirect_value_t = typename indirect_value<T>::type;
-} // namespace __etl
 
 template <typename F, typename I>
 concept indirectly_unary_invocable =
@@ -316,7 +318,7 @@ struct function {
         } else if constexpr (swappable_references<T, U>) {
             ranges::swap(*static_cast<T &&>(t), *static_cast<U &&>(u));
         } else {
-            *t = iter_swap_cpo::iter_exchange_move(u, t);
+            *static_cast<T &&>(t) = iter_swap_cpo::iter_exchange_move(u, t);
         }
     }
 
@@ -327,7 +329,7 @@ private:
         } else if constexpr (swappable_references<T, U>) {
             return noexcept(ranges::swap(*std::declval<T>(), *std::declval<U>()));
         } else {
-            return noexcept(*std::declval<T &>() = iter_swap_cpo::iter_exchange_move(std::declval<U &>(), std::declval<T &>()));
+            return noexcept(*std::declval<T>() = iter_swap_cpo::iter_exchange_move(std::declval<U &>(), std::declval<T &>()));
         }
     }
 };
