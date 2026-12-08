@@ -1924,9 +1924,10 @@
       "test_paths": [
         "test/libstd/support_cstdlib.cpp",
         "test/libstd_headers/core/cstdlib.cpp",
-        "test/avr/std/program_exit.cpp"
+        "test/avr/std/program_exit.cpp",
+        "test/avr/std/default_panic.cpp"
       ],
-      "notes": "Run on simulated AVR (ATmega328P and ATtiny84): the runtime replaces the abort of avr-libc, which runs the atexit functions and the static destructors. On the host, the C library of the system provides it. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "notes": "Run on simulated AVR (ATmega328P and ATtiny84): the runtime replaces the abort of avr-libc, which runs the atexit functions and the static destructors; only the callers inside avr-libc and libgcc may still get that one. On the host, the C library of the system provides it. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstdlib.syn",

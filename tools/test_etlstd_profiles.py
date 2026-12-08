@@ -90,7 +90,7 @@ def main():
             run(args.compiler, standard, f"-mmcu={args.mcu}", "-Os", "-ffreestanding", *flags, "-nostdinc++",
                 "-isystem", include / profile, "-isystem", include / "c++/v1", "-include", "__etl/config",
                 ROOT / "test/package_consumer/main.cpp", helper, "-nostdlib++", f"-Wl,-T,{profile_script}",
-                f"-L{library_dir}", f"-letlstd_{profile}", "-letlstd_platform_avr", *(["-lsupc++"] if profile == "full" else []), "-o", temp / f"direct-{profile}.elf")
+                f"-L{library_dir}", f"-letlstd_{profile}", "-letlstd_platform_avr", *(["-lsupc++"] if profile == "full" else []), "-letlstd_abort", "-o", temp / f"direct-{profile}.elf")
 
         version_probe = temp / "versions.cmake"
         version_probe.write_text('''foreach(minor 1 2 3 9)

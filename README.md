@@ -387,11 +387,11 @@ avr-g++ -std=c++23 -mmcu=$MCU -Os $PROFILE_FLAGS \
   -include __etl/config \
   main.cpp \
   -nostdlib++ -Wl,-T,$P/lib/ETLStd/profile.ld \
-  -L$P/lib/ETLStd/$(avr-g++ -mmcu=$MCU -print-multi-directory) -letlstd_$PROFILE -letlstd_platform_avr \
+  -L$P/lib/ETLStd/$(avr-g++ -mmcu=$MCU -print-multi-directory) -letlstd_$PROFILE -letlstd_platform_avr -letlstd_abort \
   -o app.elf
 ```
 
-A full-profile program also needs `-lsupc++`, after `-letlstd_platform_avr`.
+A full-profile program also needs `-lsupc++`, between `-letlstd_platform_avr` and `-letlstd_abort`.
 Add `-isystem $P/include/ETLStd/vendor` to use ETL's own headers (`<etl.h>`). The runtime archive must
 come after the objects. `libgcc` and avr-libc are linked by the `avr-gcc` driver; `-nostdlib++` only
 removes libstdc++. These commands are exercised by the `etlstd-profile-package` test.
