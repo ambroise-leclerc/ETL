@@ -1,2 +1,2 @@
-2 checks, 0 failed
+4 checks, 0 failed
 PASS

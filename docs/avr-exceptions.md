@@ -17,7 +17,7 @@ toolchain defaults get wrong.
   property, and places the tables in `.data` itself.
 - **The heap margin.** `malloc` of avr-libc lets the heap grow up to `__malloc_margin` bytes from the stack pointer,
   32 by default. Unwinding needs more stack than that: after the heap is exhausted, throwing `std::bad_alloc` would
-  overwrite the heap. The margin is set to 128 before `main`.
+  overwrite the heap. The margin is raised to 128 before `main`; a larger one is kept.
 
 ## Limits
 

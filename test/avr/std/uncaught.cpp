@@ -2,6 +2,9 @@
 #include "report.h"
 
 #include <exception>
+#include <stdlib.h>
+
+extern "C" void __etl_exception_heap_margin();
 
 static unsigned char destroyed;
 
@@ -18,6 +21,11 @@ static void onTerminate() {
 }
 
 int main() {
+    // The full profile raised the heap margin before main, and never lowers it
+    etl_harness::check(__malloc_margin == 128, __LINE__);
+    __malloc_margin = 200;
+    __etl_exception_heap_margin();
+    etl_harness::check(__malloc_margin == 200, __LINE__);
     std::set_terminate(onTerminate);
     const Guard guard;
     volatile int input = 5;
