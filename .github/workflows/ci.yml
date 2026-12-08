@@ -36,6 +36,9 @@ jobs:
       - name: Check ETLSTD and repository-qualified standard includes
         run: python3 tools/check_libstd_namespace.py
 
+      - name: Check where casts and inline assembler are used
+        run: python3 tools/check_unsafe_constructs.py
+
   host-tests:
     name: host (${{ matrix.name }})
     runs-on: ubuntu-26.04
