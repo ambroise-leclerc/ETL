@@ -48,6 +48,7 @@
 
 #define __cpp_lib_clamp 201603L
 #define __cpp_lib_constexpr_algorithms 201806L
+#define __cpp_lib_ranges 202302L
 #define __cpp_lib_ranges_contains 202207L
 #define __cpp_lib_ranges_find_last 202207L
 #define __cpp_lib_ranges_starts_ends_with 202106L

@@ -22,6 +22,7 @@
 #define __cpp_lib_not_fn 201603L
 #define __cpp_lib_bind_front 201907L
 #define __cpp_lib_bind_back 202202L
+#define __cpp_lib_ranges 202302L
 
 namespace std {
 

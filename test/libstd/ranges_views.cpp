@@ -66,6 +66,8 @@ constexpr bool all_and_counted() {
     static_assert(is_same_v<v::all_t<box>, r::owning_view<box>>);
     ok = ok && own.size() == 2 && equals(own, {8, 9}) && own.base().v[0] == 8 && own.data()[1] == 9;
     ok = ok && equals(v::counted(a + 1, 2), {2, 3});
+    static_assert(is_same_v<decltype(v::counted(a + 1, 2)), span<int>>);
+    static_assert(is_same_v<decltype(v::counted(static_cast<const int *>(a), 2)), span<const int>>);
     ok = ok && equals(v::counted(fixtures::multipass{a}, 3), {1, 2, 3});
     return ok;
 }

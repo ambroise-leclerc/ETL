@@ -17344,7 +17344,7 @@
       "test_paths": [
         "test/libstd/functional_objects.cpp"
       ],
-      "notes": "Complete and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Complete and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "functional.syn",
@@ -19560,7 +19560,7 @@
       "test_paths": [
         "test/libstd/iterator_concepts.cpp"
       ],
-      "notes": "Complete and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Complete and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -19585,7 +19585,7 @@
       "test_paths": [
         "test/libstd/iterator_concepts.cpp"
       ],
-      "notes": "Complete and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Complete and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -19632,7 +19632,7 @@
       "test_paths": [
         "test/libstd/iterator_concepts.cpp"
       ],
-      "notes": "Complete and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Complete and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -19679,7 +19679,7 @@
       "test_paths": [
         "test/libstd/iterator_concepts.cpp"
       ],
-      "notes": "Complete and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Complete and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -19704,7 +19704,7 @@
       "test_paths": [
         "test/libstd/iterator_concepts.cpp"
       ],
-      "notes": "Complete and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Complete and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -19729,7 +19729,7 @@
       "test_paths": [
         "test/libstd/iterator_concepts.cpp"
       ],
-      "notes": "Complete and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Complete and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -19754,7 +19754,7 @@
       "test_paths": [
         "test/libstd/iterator_concepts.cpp"
       ],
-      "notes": "Complete and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Complete and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -19779,7 +19779,7 @@
       "test_paths": [
         "test/libstd/iterator_concepts.cpp"
       ],
-      "notes": "Complete and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Complete and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -19826,7 +19826,7 @@
       "test_paths": [
         "test/libstd/iterator_concepts.cpp"
       ],
-      "notes": "Complete and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Complete and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -19851,7 +19851,7 @@
       "test_paths": [
         "test/libstd/iterator_concepts.cpp"
       ],
-      "notes": "Complete and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Complete and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -19876,7 +19876,7 @@
       "test_paths": [
         "test/libstd/iterator_concepts.cpp"
       ],
-      "notes": "Complete and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Complete and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -19901,7 +19901,7 @@
       "test_paths": [
         "test/libstd/iterator_concepts.cpp"
       ],
-      "notes": "Complete and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Complete and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -19926,7 +19926,7 @@
       "test_paths": [
         "test/libstd/iterator_concepts.cpp"
       ],
-      "notes": "Complete and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Complete and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -19951,7 +19951,7 @@
       "test_paths": [
         "test/libstd/iterator_concepts.cpp"
       ],
-      "notes": "Complete and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Complete and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -19976,7 +19976,7 @@
       "test_paths": [
         "test/libstd/iterator_concepts.cpp"
       ],
-      "notes": "Complete and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Complete and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -20001,7 +20001,7 @@
       "test_paths": [
         "test/libstd/iterator_concepts.cpp"
       ],
-      "notes": "Complete and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Complete and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -20026,7 +20026,7 @@
       "test_paths": [
         "test/libstd/iterator_concepts.cpp"
       ],
-      "notes": "Complete and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Complete and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -20051,7 +20051,7 @@
       "test_paths": [
         "test/libstd/iterator_concepts.cpp"
       ],
-      "notes": "Complete and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Complete and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -20076,7 +20076,7 @@
       "test_paths": [
         "test/libstd/iterator_concepts.cpp"
       ],
-      "notes": "Complete and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Complete and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -20101,7 +20101,7 @@
       "test_paths": [
         "test/libstd/iterator_concepts.cpp"
       ],
-      "notes": "Complete and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Complete and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -20126,7 +20126,7 @@
       "test_paths": [
         "test/libstd/iterator_concepts.cpp"
       ],
-      "notes": "Complete and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Complete and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -20173,7 +20173,7 @@
       "test_paths": [
         "test/libstd/iterator_concepts.cpp"
       ],
-      "notes": "Complete and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Complete and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -20220,7 +20220,7 @@
       "test_paths": [
         "test/libstd/iterator_concepts.cpp"
       ],
-      "notes": "Complete and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Complete and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -20245,7 +20245,7 @@
       "test_paths": [
         "test/libstd/iterator_concepts.cpp"
       ],
-      "notes": "Complete and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Complete and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -20270,7 +20270,7 @@
       "test_paths": [
         "test/libstd/iterator_concepts.cpp"
       ],
-      "notes": "Complete and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Complete and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -20295,7 +20295,7 @@
       "test_paths": [
         "test/libstd/iterator_concepts.cpp"
       ],
-      "notes": "Complete and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Complete and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -20320,7 +20320,7 @@
       "test_paths": [
         "test/libstd/iterator_concepts.cpp"
       ],
-      "notes": "Complete and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Complete and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -20345,7 +20345,7 @@
       "test_paths": [
         "test/libstd/iterator_concepts.cpp"
       ],
-      "notes": "Complete and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Complete and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -20370,7 +20370,7 @@
       "test_paths": [
         "test/libstd/iterator_concepts.cpp"
       ],
-      "notes": "Complete and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Complete and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -20395,7 +20395,7 @@
       "test_paths": [
         "test/libstd/iterator_concepts.cpp"
       ],
-      "notes": "Complete and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Complete and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -20420,7 +20420,7 @@
       "test_paths": [
         "test/libstd/iterator_concepts.cpp"
       ],
-      "notes": "Complete and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Complete and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -20660,7 +20660,7 @@
       "test_paths": [
         "test/libstd/iterator_operations.cpp"
       ],
-      "notes": "Complete and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Complete and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -20684,7 +20684,7 @@
       "test_paths": [
         "test/libstd/iterator_operations.cpp"
       ],
-      "notes": "Complete and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Complete and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -20708,7 +20708,7 @@
       "test_paths": [
         "test/libstd/iterator_operations.cpp"
       ],
-      "notes": "Complete and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Complete and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -20732,7 +20732,7 @@
       "test_paths": [
         "test/libstd/iterator_operations.cpp"
       ],
-      "notes": "Complete and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Complete and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -22545,7 +22545,7 @@
       "test_paths": [
         "test/libstd/ranges_access.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -22569,7 +22569,7 @@
       "test_paths": [
         "test/libstd/ranges_access.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -22593,7 +22593,7 @@
       "test_paths": [
         "test/libstd/ranges_access.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -22617,7 +22617,7 @@
       "test_paths": [
         "test/libstd/ranges_access.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -22641,7 +22641,7 @@
       "test_paths": [
         "test/libstd/ranges_access.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -22665,7 +22665,7 @@
       "test_paths": [
         "test/libstd/ranges_access.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -22689,7 +22689,7 @@
       "test_paths": [
         "test/libstd/ranges_access.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -22713,7 +22713,7 @@
       "test_paths": [
         "test/libstd/ranges_access.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -22737,7 +22737,7 @@
       "test_paths": [
         "test/libstd/ranges_access.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -22761,7 +22761,7 @@
       "test_paths": [
         "test/libstd/ranges_access.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -22785,7 +22785,7 @@
       "test_paths": [
         "test/libstd/ranges_access.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -22809,7 +22809,7 @@
       "test_paths": [
         "test/libstd/ranges_access.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -22833,7 +22833,7 @@
       "test_paths": [
         "test/libstd/ranges_access.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -22857,7 +22857,7 @@
       "test_paths": [
         "test/libstd/ranges_access.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -22881,7 +22881,7 @@
       "test_paths": [
         "test/libstd/ranges_access.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -22905,7 +22905,7 @@
       "test_paths": [
         "test/libstd/ranges_access.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -22929,7 +22929,7 @@
       "test_paths": [
         "test/libstd/ranges_access.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -22953,7 +22953,7 @@
       "test_paths": [
         "test/libstd/ranges_access.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -22977,7 +22977,7 @@
       "test_paths": [
         "test/libstd/ranges_access.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -23001,7 +23001,7 @@
       "test_paths": [
         "test/libstd/ranges_access.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -23025,7 +23025,7 @@
       "test_paths": [
         "test/libstd/ranges_access.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -23049,7 +23049,7 @@
       "test_paths": [
         "test/libstd/ranges_access.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -23073,7 +23073,7 @@
       "test_paths": [
         "test/libstd/ranges_access.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -23097,7 +23097,7 @@
       "test_paths": [
         "test/libstd/ranges_access.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -23121,7 +23121,7 @@
       "test_paths": [
         "test/libstd/ranges_access.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -23145,7 +23145,7 @@
       "test_paths": [
         "test/libstd/ranges_access.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -23169,7 +23169,7 @@
       "test_paths": [
         "test/libstd/ranges_access.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -23193,7 +23193,7 @@
       "test_paths": [
         "test/libstd/ranges_access.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -23217,7 +23217,7 @@
       "test_paths": [
         "test/libstd/ranges_access.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -23241,7 +23241,7 @@
       "test_paths": [
         "test/libstd/ranges_access.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -23265,7 +23265,7 @@
       "test_paths": [
         "test/libstd/ranges_access.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -23289,7 +23289,7 @@
       "test_paths": [
         "test/libstd/ranges_access.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -23313,7 +23313,7 @@
       "test_paths": [
         "test/libstd/ranges_access.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -23337,7 +23337,7 @@
       "test_paths": [
         "test/libstd/ranges_access.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -23361,7 +23361,7 @@
       "test_paths": [
         "test/libstd/ranges_access.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -23385,7 +23385,7 @@
       "test_paths": [
         "test/libstd/ranges_access.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -23409,7 +23409,7 @@
       "test_paths": [
         "test/libstd/ranges_access.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -23433,7 +23433,7 @@
       "test_paths": [
         "test/libstd/ranges_access.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -23457,7 +23457,7 @@
       "test_paths": [
         "test/libstd/ranges_access.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -23481,7 +23481,7 @@
       "test_paths": [
         "test/libstd/ranges_access.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -23505,7 +23505,7 @@
       "test_paths": [
         "test/libstd/ranges_access.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -23529,7 +23529,7 @@
       "test_paths": [
         "test/libstd/ranges_access.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -23553,7 +23553,7 @@
       "test_paths": [
         "test/libstd/ranges_access.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -23577,7 +23577,7 @@
       "test_paths": [
         "test/libstd/ranges_access.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -23601,7 +23601,7 @@
       "test_paths": [
         "test/libstd/ranges_access.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -23625,7 +23625,7 @@
       "test_paths": [
         "test/libstd/ranges_access.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -23649,7 +23649,7 @@
       "test_paths": [
         "test/libstd/ranges_access.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -23673,7 +23673,7 @@
       "test_paths": [
         "test/libstd/ranges_access.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -23697,7 +23697,7 @@
       "test_paths": [
         "test/libstd/ranges_access.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -23746,7 +23746,7 @@
         "test/libstd/ranges_views.cpp",
         "test/libstd/ranges_combinations.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -23770,7 +23770,7 @@
       "test_paths": [
         "test/libstd/ranges_views.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -23794,7 +23794,7 @@
       "test_paths": [
         "test/libstd/ranges_views.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -23805,7 +23805,7 @@
       "id": "fs.ranges.ranges-views-counted",
       "header": "<ranges>",
       "entity": "ranges::views::counted",
-      "status": "partial",
+      "status": "implemented",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_ranges",
@@ -23816,9 +23816,10 @@
         "libstd/include/c++/v1/ranges"
       ],
       "test_paths": [
-        "test/libstd/ranges_views.cpp"
+        "test/libstd/ranges_views.cpp",
+        "test/libstd/span.cpp"
       ],
-      "notes": "A contiguous iterator gives a subrange of pointers instead of the std::span of N4950: <span> is not provided. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "A contiguous iterator gives a std::span. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -23841,7 +23842,7 @@
       "test_paths": [
         "test/libstd/ranges_views.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -23865,7 +23866,7 @@
       "test_paths": [
         "test/libstd/ranges_access.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -23889,7 +23890,7 @@
       "test_paths": [
         "test/libstd/ranges_access.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -23913,7 +23914,7 @@
       "test_paths": [
         "test/libstd/ranges_access.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -23937,7 +23938,7 @@
       "test_paths": [
         "test/libstd/ranges_access.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -23961,7 +23962,7 @@
       "test_paths": [
         "test/libstd/ranges_access.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -23985,7 +23986,7 @@
       "test_paths": [
         "test/libstd/ranges_access.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -24009,7 +24010,7 @@
       "test_paths": [
         "test/libstd/ranges_access.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -24075,7 +24076,7 @@
       "test_paths": [
         "test/libstd/ranges_views.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -24099,7 +24100,7 @@
       "test_paths": [
         "test/libstd/ranges_views.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -24123,7 +24124,7 @@
       "test_paths": [
         "test/libstd/ranges_views.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -24147,7 +24148,7 @@
       "test_paths": [
         "test/libstd/ranges_views.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -24171,7 +24172,7 @@
       "test_paths": [
         "test/libstd/ranges_views.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -24195,7 +24196,7 @@
       "test_paths": [
         "test/libstd/ranges_views.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -24319,7 +24320,7 @@
       "test_paths": [
         "test/libstd/ranges_views.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -24343,7 +24344,7 @@
       "test_paths": [
         "test/libstd/ranges_views.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -24421,7 +24422,7 @@
         "test/libstd/ranges_views.cpp",
         "test/libstd/ranges_protocols.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -24447,7 +24448,7 @@
         "test/libstd/ranges_views.cpp",
         "test/libstd/ranges_protocols.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -24473,7 +24474,7 @@
         "test/libstd/ranges_views.cpp",
         "test/libstd/ranges_protocols.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -24499,7 +24500,7 @@
         "test/libstd/ranges_views.cpp",
         "test/libstd/ranges_protocols.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -24524,7 +24525,7 @@
         "test/libstd/ranges_views.cpp",
         "test/libstd/ranges_protocols.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -24549,7 +24550,7 @@
         "test/libstd/ranges_views.cpp",
         "test/libstd/ranges_protocols.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -24574,7 +24575,7 @@
         "test/libstd/ranges_views.cpp",
         "test/libstd/ranges_protocols.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -24599,7 +24600,7 @@
         "test/libstd/ranges_views.cpp",
         "test/libstd/ranges_protocols.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -24624,7 +24625,7 @@
         "test/libstd/ranges_views.cpp",
         "test/libstd/ranges_protocols.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -24649,7 +24650,7 @@
         "test/libstd/ranges_views.cpp",
         "test/libstd/ranges_protocols.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -24674,7 +24675,7 @@
         "test/libstd/ranges_views.cpp",
         "test/libstd/ranges_protocols.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -24699,7 +24700,7 @@
         "test/libstd/ranges_views.cpp",
         "test/libstd/ranges_protocols.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -24724,7 +24725,7 @@
         "test/libstd/ranges_adaptors.cpp",
         "test/libstd/ranges_protocols.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -24749,7 +24750,7 @@
         "test/libstd/ranges_adaptors.cpp",
         "test/libstd/ranges_protocols.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -24824,7 +24825,7 @@
         "test/libstd/ranges_adaptors.cpp",
         "test/libstd/ranges_protocols.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -24849,7 +24850,7 @@
         "test/libstd/ranges_adaptors.cpp",
         "test/libstd/ranges_protocols.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -24874,7 +24875,7 @@
         "test/libstd/ranges_adaptors.cpp",
         "test/libstd/ranges_protocols.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -24899,7 +24900,7 @@
         "test/libstd/ranges_adaptors.cpp",
         "test/libstd/ranges_protocols.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -24924,7 +24925,7 @@
         "test/libstd/ranges_views.cpp",
         "test/libstd/ranges_protocols.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -24949,7 +24950,7 @@
         "test/libstd/ranges_views.cpp",
         "test/libstd/ranges_protocols.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -24974,7 +24975,7 @@
         "test/libstd/ranges_views.cpp",
         "test/libstd/ranges_protocols.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -24999,7 +25000,7 @@
         "test/libstd/ranges_views.cpp",
         "test/libstd/ranges_protocols.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -25077,7 +25078,7 @@
         "test/libstd/ranges_views.cpp",
         "test/libstd/ranges_protocols.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -25103,7 +25104,7 @@
         "test/libstd/ranges_views.cpp",
         "test/libstd/ranges_protocols.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -25364,7 +25365,7 @@
       "id": "fs.ranges.ranges-slide-view",
       "header": "<ranges>",
       "entity": "ranges::slide_view",
-      "status": "partial",
+      "status": "implemented",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_ranges_slide",
@@ -25376,9 +25377,10 @@
       ],
       "test_paths": [
         "test/libstd/ranges_combinations.cpp",
-        "test/libstd/ranges_protocols.cpp"
+        "test/libstd/ranges_protocols.cpp",
+        "test/libstd/span.cpp"
       ],
-      "notes": "Implemented, but over a contiguous range the windows are subranges of pointers instead of the std::span of N4950 (views::counted, <span> is not provided). __cpp_lib_ranges_slide is not defined.",
+      "notes": "Over a contiguous range the windows are std::span. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -25389,7 +25391,7 @@
       "id": "fs.ranges.ranges-views-slide",
       "header": "<ranges>",
       "entity": "ranges::views::slide",
-      "status": "partial",
+      "status": "implemented",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_ranges_slide",
@@ -25401,9 +25403,10 @@
       ],
       "test_paths": [
         "test/libstd/ranges_combinations.cpp",
-        "test/libstd/ranges_protocols.cpp"
+        "test/libstd/ranges_protocols.cpp",
+        "test/libstd/span.cpp"
       ],
-      "notes": "Implemented, but over a contiguous range the windows are subranges of pointers instead of the std::span of N4950 (views::counted, <span> is not provided). __cpp_lib_ranges_slide is not defined.",
+      "notes": "Over a contiguous range the windows are std::span. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -25579,7 +25582,7 @@
         "test/libstd/ranges_views.cpp",
         "test/libstd/ranges_protocols.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -25605,7 +25608,7 @@
         "test/libstd/ranges_views.cpp",
         "test/libstd/ranges_protocols.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -25656,7 +25659,7 @@
         "test/libstd/ranges_views.cpp",
         "test/libstd/ranges_protocols.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -25682,7 +25685,7 @@
         "test/libstd/ranges_views.cpp",
         "test/libstd/ranges_protocols.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -25756,7 +25759,7 @@
       "test_paths": [
         "test/libstd/ranges_access.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -25780,7 +25783,7 @@
       "test_paths": [
         "test/libstd/ranges_views.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -25804,7 +25807,7 @@
       "test_paths": [
         "test/libstd/ranges_views.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -25854,7 +25857,7 @@
       "test_paths": [
         "test/libstd/ranges_views.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -25878,7 +25881,7 @@
       "test_paths": [
         "test/libstd/ranges_views.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -25929,7 +25932,7 @@
         "test/libstd/ranges_views.cpp",
         "test/libstd/ranges_protocols.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -25954,7 +25957,7 @@
         "test/libstd/ranges_views.cpp",
         "test/libstd/ranges_protocols.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -25979,7 +25982,7 @@
         "test/libstd/ranges_views.cpp",
         "test/libstd/ranges_protocols.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -26004,7 +26007,7 @@
         "test/libstd/ranges_views.cpp",
         "test/libstd/ranges_protocols.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -26029,7 +26032,7 @@
         "test/libstd/ranges_views.cpp",
         "test/libstd/ranges_protocols.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -26081,7 +26084,7 @@
         "test/libstd/ranges_views.cpp",
         "test/libstd/ranges_protocols.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -26167,7 +26170,7 @@
       "id": "fs.ranges.ranges-enable-borrowed-range-of-slide-view-end",
       "header": "<ranges>",
       "entity": "ranges::enable_borrowed_range<slide_view>",
-      "status": "partial",
+      "status": "implemented",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_ranges_slide",
@@ -26179,9 +26182,10 @@
       ],
       "test_paths": [
         "test/libstd/ranges_combinations.cpp",
-        "test/libstd/ranges_protocols.cpp"
+        "test/libstd/ranges_protocols.cpp",
+        "test/libstd/span.cpp"
       ],
-      "notes": "Implemented, but over a contiguous range the windows are subranges of pointers instead of the std::span of N4950 (views::counted, <span> is not provided). __cpp_lib_ranges_slide is not defined.",
+      "notes": "Over a contiguous range the windows are std::span. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -26230,7 +26234,7 @@
       "test_paths": [
         "test/libstd/ranges_views.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "freestanding.item; ranges.syn; range.iota",
@@ -26254,7 +26258,7 @@
       "test_paths": [
         "test/libstd/ranges_views.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "freestanding.item; ranges.syn; range.iota",
@@ -26278,7 +26282,7 @@
       "test_paths": [
         "test/libstd/ranges_views.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "freestanding.item; ranges.syn; range.iota",
@@ -26302,7 +26306,7 @@
       "test_paths": [
         "test/libstd/ranges_views.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "freestanding.item; ranges.syn; range.iota",
@@ -26326,7 +26330,7 @@
       "test_paths": [
         "test/libstd/ranges_views.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "freestanding.item; ranges.syn; range.iota",
@@ -26350,7 +26354,7 @@
       "test_paths": [
         "test/libstd/ranges_views.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "freestanding.item; ranges.syn; range.iota",
@@ -26374,7 +26378,7 @@
       "test_paths": [
         "test/libstd/ranges_views.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "freestanding.item; ranges.syn; range.iota",
@@ -26398,7 +26402,7 @@
       "test_paths": [
         "test/libstd/ranges_views.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "freestanding.item; ranges.syn; range.iota",
@@ -26650,7 +26654,7 @@
         "test/libstd/ranges_views.cpp",
         "test/libstd/ranges_protocols.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "freestanding.item; ranges.syn; range.filter",
@@ -26676,7 +26680,7 @@
         "test/libstd/ranges_views.cpp",
         "test/libstd/ranges_protocols.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "freestanding.item; ranges.syn; range.filter",
@@ -26702,7 +26706,7 @@
         "test/libstd/ranges_views.cpp",
         "test/libstd/ranges_protocols.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "freestanding.item; ranges.syn; range.filter",
@@ -26728,7 +26732,7 @@
         "test/libstd/ranges_views.cpp",
         "test/libstd/ranges_protocols.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "freestanding.item; ranges.syn; range.transform",
@@ -26754,7 +26758,7 @@
         "test/libstd/ranges_views.cpp",
         "test/libstd/ranges_protocols.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "freestanding.item; ranges.syn; range.transform",
@@ -26780,7 +26784,7 @@
         "test/libstd/ranges_views.cpp",
         "test/libstd/ranges_protocols.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "freestanding.item; ranges.syn; range.transform",
@@ -26806,7 +26810,7 @@
         "test/libstd/ranges_views.cpp",
         "test/libstd/ranges_protocols.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "freestanding.item; ranges.syn; range.transform",
@@ -26832,7 +26836,7 @@
         "test/libstd/ranges_views.cpp",
         "test/libstd/ranges_protocols.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "freestanding.item; ranges.syn; range.transform",
@@ -26858,7 +26862,7 @@
         "test/libstd/ranges_views.cpp",
         "test/libstd/ranges_protocols.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "freestanding.item; ranges.syn; range.transform",
@@ -26884,7 +26888,7 @@
         "test/libstd/ranges_views.cpp",
         "test/libstd/ranges_protocols.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "freestanding.item; ranges.syn; range.transform",
@@ -26910,7 +26914,7 @@
         "test/libstd/ranges_views.cpp",
         "test/libstd/ranges_protocols.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "freestanding.item; ranges.syn; range.transform",
@@ -26936,7 +26940,7 @@
         "test/libstd/ranges_views.cpp",
         "test/libstd/ranges_protocols.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "freestanding.item; ranges.syn; range.transform",
@@ -26961,7 +26965,7 @@
         "test/libstd/ranges_views.cpp",
         "test/libstd/ranges_protocols.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "freestanding.item; ranges.syn; range.take",
@@ -26986,7 +26990,7 @@
         "test/libstd/ranges_views.cpp",
         "test/libstd/ranges_protocols.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "freestanding.item; ranges.syn; range.take.while",
@@ -27011,7 +27015,7 @@
         "test/libstd/ranges_adaptors.cpp",
         "test/libstd/ranges_protocols.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "freestanding.item; ranges.syn; range.join",
@@ -27036,7 +27040,7 @@
         "test/libstd/ranges_adaptors.cpp",
         "test/libstd/ranges_protocols.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "freestanding.item; ranges.syn; range.join",
@@ -27061,7 +27065,7 @@
         "test/libstd/ranges_adaptors.cpp",
         "test/libstd/ranges_protocols.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "freestanding.item; ranges.syn; range.join",
@@ -27161,7 +27165,7 @@
         "test/libstd/ranges_adaptors.cpp",
         "test/libstd/ranges_protocols.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "freestanding.item; ranges.syn; range.lazy.split",
@@ -27186,7 +27190,7 @@
         "test/libstd/ranges_adaptors.cpp",
         "test/libstd/ranges_protocols.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "freestanding.item; ranges.syn; range.lazy.split",
@@ -27211,7 +27215,7 @@
         "test/libstd/ranges_adaptors.cpp",
         "test/libstd/ranges_protocols.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "freestanding.item; ranges.syn; range.lazy.split",
@@ -27236,7 +27240,7 @@
         "test/libstd/ranges_adaptors.cpp",
         "test/libstd/ranges_protocols.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "freestanding.item; ranges.syn; range.split",
@@ -27262,7 +27266,7 @@
         "test/libstd/ranges_views.cpp",
         "test/libstd/ranges_protocols.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "freestanding.item; ranges.syn; range.elements",
@@ -27288,7 +27292,7 @@
         "test/libstd/ranges_views.cpp",
         "test/libstd/ranges_protocols.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "freestanding.item; ranges.syn; range.elements",
@@ -27314,7 +27318,7 @@
         "test/libstd/ranges_views.cpp",
         "test/libstd/ranges_protocols.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "freestanding.item; ranges.syn; range.elements",
@@ -27340,7 +27344,7 @@
         "test/libstd/ranges_views.cpp",
         "test/libstd/ranges_protocols.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "freestanding.item; ranges.syn; range.elements",
@@ -27366,7 +27370,7 @@
         "test/libstd/ranges_views.cpp",
         "test/libstd/ranges_protocols.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "freestanding.item; ranges.syn; range.elements",
@@ -27392,7 +27396,7 @@
         "test/libstd/ranges_views.cpp",
         "test/libstd/ranges_protocols.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "freestanding.item; ranges.syn; range.elements",
@@ -27418,7 +27422,7 @@
         "test/libstd/ranges_views.cpp",
         "test/libstd/ranges_protocols.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "freestanding.item; ranges.syn; range.elements",
@@ -27444,7 +27448,7 @@
         "test/libstd/ranges_views.cpp",
         "test/libstd/ranges_protocols.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "freestanding.item; ranges.syn; range.elements",
@@ -28405,7 +28409,7 @@
       "id": "fs.ranges.ranges-slide-view-hidden-friend-operator-equal",
       "header": "<ranges>",
       "entity": "ranges::slide_view hidden friend operator==",
-      "status": "partial",
+      "status": "implemented",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_ranges_slide",
@@ -28417,9 +28421,10 @@
       ],
       "test_paths": [
         "test/libstd/ranges_combinations.cpp",
-        "test/libstd/ranges_protocols.cpp"
+        "test/libstd/ranges_protocols.cpp",
+        "test/libstd/span.cpp"
       ],
-      "notes": "Implemented, but over a contiguous range the windows are subranges of pointers instead of the std::span of N4950 (views::counted, <span> is not provided). __cpp_lib_ranges_slide is not defined.",
+      "notes": "Over a contiguous range the windows are std::span. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "freestanding.item; ranges.syn; range.slide",
@@ -28430,7 +28435,7 @@
       "id": "fs.ranges.ranges-slide-view-hidden-friend-operator-less",
       "header": "<ranges>",
       "entity": "ranges::slide_view hidden friend operator<",
-      "status": "partial",
+      "status": "implemented",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_ranges_slide",
@@ -28442,9 +28447,10 @@
       ],
       "test_paths": [
         "test/libstd/ranges_combinations.cpp",
-        "test/libstd/ranges_protocols.cpp"
+        "test/libstd/ranges_protocols.cpp",
+        "test/libstd/span.cpp"
       ],
-      "notes": "Implemented, but over a contiguous range the windows are subranges of pointers instead of the std::span of N4950 (views::counted, <span> is not provided). __cpp_lib_ranges_slide is not defined.",
+      "notes": "Over a contiguous range the windows are std::span. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "freestanding.item; ranges.syn; range.slide",
@@ -28455,7 +28461,7 @@
       "id": "fs.ranges.ranges-slide-view-hidden-friend-operator-greater",
       "header": "<ranges>",
       "entity": "ranges::slide_view hidden friend operator>",
-      "status": "partial",
+      "status": "implemented",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_ranges_slide",
@@ -28467,9 +28473,10 @@
       ],
       "test_paths": [
         "test/libstd/ranges_combinations.cpp",
-        "test/libstd/ranges_protocols.cpp"
+        "test/libstd/ranges_protocols.cpp",
+        "test/libstd/span.cpp"
       ],
-      "notes": "Implemented, but over a contiguous range the windows are subranges of pointers instead of the std::span of N4950 (views::counted, <span> is not provided). __cpp_lib_ranges_slide is not defined.",
+      "notes": "Over a contiguous range the windows are std::span. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "freestanding.item; ranges.syn; range.slide",
@@ -28480,7 +28487,7 @@
       "id": "fs.ranges.ranges-slide-view-hidden-friend-operator-less-equal",
       "header": "<ranges>",
       "entity": "ranges::slide_view hidden friend operator<=",
-      "status": "partial",
+      "status": "implemented",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_ranges_slide",
@@ -28492,9 +28499,10 @@
       ],
       "test_paths": [
         "test/libstd/ranges_combinations.cpp",
-        "test/libstd/ranges_protocols.cpp"
+        "test/libstd/ranges_protocols.cpp",
+        "test/libstd/span.cpp"
       ],
-      "notes": "Implemented, but over a contiguous range the windows are subranges of pointers instead of the std::span of N4950 (views::counted, <span> is not provided). __cpp_lib_ranges_slide is not defined.",
+      "notes": "Over a contiguous range the windows are std::span. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "freestanding.item; ranges.syn; range.slide",
@@ -28505,7 +28513,7 @@
       "id": "fs.ranges.ranges-slide-view-hidden-friend-operator-greater-equal",
       "header": "<ranges>",
       "entity": "ranges::slide_view hidden friend operator>=",
-      "status": "partial",
+      "status": "implemented",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_ranges_slide",
@@ -28517,9 +28525,10 @@
       ],
       "test_paths": [
         "test/libstd/ranges_combinations.cpp",
-        "test/libstd/ranges_protocols.cpp"
+        "test/libstd/ranges_protocols.cpp",
+        "test/libstd/span.cpp"
       ],
-      "notes": "Implemented, but over a contiguous range the windows are subranges of pointers instead of the std::span of N4950 (views::counted, <span> is not provided). __cpp_lib_ranges_slide is not defined.",
+      "notes": "Over a contiguous range the windows are std::span. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "freestanding.item; ranges.syn; range.slide",
@@ -28530,7 +28539,7 @@
       "id": "fs.ranges.ranges-slide-view-hidden-friend-operator-spaceship",
       "header": "<ranges>",
       "entity": "ranges::slide_view hidden friend operator<=>",
-      "status": "partial",
+      "status": "implemented",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_ranges_slide",
@@ -28542,9 +28551,10 @@
       ],
       "test_paths": [
         "test/libstd/ranges_combinations.cpp",
-        "test/libstd/ranges_protocols.cpp"
+        "test/libstd/ranges_protocols.cpp",
+        "test/libstd/span.cpp"
       ],
-      "notes": "Implemented, but over a contiguous range the windows are subranges of pointers instead of the std::span of N4950 (views::counted, <span> is not provided). __cpp_lib_ranges_slide is not defined.",
+      "notes": "Over a contiguous range the windows are std::span. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "freestanding.item; ranges.syn; range.slide",
@@ -28555,7 +28565,7 @@
       "id": "fs.ranges.ranges-slide-view-hidden-friend-operator-plus",
       "header": "<ranges>",
       "entity": "ranges::slide_view hidden friend operator+",
-      "status": "partial",
+      "status": "implemented",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_ranges_slide",
@@ -28567,9 +28577,10 @@
       ],
       "test_paths": [
         "test/libstd/ranges_combinations.cpp",
-        "test/libstd/ranges_protocols.cpp"
+        "test/libstd/ranges_protocols.cpp",
+        "test/libstd/span.cpp"
       ],
-      "notes": "Implemented, but over a contiguous range the windows are subranges of pointers instead of the std::span of N4950 (views::counted, <span> is not provided). __cpp_lib_ranges_slide is not defined.",
+      "notes": "Over a contiguous range the windows are std::span. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "freestanding.item; ranges.syn; range.slide",
@@ -28580,7 +28591,7 @@
       "id": "fs.ranges.ranges-slide-view-hidden-friend-operator-minus",
       "header": "<ranges>",
       "entity": "ranges::slide_view hidden friend operator-",
-      "status": "partial",
+      "status": "implemented",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_ranges_slide",
@@ -28592,9 +28603,10 @@
       ],
       "test_paths": [
         "test/libstd/ranges_combinations.cpp",
-        "test/libstd/ranges_protocols.cpp"
+        "test/libstd/ranges_protocols.cpp",
+        "test/libstd/span.cpp"
       ],
-      "notes": "Implemented, but over a contiguous range the windows are subranges of pointers instead of the std::span of N4950 (views::counted, <span> is not provided). __cpp_lib_ranges_slide is not defined.",
+      "notes": "Over a contiguous range the windows are std::span. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "freestanding.item; ranges.syn; range.slide",
@@ -29044,7 +29056,7 @@
         "test/libstd/ranges_views.cpp",
         "test/libstd/ranges_combinations.cpp"
       ],
-      "notes": "Implemented and tested. __cpp_lib_ranges is not defined: views::counted gives no std::span (<span> is not provided) (#138).",
+      "notes": "Implemented and tested. Not yet audited clause by clause against N4950, so not verified.",
       "normative_reference": {
         "document": "N4950",
         "section": "freestanding.item; ranges.syn; range.range.adaptor.closure",
@@ -33100,6 +33112,102 @@
       "normative_reference": {
         "document": "ETL extension",
         "section": "util.smartptr.shared.cmp",
+        "url": "https://github.com/ambroise-leclerc/ETL/tree/master/libstd"
+      }
+    },
+    {
+      "id": "ext.span.span",
+      "header": "<span>",
+      "entity": "span",
+      "status": "implemented",
+      "profile": "both",
+      "feature_test_macro": {
+        "name": "__cpp_lib_span",
+        "value": 202002
+      },
+      "source_paths": [
+        "libstd/include/c++/v1/span"
+      ],
+      "test_paths": [
+        "test/libstd/span.cpp",
+        "test/libstd_headers/core/span.cpp"
+      ],
+      "notes": "ETL extension beyond the N4950 freestanding subset. Whole class with static and dynamic extents, deduction guides and the view and borrowed range specializations. Not yet audited clause by clause against N4950, so not verified.",
+      "normative_reference": {
+        "document": "ETL extension",
+        "section": "span.syn",
+        "url": "https://github.com/ambroise-leclerc/ETL/tree/master/libstd"
+      }
+    },
+    {
+      "id": "ext.span.dynamic-extent",
+      "header": "<span>",
+      "entity": "dynamic_extent",
+      "status": "implemented",
+      "profile": "both",
+      "feature_test_macro": {
+        "name": "__cpp_lib_span",
+        "value": 202002
+      },
+      "source_paths": [
+        "libstd/include/c++/v1/span"
+      ],
+      "test_paths": [
+        "test/libstd/span.cpp",
+        "test/libstd_headers/core/span.cpp"
+      ],
+      "notes": "ETL extension beyond the N4950 freestanding subset. Not yet audited clause by clause against N4950, so not verified.",
+      "normative_reference": {
+        "document": "ETL extension",
+        "section": "span.syn",
+        "url": "https://github.com/ambroise-leclerc/ETL/tree/master/libstd"
+      }
+    },
+    {
+      "id": "ext.span.as-bytes",
+      "header": "<span>",
+      "entity": "as_bytes",
+      "status": "implemented",
+      "profile": "both",
+      "feature_test_macro": {
+        "name": "__cpp_lib_span",
+        "value": 202002
+      },
+      "source_paths": [
+        "libstd/include/c++/v1/span"
+      ],
+      "test_paths": [
+        "test/libstd/span.cpp",
+        "test/libstd_headers/core/span.cpp"
+      ],
+      "notes": "ETL extension beyond the N4950 freestanding subset. Not yet audited clause by clause against N4950, so not verified.",
+      "normative_reference": {
+        "document": "ETL extension",
+        "section": "span.syn",
+        "url": "https://github.com/ambroise-leclerc/ETL/tree/master/libstd"
+      }
+    },
+    {
+      "id": "ext.span.as-writable-bytes",
+      "header": "<span>",
+      "entity": "as_writable_bytes",
+      "status": "implemented",
+      "profile": "both",
+      "feature_test_macro": {
+        "name": "__cpp_lib_span",
+        "value": 202002
+      },
+      "source_paths": [
+        "libstd/include/c++/v1/span"
+      ],
+      "test_paths": [
+        "test/libstd/span.cpp",
+        "test/libstd_headers/core/span.cpp"
+      ],
+      "notes": "ETL extension beyond the N4950 freestanding subset. Not yet audited clause by clause against N4950, so not verified.",
+      "normative_reference": {
+        "document": "ETL extension",
+        "section": "span.syn",
         "url": "https://github.com/ambroise-leclerc/ETL/tree/master/libstd"
       }
     }

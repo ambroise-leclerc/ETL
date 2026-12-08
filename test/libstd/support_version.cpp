@@ -27,7 +27,9 @@ static_assert(__cpp_lib_int_pow2 == 202002L);
 static_assert(__cpp_lib_integer_sequence == 201304L);
 static_assert(__cpp_lib_launder == 201606L);
 static_assert(__cpp_lib_logical_traits == 201510L);
+static_assert(__cpp_lib_ranges == 202302L);
 static_assert(__cpp_lib_source_location == 201907L);
+static_assert(__cpp_lib_span == 202002L);
 static_assert(__cpp_lib_three_way_comparison == 201907L);
 static_assert(__cpp_lib_uncaught_exceptions == 201411L);
 
@@ -44,6 +46,7 @@ static_assert(__cpp_lib_uncaught_exceptions == 201411L);
 #include <iterator>
 #include <ranges>
 #include <source_location>
+#include <span>
 #include <type_traits>
 #include <typeinfo>
 #include <utility>
