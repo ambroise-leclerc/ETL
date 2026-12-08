@@ -2,6 +2,7 @@
 /// @brief Views over contiguous sequences of objects ([views.span])
 #pragma once
 
+#include "__etl/harden.h"
 #include "__etl/iterator_access.h"
 #include "__etl/iterator_const.h"
 #include "__etl/iterator_reverse.h"
@@ -69,13 +70,18 @@ public:
 
     template <contiguous_iterator It>
         requires __etl::span_element<remove_reference_t<iter_reference_t<It>>, element_type>
-    constexpr explicit(extent != dynamic_extent) span(It first, size_type count)
-        : data_(std::to_address(first)), size_(count) {}
+    constexpr explicit(extent != dynamic_extent) span(It first, size_type count) : data_(std::to_address(first)), size_(count) {
+        if constexpr (extent != dynamic_extent)
+            __ETL_HARDEN(count == extent);
+    }
 
     template <contiguous_iterator It, sized_sentinel_for<It> End>
         requires __etl::span_element<remove_reference_t<iter_reference_t<It>>, element_type> && (!is_convertible_v<End, size_t>)
     constexpr explicit(extent != dynamic_extent) span(It first, End last) noexcept(noexcept(last - first))
-        : data_(std::to_address(first)), size_(static_cast<size_type>(last - first)) {}
+        : data_(std::to_address(first)), size_(static_cast<size_type>(last - first)) {
+        if constexpr (extent != dynamic_extent)
+            __ETL_HARDEN(static_cast<size_type>(last - first) == extent);
+    }
 
     template <size_t N>
         requires(extent == dynamic_extent || N == extent)
@@ -95,7 +101,10 @@ public:
                     (ranges::borrowed_range<R> || is_const_v<element_type>) &&
                     __etl::span_element<remove_reference_t<ranges::range_reference_t<R>>, element_type>
     constexpr explicit(extent != dynamic_extent) span(R &&range)
-        : data_(ranges::data(range)), size_(static_cast<size_type>(ranges::size(range))) {}
+        : data_(ranges::data(range)), size_(static_cast<size_type>(ranges::size(range))) {
+        if constexpr (extent != dynamic_extent)
+            __ETL_HARDEN(static_cast<size_type>(ranges::size(range)) == extent);
+    }
 
     constexpr span(const span &) noexcept = default;
 
@@ -104,28 +113,41 @@ public:
                     __etl::span_element<OtherElementType, element_type>
     constexpr explicit(extent != dynamic_extent && OtherExtent == dynamic_extent)
         span(const span<OtherElementType, OtherExtent> &source) noexcept
-        : data_(source.data()), size_(source.size()) {}
+        : data_(source.data()), size_(source.size()) {
+        if constexpr (extent != dynamic_extent)
+            __ETL_HARDEN(source.size() == extent);
+    }
 
     constexpr span &operator=(const span &) noexcept = default;
 
     template <size_t Count> constexpr span<element_type, Count> first() const {
         static_assert(Count <= Extent, "first<Count>() is longer than the span");
+        __ETL_HARDEN(Count <= size());
         return span<element_type, Count>(data_, Count);
     }
     template <size_t Count> constexpr span<element_type, Count> last() const {
         static_assert(Count <= Extent, "last<Count>() is longer than the span");
+        __ETL_HARDEN(Count <= size());
         return span<element_type, Count>(data_ + (size() - Count), Count);
     }
     template <size_t Offset, size_t Count = dynamic_extent> constexpr auto subspan() const {
         static_assert(Offset <= Extent, "the offset of subspan is past the end of the span");
         static_assert(Count == dynamic_extent || Count <= Extent - Offset, "subspan<Offset, Count>() is longer than the span");
+        __ETL_HARDEN(Offset <= size() && (Count == dynamic_extent || Count <= size() - Offset));
         constexpr size_t result = Count != dynamic_extent ? Count : Extent != dynamic_extent ? Extent - Offset : dynamic_extent;
         return span<element_type, result>(data_ + Offset, Count != dynamic_extent ? Count : size() - Offset);
     }
 
-    constexpr span<element_type, dynamic_extent> first(size_type count) const { return {data_, count}; }
-    constexpr span<element_type, dynamic_extent> last(size_type count) const { return {data_ + (size() - count), count}; }
+    constexpr span<element_type, dynamic_extent> first(size_type count) const {
+        __ETL_HARDEN(count <= size());
+        return {data_, count};
+    }
+    constexpr span<element_type, dynamic_extent> last(size_type count) const {
+        __ETL_HARDEN(count <= size());
+        return {data_ + (size() - count), count};
+    }
     constexpr span<element_type, dynamic_extent> subspan(size_type offset, size_type count = dynamic_extent) const {
+        __ETL_HARDEN(offset <= size() && (count == dynamic_extent || count <= size() - offset));
         return {data_ + offset, count != dynamic_extent ? count : size() - offset};
     }
 
@@ -133,9 +155,18 @@ public:
     constexpr size_type size_bytes() const noexcept { return size() * sizeof(element_type); }
     [[nodiscard]] constexpr bool empty() const noexcept { return size() == 0; }
 
-    constexpr reference operator[](size_type index) const { return data_[index]; }
-    constexpr reference front() const { return data_[0]; }
-    constexpr reference back() const { return data_[size() - 1]; }
+    constexpr reference operator[](size_type index) const {
+        __ETL_HARDEN(index < size());
+        return data_[index];
+    }
+    constexpr reference front() const {
+        __ETL_HARDEN(!empty());
+        return data_[0];
+    }
+    constexpr reference back() const {
+        __ETL_HARDEN(!empty());
+        return data_[size() - 1];
+    }
     constexpr pointer data() const noexcept { return data_; }
 
     constexpr iterator begin() const noexcept { return data_; }

@@ -121,12 +121,12 @@ if (ETL_ENABLE_COVERAGE)
     target_link_options(etl_host_instrumentation INTERFACE --coverage)
 endif()
 if (ETL_ENABLE_HARDENING)
-    # Library preconditions become checked (the C++26 hardened library, P3471) and reads of
+    # Library preconditions become checked (the C++26 hardened library, P3471, of the host and of ETLStd) and reads of
     # uninitialized automatic variables get a fixed pattern (C++26 erroneous behavior, P2795)
     # Both definitions, whatever the compiler: Clang uses libstdc++ or libc++, and each library
     # ignores the other one's macro
     target_compile_definitions(etl_host_instrumentation INTERFACE
-        _GLIBCXX_ASSERTIONS _LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_EXTENSIVE)
+        _GLIBCXX_ASSERTIONS _LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_EXTENSIVE ETLSTD_HARDENED=1)
     target_compile_options(etl_host_instrumentation INTERFACE -ftrivial-auto-var-init=pattern)
 endif()
 
@@ -341,6 +341,9 @@ if (ETL_BUILD_HOST_TESTS)
         endif ()
         etl_add_libstd_isolated_test(${name} test/libstd/${suite}.cpp TEST_NAME libstd-${name} ${variant})
     endforeach ()
+    # Hardened preconditions: the violations are trapped signals, which only the host can observe
+    etl_add_libstd_isolated_test(hardening test/libstd/hardening.cpp TEST_NAME libstd-hardening)
+    target_compile_definitions(libstd-isolated-hardening PRIVATE ETLSTD_HARDENED=1)
     # Objects which are not lock-free on the host (odd sizes, long double) need libatomic, where it is a separate library
     include(CheckCXXSourceCompiles)
     include(CMakePushCheckState)

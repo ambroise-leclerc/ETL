@@ -21,6 +21,7 @@
 #include "default_delete.h"
 #include "functional_operators.h"
 #include "functional_reference_wrapper.h"
+#include "harden.h"
 #include "hash.h"
 #include "unique_ptr.h"
 
@@ -529,6 +530,7 @@ public:
     add_lvalue_reference_t<element_type> operator[](ptrdiff_t i) const noexcept
         requires is_array_v<T>
     {
+        __ETL_HARDEN(i >= 0 && (extent_v<T> == 0 || static_cast<size_t>(i) < extent_v<T>));
         return pointee_[i];
     }
     long use_count() const noexcept { return control_ != nullptr ? control_->use_count() : 0; }
@@ -826,8 +828,8 @@ shared_ptr<T> allocate_array(const A &a, size_t n, const remove_extent_t<T> *val
     constexpr size_t stride = sizeof(element) / sizeof(flat);
     if (n > static_cast<size_t>(-1) / sizeof(element))
         __etl::throw_bad_array_length();
-    block *result =
-        block::template create<Fill>(a, n * stride, reinterpret_cast<const flat *>(const_cast<const remove_cv_t<element> *>(value)), stride);
+    block *result = block::template create<Fill>(
+        a, n * stride, reinterpret_cast<const flat *>(const_cast<const remove_cv_t<element> *>(value)), stride);
     return shared_access::adopt<T>(result, reinterpret_cast<element *>(result->elements));
 }
 } // namespace __etl

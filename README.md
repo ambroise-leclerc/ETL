@@ -134,6 +134,16 @@ Instrumentation and verification
 | `-DETL_ENABLE_HARDENING=ON` | checked standard-library preconditions and pattern-initialized automatic variables |
 | `-DETL_ENABLE_COVERAGE=ON` | gcov instrumentation |
 
+### Hardened ETLStd
+
+Define `ETLSTD_HARDENED=1` to check the hardened preconditions of the C++26 library (P3471) in the ETLStd headers: element access and views of `array`, `span`, `string`, `string_view`, `vector`, `bitset`, `shared_ptr<T[]>`, `counted_iterator`, `common_iterator` and `view_interface`. `-DETL_ENABLE_HARDENING=ON` defines it for the host tests.
+
+- A violation terminates the program with `__builtin_trap()` (the quick-enforce semantic of contracts): no handler, no message. On AVR the trap calls `abort()`.
+- In a constant expression, a violation is a compilation error.
+- The checks work in C++23 and do not need the contract support of the compiler.
+- Define the macro for the whole program. Translation units which disagree break the one definition rule.
+- Without the macro the checks cost nothing: their predicates are not evaluated.
+
 A coverage report of the library headers, after running the `host-coverage` workflow (use the `gcov` of the compiler that built the tests):
 
 ```sh

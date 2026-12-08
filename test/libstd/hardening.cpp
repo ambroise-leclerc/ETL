@@ -1,0 +1,178 @@
+// The hardened preconditions of C++26 (ETLSTD_HARDENED): a violation traps, a valid call is not affected.
+// Every violation below stays inside the array of the fixture: without the checks nothing would fault, so a trap
+// proves that the check is there.
+#include "../libstd_harness/harness.h"
+
+#include <array>
+#include <bitset>
+#include <iterator>
+#include <memory>
+#include <ranges>
+#include <span>
+#include <string>
+#include <string_view>
+#include <vector>
+
+#include <setjmp.h>
+#include <signal.h>
+
+static_assert(ETLSTD_HARDENED);
+#if __cplusplus > 202302L
+static_assert(__cpp_lib_hardened_array == 202502L);
+static_assert(__cpp_lib_hardened_span == 202502L);
+static_assert(__cpp_lib_hardened_view_interface == 202506L);
+#endif
+
+using namespace std;
+
+namespace {
+
+sigjmp_buf resume;
+
+extern "C" void on_trap(int) { siglongjmp(resume, 1); }
+
+// __builtin_trap() raises SIGILL or SIGTRAP, according to the processor
+template <typename F> bool traps(F f) {
+    struct sigaction handler{}, previous_ill{}, previous_trap{};
+    handler.sa_handler = on_trap;
+    sigaction(SIGILL, &handler, &previous_ill);
+    sigaction(SIGTRAP, &handler, &previous_trap);
+    bool trapped = true;
+    if (sigsetjmp(resume, 1) == 0) {
+        f();
+        trapped = false;
+    }
+    sigaction(SIGILL, &previous_ill, nullptr);
+    sigaction(SIGTRAP, &previous_trap, nullptr);
+    return trapped;
+}
+
+// The result is used, so that the call is not removed
+template <typename T> void use(const T &value) { asm volatile("" : : "g"(__builtin_addressof(value)) : "memory"); }
+
+// A violation in a constant expression is a compilation error
+template <auto F>
+concept constant = requires { typename bool_constant<(F(), true)>; };
+constexpr int storage[4]{1, 2, 3, 4};
+static_assert(constant<[] { return span<const int>(storage, 2)[1]; }>);
+static_assert(!constant<[] { return span<const int>(storage, 2)[2]; }>);
+static_assert(constant<[] { return counted_iterator(storage, 0).count(); }>);
+static_assert(!constant<[] { return counted_iterator(storage + 1, -1).count(); }>);
+
+struct two : ranges::view_interface<two> {
+    int *data_;
+    int count;
+    int *begin() const { return data_; }
+    int *end() const { return data_ + count; }
+};
+
+} // namespace
+
+TEST_CASE("hardened span") {
+    int values[4]{1, 2, 3, 4};
+    span<int> s(values, 2);
+    span<int> none(values, 0);
+    CHECK(!traps([&] { use(s[1]); }));
+    CHECK(traps([&] { use(s[2]); }));
+    CHECK(traps([&] { use(none.front()); }));
+    CHECK(traps([&] { use(none.back()); }));
+    CHECK(!traps([&] { use(s.first(2)); }));
+    CHECK(traps([&] { use(s.first(3)); }));
+    CHECK(traps([&] { use(s.last(3)); }));
+    CHECK(traps([&] { use(s.first<3>()); }));
+    CHECK(traps([&] { use(s.last<3>()); }));
+    CHECK(!traps([&] { use(s.subspan(2)); }));
+    CHECK(traps([&] { use(s.subspan(3)); }));
+    CHECK(traps([&] { use(s.subspan(1, 2)); }));
+    CHECK(traps([&] { use(s.subspan<3>()); }));
+    CHECK(traps([&] { use(s.subspan<1, 2>()); }));
+    // A static extent which the source does not have
+    CHECK(traps([&] { use(span<int, 3>(values, 2)); }));
+    CHECK(traps([&] { use(span<int, 3>(values, values + 2)); }));
+    CHECK(traps([&] { use(span<int, 3>(s)); }));
+    vector<int> two_values(2, 0);
+    CHECK(traps([&] { use(span<int, 3>(two_values)); }));
+    CHECK(!traps([&] { use(span<int, 2>(s)); }));
+}
+
+TEST_CASE("hardened containers") {
+    array<int, 2> a{1, 2};
+    array<int, 0> empty_array{};
+    CHECK(!traps([&] { use(a[1]); }));
+    CHECK(traps([&] { use(a[2]); }));
+    CHECK(traps([&] { use(empty_array.front()); }));
+    CHECK(traps([&] { use(empty_array.back()); }));
+    CHECK(traps([&] { use(empty_array[0]); }));
+
+    vector<int> v;
+    v.reserve(4);
+    v.push_back(1);
+    CHECK(!traps([&] { use(v.back()); }));
+    CHECK(traps([&] { use(v[1]); }));
+    v.clear();
+    CHECK(traps([&] { use(v.front()); }));
+    CHECK(traps([&] { use(v.back()); }));
+    CHECK(traps([&] { v.pop_back(); }));
+    CHECK(v.empty());
+
+    string text = "ab";
+    CHECK(!traps([&] { use(text[2]); })); // the terminating character
+    CHECK(traps([&] { use(text[3]); }));
+    text.clear();
+    CHECK(traps([&] { use(text.front()); }));
+    CHECK(traps([&] { use(text.back()); }));
+    CHECK(traps([&] { text.pop_back(); }));
+
+    string_view view("abcd", 2);
+    CHECK(traps([&] { use(view[2]); }));
+    CHECK(traps([&] { view.remove_prefix(3); }));
+    CHECK(traps([&] { view.remove_suffix(3); }));
+    CHECK_EQ(view.size(), 2u);
+    view.remove_prefix(2);
+    CHECK(traps([&] { use(view.front()); }));
+    CHECK(traps([&] { use(view.back()); }));
+
+    bitset<4> bits;
+    CHECK(!traps([&] { use(bits[3]); }));
+    CHECK(traps([&] { use(bits[4]); }));
+
+    shared_ptr<int[]> dynamic(new int[2]{});
+    shared_ptr<int[2]> fixed(new int[2]{});
+    CHECK(traps([&] { use(dynamic[-1]); }));
+    CHECK(!traps([&] { use(fixed[1]); }));
+    CHECK(traps([&] { use(fixed[2]); }));
+}
+
+TEST_CASE("hardened iterators and views") {
+    int values[4]{1, 2, 3, 4};
+
+    counted_iterator<int *> last(values + 2, 0);
+    counted_iterator<int *> one(values, 1);
+    CHECK(traps([&] { use(counted_iterator<int *>(values, -1)); }));
+    CHECK(!traps([&] { use(*one); }));
+    CHECK(traps([&] { use(*last); }));
+    CHECK(traps([&] { use(one[1]); }));
+    CHECK(traps([&] { ++last; }));
+    CHECK(traps([&] { last++; }));
+    CHECK(traps([&] { one += 2; }));
+    CHECK(traps([&] { one -= -2; }));
+    CHECK(traps([&] { use(ranges::iter_move(last)); }));
+    CHECK(traps([&] { ranges::iter_swap(one, last); }));
+
+    using common = common_iterator<counted_iterator<int *>, default_sentinel_t>;
+    common end(default_sentinel);
+    common begin(counted_iterator<int *>(values, 1));
+    CHECK(!traps([&] { use(*begin); }));
+    CHECK(traps([&] { use(*end); }));
+    CHECK(traps([&] { use(end.operator->()); }));
+    CHECK(traps([&] { ++end; }));
+    CHECK(traps([&] { end++; }));
+    CHECK(traps([&] { use(ranges::iter_move(end)); }));
+    CHECK(traps([&] { ranges::iter_swap(begin, end); }));
+
+    two view{{}, values, 0};
+    CHECK(traps([&] { use(view.front()); }));
+    CHECK(traps([&] { use(view.back()); }));
+    view.count = 1;
+    CHECK(!traps([&] { use(view.back()); }));
+}

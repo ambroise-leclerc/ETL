@@ -39,6 +39,7 @@
 #include "iterator"
 #include "utility"
 
+#include "__etl/harden.h"
 #include "__etl/throw.h"
 
 #define __cpp_lib_array_constexpr 201811L
@@ -83,8 +84,14 @@ template <typename T, size_t N> struct array {
     constexpr size_type size() const noexcept { return N; }
     constexpr size_type max_size() const noexcept { return N; }
 
-    constexpr reference operator[](size_type n) { return __elems_[n]; }
-    constexpr const_reference operator[](size_type n) const { return __elems_[n]; }
+    constexpr reference operator[](size_type n) {
+        __ETL_HARDEN(n < N);
+        return __elems_[n];
+    }
+    constexpr const_reference operator[](size_type n) const {
+        __ETL_HARDEN(n < N);
+        return __elems_[n];
+    }
     constexpr reference at(size_type n) {
         if (n >= N)
             __etl::throw_out_of_range("array::at");
@@ -95,10 +102,22 @@ template <typename T, size_t N> struct array {
             __etl::throw_out_of_range("array::at");
         return __elems_[n];
     }
-    constexpr reference front() { return __elems_[0]; }
-    constexpr const_reference front() const { return __elems_[0]; }
-    constexpr reference back() { return __elems_[N - 1]; }
-    constexpr const_reference back() const { return __elems_[N - 1]; }
+    constexpr reference front() {
+        __ETL_HARDEN(!empty());
+        return __elems_[0];
+    }
+    constexpr const_reference front() const {
+        __ETL_HARDEN(!empty());
+        return __elems_[0];
+    }
+    constexpr reference back() {
+        __ETL_HARDEN(!empty());
+        return __elems_[N - 1];
+    }
+    constexpr const_reference back() const {
+        __ETL_HARDEN(!empty());
+        return __elems_[N - 1];
+    }
     constexpr T *data() noexcept { return __elems_; }
     constexpr const T *data() const noexcept { return __elems_; }
 };
@@ -140,14 +159,32 @@ template <typename T> struct array<T, 0> {
     constexpr size_type size() const noexcept { return 0; }
     constexpr size_type max_size() const noexcept { return 0; }
 
-    constexpr reference operator[](size_type) { __etl::throw_out_of_range("array<T, 0>"); }
-    constexpr const_reference operator[](size_type) const { __etl::throw_out_of_range("array<T, 0>"); }
+    constexpr reference operator[](size_type) {
+        __ETL_HARDEN(false);
+        __etl::throw_out_of_range("array<T, 0>");
+    }
+    constexpr const_reference operator[](size_type) const {
+        __ETL_HARDEN(false);
+        __etl::throw_out_of_range("array<T, 0>");
+    }
     constexpr reference at(size_type) { __etl::throw_out_of_range("array::at"); }
     constexpr const_reference at(size_type) const { __etl::throw_out_of_range("array::at"); }
-    constexpr reference front() { __etl::throw_out_of_range("array<T, 0>"); }
-    constexpr const_reference front() const { __etl::throw_out_of_range("array<T, 0>"); }
-    constexpr reference back() { __etl::throw_out_of_range("array<T, 0>"); }
-    constexpr const_reference back() const { __etl::throw_out_of_range("array<T, 0>"); }
+    constexpr reference front() {
+        __ETL_HARDEN(false);
+        __etl::throw_out_of_range("array<T, 0>");
+    }
+    constexpr const_reference front() const {
+        __ETL_HARDEN(false);
+        __etl::throw_out_of_range("array<T, 0>");
+    }
+    constexpr reference back() {
+        __ETL_HARDEN(false);
+        __etl::throw_out_of_range("array<T, 0>");
+    }
+    constexpr const_reference back() const {
+        __ETL_HARDEN(false);
+        __etl::throw_out_of_range("array<T, 0>");
+    }
     constexpr T *data() noexcept { return nullptr; }
     constexpr const T *data() const noexcept { return nullptr; }
 };
@@ -171,12 +208,10 @@ constexpr void swap(array<T, N> &x, array<T, N> &y) noexcept(noexcept(x.swap(y))
 
 // [array.creation]
 namespace __etl {
-template <typename T, size_t N, size_t... I>
-constexpr array<remove_cv_t<T>, N> to_array_copy(T (&a)[N], index_sequence<I...>) {
+template <typename T, size_t N, size_t... I> constexpr array<remove_cv_t<T>, N> to_array_copy(T (&a)[N], index_sequence<I...>) {
     return {{a[I]...}};
 }
-template <typename T, size_t N, size_t... I>
-constexpr array<remove_cv_t<T>, N> to_array_move(T (&a)[N], index_sequence<I...>) {
+template <typename T, size_t N, size_t... I> constexpr array<remove_cv_t<T>, N> to_array_move(T (&a)[N], index_sequence<I...>) {
     return {{std::move(a[I])...}};
 }
 } // namespace __etl

@@ -4,6 +4,7 @@
 // [range.dangling])
 
 #include "../utility"
+#include "harden.h"
 #include "iterator_counted.h"
 #include "iterator_operations.h"
 #include "pointer.h"
@@ -126,21 +127,25 @@ public:
     constexpr decltype(auto) front()
         requires forward_range<D>
     {
+        __ETL_HARDEN(!derived().empty());
         return *ranges::begin(derived());
     }
     constexpr decltype(auto) front() const
         requires forward_range<const D>
     {
+        __ETL_HARDEN(!derived().empty());
         return *ranges::begin(derived());
     }
     constexpr decltype(auto) back()
         requires bidirectional_range<D> && common_range<D>
     {
+        __ETL_HARDEN(!derived().empty());
         return *ranges::prev(ranges::end(derived()));
     }
     constexpr decltype(auto) back() const
         requires bidirectional_range<const D> && common_range<const D>
     {
+        __ETL_HARDEN(!derived().empty());
         return *ranges::prev(ranges::end(derived()));
     }
 

@@ -3,6 +3,7 @@
 // std::common_iterator ([iterators.common])
 
 #include "construct.h"
+#include "harden.h"
 #include "iterator_concepts.h"
 
 namespace std {
@@ -70,6 +71,7 @@ public:
     template <typename I2, typename S2>
         requires convertible_to<const I2 &, I> && convertible_to<const S2 &, S>
     constexpr common_iterator(const common_iterator<I2, S2> &x) {
+        __ETL_HARDEN(x.__index() != state::valueless);
         if (x.__index() == state::iterator)
             emplace_iterator(x.__iterator());
         else if (x.__index() == state::sentinel)
@@ -110,6 +112,7 @@ public:
         requires convertible_to<const I2 &, I> && convertible_to<const S2 &, S> && assignable_from<I &, const I2 &> &&
                  assignable_from<S &, const S2 &>
     constexpr common_iterator &operator=(const common_iterator<I2, S2> &x) {
+        __ETL_HARDEN(x.__index() != state::valueless);
         if (x.__index() == state::iterator) {
             if (index == state::iterator)
                 storage.iterator = x.__iterator();
@@ -137,16 +140,21 @@ public:
     = default;
     constexpr ~common_iterator() { reset(); }
 
-    constexpr decltype(auto) operator*() { return *storage.iterator; }
+    constexpr decltype(auto) operator*() {
+        __ETL_HARDEN(index == state::iterator);
+        return *storage.iterator;
+    }
     constexpr decltype(auto) operator*() const
         requires __etl::dereferenceable<const I>
     {
+        __ETL_HARDEN(index == state::iterator);
         return *storage.iterator;
     }
 
     constexpr auto operator->() const
         requires __etl::common_arrow<I>
     {
+        __ETL_HARDEN(index == state::iterator);
         if constexpr (is_pointer_v<I> || requires(const I &i) { i.operator->(); }) {
             return storage.iterator;
         } else if constexpr (is_reference_v<iter_reference_t<I>>) {
@@ -158,10 +166,12 @@ public:
     }
 
     constexpr common_iterator &operator++() {
+        __ETL_HARDEN(index == state::iterator);
         ++storage.iterator;
         return *this;
     }
     constexpr decltype(auto) operator++(int) {
+        __ETL_HARDEN(index == state::iterator);
         if constexpr (forward_iterator<I>) {
             common_iterator tmp = *this;
             ++*this;
@@ -183,6 +193,7 @@ public:
     template <typename I2, sentinel_for<I> S2>
         requires sentinel_for<S, I2>
     friend constexpr bool operator==(const common_iterator &x, const common_iterator<I2, S2> &y) {
+        __ETL_HARDEN(x.__index() != state::valueless && y.__index() != state::valueless);
         if (x.__index() == state::sentinel && y.__index() == state::sentinel)
             return true;
         if (x.__index() == state::sentinel)
@@ -198,6 +209,7 @@ public:
     template <sized_sentinel_for<I> I2, sized_sentinel_for<I> S2>
         requires sized_sentinel_for<S, I2>
     friend constexpr iter_difference_t<I2> operator-(const common_iterator &x, const common_iterator<I2, S2> &y) {
+        __ETL_HARDEN(x.__index() != state::valueless && y.__index() != state::valueless);
         if (x.__index() == state::sentinel)
             return y.__index() == state::sentinel ? 0 : x.__sentinel() - y.__iterator();
         return y.__index() == state::sentinel ? x.__iterator() - y.__sentinel() : x.__iterator() - y.__iterator();
@@ -207,11 +219,13 @@ public:
     iter_move(const common_iterator &i) noexcept(noexcept(ranges::iter_move(std::declval<const I &>())))
         requires input_iterator<I>
     {
+        __ETL_HARDEN(i.__index() == state::iterator);
         return ranges::iter_move(i.__iterator());
     }
     template <indirectly_swappable<I> I2, typename S2>
     friend constexpr void iter_swap(const common_iterator &x, const common_iterator<I2, S2> &y) noexcept(
         noexcept(ranges::iter_swap(std::declval<const I &>(), std::declval<const I2 &>()))) {
+        __ETL_HARDEN(x.__index() == state::iterator && y.__index() == state::iterator);
         ranges::iter_swap(x.__iterator(), y.__iterator());
     }
 
