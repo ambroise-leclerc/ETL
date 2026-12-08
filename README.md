@@ -362,6 +362,7 @@ handler, and the exception classes. A program links only what it references.
   the exception support does not fit in 4 KiB of flash.
 - **Exceptions do not work on AVR** with the pinned toolchain which provides `libsupc++` (#188): do not
   rely on `throw` / `catch`, nor on an exhausted `new` of the full profile.
+  The cause is in GCC: [docs/avr-exceptions.md](docs/avr-exceptions.md).
 
 **One heap per program.** `etl::FreeStore` manages the same memory as the C library heap, without
 knowing about it. A profile program uses either `new` / `malloc`, or the `etl::FreeStore` functions,

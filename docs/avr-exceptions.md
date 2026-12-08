@@ -1,0 +1,126 @@
+# Why C++ exceptions do not work on AVR
+
+Diagnosis of [#188](https://github.com/ambroise-leclerc/ETL/issues/188). The defect is in GCC, not in ETL: the
+program below fails without any ETL code.
+
+Observed with the modern-avr GCC 14.2.0 toolchain (the pinned one which provides `libsupc++`) on a simulated
+ATmega328P (simavr 1.6), not on hardware. The source references are those of GCC 14.3.0.
+
+## Cause
+
+AVR uses the setjmp/longjmp (SjLj) exception scheme. Its unwinder keeps pointers in `_Unwind_Word`, whose width is
+given by the target hook `TARGET_UNWIND_WORD_MODE`. The AVR back end does not define it, so the default applies: the
+mode of a register, 8 bits. `sizeof(_Unwind_Word)` is 1 while a pointer is 2 bytes wide.
+
+Two pointers are therefore truncated:
+
+1. **The handler frame is never recognised.** The first unwinding pass stores the address of the frame which has the
+   handler in `_Unwind_Exception::private_2`, an `_Unwind_Word`. The second pass compares it with the full address
+   (`libgcc/unwind.inc`, `uw_identify_context (context) == exc->private_2`). No frame matches.
+2. **The handler receives a wrong exception.** The personality routine passes the address of the exception to the
+   landing pad in `_Unwind_Word data[0]`. The compiled landing pad reads one byte and sign-extends it:
+
+   ```asm
+   ldd r24, Y+5          ; low byte of the pointer only
+   mov r0, r24
+   add r0, r0
+   sbc r25, r25          ; the high byte is made from the sign bit
+   ...
+   call __cxa_begin_catch
+   ```
+
+   A cleanup passes the same value to `_Unwind_SjLj_Resume`.
+
+## Evidence
+
+The reproducer:
+
+```cpp
+#include <avr/interrupt.h>
+#include <avr/io.h>
+#include <avr/sleep.h>
+
+// GPIOR0 is declared as the simavr console (see test/avr/sim_mcu.c)
+static void put(const char *s) {
+    while (*s)
+        GPIOR0 = *s++;
+    GPIOR0 = '\r';
+}
+
+[[gnu::noinline]] void thrower() {
+    put("throwing");
+    throw 42;
+}
+
+int main() {
+    try {
+        thrower();
+    } catch (int value) {
+        put(value == 42 ? "caught 42" : "caught a wrong value");
+    }
+    put("end");
+    cli();
+    sleep_mode();
+}
+```
+
+It prints `throwing` and never stops. Wrapping `__gxx_personality_sj0` (`-Wl,--wrap`) to log its calls shows:
+
+| Pass | `actions` received | Result |
+|---|---|---|
+| search | `_UA_SEARCH_PHASE` (1) | `_URC_HANDLER_FOUND` (6) |
+| cleanup, same frame | `_UA_CLEANUP_PHASE` (2), without `_UA_HANDLER_FRAME` (4) | `_URC_CONTINUE_UNWIND` (8) |
+
+The unwinder then reaches the end of the stack, and `__cxa_throw` calls `std::terminate`.
+
+## Proposed GCC fix
+
+**Not verified: no compiler has been built with it.** It gives AVR what msp430, rl78 and pru already do through the
+same hook.
+
+```diff
+--- a/gcc/config/avr/avr.cc
++++ b/gcc/config/avr/avr.cc
+@@
++/* Implement TARGET_UNWIND_WORD_MODE.  The default, word_mode, is QImode: the SjLj unwinder keeps pointers in
++   _Unwind_Word.  */
++
++static scalar_int_mode
++avr_unwind_word_mode (void)
++{
++  return HImode;
++}
++
++#undef TARGET_UNWIND_WORD_MODE
++#define TARGET_UNWIND_WORD_MODE avr_unwind_word_mode
++
+ struct gcc_target targetm = TARGET_INITIALIZER;
+```
+
+The hook changes the layout of `_Unwind_Exception` and of the SjLj function context: the compiler, `libgcc` and
+`libsupc++` must all be rebuilt together. Devices with more than 64 KiB of flash have not been considered.
+
+## Why ETL does not work around it
+
+The truncation is compiled into every landing pad, in user code as well. Restoring the pointer would need link-time
+wrappers around the personality routine and the `__cxa` functions, with global state which nested exceptions and
+interrupts would corrupt.
+
+## A second obstacle: the exception tables
+
+The default linker script leaves `.gcc_except_table` in flash, while the personality routine reads it from data
+memory. The simulator tests link with a copy of the default script which places the tables in `.data`
+(`cmake/AVRSim.cmake`). `ETL::StdFull` does not do it for its consumers; it is only useful once the compiler is
+fixed.
+
+## Until then
+
+Do not rely on `throw` / `catch` on AVR, nor on anything of the full profile which needs them: an exhausted `new`,
+`at()`, `std::exception_ptr`. Use the minimal profile, where a failed check calls `std::terminate`.
+
+To tell whether a toolchain is affected:
+
+```cpp
+#include <unwind.h>
+static_assert(sizeof(_Unwind_Word) >= sizeof(void *), "SjLj exceptions truncate pointers");
+```
