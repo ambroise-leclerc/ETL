@@ -391,6 +391,9 @@ public:
     constexpr void swap(inplace_vector &x) noexcept(N == 0 ||
                                                     (is_nothrow_swappable_v<T> && is_nothrow_move_constructible_v<T>)) {
         if constexpr (N != 0) {
+            // Exchanging an element with itself may move it onto itself
+            if (this == __builtin_addressof(x))
+                return;
             inplace_vector &shorter = size() < x.size() ? *this : x;
             inplace_vector &longer = size() < x.size() ? x : *this;
             const size_type common = shorter.size();

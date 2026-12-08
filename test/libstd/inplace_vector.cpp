@@ -375,6 +375,29 @@ TEST_CASE("inplace_vector of move-only and non default constructible elements") 
     CHECK(holds(n, {0, 1, 2, 5}));
 }
 
+// A move assignment onto itself empties this element
+struct forgets {
+    int value;
+    forgets &operator=(forgets &&other) noexcept {
+        const int moved = other.value;
+        other.value = 0;
+        value = moved;
+        if (this == &other)
+            value = 0;
+        return *this;
+    }
+    forgets(forgets &&) = default;
+    explicit forgets(int v) : value(v) {}
+};
+
+TEST_CASE("inplace_vector swapped with itself") {
+    inplace_vector<forgets, 2> v;
+    v.emplace_back(5);
+    v.swap(v);
+    CHECK_EQ(v.size(), 1u);
+    CHECK_EQ(v[0].value, 5);
+}
+
 TEST_CASE("inplace_vector comparisons") {
     ints a{1, 2}, b{1, 3}, c{1, 2, 0};
     CHECK(a == a && a != b && a < b && a < c && b > c);
