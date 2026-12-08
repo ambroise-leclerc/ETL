@@ -46,7 +46,7 @@ public:
     constexpr counted_iterator()
         requires default_initializable<I>
     = default;
-    constexpr counted_iterator(I x, iter_difference_t<I> n) : current(std::move(x)), length(n) { __ETL_HARDEN(n >= 0); }
+    constexpr counted_iterator(I x, iter_difference_t<I> n) : current((__ETL_HARDEN(n >= 0), std::move(x))), length(n) {}
     template <typename I2>
         requires convertible_to<const I2 &, I>
     constexpr counted_iterator(const counted_iterator<I2> &x) : current(x.base()), length(x.count()) {}
