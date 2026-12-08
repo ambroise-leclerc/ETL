@@ -15,11 +15,11 @@ namespace std {
 // other processors, a program which runs without a debugger usually ends here
 inline void breakpoint() noexcept {
 #if defined(__AVR__)
-    asm volatile("break");
+    asm volatile("break"); // NOLINT(portability-no-assembler,hicpp-no-assembler)
 #elif defined(__x86_64__) || defined(__i386__)
-    asm volatile("int3");
+    asm volatile("int3"); // NOLINT(portability-no-assembler,hicpp-no-assembler)
 #elif defined(__aarch64__)
-    asm volatile("brk #0");
+    asm volatile("brk #0"); // NOLINT(portability-no-assembler,hicpp-no-assembler)
 #else
     __builtin_trap();
 #endif
