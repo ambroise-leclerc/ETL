@@ -1,7 +1,7 @@
 // <optional> ([optional]): construction, assignment and lifetimes, observers, monadic operations, comparisons, hash,
 // and in C++26 the range support and optional<T&>
-// The tests access engaged optionals which clang-tidy cannot prove so, and read moved-from ones on purpose
-// NOLINTBEGIN(bugprone-unchecked-optional-access,bugprone-use-after-move,clang-analyzer-cplusplus.Move)
+// The tests access engaged optionals which clang-tidy cannot prove so, read moved-from ones and copy on purpose
+// NOLINTBEGIN(bugprone-unchecked-optional-access,bugprone-use-after-move,clang-analyzer-cplusplus.Move,performance-use-std-move)
 #include "../libstd_harness/harness.h"
 
 #include <optional>
@@ -231,7 +231,8 @@ TEST_CASE("value throws on an empty optional") {
         static_cast<void>(none.value());
     } catch (const bad_optional_access &error) { thrown = error.what() != nullptr; }
     CHECK(thrown);
-    CHECK_EQ(optional<int>(2).value(), 2);
+    optional<int> two(2); // value() of a temporary would be a reference to it
+    CHECK_EQ(two.value(), 2);
 }
 #endif
-// NOLINTEND(bugprone-unchecked-optional-access,bugprone-use-after-move,clang-analyzer-cplusplus.Move)
+// NOLINTEND(bugprone-unchecked-optional-access,bugprone-use-after-move,clang-analyzer-cplusplus.Move,performance-use-std-move)
