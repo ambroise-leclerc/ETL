@@ -76,8 +76,8 @@ avr-g++ -mmcu=atmega328p -nostartfiles -nostdlib -Wl,--verbose -o /dev/null 2>/d
     sed -n '/^====/,/^====/p' | sed '1d;$d' |
     sed 's/_edata = \. ;/*(.gcc_except_table .gcc_except_table.*)\n    _edata = . ;/' > eh.ld
 avr-gcc -mmcu=atmega328p -Os -DF_CPU=16000000UL -DETL_SIM_MCU='"atmega328p"' -I$SIMAVR -c test/avr/sim_mcu.c
-avr-g++ -mmcu=atmega328p -Os -fexceptions eh.cpp sim_mcu.o -lsupc++ -o eh.elf \
-    -Wl,--undefined=_mmcu -Wl,--section-start=.mmcu=0x910000 -Wl,-T,eh.ld
+avr-g++ -mmcu=atmega328p -Os -fexceptions -ffunction-sections -fdata-sections eh.cpp sim_mcu.o -lsupc++ -o eh.elf \
+    -Wl,--gc-sections -Wl,--undefined=_mmcu -Wl,--section-start=.mmcu=0x910000 -Wl,-T,eh.ld
 simavr -m atmega328p -f 16000000 eh.elf
 ```
 
@@ -107,7 +107,10 @@ configured with `--enable-libstdcxx`. On a simulated ATmega328P, linked with `--
 | the reproducer above | never stops | `caught 42` |
 | destructors, catch by base class, rethrow | stops responding after the destructors | all handlers and destructors run |
 | `test/avr/std/exception_rtti.cpp`, full profile | disabled | passes, 6 checks |
-| exhaustion checks of `test/avr/std/allocation.cpp`, full profile | skipped | pass with a larger heap margin, see below |
+| exhaustion checks of `test/avr/std/allocation.cpp`, full profile ¹ | not run | pass with a larger heap margin, see below |
+
+¹ The test excludes these checks from the full profile: the exclusion was removed, and `__malloc_margin` set in the
+test, for this experiment only.
 
 The other simulator tests of the repository pass with the patched compiler too. Nothing was run on hardware.
 
