@@ -6,6 +6,7 @@
 #include <array>
 #include <bitset>
 #include <iterator>
+#include <limits>
 #include <memory>
 #include <ranges>
 #include <span>
@@ -156,6 +157,10 @@ TEST_CASE("hardened iterators and views") {
     CHECK(traps([&] { last++; }));
     CHECK(traps([&] { one += 2; }));
     CHECK(traps([&] { one -= -2; }));
+    CHECK(traps([&] { one -= numeric_limits<ptrdiff_t>::min(); }));
+    CHECK(traps([&] { use(one + 2); }));
+    CHECK(traps([&] { use(one - -2); }));
+    CHECK(!traps([&] { use(one + 1); }));
     CHECK(traps([&] { use(ranges::iter_move(last)); }));
     CHECK(traps([&] { ranges::iter_swap(one, last); }));
 
