@@ -33255,6 +33255,198 @@
         "section": "span.syn",
         "url": "https://github.com/ambroise-leclerc/ETL/tree/master/libstd"
       }
+    },
+    {
+      "id": "ext.optional.optional",
+      "header": "<optional>",
+      "entity": "optional",
+      "status": "verified",
+      "profile": "both",
+      "feature_test_macro": {
+        "name": "__cpp_lib_optional",
+        "value": 202110
+      },
+      "source_paths": [
+        "libstd/include/c++/v1/optional"
+      ],
+      "test_paths": [
+        "test/libstd/optional.cpp",
+        "test/libstd_headers/core/optional.cpp"
+      ],
+      "notes": "ETL extension beyond the N4950 freestanding subset. Compared with N5046 clause by clause and tested by static assertions (GCC, Clang, avr-g++) and host tests; not run on a target. Without exceptions, value() is deleted.",
+      "normative_reference": {
+        "document": "ETL extension",
+        "section": "optional.optional",
+        "url": "https://github.com/ambroise-leclerc/ETL/tree/master/libstd"
+      }
+    },
+    {
+      "id": "ext.optional.nullopt-t",
+      "header": "<optional>",
+      "entity": "nullopt_t",
+      "status": "verified",
+      "profile": "both",
+      "feature_test_macro": {
+        "name": "__cpp_lib_optional",
+        "value": 202110
+      },
+      "source_paths": [
+        "libstd/include/c++/v1/optional"
+      ],
+      "test_paths": [
+        "test/libstd/optional.cpp",
+        "test/libstd_headers/core/optional.cpp"
+      ],
+      "notes": "ETL extension beyond the N4950 freestanding subset. Compared with N5046 clause by clause and tested by static assertions (GCC, Clang, avr-g++) and host tests; not run on a target.",
+      "normative_reference": {
+        "document": "ETL extension",
+        "section": "optional.nullopt",
+        "url": "https://github.com/ambroise-leclerc/ETL/tree/master/libstd"
+      }
+    },
+    {
+      "id": "ext.optional.nullopt",
+      "header": "<optional>",
+      "entity": "nullopt",
+      "status": "verified",
+      "profile": "both",
+      "feature_test_macro": {
+        "name": "__cpp_lib_optional",
+        "value": 202110
+      },
+      "source_paths": [
+        "libstd/include/c++/v1/optional"
+      ],
+      "test_paths": [
+        "test/libstd/optional.cpp",
+        "test/libstd_headers/core/optional.cpp"
+      ],
+      "notes": "ETL extension beyond the N4950 freestanding subset. Compared with N5046 clause by clause and tested by static assertions (GCC, Clang, avr-g++) and host tests; not run on a target.",
+      "normative_reference": {
+        "document": "ETL extension",
+        "section": "optional.nullopt",
+        "url": "https://github.com/ambroise-leclerc/ETL/tree/master/libstd"
+      }
+    },
+    {
+      "id": "ext.optional.bad-optional-access",
+      "header": "<optional>",
+      "entity": "bad_optional_access",
+      "status": "verified",
+      "profile": "both",
+      "feature_test_macro": {
+        "name": "__cpp_lib_optional",
+        "value": 202110
+      },
+      "source_paths": [
+        "libstd/include/c++/v1/optional"
+      ],
+      "test_paths": [
+        "test/libstd/optional.cpp",
+        "test/libstd_headers/core/optional.cpp"
+      ],
+      "notes": "ETL extension beyond the N4950 freestanding subset. Compared with N5046 clause by clause and tested by static assertions (GCC, Clang, avr-g++) and host tests; not run on a target.",
+      "normative_reference": {
+        "document": "ETL extension",
+        "section": "optional.bad.access",
+        "url": "https://github.com/ambroise-leclerc/ETL/tree/master/libstd"
+      }
+    },
+    {
+      "id": "ext.optional.make-optional",
+      "header": "<optional>",
+      "entity": "make_optional",
+      "status": "verified",
+      "profile": "both",
+      "feature_test_macro": {
+        "name": "__cpp_lib_optional",
+        "value": 202110
+      },
+      "source_paths": [
+        "libstd/include/c++/v1/optional"
+      ],
+      "test_paths": [
+        "test/libstd/optional.cpp",
+        "test/libstd_headers/core/optional.cpp"
+      ],
+      "notes": "ETL extension beyond the N4950 freestanding subset. Compared with N5046 clause by clause and tested by static assertions (GCC, Clang, avr-g++) and host tests; not run on a target.",
+      "normative_reference": {
+        "document": "ETL extension",
+        "section": "optional.specalg",
+        "url": "https://github.com/ambroise-leclerc/ETL/tree/master/libstd"
+      }
+    },
+    {
+      "id": "ext.optional.swap",
+      "header": "<optional>",
+      "entity": "swap",
+      "status": "verified",
+      "profile": "both",
+      "feature_test_macro": {
+        "name": "__cpp_lib_optional",
+        "value": 202110
+      },
+      "source_paths": [
+        "libstd/include/c++/v1/optional"
+      ],
+      "test_paths": [
+        "test/libstd/optional.cpp",
+        "test/libstd_headers/core/optional.cpp"
+      ],
+      "notes": "ETL extension beyond the N4950 freestanding subset. Compared with N5046 clause by clause and tested by static assertions (GCC, Clang, avr-g++) and host tests; not run on a target.",
+      "normative_reference": {
+        "document": "ETL extension",
+        "section": "optional.specalg",
+        "url": "https://github.com/ambroise-leclerc/ETL/tree/master/libstd"
+      }
+    },
+    {
+      "id": "ext.optional.operator-compare",
+      "header": "<optional>",
+      "entity": "optional comparison operators",
+      "status": "verified",
+      "profile": "both",
+      "feature_test_macro": {
+        "name": "__cpp_lib_optional",
+        "value": 202110
+      },
+      "source_paths": [
+        "libstd/include/c++/v1/optional"
+      ],
+      "test_paths": [
+        "test/libstd/optional.cpp",
+        "test/libstd_headers/core/optional.cpp"
+      ],
+      "notes": "ETL extension beyond the N4950 freestanding subset. Compared with N5046 clause by clause and tested by static assertions (GCC, Clang, avr-g++) and host tests; not run on a target.",
+      "normative_reference": {
+        "document": "ETL extension",
+        "section": "optional.relops",
+        "url": "https://github.com/ambroise-leclerc/ETL/tree/master/libstd"
+      }
+    },
+    {
+      "id": "ext.optional.hash",
+      "header": "<optional>",
+      "entity": "hash<optional<T>>",
+      "status": "verified",
+      "profile": "both",
+      "feature_test_macro": {
+        "name": "__cpp_lib_optional",
+        "value": 202110
+      },
+      "source_paths": [
+        "libstd/include/c++/v1/optional"
+      ],
+      "test_paths": [
+        "test/libstd/optional.cpp",
+        "test/libstd_headers/core/optional.cpp"
+      ],
+      "notes": "ETL extension beyond the N4950 freestanding subset. Compared with N5046 clause by clause and tested by static assertions (GCC, Clang, avr-g++) and host tests; not run on a target.",
+      "normative_reference": {
+        "document": "ETL extension",
+        "section": "optional.hash",
+        "url": "https://github.com/ambroise-leclerc/ETL/tree/master/libstd"
+      }
     }
   ]
 }
