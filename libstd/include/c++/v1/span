@@ -2,6 +2,7 @@
 /// @brief Views over contiguous sequences of objects ([views.span])
 #pragma once
 
+#include "__etl/iterator_access.h"
 #include "__etl/iterator_const.h"
 #include "__etl/iterator_reverse.h"
 #include "__etl/pointer.h"
