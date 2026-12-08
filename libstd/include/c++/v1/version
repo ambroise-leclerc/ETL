@@ -126,6 +126,7 @@
 #define __cpp_lib_ranges_contains 202207L
 #define __cpp_lib_ranges_enumerate 202302L
 #define __cpp_lib_ranges_find_last 202207L
+#define __cpp_lib_ranges_fold 202207L
 #define __cpp_lib_ranges_join_with 202202L
 #define __cpp_lib_ranges_repeat 202207L
 #define __cpp_lib_ranges_slide 202202L

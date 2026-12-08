@@ -107,6 +107,26 @@ constexpr bool folds() {
 }
 static_assert(folds());
 
+// The folds which start from an element: an empty optional for an empty range
+static_assert(__cpp_lib_ranges_fold == 202207L);
+// The optionals read here are engaged: constant evaluation would reject the access otherwise
+// NOLINTBEGIN(bugprone-unchecked-optional-access)
+constexpr bool folds_from_an_element() {
+    int a[4] = {1, 2, 3, 4};
+    auto digits = [](int acc, int v) { return acc * 10 + v; };
+    auto backwards = [](int v, int acc) { return acc * 10 + v; };
+    bool ok = *r::fold_left_first(a, digits) == 1234 && !r::fold_left_first(a, a, digits);
+    ok = ok && *r::fold_right_last(a, backwards) == 4321 && !r::fold_right_last(a, a, backwards);
+    ok = ok && *r::fold_right_last(a, a + 1, backwards) == 1 && *r::fold_left_first(a, a + 1, digits) == 1;
+    auto with = r::fold_left_first_with_iter(input{a}, end_at{a + 4}, [](long acc, int v) { return acc + v; });
+    // The result type is that of the function, not that of the elements
+    static_assert(is_same_v<decltype(with.value), std::optional<long>>);
+    auto none = r::fold_left_first_with_iter(input{a}, end_at{a}, digits);
+    return ok && with.in.p == a + 4 && *with.value == 10 && none.in.p == a && !none.value;
+}
+static_assert(folds_from_an_element());
+// NOLINTEND(bugprone-unchecked-optional-access)
+
 // Results over an rvalue range that is not borrowed are dangling
 struct owner {
     int v[3] = {1, 2, 3};

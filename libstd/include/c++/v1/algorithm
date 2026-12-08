@@ -37,6 +37,7 @@
 #include "initializer_list"
 
 #include "__etl/algorithm_binary.h"
+#include "__etl/algorithm_fold_first.h"
 #include "__etl/algorithm_heap.h"
 #include "__etl/algorithm_merge.h"
 #include "__etl/algorithm_minmax.h"
@@ -51,6 +52,7 @@
 #define __cpp_lib_ranges 202302L
 #define __cpp_lib_ranges_contains 202207L
 #define __cpp_lib_ranges_find_last 202207L
+#define __cpp_lib_ranges_fold 202207L
 #define __cpp_lib_ranges_starts_ends_with 202106L
 #define __cpp_lib_robust_nonmodifying_seq_ops 201304L
 #define __cpp_lib_sample 201603L
