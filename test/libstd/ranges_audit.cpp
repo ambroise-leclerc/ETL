@@ -144,6 +144,21 @@ using product = decltype(v::cartesian_product(declval<int (&)[2]>(), declval<int
 static_assert(noexcept(r::iter_move(declval<r::iterator_t<product> &>())));
 static_assert(noexcept(r::iter_swap(declval<r::iterator_t<product> &>(), declval<r::iterator_t<product> &>())));
 
+// A dereference which may throw makes the dereference of the transform iterators throwing too
+struct throwing_deref {
+    using value_type = int;
+    using difference_type = int;
+    int *p;
+    int &operator*() const noexcept(false);
+    throwing_deref &operator++();
+    throwing_deref operator++(int);
+    bool operator==(const throwing_deref &) const = default;
+};
+using throwing_range = r::subrange<throwing_deref>;
+static_assert(
+    !nothrow_dereference<decltype(v::zip_transform(nothrow_sum, declval<throwing_range>(), declval<throwing_range>()))>);
+static_assert(!nothrow_dereference<decltype(declval<throwing_range>() | v::adjacent_transform<2>(nothrow_sum))>);
+
 // [iterator.synopsis]: iter_common_reference_t is built on indirect-value-t, which follows the projections
 struct from_lvalue {
     operator long() const;

@@ -377,8 +377,9 @@ class zip_transform_view : public view_interface<zip_transform_view<F, Views...>
             requires Const && convertible_to<ziperator<false>, ziperator<Const>>
             : parent(i.parent), inner(std::move(i.inner)) {}
 
-        constexpr decltype(auto) operator*() const noexcept(
-            is_nothrow_invocable_v<__etl::maybe_const<Const, F> &, range_reference_t<__etl::maybe_const<Const, Views>>...>) {
+        constexpr decltype(auto) operator*() const
+            noexcept(noexcept(std::invoke(std::declval<__etl::maybe_const<Const, F> &>(),
+                                          *std::declval<const iterator_t<__etl::maybe_const<Const, Views>> &>()...))) {
             return apply_function([](const auto &i) -> decltype(auto) { return *i; });
         }
         constexpr iterator &operator++() {
@@ -540,9 +541,10 @@ template <typename T, size_t... I> struct repeated_tuple<T, index_sequence<I...>
 template <typename T, size_t N> using repeated_tuple_t = typename repeated_tuple<T, make_index_sequence<N>>::type;
 
 // f applied to the N elements of an array, as arguments
-template <typename F, typename T, size_t N> consteval bool nothrow_invocable_repeated() {
-    return []<size_t... I>(index_sequence<I...>) {
-        return is_nothrow_invocable_v<F, conditional_t<I == 0, T, T>...>;
+// noexcept(invoke(f, *i, ..., *i)), with N iterators of type I
+template <typename F, typename I, size_t N> consteval bool nothrow_invoke_dereferenced() {
+    return []<size_t... Is>(index_sequence<Is...>) {
+        return noexcept(std::invoke(std::declval<F>(), *std::declval<conditional_t<Is == 0, const I &, const I &>>()...));
     }(make_index_sequence<N>{});
 }
 
@@ -873,7 +875,7 @@ class adjacent_transform_view : public view_interface<adjacent_transform_view<V,
             : parent(i.parent), inner(std::move(i.inner)) {}
 
         constexpr decltype(auto) operator*() const
-            noexcept(__etl::nothrow_invocable_repeated<__etl::maybe_const<Const, F> &, range_reference_t<Base>, N>()) {
+            noexcept(__etl::nothrow_invoke_dereferenced<__etl::maybe_const<Const, F> &, iterator_t<Base>, N>()) {
             return __etl::apply_array<N>([&](const auto &...i) -> decltype(auto) { return std::invoke(*parent->fun_, *i...); },
                                          inner.__elements());
         }
