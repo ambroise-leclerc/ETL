@@ -122,6 +122,7 @@ public:
     constexpr counted_iterator operator+(iter_difference_t<I> n) const
         requires random_access_iterator<I>
     {
+        __ETL_HARDEN(n <= length); // before the base moves: the constructor would check too late
         return counted_iterator(current + n, length - n);
     }
     friend constexpr counted_iterator operator+(iter_difference_t<I> n, const counted_iterator &x)
@@ -140,6 +141,7 @@ public:
     constexpr counted_iterator operator-(iter_difference_t<I> n) const
         requires random_access_iterator<I>
     {
+        __ETL_HARDEN(n >= -length);
         return counted_iterator(current - n, length + n);
     }
     template <common_with<I> I2>
@@ -151,7 +153,7 @@ public:
     constexpr counted_iterator &operator-=(iter_difference_t<I> n)
         requires random_access_iterator<I>
     {
-        __ETL_HARDEN(-n <= length);
+        __ETL_HARDEN(n >= -length); // -n <= length, without the overflow of -n
         current -= n;
         length += n;
         return *this;
