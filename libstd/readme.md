@@ -37,7 +37,7 @@ Current classification:
 
 | Header family | Status | Notes |
 | --- | --- | --- |
-| `memory`, `utility`, `type_traits`, `cstddef`, `cstdint`, `limits`, `ratio`, `chrono`, `iterator`, `array`, `bitset`, `charconv`, `string`, `vector`, `functional`, `queue`, `string_view`, `exception`, `stdexcept`, `initializer_list`, `new`, `tuple`, `bit`, `compare`, `concepts`, `cstdarg`, `cstdlib` (freestanding part), `version`, `typeinfo`, `source_location`, `coroutine`, `atomic`, `thread`, `random`, `span` | Supported | These headers are part of the maintained embedded subset and are expected to stay usable under the current C++23 baseline. |
+| `memory`, `utility`, `type_traits`, `cstddef`, `cstdint`, `limits`, `ratio`, `chrono`, `iterator`, `array`, `bitset`, `charconv`, `string`, `vector`, `functional`, `queue`, `string_view`, `exception`, `stdexcept`, `initializer_list`, `new`, `tuple`, `bit`, `compare`, `concepts`, `cstdarg`, `cstdlib` (freestanding part), `version`, `typeinfo`, `source_location`, `coroutine`, `atomic`, `thread`, `random`, `span`, `inplace_vector` (C++26) | Supported | These headers are part of the maintained embedded subset and are expected to stay usable under the current C++23 baseline. |
 
 `<version>` defines the feature-test macros of complete facilities only. `<cstdlib>` provides the freestanding part: `size_t`, `NULL` and the termination functions. On AVR, a `stdlib.h` wrapper next to the canonical headers declares `abort` `noexcept` and adds `_Exit`, `quick_exit` and `at_quick_exit`, which the runtime defines. avr-libc `exit` runs the `atexit` functions before the destructors of static objects, not interleaved with them.
 
@@ -50,6 +50,8 @@ Shared ownership (`shared_ptr`, `weak_ptr`, `enable_shared_from_this`, `owner_le
 `<vector>` follows C++23 and allocates, without the `vector<bool>` specialization (declared, never defined) nor `std::pmr`. `max_size()` keeps sizes in bytes within `ptrdiff_t` (32767 bytes on AVR).
 
 Migrating from the former subset: `shared_ptr::unique()` is gone (use `use_count() == 1`), `reset(nullptr)` no longer compiles (use `reset()`), a `shared_ptr` built from a null raw pointer owns it (`use_count()` is 1), vector iterators are no longer raw pointers, growth copies the elements whose move may throw and starts at the needed size instead of `etl::Device::defaultBufferSize`, and `<vector>` no longer includes `<etl/ETLDevice.h>`.
+
+`<inplace_vector>` (C++26) never allocates. The functions which the draft marks freestanding-deleted are provided: without exceptions, exceeding the capacity or `at()` out of range calls `std::terminate`, so that code which must go on uses `try_push_back` or `try_emplace_back`. A constant expression accepts the element types which are trivially default constructible and trivially destructible; the others need the trivial unions of C++26, and `__cpp_lib_constexpr_inplace_vector` is only defined with them. Since `<optional>` is not provided, the header only declares what `try_push_back` returns: `nullopt` and `optional<T&>`, without `transform` and the comparisons other than with `nullopt`, `value()` being deleted.
 
 `<iterator>` follows C++23, without the stream iterators, which are not freestanding.
 

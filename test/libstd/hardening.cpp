@@ -5,6 +5,9 @@
 
 #include <array>
 #include <bitset>
+#if __cplusplus > 202302L
+#include <inplace_vector>
+#endif
 #include <iterator>
 #include <limits>
 #include <memory>
@@ -20,6 +23,7 @@
 static_assert(ETLSTD_HARDENED);
 #if __cplusplus > 202302L
 static_assert(__cpp_lib_hardened_array == 202502L);
+static_assert(__cpp_lib_hardened_inplace_vector == 202502L);
 static_assert(__cpp_lib_hardened_span == 202502L);
 static_assert(__cpp_lib_hardened_view_interface == 202506L);
 #endif
@@ -144,6 +148,36 @@ TEST_CASE("hardened containers") {
     CHECK(!traps([&] { use(fixed[1]); }));
     CHECK(traps([&] { use(fixed[2]); }));
 }
+
+#if __cplusplus > 202302L
+TEST_CASE("hardened inplace_vector") {
+    inplace_vector<int, 2> v{1};
+    CHECK(!traps([&] { use(v[0]); }));
+    CHECK(traps([&] { use(v[1]); }));
+    CHECK(traps([&] { use(as_const(v)[1]); }));
+    v.push_back(2);
+    CHECK(traps([&] { v.unchecked_push_back(3); }));
+    CHECK(traps([&] { v.unchecked_emplace_back(3); }));
+    CHECK_EQ(v.size(), 2u);
+    v.clear();
+    CHECK(traps([&] { use(v.front()); }));
+    CHECK(traps([&] { use(v.back()); }));
+    CHECK(traps([&] { use(as_const(v).front()); }));
+    CHECK(traps([&] { use(as_const(v).back()); }));
+    CHECK(traps([&] { v.pop_back(); }));
+    CHECK(v.empty());
+
+    inplace_vector<int, 0> none;
+    CHECK(traps([&] { use(none[0]); }));
+    CHECK(traps([&] { use(none.front()); }));
+    CHECK(traps([&] { none.pop_back(); }));
+
+    optional<int &> nothing;
+    CHECK(traps([&] { use(*nothing); }));
+    static int *address; // static: its own address goes to the sink
+    CHECK(traps([&] { use(address = nothing.operator->()); }));
+}
+#endif
 
 TEST_CASE("hardened iterators and views") {
     int values[4]{1, 2, 3, 4};
