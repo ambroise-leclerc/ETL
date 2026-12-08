@@ -43,7 +43,7 @@
 #define __cpp_lib_integer_comparison_functions 202002L
 #define __cpp_lib_to_underlying 202102L
 #define __cpp_lib_unreachable 202202L
-// Only with the compiler builtin: without it, observable_checkpoint() does not give the guarantee of the standard
+// std::observable_checkpoint, only with the compiler builtin
 #if __cplusplus > 202302L && defined(__has_builtin)
 #if __has_builtin(__builtin_observable_checkpoint)
 #define __cpp_lib_observable_checkpoint 202506L
@@ -152,16 +152,10 @@ template <typename T>
 
 [[noreturn]] inline void unreachable() { __builtin_unreachable(); }
 
-#if __cplusplus > 202302L
-// What the program did before the checkpoint stays observable, even if undefined behavior follows (P1494)
-inline void observable_checkpoint() noexcept {
-#if defined(__has_builtin) && __has_builtin(__builtin_observable_checkpoint)
-    __builtin_observable_checkpoint();
-#else
-    // Without the builtin: a compiler barrier, which the optimizer cannot move accesses to memory across
-    asm volatile("" : : : "memory"); // NOLINT(portability-no-assembler,hicpp-no-assembler)
-#endif
-}
+// What the program did before the checkpoint stays observable, even if undefined behavior follows (P1494). Only the
+// compiler can give that guarantee: without its builtin, the function is not declared
+#if defined(__cpp_lib_observable_checkpoint)
+inline void observable_checkpoint() noexcept { __builtin_observable_checkpoint(); }
 #endif
 
 // Compile-time integer sequences
