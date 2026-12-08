@@ -64,24 +64,23 @@ public:
     using const_reverse_iterator = std::const_iterator<reverse_iterator>;
     static constexpr size_type extent = Extent;
 
+    // Where there is a precondition, it is checked in the first member initializer: before anything is done with the
+    // arguments ([structure.specifications])
     constexpr span() noexcept
         requires(Extent == dynamic_extent || Extent == 0)
         : data_(nullptr), size_(0) {}
 
     template <contiguous_iterator It>
         requires __etl::span_element<remove_reference_t<iter_reference_t<It>>, element_type>
-    constexpr explicit(extent != dynamic_extent) span(It first, size_type count) : data_(std::to_address(first)), size_(count) {
-        if constexpr (extent != dynamic_extent)
-            __ETL_HARDEN(count == extent);
-    }
+    constexpr explicit(extent != dynamic_extent) span(It first, size_type count)
+        : data_((__ETL_HARDEN(extent == dynamic_extent || count == extent), std::to_address(first))), size_(count) {}
 
     template <contiguous_iterator It, sized_sentinel_for<It> End>
         requires __etl::span_element<remove_reference_t<iter_reference_t<It>>, element_type> && (!is_convertible_v<End, size_t>)
     constexpr explicit(extent != dynamic_extent) span(It first, End last) noexcept(noexcept(last - first))
-        : data_(std::to_address(first)), size_(static_cast<size_type>(last - first)) {
-        if constexpr (extent != dynamic_extent)
-            __ETL_HARDEN(static_cast<size_type>(last - first) == extent);
-    }
+        : data_((__ETL_HARDEN(extent == dynamic_extent || static_cast<size_type>(last - first) == extent),
+                 std::to_address(first))),
+          size_(static_cast<size_type>(last - first)) {}
 
     template <size_t N>
         requires(extent == dynamic_extent || N == extent)
@@ -101,10 +100,9 @@ public:
                     (ranges::borrowed_range<R> || is_const_v<element_type>) &&
                     __etl::span_element<remove_reference_t<ranges::range_reference_t<R>>, element_type>
     constexpr explicit(extent != dynamic_extent) span(R &&range)
-        : data_(ranges::data(range)), size_(static_cast<size_type>(ranges::size(range))) {
-        if constexpr (extent != dynamic_extent)
-            __ETL_HARDEN(static_cast<size_type>(ranges::size(range)) == extent);
-    }
+        : data_((__ETL_HARDEN(extent == dynamic_extent || static_cast<size_type>(ranges::size(range)) == extent),
+                 ranges::data(range))),
+          size_(static_cast<size_type>(ranges::size(range))) {}
 
     constexpr span(const span &) noexcept = default;
 
