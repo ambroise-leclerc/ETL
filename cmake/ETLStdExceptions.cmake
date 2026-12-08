@@ -13,6 +13,9 @@ endfunction()
 
 # The default linker script leaves the exception tables in a flash section of their own, while the personality routine
 # reads them from data memory: writes a copy of the default script which places them in .data.
+# The copy also serves the other devices of an installed package: the default script depends on the architecture only,
+# that of the multilib, and holds no memory size of a device. The compiler driver gives the data address on the command
+# line.
 function(etlstd_write_exception_linker_script path)
     execute_process(COMMAND "${CMAKE_CXX_COMPILER}" "-mmcu=${ETL_AVR_MCU}" -nostartfiles -nostdlib -Wl,--verbose
                             -o "${CMAKE_CURRENT_BINARY_DIR}/etlstd_script_probe.elf"
