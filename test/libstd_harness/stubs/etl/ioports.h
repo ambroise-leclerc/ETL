@@ -1,8 +1,7 @@
 // Test-only stand-in for <etl/ioports.h> in the isolated libstd executables.
 //
-// <thread> uses the delay members, but the real header pulls in the Mock device, which needs the host C++ library (<map>, ...).
-// The values mirror include/etl/architecture/ETLDevice_Mock.h; delayTicks only logs, without sleeping. Removing the dependency of libstd on ETL devices would make this
-// stub unnecessary.
+// The real header pulls in the Mock device, which needs the host C++ library (<map>, ...).
+// The values mirror include/etl/architecture/ETLDevice_Mock.h; delayTicks only logs, without sleeping.
 #pragma once
 
 #include <stddef.h>

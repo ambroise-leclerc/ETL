@@ -42,7 +42,11 @@ def main():
     parser.add_argument("--timeout", type=float, default=60)
     parser.add_argument("--vcd-signal")
     parser.add_argument("--vcd-values", help="comma-separated values the signal must take, in order")
+    parser.add_argument("--link-map", type=Path, help="fail when the link map mentions libstdc++")
     args = parser.parse_args()
+    if args.link_map and re.search(r"libstdc\+\+|GLIBCXX", args.link_map.read_text()):
+        print(f"{args.link_map} contains libstdc++", file=sys.stderr)
+        return 1
     with tempfile.TemporaryDirectory(prefix="etl-avr-sim-") as directory:
         try:
             result = subprocess.run([args.simavr, "-m", args.mcu, "-f", args.frequency.rstrip("UL"),

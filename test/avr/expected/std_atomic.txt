@@ -1,0 +1,4 @@
+[ok] the interrupt state is restored
+[ok] updates shared with an interrupt
+2 test cases, 11 checks, 0 failed
+PASS

@@ -1,7 +1,7 @@
 /// @file thread
 /// @data 13/06/2016 18:23:53
 /// @author Ambroise Leclerc
-/// @brief this header is part of the thread support library.
+/// @brief this_thread::sleep_for, when the program configures a clock (ETLSTD_CLOCK_FREQUENCY).
 //
 // Copyright (c) 2016, Ambroise Leclerc
 //   All rights reserved.
@@ -32,34 +32,9 @@
 //  POSSIBILITY OF SUCH DAMAGE.
 #pragma once
 
-#include <etl/ioports.h>
 #include "chrono"
+#include "compare"
 
-namespace std {
-namespace this_thread {
-
-using clock_cycles = chrono::duration<unsigned long, ratio<1, etl::Device::McuFrequency>>;
-
-/// Blocks the execution of the current thread for the specified sleepDuration with a 1 cycle resolution.
-/// Overload resolution picks this version whenever sleepDuration cannot bind to a mutable (non-const)
-/// lvalue reference, i.e. for rvalues such as literals (e.g. sleep_for(2ms)) and for const-qualified
-/// duration variables. On mock targets this goes through Device::delayTicks so tests can observe the
-/// requested cycle count.
-template <typename Rep, typename Period> constexpr void sleep_for(const chrono::duration<Rep, Period> &sleepDuration) {
-    etl::Device::delayTicks(chrono::duration_cast<clock_cycles>(sleepDuration).count());
-}
-
-/// Blocks the execution of the current thread for the specified sleepDuration with a 1 millisecond resolution.
-/// Overload resolution picks this version only when sleepDuration is passed as a mutable (non-const) lvalue,
-/// e.g. `auto d = 2ms; sleep_for(d);` — rvalues and const-qualified durations bind to the overload above
-/// instead. The duration is rounded to whole milliseconds and a small fixed loop overhead is compensated for.
-template <typename Rep, typename Period> void sleep_for(chrono::duration<Rep, Period> &sleepDuration) {
-    uint32_t nbMs = chrono::duration_cast<chrono::milliseconds>(sleepDuration).count();
-    const auto ticksPerMs = chrono::duration_cast<clock_cycles>(1ms).count() - (64 / etl::Device::architectureWidth);
-    for (auto count = nbMs; count > 0; count--) {
-        etl::Device::delayTicks(ticksPerMs);
-    }
-}
-
-} // namespace this_thread
-} // namespace std
+#if defined(ETLSTD_CLOCK_FREQUENCY)
+#include "__etl/sleep.h"
+#endif

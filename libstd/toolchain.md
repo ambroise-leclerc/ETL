@@ -15,6 +15,9 @@ The C++ ABI of the full profile (exceptions, RTTI, `dynamic_cast`, initializatio
 calls) comes from the `libsupc++.a` of the same GCC build as the compiler. ETLStd does not provide it,
 and does not extract it from `libstdc++.a`.
 
+**Known limitation:** exceptions do not work on AVR with the modern-avr 14.2.0 toolchain (#188). The
+default linker script also leaves `.gcc_except_table` in flash, where the unwinder does not read it.
+
 **Packaging requirement:** the toolchain installs `libsupc++.a` for each AVR multilib, so that
 `avr-g++ -mmcu=<mcu> -print-file-name=libsupc++.a` returns its path. The modern-avr 14.2.0 archive
 pinned in [`tools/avr_toolchains.json`](../tools/avr_toolchains.json) (`libsupcxx: true`) does; the
