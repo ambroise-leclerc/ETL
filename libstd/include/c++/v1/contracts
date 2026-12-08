@@ -1,0 +1,56 @@
+/// @file contracts
+/// @brief Reporting of contract violations ([support.contracts], P2900)
+//
+// Embedded Template Library
+// Copyright (c) 2026, Ambroise Leclerc
+//   All rights reserved. BSD license, see the LICENSE file of the repository.
+#pragma once
+
+// The types are declared in every language mode: the runtime, which defines the default handler, may be built
+// without contract support. Contract assertions themselves need a compiler which implements P2900 (GCC 16)
+#include "cstdint"
+#include "source_location"
+
+#if defined(__cpp_contracts) && __cpp_contracts >= 202502L
+#define __cpp_lib_contracts 202502L
+#endif
+
+namespace std {
+namespace contracts {
+
+enum class assertion_kind : uint16_t { pre = 1, post = 2, assert = 3 };
+enum class evaluation_semantic : uint16_t { ignore = 1, observe = 2, enforce = 3, quick_enforce = 4 };
+enum class detection_mode : uint16_t { predicate_false = 1, evaluation_exception = 2 };
+
+// The compiler creates the objects of this class: the members and their order are its ABI (GCC 16)
+class contract_violation {
+public:
+    contract_violation(const contract_violation &) = delete;
+    contract_violation &operator=(const contract_violation &) = delete;
+
+    const char *comment() const noexcept { return comment_; }
+    contracts::detection_mode detection_mode() const noexcept { return mode_; }
+    // Not in the standard: the name which the library of GCC 16 gives to detection_mode()
+    contracts::detection_mode mode() const noexcept { return mode_; }
+    bool is_terminating() const noexcept {
+        return semantic_ == evaluation_semantic::enforce || semantic_ == evaluation_semantic::quick_enforce;
+    }
+    assertion_kind kind() const noexcept { return kind_; }
+    source_location location() const noexcept { return source_location::__from(location_); }
+    evaluation_semantic semantic() const noexcept { return semantic_; }
+
+private:
+    [[maybe_unused]] uint16_t version_;
+    assertion_kind kind_;
+    evaluation_semantic semantic_;
+    contracts::detection_mode mode_;
+    const char *comment_;
+    const void *location_;
+    [[maybe_unused]] const void *extension_;
+};
+
+// Does nothing: ETLStd has no stream to report the violation to
+void invoke_default_contract_violation_handler(const contract_violation &) noexcept;
+
+} // namespace contracts
+} // namespace std

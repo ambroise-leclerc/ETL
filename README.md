@@ -134,6 +134,22 @@ Instrumentation and verification
 | `-DETL_ENABLE_HARDENING=ON` | checked standard-library preconditions and pattern-initialized automatic variables |
 | `-DETL_ENABLE_COVERAGE=ON` | gcov instrumentation |
 
+### Contracts
+
+With a compiler which implements P2900 (GCC 16) and `-std=c++26`, `pre`, `post` and `contract_assert` work with ETLStd: `<contracts>` describes a violation, and the runtime provides a weak `handle_contract_violation` which does nothing. Define your own to record or report violations. After an `enforce` violation, `std::terminate` reaches the panic hook of the platform.
+
+On a microcontroller, `-fcontract-evaluation-semantic=quick_enforce` gives the smallest code: no violation object, no handler.
+
+### Hardened ETLStd
+
+Define `ETLSTD_HARDENED=1` to check the hardened preconditions of the C++26 library (P3471) in the ETLStd headers: element access and views of `array`, `span`, `string`, `string_view`, `vector`, `inplace_vector`, `bitset`, `shared_ptr<T[]>`, `counted_iterator`, `common_iterator` and `view_interface`. `-DETL_ENABLE_HARDENING=ON` defines it for the host tests.
+
+- A violation terminates the program with `__builtin_trap()` (the quick-enforce semantic of contracts): no handler, no message. On AVR the trap calls `abort()`.
+- In a constant expression, a violation is a compilation error.
+- The checks work in C++23 and do not need the contract support of the compiler.
+- Define the macro for the whole program. Translation units which disagree break the one definition rule.
+- Without the macro the checks cost nothing: their predicates are not evaluated.
+
 A coverage report of the library headers, after running the `host-coverage` workflow (use the `gcov` of the compiler that built the tests):
 
 ```sh

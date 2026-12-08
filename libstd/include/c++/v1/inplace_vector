@@ -1,0 +1,524 @@
+/// @file inplace_vector
+/// @brief A vector of fixed capacity whose elements are stored in the object itself ([inplace.vector], C++26)
+//
+// Embedded Template Library
+// Copyright (c) 2026, Ambroise Leclerc
+//   All rights reserved. BSD license, see the LICENSE file of the repository.
+//
+// Nothing allocates. The functions which the draft marks freestanding-deleted are provided, with their hosted
+// behaviour: with exceptions they throw std::bad_alloc or std::out_of_range, without exceptions a failure calls
+// std::terminate. try_push_back, try_emplace_back and the unchecked functions never fail that way.
+//
+// A constant expression can use any element type which is trivially default constructible and trivially
+// destructible. For the other types it needs the trivial unions of C++26 (P3074).
+#pragma once
+
+#if __cplusplus > 202302L
+
+#include "compare"
+#include "cstddef"
+#include "cstdint"
+#include "initializer_list"
+#include "new"
+#include "type_traits"
+#include "utility"
+
+#include "__etl/algorithm_other.h"
+#include "__etl/construct.h"
+#include "__etl/container.h"
+#include "__etl/from_range.h"
+#include "__etl/harden.h"
+#include "__etl/iterator_access.h"
+#include "__etl/iterator_reverse.h"
+#include "__etl/optional_ref.h"
+#include "__etl/throw.h"
+#include "__etl/wrap_iterator.h"
+
+#define __cpp_lib_inplace_vector 202603L
+#if defined(__cpp_trivial_union) && __cpp_trivial_union >= 202502L
+#define __cpp_lib_constexpr_inplace_vector 202502L
+#endif
+
+namespace std {
+
+namespace __etl {
+
+[[noreturn]] inline void throw_bad_alloc() {
+#if defined(__cpp_exceptions)
+    throw ::std::bad_alloc();
+#else
+    ::std::terminate();
+#endif
+}
+
+// The elements. A plain array when creating and destroying them costs nothing: it is then usable in a constant
+// expression, where all of it has to be initialized. Otherwise a union, so that no element exists before it is added
+template <typename T, size_t N, bool = N == 0 || (is_trivially_default_constructible_v<T> && is_trivially_destructible_v<T>)>
+struct inplace_storage {
+    T elements[N];
+    constexpr inplace_storage() noexcept {
+        if consteval {
+            for (size_t i = 0; i < N; ++i)
+                std::construct_at(elements + i);
+        }
+    }
+    constexpr T *data() noexcept { return elements; }
+    constexpr const T *data() const noexcept { return elements; }
+};
+
+template <typename T, size_t N> struct inplace_storage<T, N, false> {
+    union {
+        T elements[N];
+    };
+    constexpr inplace_storage() noexcept {}
+    // Defaulted for the elements which are trivially copyable, deleted otherwise
+    inplace_storage(const inplace_storage &) = default;
+    inplace_storage(inplace_storage &&) = default;
+    inplace_storage &operator=(const inplace_storage &) = default;
+    inplace_storage &operator=(inplace_storage &&) = default;
+    constexpr ~inplace_storage()
+        requires is_trivially_destructible_v<T>
+    = default;
+    constexpr ~inplace_storage() {}
+    constexpr T *data() noexcept { return elements; }
+    constexpr const T *data() const noexcept { return elements; }
+};
+
+// No storage at all: inplace_vector<T, 0> is empty and trivial, whatever T is
+template <typename T> struct inplace_storage<T, 0, true> {
+    static constexpr T *data() noexcept { return nullptr; }
+};
+
+// The size, in the smallest type which holds the capacity: one byte for most vectors of a microcontroller
+template <size_t N> struct inplace_size {
+    using type = conditional_t<(N <= UINT8_MAX), uint8_t, conditional_t<(N <= UINT16_MAX), uint16_t, size_t>>;
+    type count = 0;
+    constexpr size_t get() const noexcept { return count; }
+    constexpr void set(size_t n) noexcept { count = static_cast<type>(n); }
+};
+template <> struct inplace_size<0> {
+    static constexpr size_t get() noexcept { return 0; }
+    static constexpr void set(size_t) noexcept {}
+};
+
+} // namespace __etl
+
+template <typename T, size_t N> class inplace_vector {
+    // The special members which are trivial ([inplace.vector.overview])
+    static constexpr bool trivial_copy = N == 0 || is_trivially_copy_constructible_v<T>;
+    static constexpr bool trivial_move = N == 0 || is_trivially_move_constructible_v<T>;
+    static constexpr bool trivial_destruction = N == 0 || is_trivially_destructible_v<T>;
+    static constexpr bool trivial_copy_assignment =
+        N == 0 || (is_trivially_destructible_v<T> && is_trivially_copy_constructible_v<T> && is_trivially_copy_assignable_v<T>);
+    static constexpr bool trivial_move_assignment =
+        N == 0 || (is_trivially_destructible_v<T> && is_trivially_move_constructible_v<T> && is_trivially_move_assignable_v<T>);
+
+public:
+    using value_type = T;
+    using pointer = T *;
+    using const_pointer = const T *;
+    using reference = value_type &;
+    using const_reference = const value_type &;
+    using size_type = size_t;
+    using difference_type = ptrdiff_t;
+    using iterator = __etl::wrap_iterator<T, inplace_vector>;
+    using const_iterator = __etl::wrap_iterator<const T, inplace_vector>;
+    using reverse_iterator = std::reverse_iterator<iterator>;
+    using const_reverse_iterator = std::reverse_iterator<const_iterator>;
+
+    // [inplace.vector.cons]
+    constexpr inplace_vector() noexcept
+        requires(N == 0)
+    = default;
+    // User-provided, so that inplace_vector<T, N>{} does not zero the whole storage first
+    constexpr inplace_vector() noexcept {} // NOLINT(modernize-use-equals-default)
+
+    // The delegated constructor has completed: if an element throws, the destructor releases what was built
+    constexpr explicit inplace_vector(size_type n) : inplace_vector() { resize(n); }
+    constexpr inplace_vector(size_type n, const T &value) : inplace_vector() { resize(n, value); }
+    template <__etl::legacy_input_iterator InputIt> constexpr inplace_vector(InputIt first, InputIt last) : inplace_vector() {
+        append(std::move(first), std::move(last));
+    }
+    template <__etl::container_compatible_range<T> R> constexpr inplace_vector(from_range_t, R &&rg) : inplace_vector() {
+        check_constant_size(rg);
+        append_range(std::forward<R>(rg));
+    }
+    constexpr inplace_vector(const inplace_vector &)
+        requires trivial_copy
+    = default;
+    constexpr inplace_vector(const inplace_vector &other) : inplace_vector() { append(other.begin(), other.end()); }
+    constexpr inplace_vector(inplace_vector &&)
+        requires trivial_move
+    = default;
+    constexpr inplace_vector(inplace_vector &&other) noexcept(N == 0 || is_nothrow_move_constructible_v<T>) : inplace_vector() {
+        for (size_type i = 0; i < other.size(); ++i)
+            construct_back(std::move(other.data()[i]));
+    }
+    constexpr inplace_vector(initializer_list<T> il) : inplace_vector() { append(il.begin(), il.end()); }
+
+    constexpr ~inplace_vector()
+        requires trivial_destruction
+    = default;
+    constexpr ~inplace_vector() { clear(); }
+
+    constexpr inplace_vector &operator=(const inplace_vector &)
+        requires trivial_copy_assignment
+    = default;
+    constexpr inplace_vector &operator=(const inplace_vector &other) {
+        if (__builtin_addressof(other) != this)
+            assign_elements(other.begin(), other.end());
+        return *this;
+    }
+    constexpr inplace_vector &operator=(inplace_vector &&)
+        requires trivial_move_assignment
+    = default;
+    constexpr inplace_vector &operator=(inplace_vector &&other) noexcept(N == 0 || (is_nothrow_move_assignable_v<T> &&
+                                                                                    is_nothrow_move_constructible_v<T>)) {
+        if (__builtin_addressof(other) != this) {
+            const size_type n = other.size();
+            const size_type common = n < size() ? n : size();
+            for (size_type i = 0; i < common; ++i)
+                data()[i] = std::move(other.data()[i]);
+            for (size_type i = common; i < n; ++i)
+                construct_back(std::move(other.data()[i]));
+            truncate(n);
+        }
+        return *this;
+    }
+    constexpr inplace_vector &operator=(initializer_list<T> il) {
+        assign(il.begin(), il.end());
+        return *this;
+    }
+
+    template <__etl::legacy_input_iterator InputIt> constexpr void assign(InputIt first, InputIt last) {
+        if constexpr (derived_from<typename iterator_traits<InputIt>::iterator_category, forward_iterator_tag>)
+            check_capacity(std::distance(first, last));
+        assign_elements(std::move(first), std::move(last));
+    }
+    template <__etl::container_compatible_range<T> R> constexpr void assign_range(R &&rg) {
+        static_assert(assignable_from<T &, ranges::range_reference_t<R>>, "assign_range: the elements are not assignable");
+        check_constant_size(rg);
+        if constexpr (ranges::sized_range<R>)
+            check_capacity(ranges::size(rg));
+        assign_elements(ranges::begin(rg), ranges::end(rg));
+    }
+    constexpr void assign(size_type n, const T &u) {
+        check_capacity(n);
+        const size_type common = n < size() ? n : size();
+        for (size_type i = 0; i < common; ++i)
+            data()[i] = u;
+        for (size_type i = common; i < n; ++i)
+            construct_back(u);
+        truncate(n);
+    }
+    constexpr void assign(initializer_list<T> il) { assign(il.begin(), il.end()); }
+
+    // iterators
+    constexpr iterator begin() noexcept { return iterator(data()); }
+    constexpr const_iterator begin() const noexcept { return const_iterator(data()); }
+    constexpr iterator end() noexcept { return iterator(data() + size()); }
+    constexpr const_iterator end() const noexcept { return const_iterator(data() + size()); }
+    constexpr reverse_iterator rbegin() noexcept { return reverse_iterator(end()); }
+    constexpr const_reverse_iterator rbegin() const noexcept { return const_reverse_iterator(end()); }
+    constexpr reverse_iterator rend() noexcept { return reverse_iterator(begin()); }
+    constexpr const_reverse_iterator rend() const noexcept { return const_reverse_iterator(begin()); }
+    constexpr const_iterator cbegin() const noexcept { return begin(); }
+    constexpr const_iterator cend() const noexcept { return end(); }
+    constexpr const_reverse_iterator crbegin() const noexcept { return rbegin(); }
+    constexpr const_reverse_iterator crend() const noexcept { return rend(); }
+
+    // [inplace.vector.capacity]
+    [[nodiscard]] constexpr bool empty() const noexcept { return size() == 0; }
+    constexpr size_type size() const noexcept { return size_.get(); }
+    static constexpr size_type max_size() noexcept { return N; }
+    static constexpr size_type capacity() noexcept { return N; }
+    constexpr void resize(size_type sz) {
+        check_capacity(sz);
+        if (sz <= size()) {
+            truncate(sz);
+            return;
+        }
+        truncation guard{*this, size()};
+        while (size() < sz)
+            construct_back();
+        guard.complete = true;
+    }
+    constexpr void resize(size_type sz, const T &c) {
+        check_capacity(sz);
+        if (sz <= size()) {
+            truncate(sz);
+            return;
+        }
+        truncation guard{*this, size()};
+        while (size() < sz)
+            construct_back(c);
+        guard.complete = true;
+    }
+    static constexpr void reserve(size_type n) { check_capacity(n); }
+    static constexpr void shrink_to_fit() noexcept {}
+
+    // element access
+    constexpr reference operator[](size_type n) {
+        __ETL_HARDEN(n < size());
+        return data()[n];
+    }
+    constexpr const_reference operator[](size_type n) const {
+        __ETL_HARDEN(n < size());
+        return data()[n];
+    }
+    constexpr reference at(size_type n) {
+        if (n >= size())
+            __etl::throw_out_of_range("inplace_vector::at");
+        return data()[n];
+    }
+    constexpr const_reference at(size_type n) const {
+        if (n >= size())
+            __etl::throw_out_of_range("inplace_vector::at");
+        return data()[n];
+    }
+    constexpr reference front() {
+        __ETL_HARDEN(!empty());
+        return data()[0];
+    }
+    constexpr const_reference front() const {
+        __ETL_HARDEN(!empty());
+        return data()[0];
+    }
+    constexpr reference back() {
+        __ETL_HARDEN(!empty());
+        return data()[size() - 1];
+    }
+    constexpr const_reference back() const {
+        __ETL_HARDEN(!empty());
+        return data()[size() - 1];
+    }
+
+    // [inplace.vector.data]
+    constexpr T *data() noexcept { return storage_.data(); }
+    constexpr const T *data() const noexcept { return storage_.data(); }
+
+    // [inplace.vector.modifiers]
+    template <typename... Args> constexpr reference emplace_back(Args &&...args) {
+        check_room();
+        return construct_back(std::forward<Args>(args)...);
+    }
+    constexpr reference push_back(const T &x) { return emplace_back(x); }
+    constexpr reference push_back(T &&x) { return emplace_back(std::move(x)); }
+    template <__etl::container_compatible_range<T> R> constexpr void append_range(R &&rg) {
+        if constexpr (ranges::sized_range<R>)
+            check_room(ranges::size(rg));
+        append(ranges::begin(rg), ranges::end(rg));
+    }
+    constexpr void pop_back() {
+        __ETL_HARDEN(!empty());
+        truncate(size() - 1);
+    }
+
+    template <typename... Args> constexpr optional<reference> try_emplace_back(Args &&...args) {
+        if (size() == N)
+            return nullopt;
+        return optional<reference>(in_place, construct_back(std::forward<Args>(args)...));
+    }
+    constexpr optional<reference> try_push_back(const T &x) { return try_emplace_back(x); }
+    constexpr optional<reference> try_push_back(T &&x) { return try_emplace_back(std::move(x)); }
+
+    // Equivalent to *try_emplace_back(...): hardened as the dereference of the optional is
+    template <typename... Args> constexpr reference unchecked_emplace_back(Args &&...args) {
+        __ETL_HARDEN(size() < capacity());
+        return construct_back(std::forward<Args>(args)...);
+    }
+    constexpr reference unchecked_push_back(const T &x) { return unchecked_emplace_back(x); }
+    constexpr reference unchecked_push_back(T &&x) { return unchecked_emplace_back(std::move(x)); }
+
+    template <typename... Args> constexpr iterator emplace(const_iterator position, Args &&...args) {
+        const size_type at = offset(position);
+        check_room();
+        if constexpr (N != 0) {
+            if (at == size()) {
+                construct_back(std::forward<Args>(args)...);
+            } else {
+                T value(std::forward<Args>(args)...); // args may refer to an element which moves
+                construct_back(std::move(data()[size() - 1]));
+                std::move_backward(data() + at, data() + size() - 2, data() + size() - 1);
+                data()[at] = std::move(value);
+            }
+        }
+        return iterator_at(at);
+    }
+    constexpr iterator insert(const_iterator position, const T &x) { return emplace(position, x); }
+    constexpr iterator insert(const_iterator position, T &&x) { return emplace(position, std::move(x)); }
+    // The new elements are appended, then rotated into place: x may be an element of *this, since appending moves none
+    constexpr iterator insert(const_iterator position, size_type n, const T &x) {
+        const size_type at = offset(position);
+        const size_type old = size();
+        check_room(n);
+        truncation guard{*this, old};
+        for (size_type i = 0; i < n; ++i)
+            construct_back(x);
+        guard.complete = true;
+        return rotate_into_place(at, old);
+    }
+    template <__etl::legacy_input_iterator InputIt>
+    constexpr iterator insert(const_iterator position, InputIt first, InputIt last) {
+        const size_type at = offset(position);
+        const size_type old = size();
+        if constexpr (derived_from<typename iterator_traits<InputIt>::iterator_category, forward_iterator_tag>)
+            check_room(std::distance(first, last));
+        append(std::move(first), std::move(last));
+        return rotate_into_place(at, old);
+    }
+    template <__etl::container_compatible_range<T> R> constexpr iterator insert_range(const_iterator position, R &&rg) {
+        const size_type at = offset(position);
+        const size_type old = size();
+        append_range(std::forward<R>(rg));
+        return rotate_into_place(at, old);
+    }
+    constexpr iterator insert(const_iterator position, initializer_list<T> il) {
+        return insert(position, il.begin(), il.end());
+    }
+
+    constexpr iterator erase(const_iterator position) { return erase(position, position + 1); }
+    constexpr iterator erase(const_iterator first, const_iterator last) {
+        const size_type at = offset(first);
+        const auto n = static_cast<size_type>(last - first);
+        if (n != 0) {
+            std::move(data() + at + n, data() + size(), data() + at);
+            truncate(size() - n);
+        }
+        return iterator_at(at);
+    }
+
+    constexpr void swap(inplace_vector &x) noexcept(N == 0 ||
+                                                    (is_nothrow_swappable_v<T> && is_nothrow_move_constructible_v<T>)) {
+        if constexpr (N != 0) {
+            // Exchanging an element with itself may move it onto itself
+            if (this == __builtin_addressof(x))
+                return;
+            inplace_vector &shorter = size() < x.size() ? *this : x;
+            inplace_vector &longer = size() < x.size() ? x : *this;
+            const size_type common = shorter.size();
+            const size_type n = longer.size();
+            std::swap_ranges(shorter.data(), shorter.data() + common, longer.data());
+            for (size_type i = common; i < n; ++i)
+                shorter.construct_back(std::move(longer.data()[i]));
+            longer.truncate(common);
+        }
+    }
+    constexpr void clear() noexcept { truncate(0); }
+
+    friend constexpr bool operator==(const inplace_vector &x, const inplace_vector &y) {
+        return x.size() == y.size() && std::equal(x.begin(), x.end(), y.begin());
+    }
+    friend constexpr auto operator<=>(const inplace_vector &x, const inplace_vector &y)
+        requires requires(const T t) { __etl::synth_three_way{}(t, t); }
+    {
+        return std::lexicographical_compare_three_way(x.begin(), x.end(), y.begin(), y.end(), __etl::synth_three_way{});
+    }
+    friend constexpr void swap(inplace_vector &x, inplace_vector &y) noexcept(N == 0 || (is_nothrow_swappable_v<T> &&
+                                                                                         is_nothrow_move_constructible_v<T>)) {
+        x.swap(y);
+    }
+
+private:
+    // Destroys the elements appended since it was created, unless complete
+    struct truncation {
+        inplace_vector &owner;
+        size_type size;
+        bool complete = false;
+        constexpr ~truncation() {
+            if (!complete)
+                owner.truncate(size);
+        }
+    };
+
+    // Counts of any integer type are compared before they are narrowed to size_type
+    template <typename Count> static constexpr void check_capacity(Count n) {
+        if (static_cast<unsigned long long>(n) > static_cast<unsigned long long>(N))
+            __etl::throw_bad_alloc();
+    }
+    template <typename Count> constexpr void check_room(Count n) const {
+        if (static_cast<unsigned long long>(n) > static_cast<unsigned long long>(N - size()))
+            __etl::throw_bad_alloc();
+    }
+    constexpr void check_room() const {
+        if (size() == N)
+            __etl::throw_bad_alloc();
+    }
+    // A size known at compile time which does not fit is an error of the program
+    template <typename R> static constexpr void check_constant_size(R &rg) {
+        if constexpr (ranges::sized_range<R &>) {
+            if constexpr (requires { typename integral_constant<int, (static_cast<void>(ranges::size(rg)), 0)>; })
+                static_assert(static_cast<unsigned long long>(ranges::size(rg)) <= N, "the range exceeds the capacity");
+        }
+    }
+
+    // There is room
+    template <typename... Args> constexpr reference construct_back(Args &&...args) {
+        if constexpr (N == 0) {
+            __builtin_unreachable();
+        } else {
+            T *added = std::construct_at(data() + size(), std::forward<Args>(args)...);
+            size_.set(size() + 1);
+            return *added;
+        }
+    }
+    // Destroys the elements from n on. Trivially destructible ones are left alone: in a constant expression the
+    // whole array must stay alive
+    constexpr void truncate(size_type n) noexcept {
+        if constexpr (is_trivially_destructible_v<T>) {
+            if (n < size())
+                size_.set(n);
+        } else {
+            while (size() > n) {
+                size_.set(size() - 1);
+                std::destroy_at(data() + size());
+            }
+        }
+    }
+    // All or nothing
+    template <typename It, typename Sentinel> constexpr void append(It first, Sentinel last) {
+        truncation guard{*this, size()};
+        for (; first != last; ++first) {
+            check_room();
+            construct_back(*first);
+        }
+        guard.complete = true;
+    }
+    template <typename It, typename Sentinel> constexpr void assign_elements(It first, Sentinel last) {
+        size_type i = 0;
+        for (; i < size() && first != last; ++i, static_cast<void>(++first))
+            data()[i] = *first;
+        truncate(i);
+        for (; first != last; ++first) {
+            check_room();
+            construct_back(*first);
+        }
+    }
+
+    constexpr size_type offset(const_iterator position) const noexcept { return static_cast<size_type>(position - cbegin()); }
+    constexpr iterator iterator_at(size_type n) noexcept { return iterator(data() + n); }
+    constexpr iterator rotate_into_place(size_type at, size_type old) {
+        std::rotate(data() + at, data() + old, data() + size());
+        return iterator_at(at);
+    }
+
+    [[no_unique_address]] __etl::inplace_storage<T, N> storage_;
+    [[no_unique_address]] __etl::inplace_size<N> size_;
+};
+
+// [inplace.vector.erasure]
+template <typename T, size_t N, typename Predicate>
+constexpr typename inplace_vector<T, N>::size_type erase_if(inplace_vector<T, N> &c, Predicate pred) {
+    auto it = std::remove_if(c.begin(), c.end(), pred);
+    const auto removed = static_cast<typename inplace_vector<T, N>::size_type>(c.end() - it);
+    c.erase(it, c.end());
+    return removed;
+}
+template <typename T, size_t N, typename U = T>
+constexpr typename inplace_vector<T, N>::size_type erase(inplace_vector<T, N> &c, const U &value) {
+    return std::erase_if(c, [&value](const T &element) -> bool { return element == value; });
+}
+
+} // namespace std
+
+#endif

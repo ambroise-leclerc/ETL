@@ -54,8 +54,7 @@ concept returnable_element = is_reference_v<T> || move_constructible<tuple_eleme
 template <typename Base, size_t N, bool = ranges::forward_range<Base>> struct elements_category {};
 template <typename Base, size_t N> struct elements_category<Base, N, true> {
     static consteval auto select() {
-        using std::get;
-        if constexpr (!is_lvalue_reference_v<decltype(get<N>(*std::declval<ranges::iterator_t<Base> &>()))>) {
+        if constexpr (!is_lvalue_reference_v<decltype(std::get<N>(*std::declval<ranges::iterator_t<Base> &>()))>) {
             return input_iterator_tag{};
         } else {
             using category = typename iterator_traits<ranges::iterator_t<Base>>::iterator_category;
@@ -744,12 +743,11 @@ class elements_view : public view_interface<elements_view<V, N>> {
         iterator_t<Base> current = iterator_t<Base>();
 
         static constexpr decltype(auto) element(const iterator_t<Base> &i) {
-            using std::get;
             if constexpr (is_reference_v<range_reference_t<Base>>) {
-                return get<N>(*i);
+                return std::get<N>(*i);
             } else {
                 using E = remove_cv_t<tuple_element_t<N, range_reference_t<Base>>>;
-                return static_cast<E>(get<N>(*i));
+                return static_cast<E>(std::get<N>(*i));
             }
         }
 
@@ -1018,6 +1016,8 @@ struct views_as_const : ranges::range_adaptor_closure<views_as_const> {
             return ranges::views::all(std::forward<R>(r));
         } else if constexpr (is_empty_view<T>) {
             return ranges::empty_view<const typename view_element<T>::type>{};
+        } else if constexpr (is_span_v<T>) {
+            return std::span<const typename T::element_type, T::extent>(std::forward<R>(r));
         } else if constexpr (constant_ref_view<U>) {
             using X = typename view_element<U>::type;
             return ranges::ref_view(static_cast<const X &>(ranges::views::all(std::forward<R>(r)).base()));

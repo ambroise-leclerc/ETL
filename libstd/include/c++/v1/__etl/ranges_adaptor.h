@@ -3,10 +3,10 @@
 // Range adaptor closures and the exposition-only helpers of the views ([range.adaptor.object], [range.move.wrap],
 // [range.nonprop.cache])
 
-#include "algorithm_core.h"
 #include "../concepts"
 #include "../functional"
 #include "../utility"
+#include "algorithm_core.h"
 #include "construct.h"
 #include "ranges_view.h"
 
@@ -53,6 +53,11 @@ template <typename C, typename D> struct composition : ranges::range_adaptor_clo
     constexpr decltype(auto) operator()(R &&r) && {
         return std::invoke(std::move(second), std::invoke(std::move(first), std::forward<R>(r)));
     }
+    template <typename R>
+        requires invocable<const C, R> && invocable<const D, invoke_result_t<const C, R>>
+    constexpr decltype(auto) operator()(R &&r) const && {
+        return std::invoke(std::move(second), std::invoke(std::move(first), std::forward<R>(r)));
+    }
 };
 
 template <typename R, typename C>
@@ -89,6 +94,11 @@ template <typename F> struct partial : ranges::range_adaptor_closure<partial<F>>
     constexpr decltype(auto) operator()(R &&r) && {
         return std::invoke(std::move(bound), std::forward<R>(r));
     }
+    template <typename R>
+        requires invocable<const F, R>
+    constexpr decltype(auto) operator()(R &&r) const && {
+        return std::invoke(std::move(bound), std::forward<R>(r));
+    }
 };
 
 template <typename Adaptor, typename... Args> constexpr auto bind_adaptor(Adaptor adaptor, Args &&...args) {
@@ -110,7 +120,7 @@ concept simple_view =
     same_as<ranges::sentinel_t<R>, ranges::sentinel_t<const R>>;
 
 template <typename I>
-concept has_arrow = input_iterator<I> && (is_pointer_v<I> || requires(const I i) { i.operator->(); });
+concept has_arrow = input_iterator<I> && (is_pointer_v<I> || requires(I i) { i.operator->(); });
 
 template <typename T> constexpr auto to_unsigned_like(T value) noexcept { return static_cast<make_unsigned_t<T>>(value); }
 

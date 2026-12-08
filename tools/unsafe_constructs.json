@@ -1,0 +1,113 @@
+{
+  "include/etl/architecture/ETLDevice_ATmega168A.h": {
+    "asm": 2
+  },
+  "include/etl/architecture/ETLDevice_ATmega168P.h": {
+    "asm": 2
+  },
+  "include/etl/architecture/ETLDevice_ATmega168PA.h": {
+    "asm": 2
+  },
+  "include/etl/architecture/ETLDevice_ATmega328.h": {
+    "asm": 2
+  },
+  "include/etl/architecture/ETLDevice_ATmega328P.h": {
+    "asm": 2
+  },
+  "include/etl/architecture/ETLDevice_ATmega32U4.h": {
+    "asm": 2
+  },
+  "include/etl/architecture/ETLDevice_ATmega48A.h": {
+    "asm": 2
+  },
+  "include/etl/architecture/ETLDevice_ATmega48PA.h": {
+    "asm": 2
+  },
+  "include/etl/architecture/ETLDevice_ATmega644A.h": {
+    "asm": 2
+  },
+  "include/etl/architecture/ETLDevice_ATmega644P.h": {
+    "asm": 2
+  },
+  "include/etl/architecture/ETLDevice_ATmega88A.h": {
+    "asm": 2
+  },
+  "include/etl/architecture/ETLDevice_ATmega88PA.h": {
+    "asm": 2
+  },
+  "include/etl/architecture/ETLDevice_ATtiny84.h": {
+    "asm": 2
+  },
+  "include/etl/drivers/gfx/win32gdi.hpp": {
+    "reinterpret_cast": 1
+  },
+  "include/etl/freestore.h": {
+    "reinterpret_cast": 9
+  },
+  "include/etl/interrupt.h": {
+    "asm": 3
+  },
+  "include/etl/interrupts.h": {
+    "asm": 2
+  },
+  "include/etl/metautils.h": {
+    "reinterpret_cast": 1
+  },
+  "libstd/include/c++/v1/__etl/atomic_core.h": {
+    "reinterpret_cast": 8,
+    "const_cast": 9,
+    "asm": 3
+  },
+  "libstd/include/c++/v1/__etl/construct.h": {
+    "const_cast": 1
+  },
+  "libstd/include/c++/v1/__etl/hash.h": {
+    "reinterpret_cast": 3
+  },
+  "libstd/include/c++/v1/__etl/iterator_concepts.h": {
+    "const_cast": 2
+  },
+  "libstd/include/c++/v1/__etl/pointer.h": {
+    "reinterpret_cast": 1,
+    "const_cast": 3,
+    "asm": 1
+  },
+  "libstd/include/c++/v1/__etl/ranges_access.h": {
+    "const_cast": 1
+  },
+  "libstd/include/c++/v1/__etl/ranges_function_objects.h": {
+    "reinterpret_cast": 2
+  },
+  "libstd/include/c++/v1/__etl/shared_ptr.h": {
+    "reinterpret_cast": 6,
+    "const_cast": 5
+  },
+  "libstd/include/c++/v1/compare": {
+    "reinterpret_cast": 2
+  },
+  "libstd/include/c++/v1/coroutine": {
+    "reinterpret_cast": 2,
+    "const_cast": 1
+  },
+  "libstd/include/c++/v1/debugging": {
+    "asm": 3
+  },
+  "libstd/include/c++/v1/span": {
+    "reinterpret_cast": 2
+  },
+  "libstd/include/c++/v1/string_view": {
+    "reinterpret_cast": 1
+  },
+  "libstd/include/c++/v1/typeinfo": {
+    "reinterpret_cast": 3
+  },
+  "libstd/src/platform/allocation.cpp": {
+    "reinterpret_cast": 2
+  },
+  "libstd/src/platform/critical.cpp": {
+    "asm": 1
+  },
+  "libstd/src/runtime/underscore_exit.cpp": {
+    "asm": 1
+  }
+}

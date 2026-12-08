@@ -43,6 +43,7 @@
 #include "__etl/char_traits.h"
 #include "__etl/container.h"
 #include "__etl/from_range.h"
+#include "__etl/harden.h"
 #include "__etl/hash.h"
 #include "__etl/throw.h"
 #include "__etl/wrap_iterator.h"
@@ -173,8 +174,9 @@ public:
         return assign(other.data(), other.size_);
     }
     // NOLINTNEXTLINE(bugprone-exception-escape): copies, so may throw, with unequal allocators which do not propagate
-    constexpr basic_string &operator=(basic_string &&other) noexcept(
-        alloc_traits::propagate_on_container_move_assignment::value || alloc_traits::is_always_equal::value) {
+    constexpr basic_string &
+    operator=(basic_string &&other) noexcept(alloc_traits::propagate_on_container_move_assignment::value ||
+                                             alloc_traits::is_always_equal::value) {
         if (this == &other)
             return *this;
         if constexpr (alloc_traits::propagate_on_container_move_assignment::value) {
@@ -264,8 +266,14 @@ public:
     [[nodiscard]] constexpr bool empty() const noexcept { return size_ == 0; }
 
     // [string.access]
-    constexpr const_reference operator[](size_type pos) const { return data()[pos]; }
-    constexpr reference operator[](size_type pos) { return raw()[pos]; }
+    constexpr const_reference operator[](size_type pos) const {
+        __ETL_HARDEN(pos <= size());
+        return data()[pos];
+    }
+    constexpr reference operator[](size_type pos) {
+        __ETL_HARDEN(pos <= size());
+        return raw()[pos];
+    }
     constexpr const_reference at(size_type n) const {
         if (n >= size_)
             __etl::throw_out_of_range("basic_string::at");
@@ -276,10 +284,22 @@ public:
             __etl::throw_out_of_range("basic_string::at");
         return raw()[n];
     }
-    constexpr const_reference front() const { return data()[0]; }
-    constexpr reference front() { return raw()[0]; }
-    constexpr const_reference back() const { return data()[size_ - 1]; }
-    constexpr reference back() { return raw()[size_ - 1]; }
+    constexpr const_reference front() const {
+        __ETL_HARDEN(!empty());
+        return data()[0];
+    }
+    constexpr reference front() {
+        __ETL_HARDEN(!empty());
+        return raw()[0];
+    }
+    constexpr const_reference back() const {
+        __ETL_HARDEN(!empty());
+        return data()[size_ - 1];
+    }
+    constexpr reference back() {
+        __ETL_HARDEN(!empty());
+        return raw()[size_ - 1];
+    }
 
     // [string.op.append]
     constexpr basic_string &operator+=(const basic_string &str) { return append(str); }
@@ -328,8 +348,8 @@ public:
 
     // [string.assign]
     constexpr basic_string &assign(const basic_string &str) { return *this = str; }
-    constexpr basic_string &assign(basic_string &&str) noexcept(
-        alloc_traits::propagate_on_container_move_assignment::value || alloc_traits::is_always_equal::value) {
+    constexpr basic_string &assign(basic_string &&str) noexcept(alloc_traits::propagate_on_container_move_assignment::value ||
+                                                                alloc_traits::is_always_equal::value) {
         return *this = std::move(str);
     }
     constexpr basic_string &assign(const basic_string &str, size_type pos, size_type n = npos) {
@@ -425,13 +445,17 @@ public:
         erase(pos, static_cast<size_type>(last - first));
         return begin() + static_cast<difference_type>(pos);
     }
-    constexpr void pop_back() { set_size(static_cast<size_type>(size_ - 1)); }
+    constexpr void pop_back() {
+        __ETL_HARDEN(!empty());
+        set_size(static_cast<size_type>(size_ - 1));
+    }
 
     // [string.replace]
     constexpr basic_string &replace(size_type pos1, size_type n1, const basic_string &str) {
         return replace(pos1, n1, str.data(), str.size_);
     }
-    constexpr basic_string &replace(size_type pos1, size_type n1, const basic_string &str, size_type pos2, size_type n2 = npos) {
+    constexpr basic_string &replace(size_type pos1, size_type n1, const basic_string &str, size_type pos2,
+                                    size_type n2 = npos) {
         str.check(pos2);
         return replace(pos1, n1, str.data() + pos2, str.limit(pos2, n2));
     }
@@ -491,9 +515,7 @@ public:
         return replace(i1, i2, il.begin(), static_cast<size_type>(il.size()));
     }
 
-    constexpr size_type copy(CharT *s, size_type n, size_type pos = 0) const {
-        return narrow(view().copy(s, n, pos));
-    }
+    constexpr size_type copy(CharT *s, size_type n, size_type pos = 0) const { return narrow(view().copy(s, n, pos)); }
 
     constexpr void swap(basic_string &other) noexcept(alloc_traits::propagate_on_container_swap::value ||
                                                       alloc_traits::is_always_equal::value) {
@@ -516,8 +538,9 @@ public:
 
 #define __ETL_STRING_SEARCH(NAME, DEFAULT)                                                                                     \
     template <__etl::string_view_like<view_type, CharT> T>                                                                     \
-    constexpr size_type NAME(const T &t, size_type pos = DEFAULT) const noexcept(is_nothrow_convertible_v<const T &, view_type>) { \
-        return found(view().NAME(as_view(t), pos));                                                                          \
+    constexpr size_type NAME(const T &t, size_type pos = DEFAULT)                                                              \
+        const noexcept(is_nothrow_convertible_v<const T &, view_type>) {                                                       \
+        return found(view().NAME(as_view(t), pos));                                                                            \
     }                                                                                                                          \
     constexpr size_type NAME(const basic_string &str, size_type pos = DEFAULT) const noexcept {                                \
         return found(view().NAME(str.view(), pos));                                                                            \
@@ -573,7 +596,8 @@ public:
 
 private:
     // The standard initializes the view by implicit conversion, which may differ from the range constructor
-    template <typename T> static constexpr view_type as_view(const T &t) noexcept(is_nothrow_convertible_v<const T &, view_type>) {
+    template <typename T>
+    static constexpr view_type as_view(const T &t) noexcept(is_nothrow_convertible_v<const T &, view_type>) {
         return t;
     }
     // used + n, checked before n is converted to size_type, which may be narrower
@@ -652,8 +676,7 @@ private:
     }
     // Replaces [pos, pos + n1) by the n2 characters written by fill. in_place says that fill may
     // write in the current buffer after the suffix has moved.
-    template <typename Fill>
-    constexpr void splice(size_type pos, size_type n1, size_type n2, bool in_place, Fill fill) {
+    template <typename Fill> constexpr void splice(size_type pos, size_type n1, size_type n2, bool in_place, Fill fill) {
         const auto kept = static_cast<size_type>(size_ - n1);
         const size_type maximum = max_size();
         if (n2 > static_cast<size_type>(maximum - kept))
@@ -737,7 +760,8 @@ basic_string(basic_string_view<CharT, Traits>, typename allocator_traits<Allocat
 // [string.op.plus]
 namespace __etl {
 template <typename String, typename CharT>
-constexpr String concatenate(const CharT *a, size_t na, const CharT *b, size_t nb, const typename String::allocator_type &alloc) {
+constexpr String concatenate(const CharT *a, size_t na, const CharT *b, size_t nb,
+                             const typename String::allocator_type &alloc) {
     String result(allocator_traits<typename String::allocator_type>::select_on_container_copy_construction(alloc));
     if (na > result.max_size() || nb > result.max_size() - na)
         throw_length_error("basic_string");

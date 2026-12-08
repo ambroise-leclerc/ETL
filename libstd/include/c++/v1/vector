@@ -18,6 +18,7 @@
 
 #include "__etl/container.h"
 #include "__etl/from_range.h"
+#include "__etl/harden.h"
 #include "__etl/throw.h"
 #include "__etl/wrap_iterator.h"
 
@@ -230,8 +231,14 @@ public:
     }
 
     // element access
-    constexpr reference operator[](size_type n) { return raw()[n]; }
-    constexpr const_reference operator[](size_type n) const { return raw()[n]; }
+    constexpr reference operator[](size_type n) {
+        __ETL_HARDEN(n < size());
+        return raw()[n];
+    }
+    constexpr const_reference operator[](size_type n) const {
+        __ETL_HARDEN(n < size());
+        return raw()[n];
+    }
     constexpr reference at(size_type n) {
         if (n >= size_)
             __etl::throw_out_of_range("vector::at");
@@ -242,10 +249,22 @@ public:
             __etl::throw_out_of_range("vector::at");
         return raw()[n];
     }
-    constexpr reference front() { return raw()[0]; }
-    constexpr const_reference front() const { return raw()[0]; }
-    constexpr reference back() { return raw()[size_ - 1]; }
-    constexpr const_reference back() const { return raw()[size_ - 1]; }
+    constexpr reference front() {
+        __ETL_HARDEN(!empty());
+        return raw()[0];
+    }
+    constexpr const_reference front() const {
+        __ETL_HARDEN(!empty());
+        return raw()[0];
+    }
+    constexpr reference back() {
+        __ETL_HARDEN(!empty());
+        return raw()[size_ - 1];
+    }
+    constexpr const_reference back() const {
+        __ETL_HARDEN(!empty());
+        return raw()[size_ - 1];
+    }
 
     // [vector.data]
     constexpr T *data() noexcept { return raw(); }
@@ -279,7 +298,10 @@ public:
             guard.complete = true;
         }
     }
-    constexpr void pop_back() { truncate(static_cast<size_type>(size_ - 1)); }
+    constexpr void pop_back() {
+        __ETL_HARDEN(!empty());
+        truncate(static_cast<size_type>(size_ - 1));
+    }
 
     template <typename... Args> constexpr iterator emplace(const_iterator position, Args &&...args) {
         const size_type at = offset(position);

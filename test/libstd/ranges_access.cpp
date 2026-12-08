@@ -18,9 +18,8 @@ static_assert(__cpp_lib_ranges_repeat == 202207L);
 static_assert(__cpp_lib_ranges_stride == 202207L);
 static_assert(__cpp_lib_ranges_to_container == 202202L);
 static_assert(__cpp_lib_ranges_zip == 202110L);
-#if defined(__cpp_lib_ranges)
-#error "views::counted does not give a std::span yet"
-#endif
+static_assert(__cpp_lib_ranges == 202302L);
+static_assert(__cpp_lib_ranges_slide == 202202L);
 
 namespace {
 
@@ -48,8 +47,9 @@ static_assert(r::constant_range<const container> && !r::constant_range<container
 static_assert(is_same_v<r::range_value_t<container>, int> && is_same_v<r::range_reference_t<container>, int &>);
 static_assert(is_same_v<r::range_rvalue_reference_t<container>, int &&>);
 static_assert(is_same_v<r::range_const_reference_t<container>, const int &>);
-static_assert(is_same_v<r::const_iterator_t<container>, const int *>);
-static_assert(is_same_v<r::const_sentinel_t<container>, const int *>);
+// [ranges.syn]: a wrapper of the iterator type, whatever cbegin returns for this range
+static_assert(is_same_v<r::const_iterator_t<container>, const_iterator<int *>>);
+static_assert(is_same_v<r::const_sentinel_t<container>, const_sentinel<int *>>);
 static_assert(is_same_v<r::range_size_t<int[2]>, size_t> && is_same_v<r::range_common_reference_t<container>, int &>);
 static_assert(is_same_v<r::borrowed_iterator_t<container>, r::dangling>);
 static_assert(is_same_v<r::borrowed_iterator_t<container &>, int *>);

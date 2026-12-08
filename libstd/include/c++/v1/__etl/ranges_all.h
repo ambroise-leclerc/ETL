@@ -2,6 +2,7 @@
 
 // views::all, ref_view, owning_view and views::counted ([range.all], [range.ref.view], [range.owning.view], [range.counted])
 
+#include "../span"
 #include "ranges_adaptor.h"
 
 namespace std {
@@ -144,9 +145,7 @@ struct views_counted {
         requires input_or_output_iterator<T> && constructible_from<T, I>
     [[nodiscard]] constexpr auto operator()(I &&i, type_identity_t<iter_difference_t<T>> n) const {
         if constexpr (contiguous_iterator<T>) {
-            // N4950 gives a span here, which libstd does not provide: a subrange of pointers over the same elements
-            auto *const first = std::to_address(i);
-            return ranges::subrange(first, first + n);
+            return std::span(std::to_address(i), static_cast<size_t>(n));
         } else if constexpr (random_access_iterator<T>) {
             T first(std::forward<I>(i));
             T last = first + n;

@@ -37,6 +37,7 @@
 #include "cstdint"
 #include "string"
 
+#include "__etl/harden.h"
 #include "__etl/hash.h"
 #include "__etl/throw.h"
 
@@ -117,11 +118,10 @@ public:
         trim();
     }
     template <typename CharT, typename Traits, typename Allocator>
-    constexpr explicit bitset(const basic_string<CharT, Traits, Allocator> &str,
-                              typename basic_string<CharT, Traits, Allocator>::size_type pos = 0,
-                              typename basic_string<CharT, Traits, Allocator>::size_type n =
-                                  basic_string<CharT, Traits, Allocator>::npos,
-                              CharT zero = CharT('0'), CharT one = CharT('1')) {
+    constexpr explicit bitset(
+        const basic_string<CharT, Traits, Allocator> &str, typename basic_string<CharT, Traits, Allocator>::size_type pos = 0,
+        typename basic_string<CharT, Traits, Allocator>::size_type n = basic_string<CharT, Traits, Allocator>::npos,
+        CharT zero = CharT('0'), CharT one = CharT('1')) {
         read(basic_string_view<CharT, Traits>(str.data(), str.size()).substr(pos, n), zero, one);
     }
     template <typename CharT>
@@ -194,8 +194,14 @@ public:
     }
 
     // [bitset.members] element access
-    constexpr bool operator[](size_t pos) const { return get(pos); }
-    constexpr reference operator[](size_t pos) { return reference(data_ + pos / 8, mask(pos)); }
+    constexpr bool operator[](size_t pos) const {
+        __ETL_HARDEN(pos < N);
+        return get(pos);
+    }
+    constexpr reference operator[](size_t pos) {
+        __ETL_HARDEN(pos < N);
+        return reference(data_ + pos / 8, mask(pos));
+    }
 
     constexpr unsigned long to_ulong() const { return to_unsigned<unsigned long>(); }
     constexpr unsigned long long to_ullong() const { return to_unsigned<unsigned long long>(); }

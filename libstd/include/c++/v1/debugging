@@ -1,0 +1,37 @@
+/// @file debugging
+/// @brief Debugger support of C++26 ([debugging])
+//
+// Embedded Template Library
+// Copyright (c) 2026, Ambroise Leclerc
+//   All rights reserved. BSD license, see the LICENSE file of the repository.
+#pragma once
+
+#if __cplusplus > 202302L
+#define __cpp_lib_debugging 202403L
+
+namespace std {
+
+// A breakpoint instruction. On AVR, BREAK does nothing unless the on-chip debug system is enabled; on the
+// other processors, a program which runs without a debugger usually ends here
+inline void breakpoint() noexcept {
+#if defined(__AVR__)
+    asm volatile("break"); // NOLINT(portability-no-assembler,hicpp-no-assembler)
+#elif defined(__x86_64__) || defined(__i386__)
+    asm volatile("int3"); // NOLINT(portability-no-assembler,hicpp-no-assembler)
+#elif defined(__aarch64__)
+    asm volatile("brk #0"); // NOLINT(portability-no-assembler,hicpp-no-assembler)
+#else
+    __builtin_trap();
+#endif
+}
+
+// Replaceable: the default of the runtime answers false, as no processor of the library can tell
+bool is_debugger_present() noexcept;
+
+inline void breakpoint_if_debugging() noexcept {
+    if (std::is_debugger_present())
+        std::breakpoint();
+}
+
+} // namespace std
+#endif

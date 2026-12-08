@@ -121,12 +121,12 @@ if (ETL_ENABLE_COVERAGE)
     target_link_options(etl_host_instrumentation INTERFACE --coverage)
 endif()
 if (ETL_ENABLE_HARDENING)
-    # Library preconditions become checked (the C++26 hardened library, P3471) and reads of
+    # Library preconditions become checked (the C++26 hardened library, P3471, of the host and of ETLStd) and reads of
     # uninitialized automatic variables get a fixed pattern (C++26 erroneous behavior, P2795)
     # Both definitions, whatever the compiler: Clang uses libstdc++ or libc++, and each library
     # ignores the other one's macro
     target_compile_definitions(etl_host_instrumentation INTERFACE
-        _GLIBCXX_ASSERTIONS _LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_EXTENSIVE)
+        _GLIBCXX_ASSERTIONS _LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_EXTENSIVE ETLSTD_HARDENED=1)
     target_compile_options(etl_host_instrumentation INTERFACE -ftrivial-auto-var-init=pattern)
 endif()
 
@@ -135,7 +135,7 @@ set(ETL_LIBSTD_C_HEADER_TESTS cassert cctype cerrno cfenv cfloat climits clocale
 set(ETL_LIBSTD_CORE_HEADER_TESTS bit cfloat climits compare concepts cstdarg cstddef cstdint cstdlib initializer_list limits
                                  version order_forward order_reverse
                                  coroutine exception new source_location typeinfo type_traits utility ratio iterator ranges
-                                 algorithm atomic)
+                                 algorithm atomic span contracts numeric debugging inplace_vector)
 set(ETL_LIBSTD_CORE_SUITES core_bit core_compare core_concepts core_cstddef core_limits support_cstdlib support_version
                            support_coroutine support_exception support_new support_source_location support_typeinfo
                            traits_categories traits_operations traits_transformations traits_invocation
@@ -144,9 +144,10 @@ set(ETL_LIBSTD_CORE_SUITES core_bit core_compare core_concepts core_cstddef core
                            memory_facilities memory_unique_ptr memory_uninitialized
                            iterator_concepts iterator_operations iterator_adaptors iterator_sentinels iterator_access
                            ranges_access ranges_views ranges_adaptors ranges_combinations
-                           ranges_protocols
+                           ranges_protocols ranges_audit span
                            algorithm_nonmodifying algorithm_modifying algorithm_sorting memory_ranges
-                           atomic_types atomic_integral atomic_ref atomic_flag)
+                           atomic_types atomic_integral atomic_ref atomic_flag contracts
+                           numeric debugging utility_checkpoint inplace_vector)
 
 if (ETL_BUILD_HOST_TESTS)
     add_executable(TestsETL
@@ -191,6 +192,8 @@ if (ETL_BUILD_HOST_TESTS)
                      COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tools/check_libstd_namespace.py --self-test)
             add_test(NAME libstd-source-policy
                      COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tools/check_libstd_namespace.py)
+            add_test(NAME unsafe-constructs
+                     COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tools/check_unsafe_constructs.py)
             add_test(NAME libstd-conformance-self-test
                      COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tools/check_libstd_conformance.py --self-test)
             add_test(NAME libstd-conformance
@@ -336,11 +339,28 @@ if (ETL_BUILD_HOST_TESTS)
     foreach (suite ${ETL_LIBSTD_CORE_SUITES})
         string(REPLACE "_" "-" name ${suite})
         set(variant "")
-        if (suite MATCHES "^(support_(exception|new|typeinfo)|memory_uninitialized|memory_ranges)$")
+        if (suite MATCHES "^(support_(exception|new|typeinfo)|memory_uninitialized|memory_ranges|inplace_vector)$")
             set(variant FULL)
         endif ()
         etl_add_libstd_isolated_test(${name} test/libstd/${suite}.cpp TEST_NAME libstd-${name} ${variant})
     endforeach ()
+    # Hardened preconditions: the violations are trapped signals, which only the host can observe
+    etl_add_libstd_isolated_test(hardening test/libstd/hardening.cpp TEST_NAME libstd-hardening)
+    target_compile_definitions(libstd-isolated-hardening PRIVATE ETLSTD_HARDENED=1)
+    # Contract violations need a compiler which implements P2900, in C++26
+    include(CheckCXXSourceCompiles)
+    include(CMakePushCheckState)
+    cmake_push_check_state(RESET)
+    set(CMAKE_REQUIRED_FLAGS ${CMAKE_CXX${ETL_CXX_STANDARD}_STANDARD_COMPILE_OPTION})
+    check_cxx_source_compiles("#if !defined(__cpp_contracts) || __cpp_contracts < 202502L
+#error no contracts
+#endif
+int main() { return 0; }" ETL_HAVE_CONTRACTS_${ETL_CXX_STANDARD})
+    cmake_pop_check_state()
+    if (ETL_HAVE_CONTRACTS_${ETL_CXX_STANDARD})
+        target_compile_definitions(libstd-isolated-contracts PRIVATE ETL_TEST_CONTRACT_VIOLATIONS)
+        target_compile_options(libstd-isolated-contracts PRIVATE -fcontract-evaluation-semantic=observe)
+    endif ()
     # Objects which are not lock-free on the host (odd sizes, long double) need libatomic, where it is a separate library
     include(CheckCXXSourceCompiles)
     include(CMakePushCheckState)

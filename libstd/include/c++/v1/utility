@@ -43,6 +43,12 @@
 #define __cpp_lib_integer_comparison_functions 202002L
 #define __cpp_lib_to_underlying 202102L
 #define __cpp_lib_unreachable 202202L
+// std::observable_checkpoint, only with the compiler builtin
+#if __cplusplus > 202302L && defined(__has_builtin)
+#if __has_builtin(__builtin_observable_checkpoint)
+#define __cpp_lib_observable_checkpoint 202506L
+#endif
+#endif
 #define __cpp_lib_tuple_element_t 201402L
 #define __cpp_lib_tuples_by_type 201304L
 #define __cpp_lib_tuple_like 202207L
@@ -145,6 +151,12 @@ template <typename T>
 }
 
 [[noreturn]] inline void unreachable() { __builtin_unreachable(); }
+
+// What the program did before the checkpoint stays observable, even if undefined behavior follows (P1494). Only the
+// compiler can give that guarantee: without its builtin, the function is not declared
+#if defined(__cpp_lib_observable_checkpoint)
+inline void observable_checkpoint() noexcept { __builtin_observable_checkpoint(); }
+#endif
 
 // Compile-time integer sequences
 template <typename T, T... Ints> struct integer_sequence {

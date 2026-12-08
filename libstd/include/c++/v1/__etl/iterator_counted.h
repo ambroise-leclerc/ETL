@@ -3,6 +3,7 @@
 // default_sentinel, unreachable_sentinel and counted_iterator ([default.sentinel], [iterators.counted], [unreachable.sentinel])
 
 #include "../compare"
+#include "harden.h"
 #include "iterator_concepts.h"
 
 namespace std {
@@ -45,7 +46,7 @@ public:
     constexpr counted_iterator()
         requires default_initializable<I>
     = default;
-    constexpr counted_iterator(I x, iter_difference_t<I> n) : current(std::move(x)), length(n) {}
+    constexpr counted_iterator(I x, iter_difference_t<I> n) : current((__ETL_HARDEN(n >= 0), std::move(x))), length(n) {}
     template <typename I2>
         requires convertible_to<const I2 &, I>
     constexpr counted_iterator(const counted_iterator<I2> &x) : current(x.base()), length(x.count()) {}
@@ -61,10 +62,14 @@ public:
     constexpr I base() && { return std::move(current); }
     constexpr iter_difference_t<I> count() const noexcept { return length; }
 
-    constexpr decltype(auto) operator*() { return *current; }
+    constexpr decltype(auto) operator*() {
+        __ETL_HARDEN(length > 0);
+        return *current;
+    }
     constexpr decltype(auto) operator*() const
         requires __etl::dereferenceable<const I>
     {
+        __ETL_HARDEN(length > 0);
         return *current;
     }
     constexpr auto operator->() const noexcept
@@ -74,11 +79,13 @@ public:
     }
 
     constexpr counted_iterator &operator++() {
+        __ETL_HARDEN(length > 0);
         ++current;
         --length;
         return *this;
     }
     constexpr decltype(auto) operator++(int) {
+        __ETL_HARDEN(length > 0);
         --length;
 #if defined(__cpp_exceptions)
         try {
@@ -115,6 +122,7 @@ public:
     constexpr counted_iterator operator+(iter_difference_t<I> n) const
         requires random_access_iterator<I>
     {
+        __ETL_HARDEN(n <= length); // before the base moves: the constructor would check too late
         return counted_iterator(current + n, length - n);
     }
     friend constexpr counted_iterator operator+(iter_difference_t<I> n, const counted_iterator &x)
@@ -125,6 +133,7 @@ public:
     constexpr counted_iterator &operator+=(iter_difference_t<I> n)
         requires random_access_iterator<I>
     {
+        __ETL_HARDEN(n <= length);
         current += n;
         length -= n;
         return *this;
@@ -132,6 +141,7 @@ public:
     constexpr counted_iterator operator-(iter_difference_t<I> n) const
         requires random_access_iterator<I>
     {
+        __ETL_HARDEN(n >= -length);
         return counted_iterator(current - n, length + n);
     }
     template <common_with<I> I2>
@@ -143,6 +153,7 @@ public:
     constexpr counted_iterator &operator-=(iter_difference_t<I> n)
         requires random_access_iterator<I>
     {
+        __ETL_HARDEN(n >= -length); // -n <= length, without the overflow of -n
         current -= n;
         length += n;
         return *this;
@@ -150,6 +161,7 @@ public:
     constexpr decltype(auto) operator[](iter_difference_t<I> n) const
         requires random_access_iterator<I>
     {
+        __ETL_HARDEN(n < length);
         return current[n];
     }
 
@@ -166,11 +178,13 @@ public:
     friend constexpr decltype(auto) iter_move(const counted_iterator &i) noexcept(noexcept(ranges::iter_move(i.base())))
         requires input_iterator<I>
     {
+        __ETL_HARDEN(i.length > 0);
         return ranges::iter_move(i.base());
     }
     template <indirectly_swappable<I> I2>
     friend constexpr void iter_swap(const counted_iterator &x,
                                     const counted_iterator<I2> &y) noexcept(noexcept(ranges::iter_swap(x.base(), y.base()))) {
+        __ETL_HARDEN(x.length > 0 && y.count() > 0);
         ranges::iter_swap(x.base(), y.base());
     }
 

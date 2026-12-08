@@ -377,7 +377,9 @@ class zip_transform_view : public view_interface<zip_transform_view<F, Views...>
             requires Const && convertible_to<ziperator<false>, ziperator<Const>>
             : parent(i.parent), inner(std::move(i.inner)) {}
 
-        constexpr decltype(auto) operator*() const {
+        constexpr decltype(auto) operator*() const
+            noexcept(noexcept(std::invoke(std::declval<__etl::maybe_const<Const, F> &>(),
+                                          *std::declval<const iterator_t<__etl::maybe_const<Const, Views>> &>()...))) {
             return apply_function([](const auto &i) -> decltype(auto) { return *i; });
         }
         constexpr iterator &operator++() {
@@ -539,6 +541,13 @@ template <typename T, size_t... I> struct repeated_tuple<T, index_sequence<I...>
 template <typename T, size_t N> using repeated_tuple_t = typename repeated_tuple<T, make_index_sequence<N>>::type;
 
 // f applied to the N elements of an array, as arguments
+// noexcept(invoke(f, *i, ..., *i)), with N iterators of type I
+template <typename F, typename I, size_t N> consteval bool nothrow_invoke_dereferenced() {
+    return []<size_t... Is>(index_sequence<Is...>) {
+        return noexcept(std::invoke(std::declval<F>(), *std::declval<conditional_t<Is == 0, const I &, const I &>>()...));
+    }(make_index_sequence<N>{});
+}
+
 template <size_t N, typename F, typename Array> constexpr decltype(auto) apply_array(F &&f, Array &a) {
     return with_indices<N>([&](auto... i) -> decltype(auto) { return f(a.element[decltype(i)::value]...); });
 }
@@ -759,7 +768,10 @@ class adjacent_view : public view_interface<adjacent_view<V, N>> {
     };
 
     template <typename S> static constexpr S window_size(S size) {
-        return static_cast<S>(size - __etl::range_min<S>(size, static_cast<S>(N - 1)));
+        // N - 1 may not fit in a narrow size type
+        using Wide = common_type_t<S, size_t>;
+        const auto wide = static_cast<Wide>(size);
+        return static_cast<S>(wide - __etl::range_min<Wide>(wide, static_cast<Wide>(N - 1)));
     }
 
 public:
@@ -862,7 +874,8 @@ class adjacent_transform_view : public view_interface<adjacent_transform_view<V,
             requires Const && convertible_to<inner_iterator<false>, inner_iterator<Const>>
             : parent(i.parent), inner(std::move(i.inner)) {}
 
-        constexpr decltype(auto) operator*() const {
+        constexpr decltype(auto) operator*() const
+            noexcept(__etl::nothrow_invoke_dereferenced<__etl::maybe_const<Const, F> &, iterator_t<Base>, N>()) {
             return __etl::apply_array<N>([&](const auto &...i) -> decltype(auto) { return std::invoke(*parent->fun_, *i...); },
                                          inner.__elements());
         }

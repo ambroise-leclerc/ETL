@@ -83,14 +83,17 @@ TEST_CASE("std::array zero-sized specialization") {
     CHECK(constValues.rbegin().base() == constValues.end());
     CHECK(constValues.crbegin().base() == constValues.cend());
 
-    CHECK_THROWS_AS(values[0], out_of_range);
-    CHECK_THROWS_AS(constValues[0], out_of_range);
     CHECK_THROWS_AS(values.at(0), out_of_range);
     CHECK_THROWS_AS(constValues.at(0), out_of_range);
+    // Preconditions of the hardened library: there, the violation traps (libstd-hardening)
+#if !ETLSTD_HARDENED
+    CHECK_THROWS_AS(values[0], out_of_range);
+    CHECK_THROWS_AS(constValues[0], out_of_range);
     CHECK_THROWS_AS(values.front(), out_of_range);
     CHECK_THROWS_AS(constValues.front(), out_of_range);
     CHECK_THROWS_AS(values.back(), out_of_range);
     CHECK_THROWS_AS(constValues.back(), out_of_range);
+#endif
 }
 
 namespace conformance {
