@@ -180,3 +180,12 @@ constexpr bool reads_size_first() {
 }
 static_assert(reads_size_first());
 } // namespace
+
+// [ranges.syn]: the tuple interface of subrange, also const
+namespace tuple_of_subrange {
+using sub = std::ranges::subrange<int *, const int *>;
+static_assert(std::tuple_size<sub>::value == 2 && std::tuple_size_v<const sub> == 2);
+static_assert(std::is_same_v<std::tuple_element_t<0, sub>, int *> && std::is_same_v<std::tuple_element_t<1, sub>, const int *>);
+static_assert(std::is_same_v<std::tuple_element<0, const sub>::type, int *> &&
+              std::is_same_v<std::tuple_element<1, const sub>::type, const int *>);
+} // namespace tuple_of_subrange

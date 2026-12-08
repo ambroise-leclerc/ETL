@@ -277,6 +277,7 @@ public:
         : first_(pattern_first), last_(pattern_last), predicate_(predicate) {}
 
     template <typename ForwardIt> constexpr pair<ForwardIt, ForwardIt> operator()(ForwardIt first, ForwardIt last) const {
+        BinaryPredicate predicate = predicate_; // search() takes a copy, whose operator() need not be const
         for (;; ++first) {
             ForwardIt position = first;
             for (PatternIt pattern = first_;; ++position, static_cast<void>(++pattern)) {
@@ -284,7 +285,7 @@ public:
                     return pair<ForwardIt, ForwardIt>(first, position);
                 if (position == last)
                     return pair<ForwardIt, ForwardIt>(last, last);
-                if (!predicate_(*position, *pattern))
+                if (!predicate(*position, *pattern))
                     break;
             }
         }

@@ -159,6 +159,56 @@ static_assert(
     !nothrow_dereference<decltype(v::zip_transform(nothrow_sum, declval<throwing_range>(), declval<throwing_range>()))>);
 static_assert(!nothrow_dereference<decltype(declval<throwing_range>() | v::adjacent_transform<2>(nothrow_sum))>);
 
+// [indirectcallable.indirectinvocable]: the callable also accepts iter_common_reference_t. Here the reference is a
+// proxy whose common reference with the value type is a third type
+struct common_of_proxy {};
+struct proxy_of_value {
+    operator common_of_proxy() const;
+};
+struct stored {
+    operator common_of_proxy() const;
+};
+} // namespace
+template <template <class> class TQual, template <class> class UQual>
+struct std::basic_common_reference<proxy_of_value, stored, TQual, UQual> {
+    using type = common_of_proxy;
+};
+template <template <class> class TQual, template <class> class UQual>
+struct std::basic_common_reference<stored, proxy_of_value, TQual, UQual> {
+    using type = common_of_proxy;
+};
+namespace {
+struct proxy_readable {
+    using value_type = stored;
+    proxy_of_value operator*() const;
+};
+static_assert(is_same_v<iter_common_reference_t<proxy_readable>, common_of_proxy>);
+
+template <bool Common> struct accepts {
+    bool operator()(const stored &) const;
+    bool operator()(proxy_of_value) const;
+    bool operator()(common_of_proxy) const
+        requires Common;
+    bool operator()(const stored &, const stored &) const;
+    bool operator()(const stored &, proxy_of_value) const;
+    bool operator()(proxy_of_value, const stored &) const;
+    bool operator()(proxy_of_value, proxy_of_value) const;
+    bool operator()(common_of_proxy, common_of_proxy) const
+        requires Common;
+};
+static_assert(indirectly_unary_invocable<accepts<true>, proxy_readable>);
+static_assert(!indirectly_unary_invocable<accepts<false>, proxy_readable>);
+static_assert(indirectly_regular_unary_invocable<accepts<true>, proxy_readable>);
+static_assert(!indirectly_regular_unary_invocable<accepts<false>, proxy_readable>);
+static_assert(indirect_unary_predicate<accepts<true>, proxy_readable>);
+static_assert(!indirect_unary_predicate<accepts<false>, proxy_readable>);
+static_assert(indirect_binary_predicate<accepts<true>, proxy_readable, proxy_readable>);
+static_assert(!indirect_binary_predicate<accepts<false>, proxy_readable, proxy_readable>);
+static_assert(indirect_equivalence_relation<accepts<true>, proxy_readable>);
+static_assert(!indirect_equivalence_relation<accepts<false>, proxy_readable>);
+static_assert(indirect_strict_weak_order<accepts<true>, proxy_readable>);
+static_assert(!indirect_strict_weak_order<accepts<false>, proxy_readable>);
+
 // [iterator.synopsis]: iter_common_reference_t is built on indirect-value-t, which follows the projections
 struct from_lvalue {
     operator long() const;

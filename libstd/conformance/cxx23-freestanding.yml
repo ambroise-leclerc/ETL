@@ -17330,7 +17330,7 @@
       "id": "fs.functional.identity",
       "header": "<functional>",
       "entity": "identity",
-      "status": "implemented",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_ranges",
@@ -17344,7 +17344,7 @@
       "test_paths": [
         "test/libstd/functional_objects.cpp"
       ],
-      "notes": "Complete and tested. Not yet audited clause by clause against N4950, so not verified.",
+      "notes": "Checked against N4950: host tests (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3.",
       "normative_reference": {
         "document": "N4950",
         "section": "functional.syn",
@@ -17571,7 +17571,7 @@
       "id": "fs.functional.default-searcher",
       "header": "<functional>",
       "entity": "default_searcher",
-      "status": "implemented",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_boyer_moore_searcher",
@@ -17584,7 +17584,7 @@
       "test_paths": [
         "test/libstd/functional_objects.cpp"
       ],
-      "notes": "Complete and tested. __cpp_lib_boyer_moore_searcher is not defined: the Boyer-Moore searchers, hosted, are not provided.",
+      "notes": "Checked against N4950: host tests (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3. __cpp_lib_boyer_moore_searcher is not defined: the Boyer-Moore searchers, hosted, are not provided.",
       "normative_reference": {
         "document": "N4950",
         "section": "functional.syn",
@@ -19989,7 +19989,7 @@
       "id": "fs.iterator.indirectly-unary-invocable",
       "header": "<iterator>",
       "entity": "indirectly_unary_invocable",
-      "status": "implemented",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_ranges",
@@ -20001,9 +20001,10 @@
         "libstd/include/c++/v1/__etl/iterator_concepts.h"
       ],
       "test_paths": [
-        "test/libstd/iterator_concepts.cpp"
+        "test/libstd/iterator_concepts.cpp",
+        "test/libstd/ranges_audit.cpp"
       ],
-      "notes": "N4950 also requires the callable to accept iter_common_reference_t, which these concepts do not check (as P2997 proposes, not part of this baseline).",
+      "notes": "Checked against N4950: host tests (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3.",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -20014,7 +20015,7 @@
       "id": "fs.iterator.indirectly-regular-unary-invocable",
       "header": "<iterator>",
       "entity": "indirectly_regular_unary_invocable",
-      "status": "implemented",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_ranges",
@@ -20026,9 +20027,10 @@
         "libstd/include/c++/v1/__etl/iterator_concepts.h"
       ],
       "test_paths": [
-        "test/libstd/iterator_concepts.cpp"
+        "test/libstd/iterator_concepts.cpp",
+        "test/libstd/ranges_audit.cpp"
       ],
-      "notes": "N4950 also requires the callable to accept iter_common_reference_t, which these concepts do not check (as P2997 proposes, not part of this baseline).",
+      "notes": "Checked against N4950: host tests (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3.",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -20039,7 +20041,7 @@
       "id": "fs.iterator.indirect-unary-predicate",
       "header": "<iterator>",
       "entity": "indirect_unary_predicate",
-      "status": "implemented",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_ranges",
@@ -20051,9 +20053,10 @@
         "libstd/include/c++/v1/__etl/iterator_concepts.h"
       ],
       "test_paths": [
-        "test/libstd/iterator_concepts.cpp"
+        "test/libstd/iterator_concepts.cpp",
+        "test/libstd/ranges_audit.cpp"
       ],
-      "notes": "N4950 also requires the callable to accept iter_common_reference_t, which these concepts do not check (as P2997 proposes, not part of this baseline).",
+      "notes": "Checked against N4950: host tests (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3.",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -20064,7 +20067,7 @@
       "id": "fs.iterator.indirect-binary-predicate",
       "header": "<iterator>",
       "entity": "indirect_binary_predicate",
-      "status": "implemented",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_ranges",
@@ -20076,9 +20079,10 @@
         "libstd/include/c++/v1/__etl/iterator_concepts.h"
       ],
       "test_paths": [
-        "test/libstd/iterator_concepts.cpp"
+        "test/libstd/iterator_concepts.cpp",
+        "test/libstd/ranges_audit.cpp"
       ],
-      "notes": "N4950 also requires the callable to accept iter_common_reference_t, which these concepts do not check (as P2997 proposes, not part of this baseline).",
+      "notes": "Checked against N4950: host tests (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3.",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -20089,7 +20093,7 @@
       "id": "fs.iterator.indirect-equivalence-relation",
       "header": "<iterator>",
       "entity": "indirect_equivalence_relation",
-      "status": "implemented",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_ranges",
@@ -20101,9 +20105,10 @@
         "libstd/include/c++/v1/__etl/iterator_concepts.h"
       ],
       "test_paths": [
-        "test/libstd/iterator_concepts.cpp"
+        "test/libstd/iterator_concepts.cpp",
+        "test/libstd/ranges_audit.cpp"
       ],
-      "notes": "N4950 also requires the callable to accept iter_common_reference_t, which these concepts do not check (as P2997 proposes, not part of this baseline).",
+      "notes": "Checked against N4950: host tests (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3.",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -20114,7 +20119,7 @@
       "id": "fs.iterator.indirect-strict-weak-order",
       "header": "<iterator>",
       "entity": "indirect_strict_weak_order",
-      "status": "implemented",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_ranges",
@@ -20126,9 +20131,10 @@
         "libstd/include/c++/v1/__etl/iterator_concepts.h"
       ],
       "test_paths": [
-        "test/libstd/iterator_concepts.cpp"
+        "test/libstd/iterator_concepts.cpp",
+        "test/libstd/ranges_audit.cpp"
       ],
-      "notes": "N4950 also requires the callable to accept iter_common_reference_t, which these concepts do not check (as P2997 proposes, not part of this baseline).",
+      "notes": "Checked against N4950: host tests (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3.",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -20333,7 +20339,7 @@
       "id": "fs.iterator.indirectly-comparable",
       "header": "<iterator>",
       "entity": "indirectly_comparable",
-      "status": "implemented",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_ranges",
@@ -20345,9 +20351,10 @@
         "libstd/include/c++/v1/__etl/iterator_concepts.h"
       ],
       "test_paths": [
-        "test/libstd/iterator_concepts.cpp"
+        "test/libstd/iterator_concepts.cpp",
+        "test/libstd/ranges_audit.cpp"
       ],
-      "notes": "Written as N4950 says, on concepts which omit the iter_common_reference_t requirements.",
+      "notes": "Checked against N4950: host tests (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3.",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -20383,7 +20390,7 @@
       "id": "fs.iterator.mergeable",
       "header": "<iterator>",
       "entity": "mergeable",
-      "status": "implemented",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_ranges",
@@ -20395,9 +20402,10 @@
         "libstd/include/c++/v1/__etl/iterator_concepts.h"
       ],
       "test_paths": [
-        "test/libstd/iterator_concepts.cpp"
+        "test/libstd/iterator_concepts.cpp",
+        "test/libstd/ranges_audit.cpp"
       ],
-      "notes": "Written as N4950 says, on concepts which omit the iter_common_reference_t requirements.",
+      "notes": "Checked against N4950: host tests (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3.",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -20408,7 +20416,7 @@
       "id": "fs.iterator.sortable",
       "header": "<iterator>",
       "entity": "sortable",
-      "status": "implemented",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_ranges",
@@ -20420,9 +20428,10 @@
         "libstd/include/c++/v1/__etl/iterator_concepts.h"
       ],
       "test_paths": [
-        "test/libstd/iterator_concepts.cpp"
+        "test/libstd/iterator_concepts.cpp",
+        "test/libstd/ranges_audit.cpp"
       ],
-      "notes": "Written as N4950 says, on concepts which omit the iter_common_reference_t requirements.",
+      "notes": "Checked against N4950: host tests (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3.",
       "normative_reference": {
         "document": "N4950",
         "section": "iterator.synopsis",
@@ -23860,7 +23869,7 @@
       "id": "fs.ranges.tuple-size",
       "header": "<ranges>",
       "entity": "tuple_size",
-      "status": "implemented",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_ranges",
@@ -23873,7 +23882,7 @@
       "test_paths": [
         "test/libstd/ranges_access.cpp"
       ],
-      "notes": "Not audited: its specification is outside the ranges clause.",
+      "notes": "Checked against N4950: host tests (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3.",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -23884,7 +23893,7 @@
       "id": "fs.ranges.tuple-element",
       "header": "<ranges>",
       "entity": "tuple_element",
-      "status": "implemented",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_ranges",
@@ -23897,7 +23906,7 @@
       "test_paths": [
         "test/libstd/ranges_access.cpp"
       ],
-      "notes": "Not audited: its specification is outside the ranges clause.",
+      "notes": "Checked against N4950: host tests (GCC 13 and 16, Clang 20 and 22) and avr-g++ 14.3.",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",

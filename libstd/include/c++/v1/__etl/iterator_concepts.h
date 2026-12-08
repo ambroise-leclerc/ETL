@@ -217,39 +217,43 @@ concept contiguous_iterator = random_access_iterator<I> && derived_from<__etl::i
 template <typename F, typename I>
 concept indirectly_unary_invocable =
     indirectly_readable<I> && copy_constructible<F> && invocable<F &, __etl::indirect_value_t<I>> &&
-    invocable<F &, iter_reference_t<I>> &&
+    invocable<F &, iter_reference_t<I>> && invocable<F &, iter_common_reference_t<I>> &&
     common_reference_with<invoke_result_t<F &, __etl::indirect_value_t<I>>, invoke_result_t<F &, iter_reference_t<I>>>;
 
 template <typename F, typename I>
 concept indirectly_regular_unary_invocable =
     indirectly_readable<I> && copy_constructible<F> && regular_invocable<F &, __etl::indirect_value_t<I>> &&
-    regular_invocable<F &, iter_reference_t<I>> &&
+    regular_invocable<F &, iter_reference_t<I>> && regular_invocable<F &, iter_common_reference_t<I>> &&
     common_reference_with<invoke_result_t<F &, __etl::indirect_value_t<I>>, invoke_result_t<F &, iter_reference_t<I>>>;
 
 template <typename F, typename I>
-concept indirect_unary_predicate = indirectly_readable<I> && copy_constructible<F> &&
-                                   predicate<F &, __etl::indirect_value_t<I>> && predicate<F &, iter_reference_t<I>>;
+concept indirect_unary_predicate =
+    indirectly_readable<I> && copy_constructible<F> && predicate<F &, __etl::indirect_value_t<I>> &&
+    predicate<F &, iter_reference_t<I>> && predicate<F &, iter_common_reference_t<I>>;
 
 template <typename F, typename I1, typename I2>
 concept indirect_binary_predicate = indirectly_readable<I1> && indirectly_readable<I2> && copy_constructible<F> &&
                                     predicate<F &, __etl::indirect_value_t<I1>, __etl::indirect_value_t<I2>> &&
                                     predicate<F &, __etl::indirect_value_t<I1>, iter_reference_t<I2>> &&
                                     predicate<F &, iter_reference_t<I1>, __etl::indirect_value_t<I2>> &&
-                                    predicate<F &, iter_reference_t<I1>, iter_reference_t<I2>>;
+                                    predicate<F &, iter_reference_t<I1>, iter_reference_t<I2>> &&
+                                    predicate<F &, iter_common_reference_t<I1>, iter_common_reference_t<I2>>;
 
 template <typename F, typename I1, typename I2 = I1>
 concept indirect_equivalence_relation = indirectly_readable<I1> && indirectly_readable<I2> && copy_constructible<F> &&
                                         equivalence_relation<F &, __etl::indirect_value_t<I1>, __etl::indirect_value_t<I2>> &&
                                         equivalence_relation<F &, __etl::indirect_value_t<I1>, iter_reference_t<I2>> &&
                                         equivalence_relation<F &, iter_reference_t<I1>, __etl::indirect_value_t<I2>> &&
-                                        equivalence_relation<F &, iter_reference_t<I1>, iter_reference_t<I2>>;
+                                        equivalence_relation<F &, iter_reference_t<I1>, iter_reference_t<I2>> &&
+                                        equivalence_relation<F &, iter_common_reference_t<I1>, iter_common_reference_t<I2>>;
 
 template <typename F, typename I1, typename I2 = I1>
 concept indirect_strict_weak_order = indirectly_readable<I1> && indirectly_readable<I2> && copy_constructible<F> &&
                                      strict_weak_order<F &, __etl::indirect_value_t<I1>, __etl::indirect_value_t<I2>> &&
                                      strict_weak_order<F &, __etl::indirect_value_t<I1>, iter_reference_t<I2>> &&
                                      strict_weak_order<F &, iter_reference_t<I1>, __etl::indirect_value_t<I2>> &&
-                                     strict_weak_order<F &, iter_reference_t<I1>, iter_reference_t<I2>>;
+                                     strict_weak_order<F &, iter_reference_t<I1>, iter_reference_t<I2>> &&
+                                     strict_weak_order<F &, iter_common_reference_t<I1>, iter_common_reference_t<I2>>;
 
 template <typename F, typename... Is>
     requires(indirectly_readable<Is> && ...) && invocable<F, iter_reference_t<Is>...>
