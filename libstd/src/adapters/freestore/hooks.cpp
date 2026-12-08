@@ -23,8 +23,8 @@ extern "C" void etlstd_deallocate(void* ptr, size_t) noexcept {
     }
 }
 
-// The C heap goes to the free store as well: avr-libc malloc() would manage the same memory on its own, and
-// libsupc++ allocates exceptions with it. Linked with -Wl,--wrap for each of these functions.
+// The C heap goes to the free store as well: avr-libc malloc() would manage the same memory on its own. Linked with
+// -Wl,--wrap for each of these functions.
 extern "C" void* __wrap_malloc(size_t size) noexcept {
     return etlstd_allocate(size != 0 ? size : 1, alignof(max_align_t));
 }

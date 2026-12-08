@@ -1,0 +1,8 @@
+[ok] unwinding destroys the locals, from the innermost
+[ok] catch by value copies the exception object
+[ok] base class handlers
+[ok] rethrow and nested handlers
+[ok] a local static whose initialization throws is initialized again
+[ok] exceptions of the language
+6 test cases, 27 checks, 0 failed
+PASS

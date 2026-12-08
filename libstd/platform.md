@@ -37,8 +37,8 @@ target_link_libraries(app PRIVATE ETL::StdMinimal ETL::StdPlatformFreeStore)
 
 It replaces `etlstd_allocate` / `etlstd_deallocate` with `etl::FreeStore`, bounded like avr-libc `malloc`.
 An over-aligned request fails, and the profile's failure policy applies. `malloc`, `calloc`, `realloc` and
-`free` are redirected too (`-Wl,--wrap`), including the exception allocation of `libsupc++`: the program
-has a single heap, which it may also inspect with the `etl::FreeStore` functions.
+`free` are redirected too (`-Wl,--wrap`): the program has a single heap, which also holds the exception
+objects, allocated through the hooks, and which it may inspect with the `etl::FreeStore` functions.
 
 The adapter is delivered as sources, compiled with the program: `etl::FreeStore` follows the program's
 definitions, such as `ETL_FREESTORE_LOG_DEPTH` (define them for the whole target).

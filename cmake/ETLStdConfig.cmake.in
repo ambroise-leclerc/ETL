@@ -14,7 +14,7 @@ execute_process(COMMAND "${CMAKE_CXX_COMPILER}" "-mmcu=${ETL_AVR_MCU}" -print-mu
 if (NOT result EQUAL 0 OR NOT multilib STREQUAL "@ETLSTD_MULTILIB@")
     message(FATAL_ERROR "ETLStd has no runtime for MCU ${ETL_AVR_MCU} (multilib '${multilib}'); rebuild/install ETLStd for this MCU.")
 endif()
-# ABI assumptions of the runtime archives: the GCC (hence libgcc and libsupc++) that built them
+# ABI assumptions of the runtime archives: the GCC (hence libgcc) that built them
 set(ETLStd_GCC_VERSION "@CMAKE_CXX_COMPILER_VERSION@")
 set(ETLStd_HAS_FULL @ETLSTD_HAS_FULL@)
 string(REGEX MATCH "^[0-9]+\\.[0-9]+" built_with "${ETLStd_GCC_VERSION}")
@@ -25,14 +25,15 @@ if (NOT built_with STREQUAL used_with)
 endif()
 set(ETLStd_Minimal_FOUND TRUE)
 set(ETLStd_Full_FOUND ${ETLStd_HAS_FULL})
+# Exceptions depend on the compiler, and the package links accordingly
+set(ETLStd_EXCEPTIONS_USABLE FALSE)
 if (ETLStd_Full_FOUND)
-    # The package has the profile, the consumer's toolchain must still provide its C++ ABI
-    execute_process(COMMAND "${CMAKE_CXX_COMPILER}" "-mmcu=${ETL_AVR_MCU}" -print-file-name=libsupc++.a
-                    OUTPUT_VARIABLE libsupcxx OUTPUT_STRIP_TRAILING_WHITESPACE)
-    get_filename_component(libsupcxx "${libsupcxx}" REALPATH BASE_DIR /nonexistent)
-    if (NOT EXISTS "${libsupcxx}" OR (NOT multilib STREQUAL "." AND NOT libsupcxx MATCHES "/${multilib}/[^/]+$"))
-        set(ETLStd_Full_FOUND FALSE)
-        message(STATUS "ETLStd: the full profile needs libsupc++.a, which ${CMAKE_CXX_COMPILER} does not provide.")
+    include("${CMAKE_CURRENT_LIST_DIR}/ETLStdExceptions.cmake")
+    etlstd_check_exceptions(ETLStd_EXCEPTIONS_USABLE)
+    set(built_usable @ETLSTD_EXCEPTIONS_USABLE@)
+    if ((ETLStd_EXCEPTIONS_USABLE AND NOT built_usable) OR (built_usable AND NOT ETLStd_EXCEPTIONS_USABLE))
+        message(FATAL_ERROR "ETLStd and ${CMAKE_CXX_COMPILER} disagree on the support of exceptions: "
+                            "rebuild/install ETLStd with this toolchain.")
     endif()
 endif()
 # The language standard option the profile targets carry, for code built next to them without a profile

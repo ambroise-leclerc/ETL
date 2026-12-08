@@ -255,12 +255,14 @@ ctest --test-dir build-sim --output-on-failure
   `test/avr/expected`; `avr-sim-gpio` also checks the `PORTB` trace. They cover `ioports`,
   `CircularBuffer`, Timer0 interrupts, USART0 transmission (ATmega328P) and some `libstd` suites.
 - `etlstd-sim-<scenario>-<profile>` run the programs of `test/avr/std` against `ETL::StdMinimal` and
-  `ETL::StdFull` (the full profile only with a toolchain shipping `libsupc++`): atomic critical sections,
-  `steady_clock` / `sleep_for`, termination, allocation, `vector` / shared ownership. The full profile
-  of allocation and `vector` does not run on ATtiny84, and that of allocation skips the exhaustion
-  checks. The exceptions and RTTI program is built on ATmega328P but disabled, as exceptions do not
-  work on AVR (#188). A link map mentioning libstdc++ fails the test. CI pins simavr 1.6+dfsg-3build2 and selects
-  these tests with `ctest -R '^(avr|etlstd)-sim'`.
+  `ETL::StdFull`: atomic critical sections, `steady_clock` / `sleep_for`, termination, allocation,
+  `vector` / shared ownership. The full profile of allocation and `vector` does not run on ATtiny84. With
+  AVR GCC 14, that of allocation skips the exhaustion checks, and the exceptions and RTTI program is built
+  on ATmega328P but disabled ([why](docs/avr-exceptions.md)). A link map mentioning libstdc++ fails the
+  test. CI pins simavr 1.6+dfsg-3build2 and selects these tests with `ctest -R '^(avr|etlstd)-sim'`.
+- `etlstd-sim-abi_*` run `test/libstd/abi_*.cpp` on ATmega328P against the C++ ABI of
+  [`libstd/src/abi`](libstd/src/abi). The host runs the same programs against its own, which checks their
+  expectations. The exception ones, with `uncaught` and `noexcept_violation`, need AVR GCC 15 or newer.
 - `avr-sim-codegen` checks that single-bit pin operations compile to `sbi` / `cbi`.
 - `avr-sim-size` fails when a program exceeds its flash budget in `test/avr/size_budgets.json`
   (about 10 % above the largest of the CI toolchains). Raise a budget only for an intended growth.
@@ -307,9 +309,8 @@ Both targets select the C++ standard the package was built with (C++23 by defaul
 freestanding compilation and the canonical headers, and exclude the
 compiler's C++ headers and libstdc++. Minimal disables exceptions and RTTI; full enables their
 compiler options, applied only to C++ sources in mixed C/C++ targets.
-**`StdFull` selects the compiler/profile configuration; it does not supply an exception or RTTI
-runtime.** Code using `throw`, exception handling or runtime type information must supply the
-required ABI runtime separately; otherwise it can fail at link time. The target names follow the
+`StdFull` also supplies the C++ runtime of exceptions and RTTI: no `libsupc++` is linked.
+**Exceptions need AVR GCC 15 or newer** ([why](docs/avr-exceptions.md)). The target names follow the
 package contract in #129/#130. These profiles do not expand the component support described in
 [the libstd support matrix](libstd/readme.md).
 The generated internal configuration rejects incompatible flags; linking translation units from
@@ -327,9 +328,9 @@ smoke includes `<etl.h>` for the current device-specific allocator and exercises
 A separate object-only target, `etl_avr_std_full_options_smoke`, compiles `try`/`catch`, `throw` and
 `dynamic_cast` with `ETL::StdFull`. It is a dependency of the full check target on every MCU and
 toolchain. Its objects are never linked into the executable, so this checks compiler selection
-without requiring an exception/RTTI ABI runtime.
-The check targets reject missing artifacts and maps containing `libstdc++`, `GLIBCXX`, or the
-opposite profile archive. Both `avr-smoke` and `avr-profiles` use the pinned toolchains from
+on devices too small for the exception runtime.
+The check targets reject missing artifacts and maps containing `libstdc++`, `libsupc++`, `GLIBCXX`, or
+the opposite profile archive. Both `avr-smoke` and `avr-profiles` use the pinned toolchains from
 `tools/avr_toolchains.json`. CI builds all 26 combinations on **each** of modern-avr GCC 14.2,
 ZakKemble GCC 15.2 and 16.1 (78 combinations in total), retaining all three artifacts for each.
 Profile jobs share the toolchain cache and run at most six concurrently. Both AVR jobs install
@@ -353,15 +354,18 @@ The profile archives define every non-inline entity of the library once, each re
 own object: the global allocation and deallocation functions, the new-handler, `std::terminate` and its
 handler, and the exception classes. A program links only what it references.
 
+- Both profiles define the functions of the C++ ABI which the compiler calls for local statics and for pure and
+  deleted virtual functions. There are no threads: a recursive initialization of a local static, or one entered again
+  from an interrupt, calls `std::terminate`.
 - The hardware is reached through the [platform hooks](libstd/platform.md), whose weak defaults
   (`ETL::StdPlatformAvr`, linked by both profiles) use the C library heap and `abort()`.
 - Minimal: a failing `operator new` calls the new-handler, then `std::terminate`; the `std::nothrow` forms
   return `nullptr` and use the heap directly, not a replaced `operator new`.
-- Full: a failing `operator new` throws `std::bad_alloc`. The profile needs the `libsupc++` of the
-  toolchain ([requirements](libstd/toolchain.md)) and only exists with such a toolchain. A program using
-  the exception support does not fit in 4 KiB of flash.
-- **Exceptions do not work on AVR** with the pinned toolchain which provides `libsupc++` (#188): do not
-  rely on `throw` / `catch`, nor on an exhausted `new` of the full profile.
+- Full: a failing `operator new` throws `std::bad_alloc`. The profile adds the C++ ABI of exceptions and RTTI
+  ([requirements](libstd/toolchain.md)). A program using the exception support does not fit in 4 KiB of flash.
+- **Exceptions need AVR GCC 15 or newer.** With GCC 14, a `throw` calls `std::terminate`, including that of an
+  exhausted `new` of the full profile. The cause is in GCC: [docs/avr-exceptions.md](docs/avr-exceptions.md).
+  Do not throw from an interrupt handler.
 
 **One heap per program.** `etl::FreeStore` manages the same memory as the C library heap, without
 knowing about it. A profile program uses either `new` / `malloc`, or the `etl::FreeStore` functions,
@@ -391,7 +395,9 @@ avr-g++ -std=c++23 -mmcu=$MCU -Os $PROFILE_FLAGS \
   -o app.elf
 ```
 
-A full-profile program also needs `-lsupc++`, between `-letlstd_platform_avr` and `-letlstd_abort`.
+With AVR GCC 15 or newer, a full-profile program also needs, after `-Wl,-T,$P/lib/ETLStd/profile.ld`, the
+options `-Wl,--undefined=__etl_exception_heap_margin` and `-Wl,-T,$P/lib/ETLStd/<multilib>/exceptions.ld`, where
+`<multilib>` is that of the `-L` option ([why](docs/avr-exceptions.md#what-the-full-profile-does)).
 Add `-isystem $P/include/ETLStd/vendor` to use ETL's own headers (`<etl.h>`). The runtime archive must
 come after the objects. `libgcc` and avr-libc are linked by the `avr-gcc` driver; `-nostdlib++` only
 removes libstdc++. These commands are exercised by the `etlstd-profile-package` test.

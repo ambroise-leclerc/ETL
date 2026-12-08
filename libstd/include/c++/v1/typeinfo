@@ -17,7 +17,7 @@
 
 namespace std {
 
-// The layout (virtual table pointer, name) is that of the objects the compiler and libsupc++ build.
+// The layout (virtual table pointer, name) is that of the objects the compiler and the C++ ABI runtime build.
 class type_info {
 public:
     virtual ~type_info();

@@ -1,0 +1,5 @@
+[ok] function pointers
+[ok] pointers to members
+[ok] nullptr and fundamental types
+3 test cases, 14 checks, 0 failed
+PASS
