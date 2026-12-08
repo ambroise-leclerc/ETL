@@ -51,10 +51,9 @@ bool equal(const char *a, const char *b) {
 
 // The replacement of the handler of the runtime
 void handle_contract_violation(const contract_violation &v) {
-    last = {last.count + 1,     v.kind(),
-            v.semantic(),       v.detection_mode(),
-            v.is_terminating(), v.location().line(),
-            v.comment(),        v.location().file_name()};
+    last = {last.count + 1,      v.kind(),    v.semantic(),
+            v.detection_mode(),  v.mode(),    v.is_terminating(),
+            v.location().line(), v.comment(), v.location().file_name()};
 }
 
 TEST_CASE("contract violations reach the handler") {
