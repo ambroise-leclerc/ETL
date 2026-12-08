@@ -21,7 +21,7 @@ Most of these changes are in the compiler: ETL cannot provide them to an older o
 |---|---|---|
 | Reading an uninitialized automatic variable is erroneous behavior, not undefined (P2795) | GCC 16 in C++26 mode | With an older compiler, such as `avr-g++` 14, `-ftrivial-auto-var-init=zero` gives a fixed value. It costs flash and cycles for every automatic variable. Compiled with ETL on AVR, not measured. |
 | `[[indeterminate]]` restores the previous behavior for one variable | compiler | not used by ETL |
-| Observable checkpoints (P1494) | library and compiler | `std::observable_checkpoint()`. Without the compiler builtin it is only a compiler barrier, which does not give the guarantee, and `__cpp_lib_observable_checkpoint` is not defined. |
+| Observable checkpoints (P1494) | library and compiler | `std::observable_checkpoint()`, only with a compiler which has the builtin (GCC 16): no other implementation gives the guarantee. Test `__cpp_lib_observable_checkpoint`. |
 | Saturation arithmetic (P0543) | library | `<numeric>`: `saturating_add` and the other functions |
 | Hardened preconditions (P3471) | library | `ETLSTD_HARDENED=1` |
 | Contracts (P2900) | compiler and library | `<contracts>` |

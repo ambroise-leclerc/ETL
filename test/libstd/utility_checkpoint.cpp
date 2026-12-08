@@ -5,19 +5,17 @@
 
 #include <version>
 
-#if __cplusplus > 202302L
-#if __has_builtin(__builtin_observable_checkpoint)
+#if __cplusplus > 202302L && __has_builtin(__builtin_observable_checkpoint)
 static_assert(__cpp_lib_observable_checkpoint == 202506L);
+static_assert(noexcept(std::observable_checkpoint()));
 #elif defined(__cpp_lib_observable_checkpoint)
 #error "the checkpoint macro is defined without the guarantee"
-#endif
-static_assert(noexcept(std::observable_checkpoint()));
 #endif
 
 TEST_CASE("a checkpoint keeps the execution going") {
     int steps = 0;
     ++steps;
-#if __cplusplus > 202302L
+#if defined(__cpp_lib_observable_checkpoint)
     std::observable_checkpoint();
 #endif
     ++steps;
