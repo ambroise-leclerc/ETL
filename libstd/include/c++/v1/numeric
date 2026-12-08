@@ -1,0 +1,334 @@
+/// @file numeric
+/// @brief Generalized numeric operations ([numeric.ops]) and, in C++26, saturation arithmetic ([numeric.sat])
+//
+// Embedded Template Library
+// Copyright (c) 2026, Ambroise Leclerc
+//   All rights reserved. BSD license, see the LICENSE file of the repository.
+//
+// The overloads taking an execution policy are hosted and not provided.
+#pragma once
+
+#include "iterator"
+#include "limits"
+#include "type_traits"
+#include "utility"
+
+#include "__etl/algorithm_results.h"
+#include "__etl/functional_operators.h"
+#include "__etl/ranges_access.h"
+#include "__etl/ranges_view.h"
+
+#define __cpp_lib_constexpr_numeric 201911L
+#define __cpp_lib_gcd_lcm 201606L
+#define __cpp_lib_ranges_iota 202202L
+#if __cplusplus > 202302L
+#define __cpp_lib_saturation_arithmetic 202603L
+#endif
+
+namespace std {
+
+template <typename InputIt, typename T, typename BinaryOp>
+constexpr T accumulate(InputIt first, InputIt last, T init, BinaryOp op) {
+    for (; first != last; ++first)
+        init = op(std::move(init), *first);
+    return init;
+}
+template <typename InputIt, typename T> constexpr T accumulate(InputIt first, InputIt last, T init) {
+    return std::accumulate(std::move(first), std::move(last), std::move(init), plus<>());
+}
+
+template <typename InputIt, typename T, typename BinaryOp>
+constexpr T reduce(InputIt first, InputIt last, T init, BinaryOp op) {
+    for (; first != last; ++first)
+        init = op(std::move(init), *first);
+    return init;
+}
+template <typename InputIt, typename T> constexpr T reduce(InputIt first, InputIt last, T init) {
+    return std::reduce(std::move(first), std::move(last), std::move(init), plus<>());
+}
+template <typename InputIt> constexpr typename iterator_traits<InputIt>::value_type reduce(InputIt first, InputIt last) {
+    return std::reduce(std::move(first), std::move(last), typename iterator_traits<InputIt>::value_type{}, plus<>());
+}
+
+template <typename InputIt1, typename InputIt2, typename T, typename BinaryOp1, typename BinaryOp2>
+constexpr T inner_product(InputIt1 first1, InputIt1 last1, InputIt2 first2, T init, BinaryOp1 op1, BinaryOp2 op2) {
+    for (; first1 != last1; ++first1, static_cast<void>(++first2))
+        init = op1(std::move(init), op2(*first1, *first2));
+    return init;
+}
+template <typename InputIt1, typename InputIt2, typename T>
+constexpr T inner_product(InputIt1 first1, InputIt1 last1, InputIt2 first2, T init) {
+    return std::inner_product(std::move(first1), std::move(last1), std::move(first2), std::move(init), plus<>(),
+                              multiplies<>());
+}
+
+template <typename InputIt1, typename InputIt2, typename T, typename Reduce, typename Transform>
+constexpr T transform_reduce(InputIt1 first1, InputIt1 last1, InputIt2 first2, T init, Reduce reduce_op,
+                             Transform transform_op) {
+    for (; first1 != last1; ++first1, static_cast<void>(++first2))
+        init = reduce_op(std::move(init), transform_op(*first1, *first2));
+    return init;
+}
+template <typename InputIt1, typename InputIt2, typename T>
+constexpr T transform_reduce(InputIt1 first1, InputIt1 last1, InputIt2 first2, T init) {
+    return std::transform_reduce(std::move(first1), std::move(last1), std::move(first2), std::move(init), plus<>(),
+                                 multiplies<>());
+}
+template <typename InputIt, typename T, typename Reduce, typename Transform>
+constexpr T transform_reduce(InputIt first, InputIt last, T init, Reduce reduce_op, Transform transform_op) {
+    for (; first != last; ++first)
+        init = reduce_op(std::move(init), transform_op(*first));
+    return init;
+}
+
+template <typename InputIt, typename OutputIt, typename BinaryOp>
+constexpr OutputIt partial_sum(InputIt first, InputIt last, OutputIt result, BinaryOp op) {
+    if (first == last)
+        return result;
+    typename iterator_traits<InputIt>::value_type sum = *first;
+    *result = sum;
+    while (++first != last) {
+        sum = op(std::move(sum), *first);
+        *++result = sum;
+    }
+    return ++result;
+}
+template <typename InputIt, typename OutputIt> constexpr OutputIt partial_sum(InputIt first, InputIt last, OutputIt result) {
+    return std::partial_sum(std::move(first), std::move(last), std::move(result), plus<>());
+}
+
+template <typename InputIt, typename OutputIt, typename BinaryOp>
+constexpr OutputIt adjacent_difference(InputIt first, InputIt last, OutputIt result, BinaryOp op) {
+    if (first == last)
+        return result;
+    typename iterator_traits<InputIt>::value_type previous = *first;
+    *result = previous;
+    while (++first != last) {
+        typename iterator_traits<InputIt>::value_type value = *first;
+        *++result = op(value, std::move(previous));
+        previous = std::move(value);
+    }
+    return ++result;
+}
+template <typename InputIt, typename OutputIt>
+constexpr OutputIt adjacent_difference(InputIt first, InputIt last, OutputIt result) {
+    return std::adjacent_difference(std::move(first), std::move(last), std::move(result), minus<>());
+}
+
+// The input element is read before the output is written: the result may be the input itself
+template <typename InputIt, typename OutputIt, typename T, typename BinaryOp, typename UnaryOp>
+constexpr OutputIt transform_exclusive_scan(InputIt first, InputIt last, OutputIt result, T init, BinaryOp binary,
+                                            UnaryOp unary) {
+    for (; first != last; ++first, static_cast<void>(++result)) {
+        T next = binary(init, unary(*first));
+        *result = std::move(init);
+        init = std::move(next);
+    }
+    return result;
+}
+template <typename InputIt, typename OutputIt, typename T, typename BinaryOp>
+constexpr OutputIt exclusive_scan(InputIt first, InputIt last, OutputIt result, T init, BinaryOp op) {
+    for (; first != last; ++first, static_cast<void>(++result)) {
+        T next = op(init, *first);
+        *result = std::move(init);
+        init = std::move(next);
+    }
+    return result;
+}
+template <typename InputIt, typename OutputIt, typename T>
+constexpr OutputIt exclusive_scan(InputIt first, InputIt last, OutputIt result, T init) {
+    return std::exclusive_scan(std::move(first), std::move(last), std::move(result), std::move(init), plus<>());
+}
+
+template <typename InputIt, typename OutputIt, typename BinaryOp, typename UnaryOp, typename T>
+constexpr OutputIt transform_inclusive_scan(InputIt first, InputIt last, OutputIt result, BinaryOp binary, UnaryOp unary,
+                                            T init) {
+    for (; first != last; ++first, static_cast<void>(++result)) {
+        init = binary(std::move(init), unary(*first));
+        *result = init;
+    }
+    return result;
+}
+template <typename InputIt, typename OutputIt, typename BinaryOp, typename UnaryOp>
+constexpr OutputIt transform_inclusive_scan(InputIt first, InputIt last, OutputIt result, BinaryOp binary, UnaryOp unary) {
+    if (first == last)
+        return result;
+    remove_cvref_t<decltype(unary(*first))> sum = unary(*first);
+    *result = sum;
+    return std::transform_inclusive_scan(std::move(++first), std::move(last), std::move(++result), std::move(binary),
+                                         std::move(unary), std::move(sum));
+}
+template <typename InputIt, typename OutputIt, typename BinaryOp, typename T>
+constexpr OutputIt inclusive_scan(InputIt first, InputIt last, OutputIt result, BinaryOp op, T init) {
+    for (; first != last; ++first, static_cast<void>(++result)) {
+        init = op(std::move(init), *first);
+        *result = init;
+    }
+    return result;
+}
+template <typename InputIt, typename OutputIt, typename BinaryOp>
+constexpr OutputIt inclusive_scan(InputIt first, InputIt last, OutputIt result, BinaryOp op) {
+    if (first == last)
+        return result;
+    typename iterator_traits<InputIt>::value_type sum = *first;
+    *result = sum;
+    return std::inclusive_scan(std::move(++first), std::move(last), std::move(++result), std::move(op), std::move(sum));
+}
+template <typename InputIt, typename OutputIt> constexpr OutputIt inclusive_scan(InputIt first, InputIt last, OutputIt result) {
+    return std::inclusive_scan(std::move(first), std::move(last), std::move(result), plus<>());
+}
+
+template <typename ForwardIt, typename T> constexpr void iota(ForwardIt first, ForwardIt last, T value) {
+    for (; first != last; ++first, static_cast<void>(++value))
+        *first = value;
+}
+
+namespace ranges {
+template <typename O, typename T> using iota_result = out_value_result<O, T>;
+} // namespace ranges
+
+namespace __etl {
+struct iota_function {
+    template <input_or_output_iterator O, sentinel_for<O> S, weakly_incrementable T>
+        requires indirectly_writable<O, const T &>
+    constexpr ranges::iota_result<O, T> operator()(O first, S last, T value) const {
+        while (first != last) {
+            *first = std::as_const(value);
+            ++first;
+            ++value;
+        }
+        return {std::move(first), std::move(value)};
+    }
+    template <weakly_incrementable T, ranges::output_range<const T &> R>
+    constexpr ranges::iota_result<ranges::borrowed_iterator_t<R>, T> operator()(R &&r, T value) const {
+        return (*this)(ranges::begin(r), ranges::end(r), std::move(value));
+    }
+};
+
+// The unsigned magnitude of an integer, converted to the type of the computation
+template <typename Result, typename T> constexpr make_unsigned_t<Result> magnitude(T value) {
+    using U = make_unsigned_t<Result>;
+    if constexpr (is_signed_v<T>)
+        if (value < 0)
+            return static_cast<U>(U{0} - static_cast<U>(value));
+    return static_cast<U>(value);
+}
+template <typename T> inline constexpr bool gcd_operand = is_integral_v<T> && !is_same_v<remove_cv_t<T>, bool>;
+
+template <typename T>
+concept saturation_integer = same_as<T, signed char> || same_as<T, short> || same_as<T, int> || same_as<T, long> ||
+                             same_as<T, long long> || same_as<T, unsigned char> || same_as<T, unsigned short> ||
+                             same_as<T, unsigned> || same_as<T, unsigned long> || same_as<T, unsigned long long>;
+} // namespace __etl
+
+namespace ranges {
+inline namespace __cpo {
+inline constexpr __etl::iota_function iota{};
+} // namespace __cpo
+} // namespace ranges
+
+template <typename M, typename N> constexpr common_type_t<M, N> gcd(M m, N n) {
+    static_assert(__etl::gcd_operand<M> && __etl::gcd_operand<N>, "gcd takes integers other than bool");
+    using R = common_type_t<M, N>;
+    auto a = __etl::magnitude<R>(m);
+    auto b = __etl::magnitude<R>(n);
+    while (b != 0) {
+        const auto remainder = static_cast<decltype(a)>(a % b);
+        a = b;
+        b = remainder;
+    }
+    return static_cast<R>(a);
+}
+
+template <typename M, typename N> constexpr common_type_t<M, N> lcm(M m, N n) {
+    static_assert(__etl::gcd_operand<M> && __etl::gcd_operand<N>, "lcm takes integers other than bool");
+    using R = common_type_t<M, N>;
+    if (m == 0 || n == 0)
+        return R{0};
+    const auto a = __etl::magnitude<R>(m);
+    const auto b = __etl::magnitude<R>(n);
+    return static_cast<R>(static_cast<R>(a / static_cast<decltype(a)>(std::gcd(m, n))) * static_cast<R>(b));
+}
+
+// Without overflow, rounded towards the first argument
+template <typename T>
+    requires is_arithmetic_v<T> && (!is_same_v<remove_cv_t<T>, bool>)
+constexpr T midpoint(T a, T b) noexcept {
+    if constexpr (is_floating_point_v<T>) {
+        constexpr T low = numeric_limits<T>::min() * 2;
+        constexpr T high = numeric_limits<T>::max() / 2;
+        const T abs_a = a < 0 ? -a : a;
+        const T abs_b = b < 0 ? -b : b;
+        if (abs_a <= high && abs_b <= high)
+            return (a + b) / 2;
+        if (abs_a < low)
+            return a + b / 2;
+        if (abs_b < low)
+            return a / 2 + b;
+        return a / 2 + b / 2;
+    } else {
+        using U = make_unsigned_t<T>;
+        const bool down = a > b;
+        const U distance = down ? static_cast<U>(static_cast<U>(a) - static_cast<U>(b))
+                                : static_cast<U>(static_cast<U>(b) - static_cast<U>(a));
+        const T half = static_cast<T>(distance / 2);
+        return static_cast<T>(down ? a - half : a + half);
+    }
+}
+
+template <typename T>
+    requires is_object_v<T>
+constexpr T *midpoint(T *a, T *b) {
+    static_assert(sizeof(T) != 0, "midpoint of pointers to an incomplete type");
+    return a + (b - a) / 2;
+}
+
+#if __cplusplus > 202302L
+template <__etl::saturation_integer T> constexpr T saturating_add(T x, T y) noexcept {
+    T result;
+    if (!__builtin_add_overflow(x, y, &result))
+        return result;
+    if constexpr (is_signed_v<T>)
+        if (x < 0)
+            return numeric_limits<T>::min();
+    return numeric_limits<T>::max();
+}
+
+template <__etl::saturation_integer T> constexpr T saturating_sub(T x, T y) noexcept {
+    T result;
+    if (!__builtin_sub_overflow(x, y, &result))
+        return result;
+    if constexpr (is_signed_v<T>)
+        return x < 0 ? numeric_limits<T>::min() : numeric_limits<T>::max();
+    else
+        return numeric_limits<T>::min();
+}
+
+template <__etl::saturation_integer T> constexpr T saturating_mul(T x, T y) noexcept {
+    T result;
+    if (!__builtin_mul_overflow(x, y, &result))
+        return result;
+    if constexpr (is_signed_v<T>)
+        if ((x < 0) != (y < 0))
+            return numeric_limits<T>::min();
+    return numeric_limits<T>::max();
+}
+
+// Precondition: y != 0
+template <__etl::saturation_integer T> constexpr T saturating_div(T x, T y) noexcept {
+    if constexpr (is_signed_v<T>)
+        if (x == numeric_limits<T>::min() && y == T{-1})
+            return numeric_limits<T>::max();
+    return static_cast<T>(x / y);
+}
+
+template <__etl::saturation_integer R, __etl::saturation_integer T> constexpr R saturating_cast(T x) noexcept {
+    if (std::cmp_less(x, numeric_limits<R>::min()))
+        return numeric_limits<R>::min();
+    if (std::cmp_greater(x, numeric_limits<R>::max()))
+        return numeric_limits<R>::max();
+    return static_cast<R>(x);
+}
+#endif
+
+} // namespace std

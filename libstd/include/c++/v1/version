@@ -40,6 +40,14 @@
 #define __cpp_lib_constexpr_algorithms 201806L
 #define __cpp_lib_constexpr_bitset 202207L
 #define __cpp_lib_constexpr_charconv 202207L
+#define __cpp_lib_constexpr_numeric 201911L
+#define __cpp_lib_gcd_lcm 201606L
+#define __cpp_lib_ranges_iota 202202L
+// C++26
+#if __cplusplus > 202302L
+#define __cpp_lib_debugging 202403L
+#define __cpp_lib_saturation_arithmetic 202603L
+#endif
 #define __cpp_lib_constexpr_string 201907L
 #define __cpp_lib_constexpr_string_view 201811L
 #define __cpp_lib_constexpr_vector 201907L
