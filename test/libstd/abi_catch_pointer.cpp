@@ -17,6 +17,12 @@ struct Top {
 };
 struct Virtual : virtual Top {};
 struct Secret : private Left {};
+// Top is a public base of Mixed through Open, and not through the three others
+struct Hidden : protected virtual Top {};
+struct Deeper : Hidden {};
+struct Deepest : Deeper {};
+struct Open : virtual Top, private Hidden {};
+struct Mixed : virtual Deepest, virtual Open {};
 } // namespace
 
 TEST_CASE("pointers convert to their bases") {
@@ -27,6 +33,11 @@ TEST_CASE("pointers convert to their bases") {
     Virtual derived;
     CHECK((taken<Top *>(&derived, static_cast<Top *>(&derived))));
     CHECK((taken<void *>(&both, static_cast<void *>(&both))));
+#ifdef ETL_HARNESS_SIM
+    // libstdc++ does not take this one, although the implicit conversion is valid
+    Mixed mixed;
+    CHECK((taken<Top *>(&mixed, static_cast<Top *>(&mixed))));
+#endif
     Secret secret;
     CHECK((refused<Left *>(&secret)));
     CHECK((refused<Both *>(static_cast<Left *>(&both))));
