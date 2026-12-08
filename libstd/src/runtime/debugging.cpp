@@ -6,12 +6,12 @@
 //   All rights reserved. BSD license, see the LICENSE file of the repository.
 // Every definition of the runtime is weak: a program may replace it.
 
-#include <debugging>
-
-#if __cplusplus > 202302L
+// Defined in every language mode: a runtime built in C++23 serves programs compiled in C++26, where <debugging>
+// declares the function
 namespace std {
+
+bool is_debugger_present() noexcept; // <debugging> declares it only in C++26
 
 [[gnu::weak]] bool is_debugger_present() noexcept { return false; }
 
 } // namespace std
-#endif
