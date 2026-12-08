@@ -30,6 +30,8 @@ public:
 
     const char *comment() const noexcept { return comment_; }
     contracts::detection_mode detection_mode() const noexcept { return mode_; }
+    // Not in the standard: the name which the library of GCC 16 gives to detection_mode()
+    contracts::detection_mode mode() const noexcept { return mode_; }
     bool is_terminating() const noexcept {
         return semantic_ == evaluation_semantic::enforce || semantic_ == evaluation_semantic::quick_enforce;
     }

@@ -28,6 +28,7 @@ struct record {
     assertion_kind kind;
     evaluation_semantic semantic;
     detection_mode mode;
+    detection_mode gcc_mode;
     bool terminating;
     unsigned long line;
     const char *comment;
@@ -65,6 +66,7 @@ TEST_CASE("contract violations reach the handler") {
     CHECK(last.kind == assertion_kind::pre);
     CHECK(last.semantic == evaluation_semantic::observe);
     CHECK(last.mode == detection_mode::predicate_false);
+    CHECK(last.gcc_mode == last.mode);
     CHECK(!last.terminating);
     CHECK_EQ(last.line, checked_line);
     CHECK(equal(last.comment, "x > 0"));
