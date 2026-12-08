@@ -43,8 +43,11 @@
 #define __cpp_lib_integer_comparison_functions 202002L
 #define __cpp_lib_to_underlying 202102L
 #define __cpp_lib_unreachable 202202L
-#if __cplusplus > 202302L
+// Only with the compiler builtin: without it, observable_checkpoint() does not give the guarantee of the standard
+#if __cplusplus > 202302L && defined(__has_builtin)
+#if __has_builtin(__builtin_observable_checkpoint)
 #define __cpp_lib_observable_checkpoint 202506L
+#endif
 #endif
 #define __cpp_lib_tuple_element_t 201402L
 #define __cpp_lib_tuples_by_type 201304L
