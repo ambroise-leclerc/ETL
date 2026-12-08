@@ -34,6 +34,18 @@ set(ETLSTD_RUNTIME_SOURCES
     ${CMAKE_CURRENT_LIST_DIR}/../libstd/src/runtime/typeinfo.cpp
     ${CMAKE_CURRENT_LIST_DIR}/../libstd/src/runtime/underscore_exit.cpp
 )
+# The C++ ABI of the AVR runtime, apart from the sources above: the host has its own
+set(ETLSTD_ABI_SOURCES
+    ${CMAKE_CURRENT_LIST_DIR}/../libstd/src/abi/deleted_virtual.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/../libstd/src/abi/guard.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/../libstd/src/abi/pure_virtual.cpp)
+# RTTI and dynamic_cast
+set(ETLSTD_RTTI_SOURCES
+    ${CMAKE_CURRENT_LIST_DIR}/../libstd/src/abi/bad_cast.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/../libstd/src/abi/bad_typeid.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/../libstd/src/abi/dynamic_cast.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/../libstd/src/abi/fundamental_type_info.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/../libstd/src/abi/type_info.cpp)
 # Default platform hooks. The allocation backend is apart: it is the one users of the lists replace.
 set(ETLSTD_PLATFORM_COMMON_SOURCES
     ${CMAKE_CURRENT_LIST_DIR}/../libstd/src/platform/critical.cpp

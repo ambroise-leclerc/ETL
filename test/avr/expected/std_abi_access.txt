@@ -1,0 +1,4 @@
+[ok] dynamic_cast respects access
+[ok] dynamic_cast does not depend on the order of the bases
+2 test cases, 8 checks, 0 failed
+PASS

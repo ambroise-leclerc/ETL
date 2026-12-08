@@ -11,9 +11,10 @@ ETLStd toolchain requirements
 `libsupc++`
 -----------
 
-The C++ ABI of the full profile (exceptions, RTTI, `dynamic_cast`, initialization guards, pure virtual
-calls) comes from the `libsupc++.a` of the same GCC build as the compiler. ETLStd does not provide it,
-and does not extract it from `libstdc++.a`.
+ETLStd defines the initialization guards of local statics and the pure and deleted virtual functions, in both
+profiles ([`libstd/src/abi`](src/abi)). The rest of the C++ ABI of the full profile (exceptions, RTTI,
+`dynamic_cast`) still comes from the `libsupc++.a` of the same GCC build as the compiler. ETLStd does not extract it
+from `libstdc++.a`.
 
 **Known limitation:** exceptions do not work on AVR with the modern-avr 14.2.0 toolchain (#188). The
 default linker script also leaves `.gcc_except_table` in flash, where the unwinder does not read it.

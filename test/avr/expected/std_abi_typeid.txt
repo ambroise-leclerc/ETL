@@ -1,0 +1,5 @@
+[ok] typeid
+[ok] pure and deleted virtual functions
+[ok] local static
+3 test cases, 109 checks, 0 failed
+PASS

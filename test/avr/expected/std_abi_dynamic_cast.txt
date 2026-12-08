@@ -1,0 +1,7 @@
+[ok] dynamic_cast along single inheritance
+[ok] dynamic_cast with multiple inheritance
+[ok] dynamic_cast with a virtual base
+[ok] dynamic_cast with a repeated base
+[ok] dynamic_cast during construction
+5 test cases, 22 checks, 0 failed
+PASS

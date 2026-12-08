@@ -105,6 +105,11 @@ if (TARGET ETL::StdFull)
     file(WRITE ${ETL_SIM_LINKER_SCRIPT} "${linker_script}\n")
 endif()
 
+# The runtime archives of the minimal profile, without its compile options
+add_library(etlstd_minimal_archives INTERFACE)
+target_link_libraries(etlstd_minimal_archives INTERFACE $<TARGET_FILE:etlstd_minimal> $<TARGET_FILE:etlstd_platform_avr>
+    $<TARGET_FILE:etlstd_abort> c gcc)
+
 # ETLStd scenarios (test/avr/std), linked to one profile only: etlstd-sim-<scenario>-<profile>
 function(etl_add_etlstd_sim_test scenario profile)
     if (profile STREQUAL "minimal")
@@ -156,6 +161,28 @@ foreach(profile minimal full)
         etl_add_etlstd_sim_test(ownership ${profile} ${harness_main})
     endif()
 endforeach()
+# The ETLStd RTTI and dynamic_cast, against the expectations of the host run of the same program. No profile enables
+# RTTI without exceptions: the program takes the runtime archives of the minimal one, and adds the RTTI sources.
+if (ETL_AVR_MCU STREQUAL "atmega328p")
+    foreach (name access dynamic_cast typeid)
+        set(target etlstd_sim_abi_${name})
+        add_executable(${target} ${PROJECT_SOURCE_DIR}/test/libstd/abi_${name}.cpp ${harness_main} ${sim}/sim_mcu.c ${ETLSTD_RTTI_SOURCES})
+        target_include_directories(${target} SYSTEM BEFORE PRIVATE ${PROJECT_SOURCE_DIR}/libstd/include/c++/v1)
+        target_include_directories(${target} PRIVATE ${PROJECT_SOURCE_DIR}/include)
+        target_compile_definitions(${target} PRIVATE F_CPU=${ETL_AVR_F_CPU} ETL_HARNESS_SIM ETL_SIM_MCU="${ETL_AVR_MCU}")
+        target_compile_options(${target} PRIVATE -Os -ffunction-sections -fdata-sections
+            "$<$<COMPILE_LANGUAGE:CXX>:${ETLSTD_CXX_STANDARD_OPTION};-ffreestanding;-fno-exceptions;-frtti;-nostdinc++>")
+        target_link_libraries(${target} PRIVATE etlstd_minimal_archives)
+        target_link_options(${target} PRIVATE -nostdlib++ -Wl,--gc-sections -Wl,--undefined=_mmcu
+            -Wl,--section-start=.mmcu=0x910000 "-Wl,-Map,${PROJECT_BINARY_DIR}/${target}.map")
+        set_target_properties(${target} PROPERTIES SUFFIX .elf)
+        add_dependencies(${target} etlstd_minimal etlstd_platform_avr etlstd_abort)
+        add_test(NAME etlstd-sim-abi_${name}
+            COMMAND ${Python3_EXECUTABLE} ${PROJECT_SOURCE_DIR}/tools/run_avr_sim.py --simavr ${ETL_SIMAVR}
+                --mcu ${ETL_AVR_MCU} --frequency ${ETL_AVR_F_CPU} --elf $<TARGET_FILE:${target}> --timeout 30
+                --expected ${sim}/expected/std_abi_${name}.txt --link-map ${PROJECT_BINARY_DIR}/${target}.map)
+    endforeach()
+endif()
 if (ETL_AVR_MCU STREQUAL "atmega328p")
     etl_add_etlstd_sim_test(exception_rtti full ${harness_main})
     # Built and linked, not run: exceptions do not work with the pinned toolchain (#188)

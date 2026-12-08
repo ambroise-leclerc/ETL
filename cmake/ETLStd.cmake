@@ -121,7 +121,8 @@ foreach(ETL_PROFILE IN LISTS ETLSTD_PROFILES)
     set(config_dir "${PROJECT_BINARY_DIR}/etlstd/${ETL_PROFILE}")
     configure_file(${CMAKE_CURRENT_LIST_DIR}/etlstd/config.in ${config_dir}/__etl/config @ONLY)
     configure_file(${PROJECT_SOURCE_DIR}/libstd/runtime/profile.cpp.in ${config_dir}/profile.cpp @ONLY)
-    add_library(etlstd_${ETL_PROFILE} STATIC ${config_dir}/profile.cpp ${ETLSTD_RUNTIME_SOURCES})
+    add_library(etlstd_${ETL_PROFILE} STATIC ${config_dir}/profile.cpp ${ETLSTD_RUNTIME_SOURCES}
+        ${ETLSTD_ABI_SOURCES})
     target_compile_options(etlstd_${ETL_PROFILE} PRIVATE -Os -ffunction-sections -fdata-sections -Wno-literal-suffix)
     add_library(ETL::${export_name} ALIAS etlstd_${ETL_PROFILE})
     set_target_properties(etlstd_${ETL_PROFILE} PROPERTIES

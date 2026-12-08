@@ -261,6 +261,8 @@ ctest --test-dir build-sim --output-on-failure
   checks. The exceptions and RTTI program is built on ATmega328P but disabled, as exceptions do not
   work on AVR (#188). A link map mentioning libstdc++ fails the test. CI pins simavr 1.6+dfsg-3build2 and selects
   these tests with `ctest -R '^(avr|etlstd)-sim'`.
+- `etlstd-sim-abi_*` run `test/libstd/abi_*.cpp` on ATmega328P against the C++ ABI of
+  [`libstd/src/abi`](libstd/src/abi). The host runs the same programs against its own, which checks their expectations.
 - `avr-sim-codegen` checks that single-bit pin operations compile to `sbi` / `cbi`.
 - `avr-sim-size` fails when a program exceeds its flash budget in `test/avr/size_budgets.json`
   (about 10 % above the largest of the CI toolchains). Raise a budget only for an intended growth.
@@ -353,6 +355,9 @@ The profile archives define every non-inline entity of the library once, each re
 own object: the global allocation and deallocation functions, the new-handler, `std::terminate` and its
 handler, and the exception classes. A program links only what it references.
 
+- Both profiles define the functions of the C++ ABI which the compiler calls for local statics and for pure and
+  deleted virtual functions. There are no threads: a recursive initialization of a local static, or one entered again
+  from an interrupt, calls `std::terminate`.
 - The hardware is reached through the [platform hooks](libstd/platform.md), whose weak defaults
   (`ETL::StdPlatformAvr`, linked by both profiles) use the C library heap and `abort()`.
 - Minimal: a failing `operator new` calls the new-handler, then `std::terminate`; the `std::nothrow` forms
