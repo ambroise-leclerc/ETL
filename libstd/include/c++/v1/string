@@ -127,13 +127,16 @@ public:
         assign(as_view(t));
     }
     constexpr basic_string(const CharT *s, size_type n, const Allocator &a = Allocator()) : basic_string(a) { assign(s, n); }
-    // Constrained so that class template argument deduction does not take a count for an allocator
-    template <__etl::allocator_like A = Allocator>
+    // Constrained so that class template argument deduction does not take a count for an allocator. The constraint
+    // is a default template argument, not a requires-clause: a compiler which does not check the constraints before
+    // it substitutes into the function type (before CWG 2369: Clang 18) would instantiate the class with that
+    // count as its allocator, and stop on it.
+    template <typename A = Allocator, enable_if_t<__etl::allocator_like<A>, int> = 0>
     constexpr basic_string(const CharT *s, const Allocator &a = Allocator()) : basic_string(a) {
         assign(s);
     }
     basic_string(nullptr_t) = delete;
-    template <__etl::allocator_like A = Allocator>
+    template <typename A = Allocator, enable_if_t<__etl::allocator_like<A>, int> = 0>
     constexpr basic_string(size_type n, CharT c, const Allocator &a = Allocator()) : basic_string(a) {
         assign(n, c);
     }

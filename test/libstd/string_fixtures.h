@@ -85,11 +85,11 @@ template <typename T, bool Copy, bool Move, bool Swap> struct Stateful {
         ::new (static_cast<void *>(raw)) BlockHeader{id, n};
         ++stats.live;
         ++stats.allocations;
-        return static_cast<T *>(static_cast<void *>(raw + headerSize));
+        return reinterpret_cast<T *>(raw + headerSize);
     }
     void deallocate(T *p, std::size_t n) noexcept {
-        auto *raw = static_cast<unsigned char *>(static_cast<void *>(p)) - headerSize;
-        const auto *header = static_cast<const BlockHeader *>(static_cast<void *>(raw));
+        auto *raw = reinterpret_cast<unsigned char *>(p) - headerSize;
+        const auto *header = reinterpret_cast<const BlockHeader *>(raw);
         if (header->id != id || header->count != n)
             ++stats.foreign;
         --stats.live;
