@@ -238,6 +238,55 @@ static_assert(u8"a"sv == u8"a" && u"b"sv < u"c" && U"d"sv != U"e" && L"f"sv == L
 static_assert(std::char_traits<char>::lt('a', static_cast<char>(0x80)));
 static_assert(std::char_traits<char>::to_int_type(static_cast<char>(0xff)) != std::char_traits<char>::eof());
 
+// [char.traits.specializations]: the member types of each specialization
+template <typename CharT, typename IntType> constexpr bool traits_types() {
+    using traits = std::char_traits<CharT>;
+    return std::is_same_v<typename traits::char_type, CharT> && std::is_same_v<typename traits::int_type, IntType> &&
+           std::is_same_v<typename traits::off_type, std::streamoff> &&
+           std::is_same_v<typename traits::pos_type, std::fpos<std::mbstate_t>> &&
+           std::is_same_v<typename traits::state_type, std::mbstate_t> &&
+           std::is_same_v<typename traits::comparison_category, std::strong_ordering>;
+}
+static_assert(traits_types<char, int>() && traits_types<wchar_t, __WINT_TYPE__>());
+static_assert(traits_types<char8_t, unsigned int>() && traits_types<char16_t, std::uint_least16_t>());
+static_assert(traits_types<char32_t, std::uint_least32_t>());
+static_assert(std::is_same_v<std::streampos, std::char_traits<char>::pos_type> &&
+              std::is_same_v<std::wstreampos, std::char_traits<wchar_t>::pos_type> &&
+              std::is_same_v<std::u8streampos, std::char_traits<char8_t>::pos_type> &&
+              std::is_same_v<std::u16streampos, std::char_traits<char16_t>::pos_type> &&
+              std::is_same_v<std::u32streampos, std::char_traits<char32_t>::pos_type>);
+static_assert(std::is_signed_v<std::streamoff> && std::is_integral_v<std::streamoff>);
+
+// No code unit has the value of eof(), up to the last one, and not_eof() only changes eof()
+template <typename CharT> constexpr bool traits_eof(CharT last) {
+    using traits = std::char_traits<CharT>;
+    return !traits::eq_int_type(traits::to_int_type(last), traits::eof()) &&
+           !traits::eq_int_type(traits::to_int_type(CharT()), traits::eof()) &&
+           !traits::eq_int_type(traits::not_eof(traits::eof()), traits::eof()) &&
+           traits::eq_int_type(traits::not_eof(traits::to_int_type(CharT('a'))), traits::to_int_type(CharT('a'))) &&
+           traits::eq(traits::to_char_type(traits::to_int_type(CharT('a'))), CharT('a')) && noexcept(traits::eof());
+}
+static_assert(traits_eof(static_cast<char>(0xFF)) && traits_eof(static_cast<char8_t>(0xFF)));
+static_assert(traits_eof(static_cast<char16_t>(0xFFFF)) && traits_eof(static_cast<char32_t>(0x10FFFF)));
+// A wchar_t of 16 bits, as on AVR, has no spare value for eof(): avr-libc defines no WEOF
+static_assert(traits_eof(static_cast<wchar_t>(sizeof(wchar_t) > 2 ? 0x10FFFF : 0x7FFF)));
+
+// [fpos.operations]
+constexpr bool positions() {
+    std::streampos p(5);
+    std::streampos q = p + 3;
+    bool ok = q - p == 3 && std::streamoff(q) == 8 && q != p && q - 3 == p && p == std::streampos(5);
+    q -= 8;
+    p += 2;
+    ok = ok && q == std::streampos() && std::streamoff(p) == 7;
+    const std::mbstate_t state = p.state();
+    p.state(state);
+    const std::streamoff offset = p; // a position converts to its offset, and back
+    const std::streampos back = offset;
+    return ok && back == p;
+}
+static_assert(positions());
+
 constexpr bool modifies() {
     std::string_view a = "hello", b = "world";
     a.remove_prefix(1);

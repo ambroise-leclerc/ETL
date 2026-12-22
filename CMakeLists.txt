@@ -492,6 +492,7 @@ int main() { return 0; }" ETL_HAVE_CONTRACTS_${ETL_CXX_STANDARD})
         # ETL headers, searched after the stubs
         target_include_directories(libstd-isolated-${name} SYSTEM PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/include)
     endforeach ()
+    etl_add_libstd_isolated_test(stdexcept test/libstd/stdexcept.cpp TEST_NAME libstd-stdexcept FULL)
     # A mocked platform clock of one tick per microsecond: steady_clock and this_thread::sleep_for are declared
     foreach (name chrono thread)
         target_compile_definitions(libstd-isolated-${name} PRIVATE ETLSTD_CLOCK_FREQUENCY=1000000)
