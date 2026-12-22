@@ -271,6 +271,15 @@ if (ETL_BUILD_HOST_TESTS)
                  COMMAND ${CMAKE_CXX_COMPILER} ${CMAKE_CXX${ETL_CXX_STANDARD}_STANDARD_COMPILE_OPTION} -Wall -fsyntax-only
                          -I${CMAKE_CURRENT_SOURCE_DIR}/include -I${CMAKE_CURRENT_SOURCE_DIR}
                          ${CMAKE_CURRENT_SOURCE_DIR}/test/headers/drivers_public_paths.cpp)
+        # An AVR device which ETL does not describe is refused: the Mock implementation is for host builds
+        foreach (header gpio ioports)
+            add_test(NAME unmodeled-avr-device-${header}
+                     COMMAND ${CMAKE_CXX_COMPILER} ${CMAKE_CXX${ETL_CXX_STANDARD}_STANDARD_COMPILE_OPTION} -D__AVR__ -fsyntax-only
+                             -I${CMAKE_CURRENT_SOURCE_DIR}/include -I${CMAKE_CURRENT_SOURCE_DIR}
+                             ${CMAKE_CURRENT_SOURCE_DIR}/test/headers/${header}.cpp)
+            set_tests_properties(unmodeled-avr-device-${header} PROPERTIES
+                                 PASS_REGULAR_EXPRESSION "ETL does not describe this AVR device")
+        endforeach ()
         foreach (header array memory tuple)
             add_test(NAME libstd-header-${header}
                      COMMAND ${CMAKE_CXX_COMPILER} ${CMAKE_CXX${ETL_CXX_STANDARD}_STANDARD_COMPILE_OPTION} -nostdinc++ ${ETL_LIBSTD_ISOLATED_OPTIONS}

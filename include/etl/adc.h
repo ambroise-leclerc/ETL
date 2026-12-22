@@ -99,6 +99,9 @@ struct AdcControl {
 #elif defined(__ESP_ESP8266__) || defined(__ESP_ESP07__)
 // No ADC support
 #define ETL_NO_ADC
+#elif defined(__AVR__)
+// A device which ETL describes without its converter: the Mock one is for host builds
+#define ETL_NO_ADC
 #else
 #include "architecture/adc_Mock.h"
 #endif
