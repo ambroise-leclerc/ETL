@@ -32521,7 +32521,7 @@
       "id": "ext.string.basic-string",
       "header": "<string>",
       "entity": "basic_string",
-      "status": "implemented",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
       "source_paths": [
@@ -32531,33 +32531,37 @@
       ],
       "test_paths": [
         "test/libstd/string.cpp",
-        "test/libstd_headers/containers.cpp"
+        "test/libstd_headers/containers.cpp",
+        "test/libstd/string_synopsis.cpp",
+        "test/libstd/string_overloads.cpp",
+        "test/libstd/string_guarantees.cpp",
+        "test/libstd/string_allocators.cpp",
+        "test/libstd/string_target.cpp",
+        "test/libstd/string_target_failures.cpp"
       ],
-      "notes": "ETL extension beyond the N4950 freestanding subset. Full profile (allocates). The C++23 members and non-member operators are provided; not marked verified because not every overload has its own test, fancy allocator pointers are untested and the AVR code is compiled, not run. No small-string optimization. Stream operators, getline and pmr::basic_string are not provided. No feature-test macro: N4950 defines no dedicated macro for this entry.",
+      "notes": "ETL extension beyond the N4950 freestanding subset. Full profile (allocates). Every member and non-member overload of [basic.string], [string.nonmembers], [string.erasure], the literals and the hash is tested: its type and noexcept in a synopsis suite, its behavior in constant evaluation for the five character types (also by avr-g++, with a 16-bit size_t) and at run time on the host, with out_of_range, length_error, an allocation which fails at each step, every combination of the propagation traits, and an allocator with a class-type pointer. Representative paths, and the failures with AVR GCC 15.2 and 16.1, run on simulated ATmega328P. No small-string optimization. Stream operators, getline and pmr::basic_string are recorded apart as deliberately absent. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "ETL extension",
         "section": "string.syn",
         "url": "https://github.com/ambroise-leclerc/ETL/tree/master/libstd"
       },
       "api_matrix": {
-        "constructors, assignment and deduction guides": "implemented",
-        "iterators and capacity": "implemented",
+        "constructors, assignment and deduction guides": "verified",
+        "iterators and capacity": "verified",
         "element access": "verified",
-        "append, assign and insert": "implemented",
-        "erase and replace": "implemented",
-        "search and comparison": "implemented",
-        "concatenation, swap, erase and erase_if": "implemented",
-        "allocator propagation and failure guarantees": "implemented",
-        "literals and hash": "implemented",
-        "stream operators and getline": "missing",
-        "pmr alias": "missing"
+        "append, assign and insert": "verified",
+        "erase and replace": "verified",
+        "search and comparison": "verified",
+        "concatenation, swap, erase and erase_if": "verified",
+        "allocator propagation and failure guarantees": "verified",
+        "literals and hash": "verified"
       }
     },
     {
       "id": "ext.string.string",
       "header": "<string>",
       "entity": "string",
-      "status": "implemented",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
       "source_paths": [
@@ -32565,7 +32569,9 @@
       ],
       "test_paths": [
         "test/libstd/string.cpp",
-        "test/libstd_headers/containers.cpp"
+        "test/libstd_headers/containers.cpp",
+        "test/libstd/string_synopsis.cpp",
+        "test/libstd/string_overloads.cpp"
       ],
       "notes": "ETL extension beyond the N4950 freestanding subset. string, u8string, u16string, u32string and wstring alias basic_string, whose status they share. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
@@ -33786,6 +33792,26 @@
       "normative_reference": {
         "document": "ETL extension",
         "section": "fpos; stream.types",
+        "url": "https://github.com/ambroise-leclerc/ETL/tree/master/libstd"
+      }
+    },
+    {
+      "id": "ext.string.stream-operators",
+      "header": "<string>",
+      "entity": "basic_string stream operators, getline and pmr::basic_string",
+      "status": "missing",
+      "profile": "both",
+      "feature_test_macro": null,
+      "source_paths": [
+        "libstd/include/c++/v1/string"
+      ],
+      "test_paths": [
+        "test/libstd_headers/string_availability.cpp"
+      ],
+      "notes": "ETL extension beyond the N4950 freestanding subset. Deliberately absent: there is no hosted I/O and no <memory_resource>. The availability test checks that getline and the pmr namespace are not declared. No feature-test macro: N4950 defines no dedicated macro for this entry.",
+      "normative_reference": {
+        "document": "ETL extension",
+        "section": "string.io; basic.string.general",
         "url": "https://github.com/ambroise-leclerc/ETL/tree/master/libstd"
       }
     }

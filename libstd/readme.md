@@ -98,7 +98,7 @@ The goal of this library is a complete standard library for ETL's targets, C++ r
 `<array>`, `<bitset>`, `<string_view>` and `<string>` follow C++23. Their failed checks throw; without exceptions they call `std::terminate`. For `array<T, 0>`, `operator[]`, `front()` and `back()` report an out of range error. The hosted parts are absent: stream operators, `getline`, the numeric conversions (`stoi`, `to_string`...) and `std::pmr`.
 
 * `<queue>` has no default container, since there is no `<deque>`: name one, such as `etl::CircularBuffer<T, N>`. `priority_queue` is not provided.
-* `<string>` allocates (full profile use): there is no small-string optimization, an empty string owns no memory, and a failed allocation or an excessive length leaves the string unchanged. `max_size()` is 32766 `char` on AVR.
+* `<string>` follows C++23, with allocators which have a class-type pointer or no default constructor, and defines `__cpp_lib_string_udls`. It allocates (full profile use): there is no small-string optimization, an empty string owns no memory, and a failed allocation or an excessive length leaves the string unchanged. `max_size()` is 32766 `char` on AVR.
 * `char_traits` is defined for the five character types only. Its `off_type`, `pos_type` and `state_type` are `std::streamoff`, `std::fpos<std::mbstate_t>` and `std::mbstate_t`, which `<string_view>` and `<string>` declare: there is no `<ios>`, `<iosfwd>` nor `<cwchar>`. avr-libc has no multibyte conversion, so `mbstate_t` holds nothing there.
 * `<string_view>` and `<string>` no longer include `<etl/ioports.h>`: include it where `etl::Device` is used.
 
