@@ -111,7 +111,7 @@ TEST_CASE("the exceptions of the library allocate nothing") {
     static const char text[] = "literal";
     const std::length_error error{std::__etl::literal_message{text}};
     CHECK(error.what() == text);
-    const std::length_error copy(error);
+    const std::length_error copy(error); // NOLINT(performance-unnecessary-copy-initialization): the copy is the test
     CHECK(copy.what() == text);
     CHECK_EQ(blocks, 0);
     static_assert(noexcept(std::length_error(std::__etl::literal_message{text})));
