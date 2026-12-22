@@ -643,6 +643,23 @@ if (ETL_BUILD_AVR_SMOKE)
         # Must fail to build (checked by CI): two handlers attached to the same vector
         etl_add_avr_smoke_target(etl_avr_interrupt_conflict examples/avr/interrupt_conflict.cpp)
         set_target_properties(etl_avr_interrupt_conflict PROPERTIES EXCLUDE_FROM_ALL ON)
+
+        # Reference program of the network size budgets (docs/network.md): SPI master and ENC28J60 driver
+        etl_add_avr_smoke_target(etl_avr_enc28j60_echo examples/avr/enc28j60_echo.cpp)
+        target_compile_options(etl_avr_enc28j60_echo PRIVATE -fno-exceptions -fno-rtti -Wall -Wextra -Werror)
+        # Its flash and static SRAM are bounded on the devices with a budget, and it must not link the heap
+        if (BUILD_TESTING AND ETL_AVR_MCU MATCHES "^(atmega328p|atmega644p|atmega32u4)$")
+            find_package(Python3 REQUIRED COMPONENTS Interpreter)
+            find_program(ETL_AVR_SIZE NAMES avr-size REQUIRED)
+            find_program(ETL_AVR_NM NAMES avr-nm REQUIRED)
+            add_test(NAME avr-smoke-size
+                COMMAND ${Python3_EXECUTABLE} ${PROJECT_SOURCE_DIR}/tools/check_avr_sizes.py --size ${ETL_AVR_SIZE}
+                    --budgets ${PROJECT_SOURCE_DIR}/test/avr/size_budgets.json --mcu ${ETL_AVR_MCU}
+                    $<TARGET_FILE:etl_avr_enc28j60_echo>)
+            add_test(NAME avr-smoke-no-heap
+                COMMAND ${Python3_EXECUTABLE} ${PROJECT_SOURCE_DIR}/tools/check_avr_symbols.py --nm ${ETL_AVR_NM} --no-heap
+                    $<TARGET_FILE:etl_avr_enc28j60_echo>)
+        endif()
     endif ()
 
     # Must fail to build (checked by CI): a user ISR on a vector already taken by a started Uart0

@@ -8,7 +8,14 @@
     "etl_avr_sim_size_data": 928,
     "etl_avr_sim_uart": 656,
     "etl_avr_sim_allocation": 2448,
-    "etl_avr_sim_platform": 1280
+    "etl_avr_sim_platform": 1280,
+    "etl_avr_enc28j60_echo": {"flash": 2032, "sram": 11}
+  },
+  "atmega644p": {
+    "etl_avr_enc28j60_echo": {"flash": 2048, "sram": 11}
+  },
+  "atmega32u4": {
+    "etl_avr_enc28j60_echo": {"flash": 2112, "sram": 11}
   },
   "attiny84": {
     "etl_avr_sim_gpio": 1168,
