@@ -75,8 +75,11 @@ struct MacAddress {
 /// What the controller accepts besides the frames sent to its own address. Frames with a bad CRC are
 /// always dropped.
 enum class Enc28j60Filter : uint8_t {
-    /// IPv6 multicast only: destination 33:33:xx:xx:xx:xx with the ethertype 0x86DD, selected by the
-    /// pattern match filter. Broadcasts (ARP) and the other multicasts never reach the SPI bus.
+    /// IPv6 multicast: destination 33:33:xx:xx:xx:xx with the ethertype 0x86DD, selected by the
+    /// pattern match filter. Broadcasts (ARP) and nearly every other multicast never reach the SPI bus.
+    /// The filter compares a 16-bit checksum of these four bytes, not the bytes: a frame whose bytes
+    /// give the same sum (33:34 with the ethertype 0x86DC, for instance) is accepted too. The caller
+    /// checks the destination and the ethertype of what nextFrame() gives.
     Ipv6Multicast,
     /// Every multicast and broadcast frame (multicast filter). For diagnosis, and for the links where
     /// the pattern match filter would not behave as its description in the data sheet.
@@ -343,7 +346,8 @@ public:
         if (!waitClock()) {
             return false;
         }
-        for (uint8_t index = 0; index < sizeof(configuration) / sizeof(configuration[0]); ++index) {
+        constexpr uint8_t settings = sizeof(configuration) / sizeof(configuration[0]);
+        for (uint8_t index = 0; index < settings; ++index) {
             write(flashByte(&configuration[index].reg), flashByte(&configuration[index].value));
         }
         uint16_t identifier = 0;

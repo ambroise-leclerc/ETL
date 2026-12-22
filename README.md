@@ -611,7 +611,9 @@ using Spi = etl::SpiMaster<2>;                         // F_CPU / 2, mode 0, MSB
 using Sensor = etl::SpiMaster<16, etl::SpiMode::Mode3>;
 
 Spi::start();                                          // pins and peripheral
-etl::PinB1::clear();                                   // chip select of the device: any output pin
+etl::PinB1::set();                                     // chip select of the device, any pin: released,
+etl::PinB1::setOutput();                               // then made an output
+etl::PinB1::clear();                                   // selects the device
 uint8_t status = Spi::transfer(0x05);                  // sends a byte, returns the byte received
 Spi::write(command, sizeof(command));                  // blocks
 Spi::read(answer, sizeof(answer));
@@ -656,7 +658,7 @@ if (Ethernet::transmitBegin()) {                       // false while the previo
 
 - **No frame buffer in SRAM.** The driver keeps 11 bytes of state. Frames stay in the 8 KiB of the controller: 6 KiB of receive ring, 512 bytes of scratch area for the application (`scratchWrite`, `scratchRead`, `scratchPeek`) and one frame being transmitted. It allocates nothing, and its register settings are a table in flash.
 - **Nothing waits for ever.** The waits for the oscillator, the PHY and the end of a transmission are bounded and report their failure through the return value. `start()` can be called again, in particular after `fault()` (an impossible packet header in the receive ring).
-- **Receive filters.** The controller keeps the frames sent to `Mac` and, by default (`Enc28j60Filter::Ipv6Multicast`), the IPv6 multicast frames: destination `33:33:xx:xx:xx:xx` with the ethertype `0x86DD`, selected by its pattern match filter. Broadcasts (ARP) and other multicasts are dropped by the hardware. `Enc28j60Filter::AllMulticast` accepts every multicast and broadcast frame instead. Frames with a bad CRC are always dropped.
+- **Receive filters.** The controller keeps the frames sent to `Mac` and, by default (`Enc28j60Filter::Ipv6Multicast`), the IPv6 multicast frames: destination `33:33:xx:xx:xx:xx` with the ethertype `0x86DD`, selected by its pattern match filter. Broadcasts (ARP) and nearly every other multicast are dropped by the hardware: that filter compares a checksum of the four bytes, so a frame whose bytes give the same sum passes, and the program checks the destination and the ethertype of the frames it reads. `Enc28j60Filter::AllMulticast` accepts every multicast and broadcast frame instead. Frames with a bad CRC are always dropped.
 - **INT line (optional).** `Ethernet::enableInterrupt<Vector>()` attaches a handler which only sets a flag, read with `Ethernet::interruptPending()`; the application configures the external interrupt of the pin (falling edge). Without it, poll `Ethernet::nextFrame()` or `Ethernet::pendingFrames()`. Keep an occasional poll even with the interrupt: the errata sheet says that the flag behind INT is not reliable.
 - **Link.** `Ethernet::linkUp()`, and `readPhy` / `writePhy` for the PHY registers. The link is forced to half duplex: the controller does not auto-negotiate, and a partner which does falls back to 10BASE-T half duplex.
 
