@@ -234,6 +234,9 @@ That produces:
 - `build-avr/etl_avr_interrupt_smoke.elf` / `.hex` (handlers attached with `etl::Interrupt`)
 - `build-avr/etl_avr_display_smoke.elf` / `.hex` (display contract with a driver without framebuffer)
 - `build-avr/etl_avr_isr_equivalence_etl.elf` / `etl_avr_isr_equivalence_libc.elf` (same handlers with `etl::Interrupt` and avr-libc `ISR()`, compared by CI)
+- `build-avr/etl_avr_enc28j60_echo.elf` / `.hex` (SPI master and [ENC28J60 driver](#ethernet-controller-enc28j60))
+
+On ATmega328P, ATmega644P and ATmega32U4, `ctest --test-dir build-avr -R '^avr-smoke-'` bounds the flash and the static SRAM (`.data + .bss`) of `etl_avr_enc28j60_echo` with `test/avr/size_budgets.json`, and checks with `avr-nm` that it links no allocation function (`tools/check_avr_symbols.py --no-heap`). CI runs it for the ATmega328P with the three toolchains.
 
 You can override `ETL_AVR_MCU` to validate another supported MCU such as `attiny84`.
 
@@ -266,6 +269,7 @@ ctest --test-dir build-sim --output-on-failure
 - `avr-sim-codegen` checks that single-bit pin operations compile to `sbi` / `cbi`.
 - `avr-sim-size` fails when a program exceeds its flash budget in `test/avr/size_budgets.json`
   (about 10 % above the largest of the CI toolchains). Raise a budget only for an intended growth.
+  A budget written `{"flash": bytes, "sram": bytes}` also bounds the static SRAM (`.data + .bss`).
 
 simavr 1.6 does not reproduce every device behavior: `sbi` on a `PINx` register toggles every
 high pin of the port there, and only the addressed one on the hardware. UART reception is not covered.
@@ -562,7 +566,7 @@ Peripheral headers
 | --- | --- |
 | `<etl/gpio.h>` | `PortN` and `PinXn` classes |
 | `<etl/timers.h>` | `TimerN` classes and their interrupt vectors (classic AVR) |
-| `<etl/spi.h>` | `SpiSpcr`, `SpiSpdr`, `SpiSpsr` (classic AVR, except the ATtiny84) |
+| `<etl/spi.h>` | `SpiMaster`, `SpiPins` (classic AVR except the ATtiny84, and Mock), `SpiSpcr`, `SpiSpdr`, `SpiSpsr` (classic AVR, except the ATtiny84) |
 | `<etl/pin_change.h>` | `PinChangeControlRegister`, and `PinChangeIRQn` on the devices where ETL provides them |
 | `<etl/uart.h>` | `FrameFormat`, UART pin traits (classic AVR and Mock), `Uart0` / `Uart1` on the devices where ETL provides them |
 
@@ -596,6 +600,80 @@ Sensor::disable();
 - The prescaler is the smallest one keeping the ADC clock at most at 200 kHz (10 bits) or 1 MHz (8 bits). A clock outside of the range from 50 kHz to this maximum does not compile.
 - `enable()` sets the prescaler: call it again when switching between configurations with different resolutions.
 - Discard the first conversion after a reference change, and let the bandgap or temperature sensor settle.
+
+SPI master
+----------
+
+`etl::SpiMaster<ClockDivider, Mode, BitOrder>` (`<etl/spi.h>`) drives the hardware SPI peripheral of the ATmega48/88/168/328, ATmega644 and ATmega32U4 as a master. All its methods are static, and the settings are template parameters checked at compile time: the SPI clock is `F_CPU / ClockDivider` (2 to 128, 4 by default), in mode 0, most significant bit first by default.
+
+```cpp
+using Spi = etl::SpiMaster<2>;                         // F_CPU / 2, mode 0, MSB first
+using Sensor = etl::SpiMaster<16, etl::SpiMode::Mode3>;
+
+Spi::start();                                          // pins and peripheral
+etl::PinB1::clear();                                   // chip select of the device: any output pin
+uint8_t status = Spi::transfer(0x05);                  // sends a byte, returns the byte received
+Spi::write(command, sizeof(command));                  // blocks
+Spi::read(answer, sizeof(answer));
+etl::PinB1::set();
+```
+
+- The pins are those of the device, named by `etl::SpiPins`: `Mosi`, `Miso`, `Sck` and `Ss` (PB3, PB4, PB5 and PB2 on the ATmega328P family; PB5, PB6, PB7 and PB4 on the ATmega644; PB2, PB3, PB1 and PB0 on the ATmega32U4).
+- `start()` makes SS an output driven high: an AVR master whose SS pin is an input driven low falls back to slave mode, and a transfer then never ends. SS can be the chip select of a device, or any other output; it must stay an output while the master is started. `SpiMaster` drives no chip select itself.
+- Transfers are blocking and use no interrupt. Two `SpiMaster` types with different settings share the peripheral: call `start()` of the one to use before talking to its device.
+- The ATtiny84 has no SPI peripheral (its USI is not supported): `<etl/spi.h>` is empty there and defines `ETL_NO_SPI_MASTER`.
+- Host tests use `etl::MockSpi` (`include/etl/architecture/spi_Mock.h`): it records the bytes sent, returns injected responses, or passes each byte to a device model (`MockSpi::device`).
+
+Ethernet controller (ENC28J60)
+------------------------------
+
+`etl::Enc28j60<ChipSelect, Spi, Mac, Filter>` (`<etl/drivers/enc28j60.h>`) drives a Microchip ENC28J60, a 10BASE-T Ethernet controller behind an SPI bus. It is the first layer of the network support described in [docs/network.md](docs/network.md); there is no IP stack yet.
+
+**The driver has never run on a controller.** It was written from the data sheet (DS39662) and the silicon errata (DS80349), and is tested on the host against a model of the controller written from the same documents (`test/Enc28j60Simu.h`). The AVR builds prove that it compiles and how large it is, nothing more.
+
+```cpp
+using Spi = etl::SpiMaster<2>;
+using Ethernet = etl::Enc28j60<etl::PinB2, Spi, etl::MacAddress{{0x02, 0x00, 0x00, 0x45, 0x54, 0x4c}}>;
+
+Spi::start();
+if (!Ethernet::start()) { /* no controller, or its oscillator or PHY does not answer */ }
+
+if (Ethernet::nextFrame()) {                           // the oldest received frame becomes the current one
+    uint8_t header[14];
+    Ethernet::receive(0, sizeof(header), header);      // any part of it; Ethernet::peek(offset) for one byte
+    uint16_t length = Ethernet::frameLength();
+    Ethernet::releaseFrame();
+}
+
+if (Ethernet::transmitBegin()) {                       // false while the previous frame is being sent
+    Ethernet::transmitWrite(header, sizeof(header));   // as many pieces as needed
+    Ethernet::transmitWrite(payload, payloadLength);
+    Ethernet::transmitWriteAt(18, &lengthField, 2);    // a field known after the payload
+    Ethernet::transmitEnd();                           // returns at once
+    auto result = Ethernet::transmitWait();            // Sent, Aborted or TimedOut (500 ms at most)
+}
+```
+
+- **No frame buffer in SRAM.** The driver keeps 11 bytes of state. Frames stay in the 8 KiB of the controller: 6 KiB of receive ring, 512 bytes of scratch area for the application (`scratchWrite`, `scratchRead`, `scratchPeek`) and one frame being transmitted. It allocates nothing, and its register settings are a table in flash.
+- **Nothing waits for ever.** The waits for the oscillator, the PHY and the end of a transmission are bounded and report their failure through the return value. `start()` can be called again, in particular after `fault()` (an impossible packet header in the receive ring).
+- **Receive filters.** The controller keeps the frames sent to `Mac` and, by default (`Enc28j60Filter::Ipv6Multicast`), the IPv6 multicast frames: destination `33:33:xx:xx:xx:xx` with the ethertype `0x86DD`, selected by its pattern match filter. Broadcasts (ARP) and other multicasts are dropped by the hardware. `Enc28j60Filter::AllMulticast` accepts every multicast and broadcast frame instead. Frames with a bad CRC are always dropped.
+- **INT line (optional).** `Ethernet::enableInterrupt<Vector>()` attaches a handler which only sets a flag, read with `Ethernet::interruptPending()`; the application configures the external interrupt of the pin (falling edge). Without it, poll `Ethernet::nextFrame()` or `Ethernet::pendingFrames()`. Keep an occasional poll even with the interrupt: the errata sheet says that the flag behind INT is not reliable.
+- **Link.** `Ethernet::linkUp()`, and `readPhy` / `writePhy` for the PHY registers. The link is forced to half duplex: the controller does not auto-negotiate, and a partner which does falls back to 10BASE-T half duplex.
+
+Wiring (`examples/avr/enc28j60_echo.cpp` echoes raw frames with this wiring):
+
+| ENC28J60 | ATmega328P | ATmega644P | ATmega32U4 | Notes |
+| --- | --- | --- | --- | --- |
+| SCK | PB5 | PB7 | PB1 | |
+| SI | PB3 (MOSI) | PB5 | PB2 | |
+| SO | PB4 (MISO) | PB6 | PB3 | 3.3 V output |
+| CS | PB2 (SS) | PB4 | PB0 | any output pin: it is the first template argument |
+| INT | PD2 (INT0) | PD2 | PD0 | optional, 3.3 V output |
+| RESET | | | | pulled up to 3.3 V: the driver uses the reset command |
+
+- **3.3 V part.** The controller is powered from 3.3 V (3.1 to 3.6 V) and can draw up to about 180 mA while transmitting, more than the 3.3 V regulator of many 5 V boards provides. Its inputs tolerate 5 V, but its outputs (SO, INT) are 3.3 V CMOS levels, below the guaranteed input high level of an AVR running at 5 V (0.6 VCC): use a level translator on these lines as the data sheet shows, or run the AVR at 3.3 V.
+- **SPI clock.** Mode 0, at most 20 MHz. The errata sheet asks for at least 8 MHz on the oldest silicon revisions, or the microcontroller clocked from the CLKOUT pin: with a 16 MHz AVR use `SpiMaster<2>`.
+- **Limits.** 10BASE-T, half duplex only. Frames of 1514 bytes at most without the CRC (no VLAN tag, no jumbo frame). The checksum and DMA engine of the controller is not used. A frame lost to a late collision is reported as `Aborted` and not sent again. The link state is polled, not signalled by INT. One instance per controller: the state is static.
 
 Displays
 --------
