@@ -149,6 +149,11 @@ foreach(profile minimal full)
     etl_add_etlstd_sim_test(exit_handlers ${profile})
     etl_add_etlstd_sim_test(static_destruction ${profile})
     etl_add_etlstd_sim_test(static_registration_failure ${profile})
+    # The same program, whose static objects do not register: it reaches main
+    etl_add_etlstd_sim_test(static_unregistered ${profile})
+    if (TARGET etlstd_sim_static_unregistered_${profile})
+        set_target_properties(etlstd_sim_static_unregistered_${profile} PROPERTIES ETL_STD_NO_CXA_ATEXIT ON)
+    endif()
     etl_add_etlstd_sim_test(quick_exit_handlers ${profile})
     etl_add_etlstd_sim_test(memory_lifetime ${profile} ${harness_main})
     # The suites of the language support headers, shared with the host. In the full profile they throw.

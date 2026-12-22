@@ -75,7 +75,8 @@
 #define __cpp_lib_string_resize_and_overwrite 202110L
 #define __cpp_lib_string_view 201803L
 #define __cpp_lib_to_array 201907L
-// Not on AVR: GCC does not fold there the comparison of two distinct type_info objects
+#define __cpp_lib_constexpr_typeinfo 202106L
+// Not on AVR: GCC does not fold there the comparison of the addresses of two distinct objects
 #if !defined(__AVR__)
 #if defined(__cpp_constexpr_dynamic_alloc)
 #define __cpp_lib_constexpr_dynamic_alloc 201907L
@@ -83,7 +84,6 @@
 #define __cpp_lib_constexpr_functional 201907L
 #define __cpp_lib_constexpr_iterator 201811L
 #define __cpp_lib_constexpr_memory 202202L
-#define __cpp_lib_constexpr_typeinfo 202106L
 #endif
 #if defined(__cpp_impl_coroutine)
 #define __cpp_lib_coroutine 201902L
