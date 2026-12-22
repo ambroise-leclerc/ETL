@@ -50,6 +50,7 @@
 
 #define __cpp_lib_constexpr_string 201907L
 #define __cpp_lib_string_resize_and_overwrite 202110L
+#define __cpp_lib_string_udls 201304L
 
 namespace std {
 
@@ -132,7 +133,10 @@ public:
         assign(s);
     }
     basic_string(nullptr_t) = delete;
-    constexpr basic_string(size_type n, CharT c, const Allocator &a = Allocator()) : basic_string(a) { assign(n, c); }
+    template <__etl::allocator_like A = Allocator>
+    constexpr basic_string(size_type n, CharT c, const Allocator &a = Allocator()) : basic_string(a) {
+        assign(n, c);
+    }
     template <__etl::legacy_input_iterator InputIt>
     constexpr basic_string(InputIt first, InputIt last, const Allocator &a = Allocator()) : basic_string(a) {
         append_elements(std::move(first), std::move(last));
@@ -238,6 +242,8 @@ public:
         reserve(n);
         auto *p = raw();
         auto count = n;
+        static_assert(__etl::integer_like<decltype(std::move(op)(p, count))>,
+                      "the operation of resize_and_overwrite must return an integer");
         const auto result = std::move(op)(p, count);
         set_size(static_cast<size_type>(result));
     }
