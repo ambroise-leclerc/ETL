@@ -71,16 +71,18 @@ list(APPEND LIBSTD_HEADERS ${LIBSTD_IMPL_HEADERS} ${LIBSTD_COMPAT_HEADERS})
 # BDD scenarios of TestsETL, on the Mock architecture (test/libstd_harness/bdd.h, no external test framework).
 # The libstd suites are separate executables, registered with etl_add_libstd_isolated_test below.
 set(ETL_TESTS test/SetClearTest.cpp test/InterruptsTest.cpp test/InterruptVectorTest.cpp test/AdcTest.cpp
-              test/DisplayTest.cpp test/AvrxtGpioTest.cpp test/SpiTest.cpp test/libstd_harness/main.cpp)
+              test/DisplayTest.cpp test/AvrxtGpioTest.cpp test/SpiTest.cpp test/Enc28j60Test.cpp
+              test/libstd_harness/main.cpp)
 set(ETL_ARCHITECTURE include/etl/architecture/MockCore.h include/etl/architecture/adc_Mock.h
                      include/etl/architecture/gpio_Mock.h include/etl/architecture/gpio_AVRxt.h
                      include/etl/architecture/spi_Mock.h)
-set(ETL_DRIVERS include/etl/drivers/hd44780.h include/etl/drivers/tm1638.h include/etl/drivers/gfx/win32gdi.hpp
+set(ETL_DRIVERS include/etl/drivers/enc28j60.h include/etl/drivers/hd44780.h include/etl/drivers/tm1638.h
+                include/etl/drivers/gfx/win32gdi.hpp
                 include/etl/drivers/gfx/bitmap.hpp include/etl/drivers/gfx/display.hpp
                 include/etl/drivers/gfx/font5x7.hpp include/etl/drivers/gfx/text_sink.hpp)
 
 set(HEADERS ${ETL_HEADERS} ${ETL_ARCHITECTURE} ${LIBSTD_HEADERS} ${ETL_DRIVERS} test/MockDevice.h
-            test/avrxt/mock_registers.h)
+            test/avrxt/mock_registers.h test/Enc28j60Simu.h)
 
 add_library(etl INTERFACE)
 target_include_directories(etl
