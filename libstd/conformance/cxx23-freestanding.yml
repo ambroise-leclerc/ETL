@@ -6202,7 +6202,8 @@
         "document": "N4950",
         "section": "new.syn; new.delete",
         "url": "https://raw.githubusercontent.com/cplusplus/draft/n4950/source/support.tex"
-      }
+      },
+      "minimum_avr_gcc": "15"
     },
     {
       "id": "fs.new.operator-new-array",
@@ -6235,7 +6236,8 @@
         "document": "N4950",
         "section": "new.syn; new.delete",
         "url": "https://raw.githubusercontent.com/cplusplus/draft/n4950/source/support.tex"
-      }
+      },
+      "minimum_avr_gcc": "15"
     },
     {
       "id": "fs.new.operator-delete",
@@ -6454,7 +6456,8 @@
         "document": "N4950",
         "section": "exception.syn; propagation; except.nested",
         "url": "https://raw.githubusercontent.com/cplusplus/draft/n4950/source/support.tex"
-      }
+      },
+      "minimum_avr_gcc": "15"
     },
     {
       "id": "fs.exception.terminate-handler",
@@ -6581,7 +6584,8 @@
         "document": "N4950",
         "section": "exception.syn; propagation; except.nested",
         "url": "https://raw.githubusercontent.com/cplusplus/draft/n4950/source/support.tex"
-      }
+      },
+      "minimum_avr_gcc": "15"
     },
     {
       "id": "fs.exception.exception-ptr",
@@ -6607,7 +6611,8 @@
         "document": "N4950",
         "section": "exception.syn; propagation; except.nested",
         "url": "https://raw.githubusercontent.com/cplusplus/draft/n4950/source/support.tex"
-      }
+      },
+      "minimum_avr_gcc": "15"
     },
     {
       "id": "fs.exception.current-exception",
@@ -6634,7 +6639,8 @@
         "document": "N4950",
         "section": "exception.syn; propagation; except.nested",
         "url": "https://raw.githubusercontent.com/cplusplus/draft/n4950/source/support.tex"
-      }
+      },
+      "minimum_avr_gcc": "15"
     },
     {
       "id": "fs.exception.rethrow-exception",
@@ -6660,7 +6666,8 @@
         "document": "N4950",
         "section": "exception.syn; propagation; except.nested",
         "url": "https://raw.githubusercontent.com/cplusplus/draft/n4950/source/support.tex"
-      }
+      },
+      "minimum_avr_gcc": "15"
     },
     {
       "id": "fs.exception.make-exception-ptr",
@@ -6685,7 +6692,8 @@
         "document": "N4950",
         "section": "exception.syn; propagation; except.nested",
         "url": "https://raw.githubusercontent.com/cplusplus/draft/n4950/source/support.tex"
-      }
+      },
+      "minimum_avr_gcc": "15"
     },
     {
       "id": "fs.exception.throw-with-nested",
@@ -6710,7 +6718,8 @@
         "document": "N4950",
         "section": "exception.syn; propagation; except.nested",
         "url": "https://raw.githubusercontent.com/cplusplus/draft/n4950/source/support.tex"
-      }
+      },
+      "minimum_avr_gcc": "15"
     },
     {
       "id": "fs.exception.rethrow-if-nested",
@@ -6735,7 +6744,8 @@
         "document": "N4950",
         "section": "exception.syn; propagation; except.nested",
         "url": "https://raw.githubusercontent.com/cplusplus/draft/n4950/source/support.tex"
-      }
+      },
+      "minimum_avr_gcc": "15"
     },
     {
       "id": "fs.initializer-list.initializer-list",
@@ -12011,7 +12021,8 @@
         "document": "N4950",
         "section": "meta.type.synop",
         "url": "https://raw.githubusercontent.com/cplusplus/draft/n4950/source/meta.tex"
-      }
+      },
+      "minimum_avr_gcc": "16"
     },
     {
       "id": "fs.type-traits.is-implicit-lifetime-v",
@@ -12034,7 +12045,8 @@
         "document": "N4950",
         "section": "meta.type.synop",
         "url": "https://raw.githubusercontent.com/cplusplus/draft/n4950/source/meta.tex"
-      }
+      },
+      "minimum_avr_gcc": "16"
     },
     {
       "id": "fs.type-traits.has-virtual-destructor",
@@ -31830,7 +31842,8 @@
         "document": "N4950",
         "section": "propagation; nullablepointer.requirements",
         "url": "https://raw.githubusercontent.com/cplusplus/draft/n4950/source/support.tex"
-      }
+      },
+      "minimum_avr_gcc": "15"
     },
     {
       "id": "fs.exception.swap-exception-ptr",
@@ -31856,7 +31869,8 @@
         "document": "N4950",
         "section": "propagation; nullablepointer.requirements",
         "url": "https://raw.githubusercontent.com/cplusplus/draft/n4950/source/support.tex"
-      }
+      },
+      "minimum_avr_gcc": "15"
     },
     {
       "id": "fs.atomic.atomic-of-floating-point-end",

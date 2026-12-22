@@ -12,8 +12,9 @@ Facilities which need a newer compiler
 --------------------------------------
 
 A few facilities of C++23 rest on a compiler feature which the oldest supported AVR GCC lacks. They are complete
-with the compiler named here. The [conformance ledger](readme.md#c23-freestanding-conformance-ledger) records them
-as verified under that requirement, which the notes of each record repeat.
+with the compiler named here. The [conformance ledger](readme.md#c23-freestanding-conformance-ledger) records that
+compiler in their `minimum_avr_gcc` field, and its release gate stays closed while the oldest supported AVR GCC is
+older.
 
 | Facility | Needs | With an older compiler |
 | --- | --- | --- |
