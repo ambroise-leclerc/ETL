@@ -156,7 +156,6 @@ foreach(profile minimal full)
     endif()
     etl_add_etlstd_sim_test(quick_exit_handlers ${profile})
     etl_add_etlstd_sim_test(memory_lifetime ${profile} ${harness_main})
-    etl_add_etlstd_sim_test(stdexcept ${profile} ${harness_main})
     # The suites of the language support headers, shared with the host. In the full profile they throw.
     if (profile STREQUAL "minimal" OR (ETL_AVR_MCU STREQUAL "atmega328p" AND exceptions_usable))
         etl_add_etlstd_sim_test(new_failure ${profile})
@@ -165,6 +164,10 @@ foreach(profile minimal full)
         endforeach()
     endif()
     # The full profile throws from operator new and the containers: its unwinder does not fit in an ATtiny84
+    # Its strings, which are in SRAM, leave no heap in the 512 bytes of an ATtiny84
+    if (ETL_AVR_MCU STREQUAL "atmega328p")
+        etl_add_etlstd_sim_test(stdexcept ${profile} ${harness_main})
+    endif()
     if (profile STREQUAL "minimal" OR ETL_AVR_MCU STREQUAL "atmega328p")
         etl_add_etlstd_sim_test(allocation ${profile} ${harness_main})
         etl_add_etlstd_sim_test(ownership ${profile} ${harness_main})
