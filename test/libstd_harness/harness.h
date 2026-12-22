@@ -125,6 +125,17 @@ inline void check(bool ok, unsigned line) {
 
 #define CHECK(expression) etl_harness::check(static_cast<bool>(expression), __LINE__)
 #define CHECK_EQ(left, right) etl_harness::check((left) == (right), __LINE__)
+#if defined(__cpp_exceptions)
+#define CHECK_THROWS_AS(expression, exceptionType)                                                              \
+    do {                                                                                                        \
+        bool etl_harness_thrown = false;                                                                        \
+        try {                                                                                                   \
+            static_cast<void>(expression);                                                                      \
+        } catch (const exceptionType &) { etl_harness_thrown = true; } catch (...) {                            \
+        }                                                                                                       \
+        etl_harness::check(etl_harness_thrown, __LINE__);                                                       \
+    } while (false)
+#endif
 
 #else
 

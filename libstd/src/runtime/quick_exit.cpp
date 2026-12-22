@@ -7,6 +7,7 @@
 //   All rights reserved. BSD license, see the LICENSE file of the repository.
 
 #if defined(__AVR__)
+#include <exception>
 #include <stdlib.h>
 
 #include <etlstd/platform.h>
@@ -37,10 +38,17 @@ void (*takeHandler())() {
 }
 } // namespace
 
-// Reverse order of registration; an exception leaving a handler calls std::terminate (noexcept)
+// Reverse order of registration; an exception leaving a handler calls std::terminate. AVR GCC does not enforce
+// noexcept in a function without a handler of its own (docs/avr-exceptions.md), hence the explicit one.
 extern "C" void quick_exit(int status) noexcept {
-    while (void (*handler)() = takeHandler())
-        handler();
+#if defined(__cpp_exceptions)
+    try {
+#endif
+        while (void (*handler)() = takeHandler())
+            handler();
+#if defined(__cpp_exceptions)
+    } catch (...) { std::terminate(); }
+#endif
     _Exit(status);
 }
 #endif

@@ -27,6 +27,16 @@ toolchain defaults get wrong.
 - RTTI names, virtual tables and exception tables are in SRAM, of which an ATmega328P has 2 KiB.
 - A program using exceptions does not fit in 4 KiB of flash.
 - Devices with more than 64 KiB of flash have not been considered.
+- **`noexcept` is not always enforced.** AVR GCC 15.2 and 16.1 register no unwinding context for a function whose
+  only exception region is its `noexcept` boundary, that is one without handler and without object to destroy. An
+  exception which reaches such a function is not stopped there: the search goes on in its callers, where a handler
+  may catch it. Without one, `std::terminate` is called, as for any exception without handler. Where the guarantee
+  matters, give the function a handler of its own (`catch (...) { std::terminate(); }`); the runtime does so around
+  the functions of the program which it calls from `exit` and `quick_exit`.
+- **Array lengths.** For `new T[n]`, these compilers throw `std::bad_array_new_length` when the size in bytes does
+  not fit in `size_t`, also from the `std::nothrow` form, which should give a null pointer. They do not check a
+  negative length of elements of one byte: the allocation function receives a huge size and fails with
+  `std::bad_alloc`, or a null pointer.
 
 ## Why AVR GCC 14 cannot work
 

@@ -385,7 +385,7 @@ PROFILE=minimal   # or full
 PROFILE_FLAGS="-fno-exceptions -fno-rtti"   # full: -fexceptions -frtti
 
 avr-g++ -std=c++23 -mmcu=$MCU -Os $PROFILE_FLAGS \
-  -ffreestanding -nostdinc++ \
+  -ffreestanding -nostdinc++ -fuse-cxa-atexit \
   -isystem $P/include/ETLStd/$PROFILE \
   -isystem $P/include/ETLStd/c++/v1 \
   -include __etl/config \

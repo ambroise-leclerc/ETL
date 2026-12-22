@@ -1,0 +1,5 @@
+[ok] type_info identifies the dynamic type
+[ok] the language throws bad_cast and bad_typeid
+[ok] bad_cast and bad_typeid explain themselves
+3 test cases, 10 checks, 0 failed
+PASS

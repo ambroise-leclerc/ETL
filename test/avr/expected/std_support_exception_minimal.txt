@@ -1,0 +1,6 @@
+[ok] exception classes explain themselves
+[ok] the terminate handler is exchanged
+[ok] a null exception_ptr
+[ok] rethrow_if_nested ignores what holds no exception
+4 test cases, 10 checks, 0 failed
+PASS

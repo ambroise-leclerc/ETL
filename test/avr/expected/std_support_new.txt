@@ -1,0 +1,6 @@
+[ok] destroying delete receives the live object
+[ok] launder gives access to a new object in the same storage
+[ok] the new-handler is exchanged
+[ok] bad_alloc and bad_array_new_length explain themselves
+4 test cases, 8 checks, 0 failed
+PASS

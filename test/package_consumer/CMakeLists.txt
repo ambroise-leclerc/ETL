@@ -17,6 +17,6 @@ else()
     set(profile_flags -fexceptions -frtti)
 endif()
 target_compile_options(unprofiled PRIVATE
-    "$<$<COMPILE_LANGUAGE:CXX>:${ETLStd_CXX_STANDARD_OPTION};-ffreestanding;${profile_flags};-nostdinc++>"
+    "$<$<COMPILE_LANGUAGE:CXX>:${ETLStd_CXX_STANDARD_OPTION};-ffreestanding;${profile_flags};-nostdinc++;-fuse-cxa-atexit>"
     "$<$<COMPILE_LANGUAGE:C>:-std=c11;-Werror>")
 target_link_options(unprofiled PRIVATE -nostdlib++ -Wl,--gc-sections)

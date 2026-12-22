@@ -3,13 +3,7 @@
 
 #include <typeinfo>
 
-#if defined(__AVR__)
-#if defined(__cpp_lib_constexpr_typeinfo)
-#error "type_info comparisons are not all constant expressions on AVR"
-#endif
-#else
 static_assert(__cpp_lib_constexpr_typeinfo == 202106L);
-#endif
 static_assert(!__is_constructible(std::type_info, const std::type_info &));
 static_assert(!__is_assignable(std::type_info &, const std::type_info &));
 static_assert(__has_virtual_destructor(std::type_info));
@@ -26,10 +20,12 @@ struct Derived : Base {};
 struct Other : Base {};
 
 static_assert(typeid(int) == typeid(const int));
-// GCC does not fold the comparison of two distinct objects on AVR, nor with -fsanitize=undefined
-#if !defined(__AVR__) && !defined(__SANITIZE_ADDRESS__)
+// Also where GCC does not fold the comparison of two distinct objects: on AVR, and with -fsanitize=undefined
 static_assert(typeid(int) != typeid(long));
-#endif
+static_assert(typeid(Base) != typeid(Derived) && typeid(Derived) == typeid(const Derived &));
+static_assert(typeid(int *) != typeid(const int *));
+constexpr bool sameType(const std::type_info &left, const std::type_info &right) { return left == right; }
+static_assert(sameType(typeid(Other), typeid(Other)) && !sameType(typeid(Other), typeid(Derived)));
 static_assert(noexcept(typeid(int).name()) && noexcept(typeid(int).hash_code()));
 
 TEST_CASE("type_info identifies the dynamic type", "[libstd][support]") {

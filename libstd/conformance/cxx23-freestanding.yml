@@ -1943,15 +1943,18 @@
       "feature_test_macro": null,
       "source_paths": [
         "libstd/include/c++/v1/cstdlib",
-        "libstd/include/c++/v1/stdlib.h"
+        "libstd/include/c++/v1/stdlib.h",
+        "libstd/src/runtime/atexit.cpp"
       ],
       "test_paths": [
         "test/libstd/support_cstdlib.cpp",
         "test/libstd_headers/core/cstdlib.cpp",
         "test/avr/std/program_exit.cpp",
-        "test/avr/std/exit_handlers.cpp"
+        "test/avr/std/exit_handlers.cpp",
+        "test/avr/std/static_destruction.cpp",
+        "test/avr/std/terminate_cases.cpp"
       ],
-      "notes": "Run on simulated AVR (ATmega328P and ATtiny84): 32 registrations, and a function registered by a handler runs next. On the host, the C library of the system provides it. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "notes": "Defined by the runtime on AVR, on one list with the destructors of the static objects. Run on simulated AVR (ATmega328P and ATtiny84): 32 registrations, and a function registered by a handler runs next. A registration takes 4 bytes from the allocation hook of the platform and fails with a non-zero result when there is none. On the host, the C library of the system provides it. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstdlib.syn",
@@ -1975,7 +1978,8 @@
         "test/libstd_headers/core/cstdlib.cpp",
         "tools/test_etlstd_runtime.py",
         "test/avr/std/program_exit.cpp",
-        "test/avr/std/quick_exit_handlers.cpp"
+        "test/avr/std/quick_exit_handlers.cpp",
+        "test/avr/std/terminate_cases.cpp"
       ],
       "notes": "Run on simulated AVR (ATmega328P and ATtiny84): 32 registrations, and a function registered by a handler runs next. On the host, the C library of the system provides it. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
@@ -1988,20 +1992,23 @@
       "id": "fs.cstdlib.exit",
       "header": "<cstdlib>",
       "entity": "exit",
-      "status": "partial",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
       "source_paths": [
         "libstd/include/c++/v1/cstdlib",
-        "libstd/include/c++/v1/stdlib.h"
+        "libstd/include/c++/v1/stdlib.h",
+        "libstd/src/runtime/atexit.cpp"
       ],
       "test_paths": [
         "test/libstd/support_cstdlib.cpp",
         "test/libstd_headers/core/cstdlib.cpp",
         "test/avr/std/program_exit.cpp",
-        "test/avr/std/exit_handlers.cpp"
+        "test/avr/std/exit_handlers.cpp",
+        "test/avr/std/static_destruction.cpp",
+        "test/avr/std/terminate_cases.cpp"
       ],
-      "notes": "Declared with its N4950 signature, and run on simulated AVR (atexit functions in reverse order, then static destructors). avr-libc runs every atexit function before every destructor of static objects: the interleaved reverse order of [support.start.term] is not met for registrations made during dynamic initialization. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "notes": "Declared with its N4950 signature. On AVR, the runtime replaces the atexit of avr-libc and defines __cxa_atexit, and the profiles compile with -fuse-cxa-atexit: exit destroys the static objects and calls the atexit functions in the reverse order of the end of their construction and of their registration, also for a registration made during the dynamic initialization. Run on simulated ATmega328P and ATtiny84, in both profiles, with AVR GCC 14.2, 15.2 and 16.1. A function which exits by an exception calls std::terminate (full profile, AVR GCC 15.2 and 16.1). A translation unit compiled with -fno-use-cxa-atexit keeps the order of avr-libc for its static objects of namespace scope. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstdlib.syn",
@@ -2050,9 +2057,10 @@
         "test/libstd_headers/core/cstdlib.cpp",
         "tools/test_etlstd_runtime.py",
         "test/avr/std/program_exit.cpp",
-        "test/avr/std/quick_exit_handlers.cpp"
+        "test/avr/std/quick_exit_handlers.cpp",
+        "test/avr/std/terminate_cases.cpp"
       ],
-      "notes": "Run on simulated AVR (ATmega328P and ATtiny84): the at_quick_exit functions run in reverse order, then _Exit, without atexit functions or static destructors. On the host, the C library of the system provides it. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "notes": "Run on simulated AVR (ATmega328P and ATtiny84): the at_quick_exit functions run in reverse order, then _Exit, without atexit functions or static destructors. A function which exits by an exception calls std::terminate (full profile, AVR GCC 15.2 and 16.1). On the host, the C library of the system provides it. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstdlib.syn",
@@ -6170,7 +6178,7 @@
       "id": "fs.new.operator-new",
       "header": "<new>",
       "entity": "::operator new",
-      "status": "implemented",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
       "source_paths": [
@@ -6184,9 +6192,11 @@
       "test_paths": [
         "test/libstd/support_new.cpp",
         "test/libstd_headers/core/new.cpp",
-        "test/libstd_runtime/runtime.cpp"
+        "test/libstd_runtime/runtime.cpp",
+        "test/avr/std/new_failure.cpp",
+        "test/avr/std/allocation.cpp"
       ],
-      "notes": "Checked against N4950: host tests (GCC 16, Clang 20 and 22, C++23 and C++26) and avr-g++ 14.3 compile with the minimal profile options. Minimal profile (-fno-exceptions): a failing throwing form calls std::terminate instead of throwing bad_alloc. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "notes": "Checked against N4950. Host tests of the runtime (allocation forms, new-handler, failure, replacement by the program), and on simulated AVR: ATmega328P and ATtiny84 in the minimal profile with AVR GCC 14.2, 15.2 and 16.1, ATmega328P in the full profile with AVR GCC 15.2 and 16.1. A failing throwing form calls the new-handler until there is none, then throws bad_alloc; the nothrow forms return a null pointer. Minimal profile (-fno-exceptions): a failing throwing form calls std::terminate instead of throwing bad_alloc. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "new.syn; new.delete",
@@ -6197,7 +6207,7 @@
       "id": "fs.new.operator-new-array",
       "header": "<new>",
       "entity": "::operator new[]",
-      "status": "implemented",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
       "source_paths": [
@@ -6215,9 +6225,11 @@
       "test_paths": [
         "test/libstd/support_new.cpp",
         "test/libstd_headers/core/new.cpp",
-        "test/libstd_runtime/runtime.cpp"
+        "test/libstd_runtime/runtime.cpp",
+        "test/avr/std/new_failure.cpp",
+        "test/avr/std/allocation.cpp"
       ],
-      "notes": "Checked against N4950: host tests (GCC 16, Clang 20 and 22, C++23 and C++26) and avr-g++ 14.3 compile with the minimal profile options. Minimal profile (-fno-exceptions): a failing throwing form calls std::terminate instead of throwing bad_alloc. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "notes": "Checked against N4950. Host tests of the runtime (allocation forms, new-handler, failure, replacement by the program), and on simulated AVR: ATmega328P and ATtiny84 in the minimal profile with AVR GCC 14.2, 15.2 and 16.1, ATmega328P in the full profile with AVR GCC 15.2 and 16.1. A failing throwing form throws bad_alloc; the nothrow forms return a null pointer. Minimal profile (-fno-exceptions): a failing throwing form calls std::terminate instead of throwing bad_alloc. The length checks of a new-expression are those of the compiler (docs/avr-exceptions.md). No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "new.syn; new.delete",
@@ -6284,17 +6296,19 @@
       "id": "fs.typeinfo.type-info",
       "header": "<typeinfo>",
       "entity": "type_info",
-      "status": "implemented",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
       "source_paths": [
-        "libstd/include/c++/v1/typeinfo"
+        "libstd/include/c++/v1/typeinfo",
+        "libstd/src/abi/type_info.cpp"
       ],
       "test_paths": [
         "test/libstd/support_typeinfo.cpp",
-        "test/libstd_headers/core/typeinfo.cpp"
+        "test/libstd_headers/core/typeinfo.cpp",
+        "test/libstd/abi_typeid.cpp"
       ],
-      "notes": "Checked against N4950: host tests (GCC 16, Clang 20 and 22, C++23 and C++26) and avr-g++ 14.3 compile with the minimal profile options. typeid needs RTTI, which the minimal profile disables. On AVR, GCC does not evaluate the comparison of two distinct type_info objects in a constant expression, so __cpp_lib_constexpr_typeinfo is not defined there. Exceptions do not work on AVR with the pinned toolchain (#188). The full profile relies on libsupc++: tested on the host against its ABI only, never linked nor run on AVR. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "notes": "Checked against N4950. Host tests, and on simulated ATmega328P in the full profile against the RTTI of ETLStd (libstd/src/abi) with AVR GCC 14.2, 15.2 and 16.1. operator== is a constant expression on every target: where GCC does not fold the comparison of the addresses of two distinct objects (AVR, -fsanitize=undefined), the types are known to differ. typeid needs RTTI, which the minimal profile disables: the class is declared, and no object of it exists. No feature-test macro: the record covers the whole class; __cpp_lib_constexpr_typeinfo (202106), which is defined, only certifies its constexpr comparison.",
       "normative_reference": {
         "document": "N4950",
         "section": "typeinfo.syn",
@@ -6418,18 +6432,23 @@
       "id": "fs.exception.nested-exception",
       "header": "<exception>",
       "entity": "nested_exception",
-      "status": "implemented",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
       "source_paths": [
         "libstd/include/c++/v1/exception",
-        "libstd/src/runtime/nested_exception.cpp"
+        "libstd/src/runtime/nested_exception.cpp",
+        "libstd/src/abi/exception_ptr.cpp",
+        "libstd/src/abi/throw.cpp",
+        "libstd/src/abi/catch.cpp"
       ],
       "test_paths": [
         "test/libstd/support_exception.cpp",
-        "test/libstd_headers/core/exception.cpp"
+        "test/libstd_headers/core/exception.cpp",
+        "test/libstd/abi_exception_ptr.cpp",
+        "test/avr/std/terminate_cases.cpp"
       ],
-      "notes": "Checked against N4950: host tests (GCC 16, Clang 20 and 22, C++23 and C++26) and avr-g++ 14.3 compile with the minimal profile options. Minimal profile (-fno-exceptions): never holds an exception. Exceptions do not work on AVR with the pinned toolchain (#188). The full profile relies on libsupc++: tested on the host against its ABI only, never linked nor run on AVR. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "notes": "Checked against N4950. Host tests against the C++ runtime of the host, and on simulated ATmega328P in the full profile against the exception runtime of ETLStd (libstd/src/abi) with AVR GCC 15.2 and 16.1; the minimal profile is run on simulated ATmega328P and ATtiny84 with AVR GCC 14.2, 15.2 and 16.1. With AVR GCC 14, whose unwinder cannot work (docs/avr-exceptions.md), a throw calls std::terminate. Minimal profile (-fno-exceptions): never holds an exception, and rethrow_nested calls std::terminate. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "exception.syn; propagation; except.nested",
@@ -6510,7 +6529,7 @@
       "id": "fs.exception.terminate",
       "header": "<exception>",
       "entity": "terminate",
-      "status": "implemented",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
       "source_paths": [
@@ -6518,9 +6537,15 @@
         "libstd/src/runtime/terminate.cpp"
       ],
       "test_paths": [
-        "test/libstd_runtime/runtime.cpp"
+        "test/libstd_runtime/runtime.cpp",
+        "test/libstd/support_exception.cpp",
+        "test/etlstd_platform/mock.cpp",
+        "test/avr/std/termination.cpp",
+        "test/avr/std/terminate_cases.cpp",
+        "test/avr/std/uncaught.cpp",
+        "test/avr/std/noexcept_violation.cpp"
       ],
-      "notes": "Checked against N4950: host tests (GCC 16, Clang 20 and 22, C++23 and C++26) and avr-g++ 14.3 compile with the minimal profile options. Explicit calls are tested; the calls made by the exception handling of libsupc++ are not. Exceptions do not work on AVR with the pinned toolchain (#188). The full profile relies on libsupc++: tested on the host against its ABI only, never linked nor run on AVR. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "notes": "Checked against N4950. Calls the current handler, and the panic hook of the platform if the handler returns or is null. Explicit calls are tested on the host and on simulated ATmega328P and ATtiny84 in both profiles (AVR GCC 14.2, 15.2 and 16.1). The calls made by exception handling are run on simulated ATmega328P in the full profile with AVR GCC 15.2 and 16.1: an exception without handler, a noexcept violation, a throw without exception to rethrow, an exception leaving a destructor during unwinding, rethrow_nested without nested exception, and an exception leaving an atexit or at_quick_exit function. AVR GCC does not enforce noexcept in a function without handler nor cleanup of its own (docs/avr-exceptions.md): a limit of the compiler, not of this function. With AVR GCC 14, whose unwinder cannot work, a throw calls std::terminate. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "exception.syn; propagation; except.nested",
@@ -6531,7 +6556,7 @@
       "id": "fs.exception.uncaught-exceptions",
       "header": "<exception>",
       "entity": "uncaught_exceptions",
-      "status": "implemented",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_uncaught_exceptions",
@@ -6539,13 +6564,18 @@
       },
       "source_paths": [
         "libstd/include/c++/v1/exception",
-        "libstd/src/runtime/exception_ptr.cpp"
+        "libstd/src/runtime/exception_ptr.cpp",
+        "libstd/src/abi/exception_ptr.cpp",
+        "libstd/src/abi/throw.cpp",
+        "libstd/src/abi/catch.cpp"
       ],
       "test_paths": [
         "test/libstd/support_exception.cpp",
-        "test/libstd_headers/core/exception.cpp"
+        "test/libstd_headers/core/exception.cpp",
+        "test/libstd/abi_exception_ptr.cpp",
+        "test/avr/std/uncaught.cpp"
       ],
-      "notes": "Checked against N4950: host tests (GCC 16, Clang 20 and 22, C++23 and C++26) and avr-g++ 14.3 compile with the minimal profile options. Minimal profile: no exception is ever in flight, so exception_ptr is null and the runtime defines these symbols. Exceptions do not work on AVR with the pinned toolchain (#188). The full profile relies on libsupc++: tested on the host against its ABI only, never linked nor run on AVR.",
+      "notes": "Checked against N4950. Host tests against the C++ runtime of the host, and on simulated ATmega328P in the full profile against the exception runtime of ETLStd (libstd/src/abi) with AVR GCC 15.2 and 16.1; the minimal profile is run on simulated ATmega328P and ATtiny84 with AVR GCC 14.2, 15.2 and 16.1. With AVR GCC 14, whose unwinder cannot work (docs/avr-exceptions.md), a throw calls std::terminate. Minimal profile: no exception is ever in flight, and the result is 0.",
       "normative_reference": {
         "document": "N4950",
         "section": "exception.syn; propagation; except.nested",
@@ -6556,18 +6586,22 @@
       "id": "fs.exception.exception-ptr",
       "header": "<exception>",
       "entity": "exception_ptr",
-      "status": "implemented",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
       "source_paths": [
         "libstd/include/c++/v1/exception",
-        "libstd/src/runtime/exception_ptr.cpp"
+        "libstd/src/runtime/exception_ptr.cpp",
+        "libstd/src/abi/exception_ptr.cpp",
+        "libstd/src/abi/throw.cpp",
+        "libstd/src/abi/catch.cpp"
       ],
       "test_paths": [
         "test/libstd/support_exception.cpp",
-        "test/libstd_headers/core/exception.cpp"
+        "test/libstd_headers/core/exception.cpp",
+        "test/libstd/abi_exception_ptr.cpp"
       ],
-      "notes": "Checked against N4950: host tests (GCC 16, Clang 20 and 22, C++23 and C++26) and avr-g++ 14.3 compile with the minimal profile options. Minimal profile: no exception is ever in flight, so exception_ptr is null and the runtime defines these symbols. Exceptions do not work on AVR with the pinned toolchain (#188). The full profile relies on libsupc++: tested on the host against its ABI only, never linked nor run on AVR. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "notes": "Checked against N4950. Host tests against the C++ runtime of the host, and on simulated ATmega328P in the full profile against the exception runtime of ETLStd (libstd/src/abi) with AVR GCC 15.2 and 16.1; the minimal profile is run on simulated ATmega328P and ATtiny84 with AVR GCC 14.2, 15.2 and 16.1. With AVR GCC 14, whose unwinder cannot work (docs/avr-exceptions.md), a throw calls std::terminate. Minimal profile: no exception is ever in flight, so every exception_ptr is null. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "exception.syn; propagation; except.nested",
@@ -6578,18 +6612,23 @@
       "id": "fs.exception.current-exception",
       "header": "<exception>",
       "entity": "current_exception",
-      "status": "implemented",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
       "source_paths": [
         "libstd/include/c++/v1/exception",
-        "libstd/src/runtime/exception_ptr.cpp"
+        "libstd/src/runtime/exception_ptr.cpp",
+        "libstd/src/abi/exception_ptr.cpp",
+        "libstd/src/abi/throw.cpp",
+        "libstd/src/abi/catch.cpp"
       ],
       "test_paths": [
         "test/libstd/support_exception.cpp",
-        "test/libstd_headers/core/exception.cpp"
+        "test/libstd_headers/core/exception.cpp",
+        "test/libstd/abi_exception_ptr.cpp",
+        "test/avr/std/uncaught.cpp"
       ],
-      "notes": "Checked against N4950: host tests (GCC 16, Clang 20 and 22, C++23 and C++26) and avr-g++ 14.3 compile with the minimal profile options. Minimal profile: no exception is ever in flight, so exception_ptr is null and the runtime defines these symbols. Exceptions do not work on AVR with the pinned toolchain (#188). The full profile relies on libsupc++: tested on the host against its ABI only, never linked nor run on AVR. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "notes": "Checked against N4950. Host tests against the C++ runtime of the host, and on simulated ATmega328P in the full profile against the exception runtime of ETLStd (libstd/src/abi) with AVR GCC 15.2 and 16.1; the minimal profile is run on simulated ATmega328P and ATtiny84 with AVR GCC 14.2, 15.2 and 16.1. With AVR GCC 14, whose unwinder cannot work (docs/avr-exceptions.md), a throw calls std::terminate. Minimal profile: no exception is ever in flight, so every exception_ptr is null. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "exception.syn; propagation; except.nested",
@@ -6600,18 +6639,22 @@
       "id": "fs.exception.rethrow-exception",
       "header": "<exception>",
       "entity": "rethrow_exception",
-      "status": "implemented",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
       "source_paths": [
         "libstd/include/c++/v1/exception",
-        "libstd/src/runtime/exception_ptr.cpp"
+        "libstd/src/runtime/exception_ptr.cpp",
+        "libstd/src/abi/exception_ptr.cpp",
+        "libstd/src/abi/throw.cpp",
+        "libstd/src/abi/catch.cpp"
       ],
       "test_paths": [
         "test/libstd/support_exception.cpp",
-        "test/libstd_headers/core/exception.cpp"
+        "test/libstd_headers/core/exception.cpp",
+        "test/libstd/abi_exception_ptr.cpp"
       ],
-      "notes": "Checked against N4950: host tests (GCC 16, Clang 20 and 22, C++23 and C++26) and avr-g++ 14.3 compile with the minimal profile options. Minimal profile: no exception is ever in flight, so exception_ptr is null and the runtime defines these symbols. Exceptions do not work on AVR with the pinned toolchain (#188). The full profile relies on libsupc++: tested on the host against its ABI only, never linked nor run on AVR. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "notes": "Checked against N4950. Host tests against the C++ runtime of the host, and on simulated ATmega328P in the full profile against the exception runtime of ETLStd (libstd/src/abi) with AVR GCC 15.2 and 16.1; the minimal profile is run on simulated ATmega328P and ATtiny84 with AVR GCC 14.2, 15.2 and 16.1. With AVR GCC 14, whose unwinder cannot work (docs/avr-exceptions.md), a throw calls std::terminate. Minimal profile: no exception is ever in flight, so every exception_ptr is null. The exception object is not copied; the unwinding state which a rethrow needs is allocated, and std::terminate is called when that fails. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "exception.syn; propagation; except.nested",
@@ -6622,17 +6665,21 @@
       "id": "fs.exception.make-exception-ptr",
       "header": "<exception>",
       "entity": "make_exception_ptr",
-      "status": "implemented",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
       "source_paths": [
-        "libstd/include/c++/v1/exception"
+        "libstd/include/c++/v1/exception",
+        "libstd/src/abi/exception_ptr.cpp",
+        "libstd/src/abi/throw.cpp",
+        "libstd/src/abi/catch.cpp"
       ],
       "test_paths": [
         "test/libstd/support_exception.cpp",
-        "test/libstd_headers/core/exception.cpp"
+        "test/libstd_headers/core/exception.cpp",
+        "test/libstd/abi_exception_ptr.cpp"
       ],
-      "notes": "Checked against N4950: host tests (GCC 16, Clang 20 and 22, C++23 and C++26) and avr-g++ 14.3 compile with the minimal profile options. Minimal profile (-fno-exceptions): returns a null exception_ptr, as the object cannot be copied into one. Exceptions do not work on AVR with the pinned toolchain (#188). The full profile relies on libsupc++: tested on the host against its ABI only, never linked nor run on AVR. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "notes": "Checked against N4950. Host tests against the C++ runtime of the host, and on simulated ATmega328P in the full profile against the exception runtime of ETLStd (libstd/src/abi) with AVR GCC 15.2 and 16.1; the minimal profile is run on simulated ATmega328P and ATtiny84 with AVR GCC 14.2, 15.2 and 16.1. With AVR GCC 14, whose unwinder cannot work (docs/avr-exceptions.md), a throw calls std::terminate. Minimal profile (-fno-exceptions): returns a null exception_ptr, as the object cannot be copied into one. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "exception.syn; propagation; except.nested",
@@ -6643,17 +6690,21 @@
       "id": "fs.exception.throw-with-nested",
       "header": "<exception>",
       "entity": "throw_with_nested",
-      "status": "implemented",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
       "source_paths": [
-        "libstd/include/c++/v1/exception"
+        "libstd/include/c++/v1/exception",
+        "libstd/src/abi/exception_ptr.cpp",
+        "libstd/src/abi/throw.cpp",
+        "libstd/src/abi/catch.cpp"
       ],
       "test_paths": [
         "test/libstd/support_exception.cpp",
-        "test/libstd_headers/core/exception.cpp"
+        "test/libstd_headers/core/exception.cpp",
+        "test/libstd/abi_exception_ptr.cpp"
       ],
-      "notes": "Checked against N4950: host tests (GCC 16, Clang 20 and 22, C++23 and C++26) and avr-g++ 14.3 compile with the minimal profile options. Minimal profile (-fno-exceptions): calls std::terminate. Exceptions do not work on AVR with the pinned toolchain (#188). The full profile relies on libsupc++: tested on the host against its ABI only, never linked nor run on AVR. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "notes": "Checked against N4950. Host tests against the C++ runtime of the host, and on simulated ATmega328P in the full profile against the exception runtime of ETLStd (libstd/src/abi) with AVR GCC 15.2 and 16.1; the minimal profile is run on simulated ATmega328P and ATtiny84 with AVR GCC 14.2, 15.2 and 16.1. With AVR GCC 14, whose unwinder cannot work (docs/avr-exceptions.md), a throw calls std::terminate. Minimal profile (-fno-exceptions): calls std::terminate. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "exception.syn; propagation; except.nested",
@@ -6664,17 +6715,21 @@
       "id": "fs.exception.rethrow-if-nested",
       "header": "<exception>",
       "entity": "rethrow_if_nested",
-      "status": "implemented",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
       "source_paths": [
-        "libstd/include/c++/v1/exception"
+        "libstd/include/c++/v1/exception",
+        "libstd/src/abi/exception_ptr.cpp",
+        "libstd/src/abi/throw.cpp",
+        "libstd/src/abi/catch.cpp"
       ],
       "test_paths": [
         "test/libstd/support_exception.cpp",
-        "test/libstd_headers/core/exception.cpp"
+        "test/libstd_headers/core/exception.cpp",
+        "test/libstd/abi_exception_ptr.cpp"
       ],
-      "notes": "Checked against N4950: host tests (GCC 16, Clang 20 and 22, C++23 and C++26) and avr-g++ 14.3 compile with the minimal profile options. Minimal profile (-fno-exceptions): no nested exception can hold anything to rethrow. Exceptions do not work on AVR with the pinned toolchain (#188). The full profile relies on libsupc++: tested on the host against its ABI only, never linked nor run on AVR. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "notes": "Checked against N4950. Host tests against the C++ runtime of the host, and on simulated ATmega328P in the full profile against the exception runtime of ETLStd (libstd/src/abi) with AVR GCC 15.2 and 16.1; the minimal profile is run on simulated ATmega328P and ATtiny84 with AVR GCC 14.2, 15.2 and 16.1. With AVR GCC 14, whose unwinder cannot work (docs/avr-exceptions.md), a throw calls std::terminate. Minimal profile (-fno-exceptions, -fno-rtti): only a nested_exception which is a base of the static type is seen, and it holds nothing to rethrow. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "exception.syn; propagation; except.nested",
@@ -31752,18 +31807,22 @@
       "id": "fs.exception.operator-equal-exception-ptr",
       "header": "<exception>",
       "entity": "operator==(exception_ptr)",
-      "status": "implemented",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
       "source_paths": [
         "libstd/include/c++/v1/exception",
-        "libstd/src/runtime/exception_ptr.cpp"
+        "libstd/src/runtime/exception_ptr.cpp",
+        "libstd/src/abi/exception_ptr.cpp",
+        "libstd/src/abi/throw.cpp",
+        "libstd/src/abi/catch.cpp"
       ],
       "test_paths": [
         "test/libstd/support_exception.cpp",
-        "test/libstd_headers/core/exception.cpp"
+        "test/libstd_headers/core/exception.cpp",
+        "test/libstd/abi_exception_ptr.cpp"
       ],
-      "notes": "Checked against N4950: host tests (GCC 16, Clang 20 and 22, C++23 and C++26) and avr-g++ 14.3 compile with the minimal profile options. Minimal profile: no exception is ever in flight, so exception_ptr is null and the runtime defines these symbols. Exceptions do not work on AVR with the pinned toolchain (#188). The full profile relies on libsupc++: tested on the host against its ABI only, never linked nor run on AVR. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "notes": "Checked against N4950. Host tests against the C++ runtime of the host, and on simulated ATmega328P in the full profile against the exception runtime of ETLStd (libstd/src/abi) with AVR GCC 15.2 and 16.1; the minimal profile is run on simulated ATmega328P and ATtiny84 with AVR GCC 14.2, 15.2 and 16.1. With AVR GCC 14, whose unwinder cannot work (docs/avr-exceptions.md), a throw calls std::terminate. Minimal profile: no exception is ever in flight, so every exception_ptr is null. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "propagation; nullablepointer.requirements",
@@ -31774,18 +31833,22 @@
       "id": "fs.exception.swap-exception-ptr",
       "header": "<exception>",
       "entity": "swap(exception_ptr)",
-      "status": "implemented",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
       "source_paths": [
         "libstd/include/c++/v1/exception",
-        "libstd/src/runtime/exception_ptr.cpp"
+        "libstd/src/runtime/exception_ptr.cpp",
+        "libstd/src/abi/exception_ptr.cpp",
+        "libstd/src/abi/throw.cpp",
+        "libstd/src/abi/catch.cpp"
       ],
       "test_paths": [
         "test/libstd/support_exception.cpp",
-        "test/libstd_headers/core/exception.cpp"
+        "test/libstd_headers/core/exception.cpp",
+        "test/libstd/abi_exception_ptr.cpp"
       ],
-      "notes": "Checked against N4950: host tests (GCC 16, Clang 20 and 22, C++23 and C++26) and avr-g++ 14.3 compile with the minimal profile options. Minimal profile: no exception is ever in flight, so exception_ptr is null and the runtime defines these symbols. Exceptions do not work on AVR with the pinned toolchain (#188). The full profile relies on libsupc++: tested on the host against its ABI only, never linked nor run on AVR. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "notes": "Checked against N4950. Host tests against the C++ runtime of the host, and on simulated ATmega328P in the full profile against the exception runtime of ETLStd (libstd/src/abi) with AVR GCC 15.2 and 16.1; the minimal profile is run on simulated ATmega328P and ATtiny84 with AVR GCC 14.2, 15.2 and 16.1. With AVR GCC 14, whose unwinder cannot work (docs/avr-exceptions.md), a throw calls std::terminate. Minimal profile: no exception is ever in flight, so every exception_ptr is null. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "propagation; nullablepointer.requirements",
