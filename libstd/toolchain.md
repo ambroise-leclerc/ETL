@@ -8,6 +8,19 @@ ETLStd toolchain requirements
 
 `-nostdlib++` keeps libstdc++ out of the link; ETLStd and libstdc++ are never linked together.
 
+Facilities which need a newer compiler
+--------------------------------------
+
+A few facilities of C++23 rest on a compiler feature which the oldest supported AVR GCC lacks. They are complete
+with the compiler named here. The [conformance ledger](readme.md#c23-freestanding-conformance-ledger) records them
+as verified under that requirement, which the notes of each record repeat.
+
+| Facility | Needs | With an older compiler |
+| --- | --- | --- |
+| Exceptions: `throw`, `std::exception_ptr`, nested exceptions | AVR GCC 15 | a `throw` calls `std::terminate` ([why](../docs/avr-exceptions.md)) |
+| `std::is_implicit_lifetime`, `__cpp_lib_is_implicit_lifetime` | AVR GCC 16 | not declared: only a compiler builtin can answer for a class |
+| The check that the type given to `std::start_lifetime_as` is an implicit-lifetime type | AVR GCC 16 | approximated: every implicit-lifetime type is accepted, and some classes which are not |
+
 C++ ABI
 -------
 

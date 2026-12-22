@@ -1,0 +1,5 @@
+[ok] an object starts its lifetime with the bytes which the storage holds
+[ok] the qualified forms give access to the same object
+[ok] an array of no element starts no lifetime
+3 test cases, 15 checks, 0 failed
+PASS
