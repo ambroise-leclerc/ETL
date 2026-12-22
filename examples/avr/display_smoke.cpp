@@ -2,6 +2,11 @@
 #include <etl.h>
 #include <etl/drivers/gfx/display.hpp>
 
+// The AVR Dx headers name the general purpose register GPR_GPR0
+#if !defined(GPIOR0) && defined(GPR_GPR0)
+#define GPIOR0 GPR_GPR0
+#endif
+
 namespace gfx = etl::gfx;
 
 class Panel : public gfx::DisplayBase<Panel, 128, 64> {

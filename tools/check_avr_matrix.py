@@ -8,6 +8,14 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 PROFILES = ("minimal", "full")
+# The "family" of a row, and what the README table says of it. "avrxt" devices have PORT / VPORT registers (tinyAVR
+# 0/1/2, AVR Dx/Ex): ETL describes them in tools/avrxt_devices.json and provides their GPIO only.
+SUPPORT = {"classic": "classic AVR", "avrxt": "GPIO and delays only, compiled but never run"}
+DEVICE = r"(?:AT(?:mega|tiny)|AVR[0-9]+[A-Z]+)[0-9A-Za-z]+"
+
+
+def family(row):
+    return row.get("family", "classic")
 
 
 def devices(root=ROOT):
@@ -17,17 +25,27 @@ def devices(root=ROOT):
     if not names or len(names) != len(set(names)):
         raise ValueError("AVR matrix must contain unique devices")
     for row in rows:
-        if not {"mcu", "f_cpu"} <= set(row) or set(row) - {"mcu", "f_cpu", "timer0_vectors"} or not re.fullmatch(r"[1-9][0-9]*UL", row["f_cpu"]):
+        if (not {"mcu", "f_cpu"} <= set(row) or set(row) - {"mcu", "f_cpu", "timer0_vectors", "family"}
+                or not re.fullmatch(r"[1-9][0-9]*UL", row["f_cpu"])):
             raise ValueError(f"Invalid AVR matrix row: {row}")
+        if "family" in row and row["family"] != "avrxt":
+            raise ValueError(f"Invalid AVR family (omit it for a classic device): {row}")
         if "timer0_vectors" in row and not re.fullmatch(r"[0-9]+ [0-9]+", row["timer0_vectors"]):
             raise ValueError(f"Invalid Timer0 regression vectors: {row}")
+        # The regression programs of the CI use Timer0 and the USART of the classic devices
+        if "timer0_vectors" in row and family(row) != "classic":
+            raise ValueError(f"Timer0 regression vectors are for classic devices: {row}")
     modeled = {name.lower() for name in re.findall(
-        r"defined\s*\(\s*__AVR_(AT(?:mega|tiny)\w+)__\s*\)", (root / "include/etl/ioports.h").read_text())}
+        r"defined\s*\(\s*__AVR_(" + DEVICE + r")__\s*\)", (root / "include/etl/ioports.h").read_text())}
     if set(names) != modeled:
         raise ValueError(f"AVR matrix differs from ETL devices: missing={modeled - set(names)}, extra={set(names) - modeled}")
-    documented = re.findall(r"^\| `(at(?:mega|tiny)\w+)` \| `([0-9]+UL)` \|$",
+    described = {device["name"].lower(): device["reset_clock"]
+                 for device in json.loads((root / "tools/avrxt_devices.json").read_text())["devices"]}
+    if described != {row["mcu"]: row["f_cpu"] for row in rows if family(row) == "avrxt"}:
+        raise ValueError("The avrxt devices of tools/avr_matrix.json and their F_CPU differ from tools/avrxt_devices.json")
+    documented = re.findall(r"^\| `(" + DEVICE.lower() + r")` \| `([0-9]+UL)` \| ([^|]+) \|$",
                             (root / "README.md").read_text(), re.MULTILINE)
-    if documented != [(row["mcu"], row["f_cpu"]) for row in rows]:
+    if documented != [(row["mcu"], row["f_cpu"], SUPPORT[family(row)]) for row in rows]:
         raise ValueError("README supported AVR table differs from tools/avr_matrix.json")
     return rows
 
@@ -68,7 +86,7 @@ def main():
             return
         rows = devices()
         if args.github:
-            print(json.dumps({"include": [dict(mcu=row["mcu"], f_cpu=row["f_cpu"], profile=profile)
+            print(json.dumps({"include": [dict(mcu=row["mcu"], f_cpu=row["f_cpu"], family=family(row), profile=profile)
                                           for row in rows for profile in PROFILES]}, separators=(",", ":")))
         elif args.devices:
             print("\n".join(f"{row['mcu']} {row['f_cpu']}" for row in rows))

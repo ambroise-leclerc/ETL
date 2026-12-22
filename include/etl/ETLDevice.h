@@ -68,5 +68,9 @@
 #include "architecture/ETLDevice_ATmega644A.h"
 #elif defined (__AVR_ATtiny84__)
 #include "architecture/ETLDevice_ATtiny84.h"
+#elif defined (__AVR_ATtiny1616__)
+#include "architecture/ETLDevice_ATtiny1616.h"
+#elif defined (__AVR_AVR128DA48__)
+#include "architecture/ETLDevice_AVR128DA48.h"
 #endif
 

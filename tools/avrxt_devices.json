@@ -1,0 +1,37 @@
+{
+  "comment": [
+    "Hand-written description of the devices with PORT / VPORT registers, read by tools/generate_avrxt_headers.py.",
+    "Memory sizes are checked at compile time against the avr-libc header of the device. The pins of the package",
+    "and the clock after a reset come from the data sheet named in 'source' and cannot be checked against a toolchain.",
+    "'input_only' pins have no output driver; 'reset_clock' must be the F_CPU of the device in tools/avr_matrix.json."
+  ],
+  "devices": [
+    {
+      "name": "ATtiny1616",
+      "source": "ATtiny1614/1616/1617 data sheet DS40002204A: 20-pin pinout, I/O multiplexing table, CLKCTRL",
+      "flash": 16384,
+      "sram": 2048,
+      "eeprom": 256,
+      "reset_clock": "3333333UL",
+      "reset_clock_source": "16/20 MHz oscillator at 20 MHz (factory OSCCFG fuse), divided by 6 (MCLKCTRLB after reset)",
+      "ports": {"A": [0, 1, 2, 3, 4, 5, 6, 7], "B": [0, 1, 2, 3, 4, 5], "C": [0, 1, 2, 3]},
+      "input_only": [],
+      "notes": ["PA0 is the UPDI pin unless the RSTPINCFG fuse field makes it a GPIO or the reset input."]
+    },
+    {
+      "name": "AVR128DA48",
+      "source": "AVR128DA28/32/48/64 data sheet DS40002183B: 48-pin I/O multiplexing table, CLKCTRL",
+      "flash": 131072,
+      "sram": 16384,
+      "eeprom": 512,
+      "reset_clock": "4000000UL",
+      "reset_clock_source": "high frequency oscillator at 4 MHz, no prescaler (OSCHFCTRLA and MCLKCTRLB after reset)",
+      "ports": {
+        "A": [0, 1, 2, 3, 4, 5, 6, 7], "B": [0, 1, 2, 3, 4, 5], "C": [0, 1, 2, 3, 4, 5, 6, 7],
+        "D": [0, 1, 2, 3, 4, 5, 6, 7], "E": [0, 1, 2, 3], "F": [0, 1, 2, 3, 4, 5, 6]
+      },
+      "input_only": ["F6"],
+      "notes": ["PF6 is the reset input unless the RSTPINCFG fuse field makes it a general input."]
+    }
+  ]
+}

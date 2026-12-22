@@ -65,6 +65,10 @@
 #include "architecture/gpio_ATmega644A.h"
 #elif defined(__AVR_ATtiny84__)
 #include "architecture/gpio_ATtiny84.h"
+#elif defined(__AVR_ATtiny1616__)
+#include "architecture/gpio_ATtiny1616.h"
+#elif defined(__AVR_AVR128DA48__)
+#include "architecture/gpio_AVR128DA48.h"
 #elif defined(__AVR__)
 // The Mock implementation is for host builds: on a target it would compile, and drive nothing.
 #error "ETL does not describe this AVR device (-mmcu): see 'Supported AVR devices' in README.md"

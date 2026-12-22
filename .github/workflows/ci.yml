@@ -27,6 +27,9 @@ jobs:
           python3 tools/test_avr_matrix.py
           python3 tools/check_avr_matrix.py
 
+      - name: Check the generated tinyAVR and AVR Dx device headers
+        run: python3 tools/generate_avrxt_headers.py --check
+
       # Development mode: incomplete records are allowed, false "verified" claims are not
       - name: Check the C++23 freestanding conformance ledger
         run: |
@@ -441,6 +444,11 @@ jobs:
 
       - name: Compile, link and check profile artifacts
         run: cmake --build build-avr --target etl_avr_std_${{ matrix.target.profile }}_smoke_check --parallel 2
+
+      # tinyAVR and AVR Dx: no simulator runs them. The profile check above built the object and already ran this.
+      - name: Check the instructions of the GPIO operations
+        if: matrix.target.family == 'avrxt'
+        run: ctest --test-dir build-avr -R '^avr-codegen-avrxt$' --output-on-failure --no-tests=error
 
       - name: Upload ELF, HEX and link map
         uses: actions/upload-artifact@v7

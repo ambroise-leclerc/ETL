@@ -71,14 +71,15 @@ list(APPEND LIBSTD_HEADERS ${LIBSTD_IMPL_HEADERS} ${LIBSTD_COMPAT_HEADERS})
 # BDD scenarios of TestsETL, on the Mock architecture (test/libstd_harness/bdd.h, no external test framework).
 # The libstd suites are separate executables, registered with etl_add_libstd_isolated_test below.
 set(ETL_TESTS test/SetClearTest.cpp test/InterruptsTest.cpp test/InterruptVectorTest.cpp test/AdcTest.cpp
-              test/DisplayTest.cpp test/libstd_harness/main.cpp)
+              test/DisplayTest.cpp test/AvrxtGpioTest.cpp test/libstd_harness/main.cpp)
 set(ETL_ARCHITECTURE include/etl/architecture/MockCore.h include/etl/architecture/adc_Mock.h
-                     include/etl/architecture/gpio_Mock.h)
+                     include/etl/architecture/gpio_Mock.h include/etl/architecture/gpio_AVRxt.h)
 set(ETL_DRIVERS include/etl/drivers/hd44780.h include/etl/drivers/tm1638.h include/etl/drivers/gfx/win32gdi.hpp
                 include/etl/drivers/gfx/bitmap.hpp include/etl/drivers/gfx/display.hpp
                 include/etl/drivers/gfx/font5x7.hpp include/etl/drivers/gfx/text_sink.hpp)
 
-set(HEADERS ${ETL_HEADERS} ${ETL_ARCHITECTURE} ${LIBSTD_HEADERS} ${ETL_DRIVERS} test/MockDevice.h)
+set(HEADERS ${ETL_HEADERS} ${ETL_ARCHITECTURE} ${LIBSTD_HEADERS} ${ETL_DRIVERS} test/MockDevice.h
+            test/avrxt/mock_registers.h)
 
 add_library(etl INTERFACE)
 target_include_directories(etl
@@ -186,6 +187,9 @@ if (ETL_BUILD_HOST_TESTS)
                      COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tools/test_avr_matrix.py)
             add_test(NAME avr-matrix
                      COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tools/check_avr_matrix.py)
+            # The committed device headers of the tinyAVR and AVR Dx are those which the generator writes
+            add_test(NAME avrxt-generated-headers
+                     COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tools/generate_avrxt_headers.py --check)
             add_test(NAME libstd-compat-headers
                      COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tools/generate_libstd_compat_headers.py --check)
             add_test(NAME libstd-source-policy-self-test
@@ -593,20 +597,50 @@ if (ETL_BUILD_AVR_SMOKE)
     etl_add_avr_smoke_target(etl_avr_smoke examples/avr/smoke.cpp)
     etl_avr_add_programming_targets(etl_avr_smoke)
     etl_add_avr_smoke_target(etl_avr_libstd_smoke examples/avr/libstd_smoke.cpp)
-    etl_add_avr_smoke_target(etl_avr_user_isr_smoke examples/avr/user_isr_smoke.cpp)
-    etl_add_avr_smoke_target(etl_avr_uart0_smoke examples/avr/uart0_smoke.cpp)
     etl_add_avr_smoke_target(etl_avr_multi_tu_smoke examples/avr/multi_tu_main.cpp examples/avr/multi_tu_other.cpp)
-    etl_add_avr_smoke_target(etl_avr_interrupt_smoke examples/avr/interrupt_smoke.cpp)
-    etl_add_avr_smoke_target(etl_avr_adc_smoke examples/avr/adc_smoke.cpp)
     etl_add_avr_smoke_target(etl_avr_display_smoke examples/avr/display_smoke.cpp)
     etl_add_avr_smoke_target(etl_avr_text_smoke examples/avr/text_smoke.cpp)
-    etl_add_avr_smoke_target(etl_avr_isr_equivalence_etl examples/avr/isr_equivalence_etl.cpp)
-    etl_add_avr_smoke_target(etl_avr_isr_equivalence_libc examples/avr/isr_equivalence_libc.cpp)
     etl_add_avr_smoke_target(etl_avr_custom_new_smoke examples/avr/custom_new_main.cpp examples/avr/custom_new_allocator.cpp)
+    etl_add_avr_smoke_target(etl_avr_device_smoke examples/avr/device_smoke.cpp)
 
-    # Must fail to build (checked by CI): two handlers attached to the same vector
-    etl_add_avr_smoke_target(etl_avr_interrupt_conflict examples/avr/interrupt_conflict.cpp)
-    set_target_properties(etl_avr_interrupt_conflict PROPERTIES EXCLUDE_FROM_ALL ON)
+    if (ETL_AVR_FAMILY STREQUAL "avrxt")
+        # tinyAVR 0/1/2 and AVR Dx/Ex: ETL provides their GPIO, and no program here can be run. The instructions of
+        # the pin and port operations are checked instead, and the profile smoke checks of the CI depend on it.
+        add_library(etl_avr_avrxt_codegen OBJECT test/avr/codegen_avrxt.cpp)
+        target_link_libraries(etl_avr_avrxt_codegen PRIVATE etl)
+        target_include_directories(etl_avr_avrxt_codegen SYSTEM BEFORE PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/libstd/include/c++/v1)
+        target_compile_definitions(etl_avr_avrxt_codegen PRIVATE F_CPU=${ETL_AVR_F_CPU})
+        # Without -ffunction-sections: the checker reads the functions as labels of .text
+        target_compile_options(etl_avr_avrxt_codegen PRIVATE -Os ${ETL_LIBSTD_WARNING_OPTIONS})
+        find_program(ETL_AVR_OBJDUMP NAMES avr-objdump REQUIRED)
+        set(codegen_check ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tools/check_avr_codegen.py --family avrxt
+            --objdump ${ETL_AVR_OBJDUMP} --object $<TARGET_OBJECTS:etl_avr_avrxt_codegen>)
+        add_custom_target(etl_avr_avrxt_codegen_check ALL COMMAND ${codegen_check} VERBATIM)
+        add_dependencies(etl_avr_avrxt_codegen_check etl_avr_avrxt_codegen)
+        get_property(std_profiles GLOBAL PROPERTY ETLSTD_PROFILES)
+        foreach (profile IN LISTS std_profiles)
+            add_dependencies(etl_avr_std_${profile}_smoke_check etl_avr_avrxt_codegen_check)
+        endforeach ()
+        if (BUILD_TESTING)
+            add_test(NAME avr-codegen-avrxt COMMAND ${codegen_check})
+        endif ()
+
+        # The fuse and lock bit examples of docs/programming.md
+        string(TOLOWER "${ETL_AVR_MCU}" mcu_lower)
+        add_library(etl_avr_fuses_example OBJECT examples/avr/fuses_${mcu_lower}.cpp)
+        target_compile_options(etl_avr_fuses_example PRIVATE -Os -Wall -Werror)
+    else ()
+        etl_add_avr_smoke_target(etl_avr_user_isr_smoke examples/avr/user_isr_smoke.cpp)
+        etl_add_avr_smoke_target(etl_avr_uart0_smoke examples/avr/uart0_smoke.cpp)
+        etl_add_avr_smoke_target(etl_avr_interrupt_smoke examples/avr/interrupt_smoke.cpp)
+        etl_add_avr_smoke_target(etl_avr_adc_smoke examples/avr/adc_smoke.cpp)
+        etl_add_avr_smoke_target(etl_avr_isr_equivalence_etl examples/avr/isr_equivalence_etl.cpp)
+        etl_add_avr_smoke_target(etl_avr_isr_equivalence_libc examples/avr/isr_equivalence_libc.cpp)
+
+        # Must fail to build (checked by CI): two handlers attached to the same vector
+        etl_add_avr_smoke_target(etl_avr_interrupt_conflict examples/avr/interrupt_conflict.cpp)
+        set_target_properties(etl_avr_interrupt_conflict PROPERTIES EXCLUDE_FROM_ALL ON)
+    endif ()
 
     # Must fail to build (checked by CI): a user ISR on a vector already taken by a started Uart0
     if (ETL_AVR_MCU STREQUAL "atmega328p")
