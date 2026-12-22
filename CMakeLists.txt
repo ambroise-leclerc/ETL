@@ -509,6 +509,12 @@ int main() { return 0; }" ETL_HAVE_CONTRACTS_${ETL_CXX_STANDARD})
         target_include_directories(libstd-isolated-${name} SYSTEM PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/include)
     endforeach ()
     etl_add_libstd_isolated_test(stdexcept test/libstd/stdexcept.cpp TEST_NAME libstd-stdexcept FULL)
+    # <string>, by subject: the synopsis, every overload (also in constant evaluation), the failures, the allocators,
+    # and the two suites which the simulated AVR runs too (cmake/AVRSim.cmake). Their failures are exceptions.
+    foreach (suite synopsis overloads guarantees allocators target target_failures)
+        string(REPLACE "_" "-" name ${suite})
+        etl_add_libstd_isolated_test(string-${name} test/libstd/string_${suite}.cpp TEST_NAME libstd-string-${name} FULL)
+    endforeach ()
     # A mocked platform clock of one tick per microsecond: steady_clock and this_thread::sleep_for are declared
     foreach (name chrono thread)
         target_compile_definitions(libstd-isolated-${name} PRIVATE ETLSTD_CLOCK_FREQUENCY=1000000)

@@ -1,0 +1,7 @@
+[ok] string construction and assignment
+[ok] string growth and capacity
+[ok] string append, insert, erase and replace
+[ok] string search, comparison and concatenation
+[ok] string of 16-bit and 32-bit characters
+5 test cases, 121 checks, 0 failed
+PASS
