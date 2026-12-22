@@ -62,11 +62,13 @@ extern "C" int atexit(void (*function)()) {
     return 0;
 }
 
+// The compiler ignores the result: an object which cannot be registered would silently escape its destruction, so
+// the program ends instead
 extern "C" int __cxa_atexit(void (*destructor)(void *), void *object, void *) noexcept {
     auto *const node =
         static_cast<ObjectRegistration *>(etlstd_allocate(sizeof(ObjectRegistration), alignof(ObjectRegistration)));
     if (node == nullptr)
-        return 1;
+        std::terminate();
     node->function = destroysAnObject;
     node->destructor = destructor;
     node->object = object;

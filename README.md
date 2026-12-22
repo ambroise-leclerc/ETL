@@ -435,6 +435,7 @@ Troubleshooting
 | `undefined reference to __etl_profile_minimal` (or `_full`) | The runtime archive of the profile is missing from the link line, or is placed before the objects. |
 | `__etl/config: No such file or directory` | The profile directory `include/ETLStd/<profile>` is missing. |
 | `ETLStd has no runtime for MCU` | The package was built for another GCC multilib: build and install one for this MCU, in its own prefix. |
+| The program stops before `main`, in the panic hook | A static object with a destructor could not register for `exit`: the allocation hook gave no memory. Give it some (8 bytes per object, plus the 2 of `malloc`), or add `-fno-use-cxa-atexit` after the options of the profile ([details](libstd/readme.md)). |
 | `libstdc++` or `GLIBCXX` in the link map (`-Wl,-Map,app.map`) | The link pulls libstdc++ in. Keep `-nostdlib++`, remove any explicit `-lstdc++` and objects built against libstdc++ headers. |
 
 Supported AVR devices

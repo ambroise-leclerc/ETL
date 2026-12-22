@@ -2006,9 +2006,10 @@
         "test/avr/std/program_exit.cpp",
         "test/avr/std/exit_handlers.cpp",
         "test/avr/std/static_destruction.cpp",
-        "test/avr/std/terminate_cases.cpp"
+        "test/avr/std/terminate_cases.cpp",
+        "test/avr/std/static_registration_failure.cpp"
       ],
-      "notes": "Declared with its N4950 signature. On AVR, the runtime replaces the atexit of avr-libc and defines __cxa_atexit, and the profiles compile with -fuse-cxa-atexit: exit destroys the static objects and calls the atexit functions in the reverse order of the end of their construction and of their registration, also for a registration made during the dynamic initialization. Run on simulated ATmega328P and ATtiny84, in both profiles, with AVR GCC 14.2, 15.2 and 16.1. A function which exits by an exception calls std::terminate (full profile, AVR GCC 15.2 and 16.1). A translation unit compiled with -fno-use-cxa-atexit keeps the order of avr-libc for its static objects of namespace scope. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "notes": "Declared with its N4950 signature. On AVR, the runtime replaces the atexit of avr-libc and defines __cxa_atexit, and the profiles compile with -fuse-cxa-atexit: exit destroys the static objects and calls the atexit functions in the reverse order of the end of their construction and of their registration, also for a registration made during the dynamic initialization. Run on simulated ATmega328P and ATtiny84, in both profiles, with AVR GCC 14.2, 15.2 and 16.1. A static object whose registration finds no memory calls std::terminate. A function which exits by an exception calls std::terminate (full profile, AVR GCC 15.2 and 16.1). A translation unit compiled with -fno-use-cxa-atexit keeps the order of avr-libc for its static objects of namespace scope. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstdlib.syn",
