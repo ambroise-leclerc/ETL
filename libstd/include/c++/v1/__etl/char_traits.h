@@ -118,13 +118,9 @@ template <typename CharT, typename IntType, typename Unsigned> struct char_trait
 template <> struct char_traits<char> : __etl::char_traits_base<char, int, unsigned char> {};
 template <> struct char_traits<wchar_t> : __etl::char_traits_base<wchar_t, __WINT_TYPE__, wchar_t> {};
 template <> struct char_traits<char8_t> : __etl::char_traits_base<char8_t, unsigned int, char8_t> {};
-// Every value of int_type is a code unit: eof() is 0xFFFF, which encodes a noncharacter, and to_int_type() maps that
-// one code unit to the replacement character so that no character compares equal to eof(), as libstdc++ does
-template <> struct char_traits<char16_t> : __etl::char_traits_base<char16_t, uint_least16_t, char16_t> {
-    static constexpr int_type to_int_type(char_type c) noexcept {
-        return c == to_char_type(eof()) ? int_type(0xFFFD) : static_cast<int_type>(c);
-    }
-};
+// Every value of int_type is a code unit: eof() is 0xFFFF, the code unit of a noncharacter, which no valid UTF-16
+// text holds. to_int_type() keeps it, so that to_char_type() gives every code unit back.
+template <> struct char_traits<char16_t> : __etl::char_traits_base<char16_t, uint_least16_t, char16_t> {};
 template <> struct char_traits<char32_t> : __etl::char_traits_base<char32_t, uint_least32_t, char32_t> {};
 
 } // namespace std

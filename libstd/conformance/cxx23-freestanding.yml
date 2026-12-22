@@ -32841,7 +32841,7 @@
       "test_paths": [
         "test/libstd/string_view.cpp"
       ],
-      "notes": "The five required specializations, constexpr, with the member types of [char.traits.specializations]: off_type is streamoff, pos_type fpos<mbstate_t> and state_type mbstate_t. The primary template is declared and not defined, as the standard requires no more. eof() of char16_t is 0xFFFF, and to_int_type maps that code unit to U+FFFD. A wchar_t of 16 bits, as on AVR, has no value left for eof(). No feature-test macro: N4950 defines no dedicated macro for this entry.",
+      "notes": "The five required specializations, constexpr, with the member types of [char.traits.specializations]: off_type is streamoff, pos_type fpos<mbstate_t> and state_type mbstate_t. The primary template is declared and not defined, as the standard requires no more. eof() of char16_t is the code unit 0xFFFF, a noncharacter: every value of its int_type is a code unit. A wchar_t of 16 bits, as on AVR, has no value left for eof(). No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "ETL extension",
         "section": "char.traits",

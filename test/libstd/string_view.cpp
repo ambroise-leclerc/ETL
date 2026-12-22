@@ -267,7 +267,11 @@ template <typename CharT> constexpr bool traits_eof(CharT last) {
            traits::eq(traits::to_char_type(traits::to_int_type(CharT('a'))), CharT('a')) && noexcept(traits::eof());
 }
 static_assert(traits_eof(static_cast<char>(0xFF)) && traits_eof(static_cast<char8_t>(0xFF)));
-static_assert(traits_eof(static_cast<char16_t>(0xFFFF)) && traits_eof(static_cast<char32_t>(0x10FFFF)));
+static_assert(traits_eof(static_cast<char16_t>(0xFFFE)) && traits_eof(static_cast<char32_t>(0x10FFFF)));
+// Every char16_t is a value of its int_type: eof() is the code unit 0xFFFF, a noncharacter, and the conversions lose
+// no code unit
+static_assert(std::char_traits<char16_t>::to_char_type(std::char_traits<char16_t>::to_int_type(u'\xFFFF')) == u'\xFFFF');
+static_assert(std::char_traits<char16_t>::to_char_type(std::char_traits<char16_t>::to_int_type(u'\xFFFD')) == u'\xFFFD');
 // A wchar_t of 16 bits, as on AVR, has no spare value for eof(): avr-libc defines no WEOF
 static_assert(traits_eof(static_cast<wchar_t>(sizeof(wchar_t) > 2 ? 0x10FFFF : 0x7FFF)));
 

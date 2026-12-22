@@ -32,15 +32,17 @@
 
 #include <stdexcept>
 
+#include <atomic>
 #include <new>
 #include <stddef.h>
 #include <string.h>
 
 namespace {
 
-/// The copy of a message, with the number of exceptions which share it
+/// The copy of a message, with the number of exceptions which share it. Exceptions are copied and destroyed by
+/// several threads on a host, and by interrupt handlers on AVR: the count is atomic.
 struct SharedMessage {
-    unsigned count;
+    std::atomic<unsigned> count;
     char text[1];
 };
 
@@ -55,8 +57,8 @@ namespace __etl {
         text = "";
     }
     const size_t length = strlen(text);
-    auto* const shared = static_cast<SharedMessage*>(::operator new(offsetof(SharedMessage, text) + length + 1));
-    shared->count = 1;
+    auto* const shared = ::new (::operator new(offsetof(SharedMessage, text) + length + 1)) SharedMessage;
+    shared->count.store(1, std::memory_order_relaxed);
     memcpy(shared->text, text, length + 1);
     shared_ = shared;
     text_ = shared->text;
@@ -65,7 +67,7 @@ namespace __etl {
 [[gnu::weak]] exception_message::exception_message(const exception_message& other) noexcept
     : text_(other.text_), shared_(other.shared_) {
     if (shared_ != nullptr) {
-        ++static_cast<SharedMessage*>(shared_)->count;
+        static_cast<SharedMessage*>(shared_)->count.fetch_add(1, std::memory_order_relaxed);
     }
 }
 
@@ -81,7 +83,7 @@ namespace __etl {
 }
 
 [[gnu::weak]] exception_message::~exception_message() {
-    if (shared_ != nullptr && --static_cast<SharedMessage*>(shared_)->count == 0) {
+    if (shared_ != nullptr && static_cast<SharedMessage*>(shared_)->count.fetch_sub(1, std::memory_order_acq_rel) == 1) {
         ::operator delete(shared_);
     }
 }
