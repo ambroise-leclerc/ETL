@@ -44,11 +44,9 @@ class lazy_split_view : public view_interface<lazy_split_view<V, Pattern>> {
         using Base = __etl::maybe_const<Const, V>;
 
         Parent *parent = nullptr;
+        // Also set, over a single pass base, by a delimiter which more elements follow (LWG 4249): reading the next
+        // group may exhaust the base, which must not end the iteration before the increment which closes that group
         bool trailing_empty = false;
-        // Over a single pass base, reading the last group exhausts it while that group is still the current one: the end
-        // is only reached by an increment (a defect of the N4950 comparison)
-        struct no_flag {};
-        [[no_unique_address]] conditional_t<forward_range<V>, no_flag, bool> done{};
 
         template <bool> friend class outer_iterator;
         template <bool> friend class inner_iterator;
@@ -69,7 +67,7 @@ class lazy_split_view : public view_interface<lazy_split_view<V, Pattern>> {
 
         constexpr explicit outer_iterator(Parent &p)
             requires(!forward_range<Base>)
-            : parent(__builtin_addressof(p)), done(current() == ranges::end(p.base_)) {}
+            : parent(__builtin_addressof(p)) {}
         constexpr outer_iterator(Parent &p, iterator_t<Base> c)
             requires forward_range<Base>
             : parent(__builtin_addressof(p)) {
@@ -107,8 +105,6 @@ class lazy_split_view : public view_interface<lazy_split_view<V, Pattern>> {
             auto &it = current();
             if (it == last) {
                 trailing_empty = false;
-                if constexpr (!forward_range<V>)
-                    done = true;
                 return *this;
             }
             auto pattern = ranges::begin(parent->pattern_);
@@ -122,6 +118,8 @@ class lazy_split_view : public view_interface<lazy_split_view<V, Pattern>> {
                 if (it != last) {
                     ++it;
                     if (it == last)
+                        trailing_empty = true;
+                    else if constexpr (!forward_range<V>)
                         trailing_empty = true;
                 }
             } else {
@@ -140,8 +138,6 @@ class lazy_split_view : public view_interface<lazy_split_view<V, Pattern>> {
                     }
                 } while (++it != last);
             }
-            if constexpr (!forward_range<V>)
-                done = it == last && !trailing_empty;
             return *this;
         }
         constexpr auto operator++(int) {
@@ -160,10 +156,7 @@ class lazy_split_view : public view_interface<lazy_split_view<V, Pattern>> {
             return x.outer == y.outer && x.trailing_empty == y.trailing_empty;
         }
         friend constexpr bool operator==(const outer_iterator &x, default_sentinel_t) {
-            if constexpr (forward_range<V>)
-                return x.current() == ranges::end(x.parent->base_) && !x.trailing_empty;
-            else
-                return x.done;
+            return x.current() == ranges::end(x.parent->base_) && !x.trailing_empty;
         }
     };
 
