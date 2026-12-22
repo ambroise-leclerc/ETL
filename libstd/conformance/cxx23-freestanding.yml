@@ -15982,7 +15982,8 @@
         "document": "N4950",
         "section": "memory.syn",
         "url": "https://raw.githubusercontent.com/cplusplus/draft/n4950/source/memory.tex"
-      }
+      },
+      "minimum_avr_gcc": "16"
     },
     {
       "id": "fs.memory.start-lifetime-as-array",
