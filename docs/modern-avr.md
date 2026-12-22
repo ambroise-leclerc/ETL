@@ -261,8 +261,9 @@ following was run.
   generated. A critical section entered from an interrupt handler restores a set I flag, since these
   devices leave it set in a handler **[doc]**; the interrupt controller, not the I flag, keeps a
   handler of the same level from nesting **[doc, not verified]**.
-- **`abort`, `_Exit`, `quick_exit`**: `cli` and a loop, nothing specific to a core. `atexit` and
-  `exit` are those of avr-libc, built for each multilib.
+- **`abort`, `_Exit`, `quick_exit`**: `cli` and a loop, nothing specific to a core. `exit` is that of
+  avr-libc, built for each multilib; the runtime keeps its own `atexit` list, run from `.fini8`, which the profile
+  programs of the pilots do not link: compiled for both cores, never linked nor run there.
 - **Exception tables of the full profile**: the default linker scripts of these devices do not
   mention `.gcc_except_table` either **[checked, the three toolchains]**, and ETL's copy places it at
   the end of `.data` as on the classic devices: in RAM, copied from flash by the startup code. This
