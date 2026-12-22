@@ -1457,7 +1457,7 @@
         "id": "LWG3777",
         "adopted": "2026-03-28",
         "url": "https://cplusplus.github.io/LWG/issue3777",
-        "effect": "Post-baseline adopted correction: an iterator compares equal to itself when it is its own sentinel type, which makes the end() of an empty common cartesian_product_view, built from the begin() of its first range, equal to its begin() over a single pass range too.",
+        "effect": "Post-baseline adopted correction: an iterator compares equal to itself when it is its own sentinel type, which makes the end() of an empty common cartesian_product_view equal to its begin() although both are built separately from the begin() of the first range.",
         "affected_ids": [
           "fs.ranges.ranges-cartesian-product-view",
           "fs.iterator.sentinel-for"
@@ -25665,7 +25665,7 @@
         "test/libstd/ranges_combinations.cpp",
         "test/libstd/ranges_protocols.cpp"
       ],
-      "notes": "Follows N4950: begin() is made of the begin() of each range, and the end() of an empty common product of the begin() of its first range, which compares equal to itself by the resolution of LWG 3777. The difference type is long long: there is no integer-class type. Tested on the host, with a single pass common first range, and compiled for AVR in both profiles.",
+      "notes": "Follows N4950 and LWG 3777, with one difference which no program can observe on a range whose begin() can be called again: over a single pass first range, the begin() and end() of an empty common product are built from the end() of that range, where the wording builds both from its begin(), calling it twice. The difference type is long long: there is no integer-class type. Tested on the host, with single pass common first ranges, and compiled for AVR in both profiles.",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",

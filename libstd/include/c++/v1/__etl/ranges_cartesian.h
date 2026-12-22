@@ -271,11 +271,13 @@ class cartesian_product_view : public view_interface<cartesian_product_view<Firs
         return __etl::with_indices<count - 1>(
             [&](auto... i) { return (ranges::empty(std::get<decltype(i)::value + 1>(self.bases_)) || ...); });
     }
+    // An empty common product ends where it begins. [range.cartesian.view] builds both from the begin() of the first
+    // range, whose iterator compares equal to itself (LWG 3777). Over a single pass first range that would call its
+    // begin() twice, which such a range need not allow: there both are built from its end() instead, as the first
+    // proposed resolution of LWG 3777 had it. Nothing tells the two apart when begin() can be called again.
     template <typename Self> static constexpr auto end_of(Self &self) {
         constexpr bool Const = is_const_v<Self>;
-        // An empty product ends where it begins. The first range is common here: its iterator compares equal to
-        // itself, single pass or not ([iterator.concept.sentinel], LWG 3777).
-        const bool empty = empty_tail(self);
+        const bool empty = forward_range<__etl::maybe_const<Const, First>> && empty_tail(self);
         return __etl::with_indices<count - 1>([&](auto... i) {
             auto &first = std::get<0>(self.bases_);
             using current_type = typename iterator<Const>::current_type;
@@ -285,6 +287,11 @@ class cartesian_product_view : public view_interface<cartesian_product_view<Firs
     }
     template <typename Self> static constexpr auto begin_of(Self &self) {
         constexpr bool Const = is_const_v<Self>;
+        using Base = __etl::maybe_const<Const, First>;
+        if constexpr (!forward_range<Base> && common_range<Base>) {
+            if (empty_tail(self))
+                return end_of(self);
+        }
         return iterator<Const>(self, __etl::tuple_transform_all(ranges::begin, self.bases_));
     }
     template <typename Self> static constexpr auto size_of(Self &self) {

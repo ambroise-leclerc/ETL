@@ -221,15 +221,19 @@ struct single_pass_view : r::view_interface<single_pass_view> {
 };
 static_assert(r::input_range<single_pass_view> && !r::forward_range<single_pass_view> && r::common_range<single_pass_view>);
 
-// [range.cartesian.view]: begin() is made of the begin() of each range, and the end() of an empty product of the
-// begin() of the first one, which compares equal to itself (LWG 3777)
+// An empty common product begins at its end. Over a single pass first range, the begin() of that range is not
+// called for it: [range.cartesian.view] would call it twice (see the comment of cartesian_product_view).
 constexpr bool empty_product_of_single_pass() {
     int a[3] = {1, 2, 3};
     int begins = 0;
     auto p = v::cartesian_product(single_pass_view{a, a + 3, &begins}, v::empty<int>);
     static_assert(r::common_range<decltype(p)>);
     auto first = p.begin();
-    if (begins != 1 || first != p.end() || begins != 2 || first != default_sentinel)
+    if (first != p.end() || first != default_sentinel || begins != 0)
+        return false;
+    // Over a forward first range, both are made of its begin(), as the wording has it
+    auto forward = v::cartesian_product(r::subrange(a, a + 3), v::empty<int>);
+    if (forward.begin() != forward.end() || forward.begin() != default_sentinel)
         return false;
     // Not empty: the end is that of the first range
     int b[2] = {7, 8};
@@ -243,4 +247,22 @@ constexpr bool empty_product_of_single_pass() {
     return count == 6 && sum == (1 + 2 + 3) * (7 + 8) && begins == 1;
 }
 static_assert(empty_product_of_single_pass());
+
+// A common view whose begin() consumes an element at each call: its empty product is a valid, empty range
+struct consuming_view : r::view_interface<consuming_view> {
+    using iterator = single_pass_view::iterator;
+    int *next = nullptr;
+    int *last = nullptr;
+    constexpr consuming_view(int *f, int *l) : next(f), last(l) {}
+    constexpr iterator begin() { return {next++}; }
+    constexpr iterator end() { return {last}; }
+};
+constexpr bool empty_product_of_consuming_view() {
+    int a[3] = {1, 2, 3};
+    auto p = v::cartesian_product(consuming_view{a, a + 3}, v::empty<int>);
+    static_assert(r::common_range<decltype(p)>);
+    auto first = p.begin();
+    return first == p.end();
+}
+static_assert(empty_product_of_consuming_view());
 } // namespace
