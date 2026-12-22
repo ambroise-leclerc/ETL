@@ -41,6 +41,8 @@ public:
         bool linkUp = true;             ///< PHSTAT2.LSTAT
         /// Errata: after an abort, the next transmission stalls unless the transmit logic was reset
         bool stallAfterAbort = true;
+        /// Errata: an abort may leave ECON1.TXRTS set
+        bool abortKeepsRequest = false;
     };
 
     /// Misuses of the controller by its driver.
@@ -654,6 +656,9 @@ private:
         uint16_t status = static_cast<uint16_t>((last + 1) & (memorySize - 1));
         const uint16_t length = static_cast<uint16_t>(last - first);
         if (behaviour.transmitAborts) {
+            if (behaviour.abortKeepsRequest) {
+                common[econ1] |= 0x08; // TXRTS
+            }
             common[eir] |= 0x02;   // TXERIF
             common[estat] |= 0x02; // TXABRT
             transmitLogicStalled = behaviour.stallAfterAbort;

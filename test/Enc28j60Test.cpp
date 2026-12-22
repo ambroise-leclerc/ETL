@@ -806,6 +806,23 @@ const auto enc28j60_transmit_scenario = bdd::scenario("ENC28J60 transmission", "
             });
         });
 
+        bdd::when("an aborted transmission leaves its request set (errata)", [&] {
+            model.behaviour.transmitAborts = true;
+            model.behaviour.abortKeepsRequest = true;
+            bdd::require(Ethernet::transmitBegin());
+            bdd::require(Ethernet::transmitWrite(whole.data(), static_cast<uint16_t>(whole.size())));
+            bdd::require(Ethernet::transmitEnd());
+            bdd::require(Ethernet::transmitWait() == etl::Enc28j60Transmit::Aborted); // not a time-out
+            bdd::require(Ethernet::transmitStatus() == etl::Enc28j60Transmit::Aborted);
+
+            bdd::then("the next frame can be started and is sent", [&] {
+                model.behaviour.transmitAborts = false;
+                bdd::require(send(whole) == etl::Enc28j60Transmit::Sent);
+                bdd::require(model.sent.size() == 1);
+                bdd::require(model.sent[0].bytes == whole);
+            });
+        });
+
         bdd::when("the controller never ends a transmission", [&] {
             model.behaviour.transmitStalls = true;
             const uint64_t before = microseconds();
