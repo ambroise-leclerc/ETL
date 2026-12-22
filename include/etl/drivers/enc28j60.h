@@ -334,6 +334,8 @@ public:
         ChipSelect::set();
         bank = 0;
         flags = 0;
+        frameBytes = 0;
+        transmitBytes = 0;
         packet = receiveStart;
         // Errata: CLKRDY is not cleared by the reset command, so that it cannot tell when the controller
         // is usable again. The errata sheet asks for 1 ms.
@@ -473,7 +475,12 @@ public:
     /// @return false while the controller is sending the previous one
     [[nodiscard]] static bool transmitBegin() {
         if ((read(enc28j60::ECON1) & enc28j60::TXRTS) != 0) {
-            return false;
+            // Errata: an aborted transmission may leave TXRTS set for ever. That frame is over: the transmit logic is
+            // reset, or no other frame could ever be started.
+            if ((read(enc28j60::EIR) & enc28j60::TXERIF) == 0) {
+                return false;
+            }
+            transmitReset();
         }
         write16(enc28j60::EWRPTL, transmitStart);
         const uint8_t control = 0; // per-packet control byte: padding and CRC as set in MACON3
@@ -532,12 +539,14 @@ public:
 
     /// State of the frame handed over by the last transmitEnd().
     static Enc28j60Transmit transmitStatus() {
-        if ((read(enc28j60::ECON1) & enc28j60::TXRTS) != 0) {
-            return Enc28j60Transmit::Pending;
-        }
+        const bool requested = (read(enc28j60::ECON1) & enc28j60::TXRTS) != 0;
         const uint8_t events = read(enc28j60::EIR);
+        // Errata: an abort may leave TXRTS set, so the error is looked at first
         if ((events & enc28j60::TXERIF) != 0) {
             return Enc28j60Transmit::Aborted;
+        }
+        if (requested) {
+            return Enc28j60Transmit::Pending;
         }
         return (events & enc28j60::TXIF) != 0 ? Enc28j60Transmit::Sent : Enc28j60Transmit::Idle;
     }

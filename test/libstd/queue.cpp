@@ -274,6 +274,8 @@ const auto queue_allocator_extended_constructors_scenario =
             const Exposed q(tag);
             bdd::require(q.container().tagged && q.empty());
         });
+        // The moved-from state is what these two cases check; Box has no move constructor of its own
+        // NOLINTBEGIN(performance-move-const-arg,bugprone-use-after-move)
         bdd::when("from a container and the allocator", [&] {
             const Exposed copied(box, tag);
             bdd::require(copied.container().tagged && copied.size() == 3 && box.count == 3);
@@ -288,6 +290,7 @@ const auto queue_allocator_extended_constructors_scenario =
             const Exposed moved(std::move(source), tag);
             bdd::require(moved.container().tagged && moved.front() == 4 && source.empty());
         });
+        // NOLINTEND(performance-move-const-arg,bugprone-use-after-move)
         bdd::when("from iterators or a range, and the allocator", [&] {
             const Exposed iterated(values, values + 3, tag);
             bdd::require(iterated.container().tagged && iterated.size() == 3 && iterated.front() == 4);

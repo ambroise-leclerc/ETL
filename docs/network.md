@@ -184,9 +184,9 @@ every received frame back through 16 bytes of stack, is the reference program of
 
 | Device | GCC 14.2 | GCC 15.2 | GCC 16.1 | Static SRAM | Flash budget in CI |
 |---|---|---|---|---|---|
-| ATmega328P | 1806 B | 1840 B | 1786 B | 11 B | 2032 B |
-| ATmega644P | 1826 B | 1860 B | 1806 B | 11 B | 2048 B |
-| ATmega32U4 | 1874 B | 1908 B | 1854 B | 11 B | 2112 B |
+| ATmega328P | 1850 B | 1878 B | 1824 B | 11 B | 2032 B |
+| ATmega644P | 1870 B | 1898 B | 1844 B | 11 B | 2048 B |
+| ATmega32U4 | 1918 B | 1946 B | 1892 B | 11 B | 2112 B |
 
 * The flash figures are whole programs: vectors, start-up code, the SPI master, the parts of the driver
   which the program calls, its `INT0` handler and the echo loop. About 1.7 KB of the ATmega328P figure
