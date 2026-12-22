@@ -44,12 +44,11 @@ Registration *registrations = nullptr;
 // Never called: its address tells the two kinds of registration apart
 void destroysAnObject() {}
 
-// Interrupts may register: the list is only touched in a critical section, which is left before a function runs
+// A registration allocates, which the default allocation hook cannot do in an interrupt handler: as avr-libc, the
+// list is not protected from one
 void add(Registration &node) noexcept {
-    const auto state = etlstd_critical_enter();
     node.next = registrations;
     registrations = &node;
-    etlstd_critical_leave(state);
 }
 
 } // namespace
@@ -79,14 +78,8 @@ extern "C" int __cxa_atexit(void (*destructor)(void *), void *object, void *) no
 // exception leaving a function calls std::terminate: AVR GCC does not enforce noexcept in a function without a
 // handler of its own (docs/avr-exceptions.md), hence the explicit one.
 extern "C" void __etl_run_exit_functions() noexcept {
-    for (;;) {
-        const auto state = etlstd_critical_enter();
-        Registration *const node = registrations;
-        if (node != nullptr)
-            registrations = node->next;
-        etlstd_critical_leave(state);
-        if (node == nullptr)
-            return;
+    while (Registration *const node = registrations) {
+        registrations = node->next;
         void (*const function)() = node->function;
         void (*destructor)(void *) = nullptr;
         void *object = nullptr;
