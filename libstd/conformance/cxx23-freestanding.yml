@@ -32116,9 +32116,10 @@
       ],
       "test_paths": [
         "test/libstd/shared_ptr.cpp",
-        "test/libstd/memory.cpp"
+        "test/libstd/memory.cpp",
+        "test/avr/std/ownership.cpp"
       ],
-      "notes": "ETL extension beyond the N4950 freestanding subset. Checked against N4950, tested on the host; compiled for AVR, not run there. Both forms, constexpr, and the deleted bounded array form.",
+      "notes": "ETL extension beyond the N4950 freestanding subset. Checked against N4950, tested on the host; compiled for AVR, and run on simulated ATmega328P and ATtiny84 (failures and rollbacks: full profile, ATmega328P, AVR GCC 15.2 and 16.1). Both forms, constexpr, and the deleted bounded array form.",
       "normative_reference": {
         "document": "ETL extension",
         "section": "unique.ptr.create",
@@ -32495,9 +32496,10 @@
         "test/libstd/vector.cpp",
         "test/libstd/allocator_propagation.cpp",
         "test/libstd_headers/containers.cpp",
-        "test/libstd_headers/vector_availability.cpp"
+        "test/libstd_headers/vector_availability.cpp",
+        "test/avr/std/ownership.cpp"
       ],
-      "notes": "ETL extension beyond the N4950 freestanding subset. Checked against N4950, tested on the host; compiled for AVR, not run there. Class, comparisons, swap, erase, erase_if and deduction guides. max_size() keeps sizes in bytes within difference_type. The vector<bool> specialization is declared and not defined (rejected); std::pmr is absent.",
+      "notes": "ETL extension beyond the N4950 freestanding subset. Checked against N4950, tested on the host; compiled for AVR, and run on simulated ATmega328P and ATtiny84 (failures and rollbacks: full profile, ATmega328P, AVR GCC 15.2 and 16.1). Class, comparisons, swap, erase, erase_if and deduction guides. max_size() keeps sizes in bytes within difference_type. The vector<bool> specialization is declared and not defined (rejected); std::pmr is absent.",
       "normative_reference": {
         "document": "ETL extension",
         "section": "vector.syn",
@@ -32867,9 +32869,10 @@
         "test/libstd/memory.cpp",
         "test/libstd_headers/vector_availability.cpp",
         "test/libstd/shared_ptr_threads.cpp",
-        "test/libstd/allocator_propagation.cpp"
+        "test/libstd/allocator_propagation.cpp",
+        "test/avr/std/ownership.cpp"
       ],
-      "notes": "ETL extension beyond the N4950 freestanding subset. Checked against N4950, tested on the host; compiled for AVR, not run there. Class and deduction guides. Counts use __atomic builtins, on AVR an SREG/cli critical section; an overflow calls std::terminate; no lock freedom is claimed. atomic<shared_ptr>, the deprecated atomic access functions and the stream inserter (no <ostream>) are not provided.",
+      "notes": "ETL extension beyond the N4950 freestanding subset. Checked against N4950, tested on the host; compiled for AVR, and run on simulated ATmega328P and ATtiny84 (failures and rollbacks: full profile, ATmega328P, AVR GCC 15.2 and 16.1). Class and deduction guides. Counts use __atomic builtins, on AVR an SREG/cli critical section; an overflow calls std::terminate; no lock freedom is claimed. atomic<shared_ptr>, the deprecated atomic access functions and the stream inserter (no <ostream>) are not provided.",
       "normative_reference": {
         "document": "ETL extension",
         "section": "util.smartptr.shared",
@@ -32903,9 +32906,10 @@
       ],
       "test_paths": [
         "test/libstd/weak_ptr.cpp",
-        "test/libstd/shared_ptr_threads.cpp"
+        "test/libstd/shared_ptr_threads.cpp",
+        "test/avr/std/ownership.cpp"
       ],
-      "notes": "ETL extension beyond the N4950 freestanding subset. Checked against N4950, tested on the host; compiled for AVR, not run there. Class, deduction guide and swap.",
+      "notes": "ETL extension beyond the N4950 freestanding subset. Checked against N4950, tested on the host; compiled for AVR, and run on simulated ATmega328P and ATtiny84 (failures and rollbacks: full profile, ATmega328P, AVR GCC 15.2 and 16.1). Class, deduction guide and swap.",
       "normative_reference": {
         "document": "ETL extension",
         "section": "util.smartptr.weak",
@@ -32928,9 +32932,10 @@
       ],
       "test_paths": [
         "test/libstd/weak_ptr.cpp",
-        "test/libstd_headers/vector_availability.cpp"
+        "test/libstd_headers/vector_availability.cpp",
+        "test/avr/std/ownership.cpp"
       ],
-      "notes": "ETL extension beyond the N4950 freestanding subset. Checked against N4950, tested on the host; compiled for AVR, not run there. Initialized only when no live owner exists; ambiguous and inaccessible bases are ignored.",
+      "notes": "ETL extension beyond the N4950 freestanding subset. Checked against N4950, tested on the host; compiled for AVR, and run on simulated ATmega328P and ATtiny84 (failures and rollbacks: full profile, ATmega328P, AVR GCC 15.2 and 16.1). Initialized only when no live owner exists; ambiguous and inaccessible bases are ignored.",
       "normative_reference": {
         "document": "ETL extension",
         "section": "util.smartptr.enab",
@@ -32949,9 +32954,10 @@
         "libstd/include/c++/v1/__etl/shared_ptr.h"
       ],
       "test_paths": [
-        "test/libstd/weak_ptr.cpp"
+        "test/libstd/weak_ptr.cpp",
+        "test/avr/std/ownership.cpp"
       ],
-      "notes": "ETL extension beyond the N4950 freestanding subset. Checked against N4950, tested on the host; compiled for AVR, not run there. Complete N4950 overload set of this entry. No feature-test macro: N4950 defines none for this entry.",
+      "notes": "ETL extension beyond the N4950 freestanding subset. Checked against N4950, tested on the host; compiled for AVR, and run on simulated ATmega328P and ATtiny84 (failures and rollbacks: full profile, ATmega328P, AVR GCC 15.2 and 16.1). Complete N4950 overload set of this entry. No feature-test macro: N4950 defines none for this entry.",
       "normative_reference": {
         "document": "ETL extension",
         "section": "util.smartptr.weak.bad",
@@ -32997,9 +33003,10 @@
       "test_paths": [
         "test/libstd/shared_ptr.cpp",
         "test/libstd/memory.cpp",
-        "test/libstd_headers/vector_availability.cpp"
+        "test/libstd_headers/vector_availability.cpp",
+        "test/avr/std/ownership.cpp"
       ],
-      "notes": "ETL extension beyond the N4950 freestanding subset. Checked against N4950, tested on the host; compiled for AVR, not run there. Complete N4950 overload set of this entry.",
+      "notes": "ETL extension beyond the N4950 freestanding subset. Checked against N4950, tested on the host; compiled for AVR, and run on simulated ATmega328P and ATtiny84 (failures and rollbacks: full profile, ATmega328P, AVR GCC 15.2 and 16.1). Complete N4950 overload set of this entry.",
       "normative_reference": {
         "document": "ETL extension",
         "section": "util.smartptr.shared.create",
@@ -33135,9 +33142,10 @@
         "libstd/include/c++/v1/__etl/shared_ptr.h"
       ],
       "test_paths": [
-        "test/libstd/shared_ptr.cpp"
+        "test/libstd/shared_ptr.cpp",
+        "test/avr/std/ownership.cpp"
       ],
-      "notes": "ETL extension beyond the N4950 freestanding subset. Checked against N4950, tested on the host; compiled for AVR, not run there. Complete N4950 overload set of this entry. No feature-test macro: N4950 defines none for this entry.",
+      "notes": "ETL extension beyond the N4950 freestanding subset. Checked against N4950, tested on the host; compiled for AVR, and run on simulated ATmega328P and ATtiny84 (failures and rollbacks: full profile, ATmega328P, AVR GCC 15.2 and 16.1). Complete N4950 overload set of this entry. No feature-test macro: N4950 defines none for this entry.",
       "normative_reference": {
         "document": "ETL extension",
         "section": "util.smartptr.shared.cast",
