@@ -12,10 +12,10 @@ write fuses or lock bits: a wrong value can leave a device unreachable by its pr
 
 | Interface | Use | Devices |
 |---|---|---|
-| ISP (SPI) | programming | every device ETL supports today: ATmega32U4, ATmega48/88/168/328, ATmega644, ATtiny84 |
+| ISP (SPI) | programming | the classic devices ETL supports: ATmega32U4, ATmega48/88/168/328, ATmega644, ATtiny84 |
 | debugWIRE | on-chip debugging (and programming of flash/EEPROM) on the RESET pin | ATmega48/88/168/328, ATtiny84 |
 | JTAG | programming and on-chip debugging | ATmega32U4, ATmega644 |
-| UPDI | programming and on-chip debugging on one pin | tinyAVR 0/1/2, AVR DA/DB/DD/DU/EA/EB (not supported by ETL yet, see [#146](https://github.com/ambroise-leclerc/ETL/issues/146)) |
+| UPDI | programming and on-chip debugging on one pin | tinyAVR 0/1/2, AVR DA/DB/DD/DU/EA/EB. ETL describes two of them, ATtiny1616 and AVR128DA48, and only their GPIO ([modern-avr.md](modern-avr.md)) |
 
 debugWIRE is enabled by the `DWEN` fuse, which takes the RESET pin away from ISP until debugWIRE is
 disabled again. Never combine `DWEN` with lock bits or leave it set on a shipped board.
@@ -86,7 +86,7 @@ LOCKBITS = LB_MODE_3;  // no further reading or writing without a chip erase
 ```
 
 The field names and values depend on the device: take them from its datasheet. Parts with UPDI have
-a `byte[]` array of fuses instead of `low` / `high` / `extended`.
+one named field per fuse instead of `low` / `high` / `extended`, see [below](#updi-parts-named-fuses-and-lock-key).
 
 Lock bits and fuses are linked at addresses outside the flash. A flash image must exclude them, and
 each memory is extracted on its own:
@@ -107,6 +107,63 @@ avrdude -c atmelice_isp -p atmega328p -U lock:w:app.elf:e
 
 Omit the memories the ELF does not define. Without the `EESAVE` fuse, a chip erase (`-e`) also
 erases the EEPROM.
+
+### UPDI parts: named fuses and lock key
+
+On the tinyAVR 0/1/2 and AVR Dx, `FUSES` declares a structure with one member per fuse (`WDTCFG`,
+`BODCFG`, `OSCCFG`, `SYSCFG0`, ...), and reserved bytes in between. Two complete examples are compiled
+for their device by the AVR smoke build, with `-Wall -Werror`, in C++23 and C++26:
+[fuses_attiny1616.cpp](../examples/avr/fuses_attiny1616.cpp) and
+[fuses_avr128da48.cpp](../examples/avr/fuses_avr128da48.cpp). `tools/test_avr_programming.py` checks
+the images which `<target>-production` extracts from them. **Neither was ever written to a device.**
+
+```cpp
+#include <avr/io.h>
+
+FUSES = {                        // ATtiny1616
+    .WDTCFG = FUSE_WDTCFG_DEFAULT,
+    .BODCFG = FUSE_BODCFG_DEFAULT,
+    .OSCCFG = FUSE_OSCCFG_DEFAULT,                     // 0x7E: 20 MHz oscillator
+    .TCD0CFG = FUSE_TCD0CFG_DEFAULT,
+    .SYSCFG0 = FUSE_SYSCFG0_DEFAULT | FUSE_EESAVE_bm,  // 0xF7: PA0 is UPDI, a chip erase keeps the EEPROM
+    .SYSCFG1 = FUSE_SYSCFG1_DEFAULT,
+    .APPEND = FUSE_APPEND_DEFAULT,
+    .BOOTEND = FUSE_BOOTEND_DEFAULT,
+};
+LOCKBITS = LB_NOLOCK_gc;         // 0xC5; any other value locks the device
+```
+
+What the headers of the three pinned toolchains and the data sheets (DS40002204A, DS40002183B) say:
+
+- **Start from the `FUSE_<name>_DEFAULT` values** of the device header and change the fields you
+  need. The two families disagree on the reserved bits of a fuse write: `1` on the ATtiny1616, `0` on
+  the AVR128DA48. The defaults of the headers follow their data sheet (`0x7E` and `0xF6` against `0x00`
+  and `0xC0` for `OSCCFG` and `SYSCFG0`).
+- The members must be initialized in the order of the structure, which C++ requires of designated
+  initializers; a reserved byte is left out and is zero in the image.
+- The field values are enumerators of different types (`CRCSRC_NOCRC_gc | RSTPINCFG_UPDI_gc`): combining
+  them with `|` is deprecated in C++20 and ill-formed in C++26. Convert them (`static_cast<uint8_t>`) or
+  use the `FUSE_..._bm` masks, which are integers.
+- **AVR128DA48: the lock is a key of four bytes** (`0x5CC5C55C` leaves the device unlocked), but
+  `LOCKBITS` of `<avr/lock.h>` declares one byte. `LOCKBITS = LOCKBITS_DEFAULT;` compiles with a
+  warning and puts `0x5C` alone in the `.lock` section. Declare the variable with its size:
+
+  ```cpp
+  extern const uint32_t __lock LOCKMEM;
+  const uint32_t __lock = LOCKBITS_DEFAULT;
+  ```
+- **ATtiny1616: the UPDI pin is PA0**, and `SYSCFG0.RSTPINCFG` can make it a GPIO or the reset input.
+  The device then no longer answers on UPDI: its data sheet describes a high-voltage pulse on that pin
+  which gives UPDI back, and which a plain serial adapter cannot produce. Leave the field at `UPDI`
+  unless the programmer at hand is known to do it. On the AVR128DA48 UPDI has a pin of its own; PF6 is
+  the reset input or a general input.
+- `EESAVE` keeps the EEPROM through a chip erase, **except on a locked device**, where the chip erase
+  which unlocks it always erases the EEPROM. The user row survives a chip erase.
+
+The `.fuse` image has one byte per fuse, at its offset in the structure, reserved bytes included:
+write the fuses one by one from it rather than as a block (`pymcuprog write -m fuses -o <offset> -l
+<value>` above). How avrdude names these memories and whether it takes them from an ELF file was not
+checked here: read it in the documentation of the installed version (`avrdude -p <part> -v`).
 
 ## Traceability
 
@@ -152,7 +209,16 @@ etl_avr_add_programming_targets(application)
 
 None is part of the default build, and none writes fuses or lock bits.
 
-**Flashing can erase the EEPROM.** On ISP parts avrdude erases the whole chip before writing the
+The targets are configured the same way for a UPDI part (`-DETL_AVR_MCU=attiny1616
+-DETL_AVR_PROGRAMMER=serialupdi -DETL_AVR_PORT=/dev/ttyUSB0`): the part name is passed to `avrdude -p`
+as it is to `-mmcu=`, and the images are extracted from the same ELF sections. This is checked up to
+the command line, with a stand-in for avrdude; no UPDI part was flashed. Check with `avrdude -p ?`
+that the installed version knows the part under that name, or give the whole command in
+`ETL_AVR_FLASH_COMMAND`. The flash image of an AVR128DA48 holds its constants in the last 32 KiB of
+the flash, where the default linker script of the toolchain puts `.rodata`.
+
+**Flashing can erase the EEPROM.** (On UPDI parts the avrdude 8.0 documentation describes no automatic
+chip erase, pages being erased one by one; this was not tried here.) On ISP parts avrdude erases the whole chip before writing the
 flash, EEPROM included unless the `EESAVE` fuse is programmed (it is not on a factory device). Before
 updating a board that holds per-board data, program `EESAVE`, or save the EEPROM and write it back:
 

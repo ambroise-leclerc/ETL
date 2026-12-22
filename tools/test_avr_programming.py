@@ -31,10 +31,10 @@ class AVRProgrammingTargets(unittest.TestCase):
     def cmake(self, *arguments):
         return subprocess.run(["cmake", *arguments], capture_output=True, text=True)
 
-    def configure(self, *extra):
+    def configure(self, *extra, mcu="atmega328p"):
         result = self.cmake("-S", str(ROOT / "test/avr_programming"), "-B", str(self.build),
                             f"-DCMAKE_TOOLCHAIN_FILE={ROOT / 'cmake/avr-gcc-toolchain.cmake'}",
-                            "-DETL_AVR_MCU=atmega328p", *extra)
+                            f"-DETL_AVR_MCU={mcu}", *extra)
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
     def target(self, name):
@@ -55,6 +55,28 @@ class AVRProgrammingTargets(unittest.TestCase):
         # Nothing but the program in flash
         self.assertTrue(images["flash"])
         self.assertLess(max(images["flash"]), 32 * 1024)
+
+    def test_updi_parts(self):
+        """Named fuses and lock values of examples/avr/fuses_<part>.cpp: one image per memory, and the part name."""
+        for mcu, flash_size, fuses, lock in (
+                ("attiny1616", 16 * 1024, [0x00, 0x00, 0x7E, 0x00, 0x00, 0xF7, 0xFF, 0x00, 0x00], [0xC5]),
+                ("avr128da48", 128 * 1024, [0x00, 0x00, 0x00, 0x00, 0x00, 0xC1, 0x00, 0x00, 0x00],
+                 [0x5C, 0xC5, 0xC5, 0x5C])):
+            with self.subTest(mcu=mcu):
+                temporary = tempfile.TemporaryDirectory(prefix="etl-avr-programming-")
+                self.addCleanup(temporary.cleanup)
+                self.build = Path(temporary.name)
+                self.configure("-DETL_AVR_AVRDUDE=echo", "-DETL_AVR_PROGRAMMER=serialupdi", "-DETL_AVR_PORT=/dev/ttyUSB0",
+                               mcu=mcu)
+                images = self.images()
+                self.assertEqual(images["fuse"], dict(enumerate(fuses)))
+                self.assertEqual(images["lock"], dict(enumerate(lock)))
+                self.assertEqual(images["eeprom"], {})
+                self.assertTrue(images["flash"])
+                self.assertLess(max(images["flash"]), flash_size)
+                result = self.target("firmware-flash")
+                self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+                self.assertIn(f"-c serialupdi -p {mcu} -P /dev/ttyUSB0 -U flash:w:", result.stdout)
 
     def test_absent_memories_give_empty_images(self):
         self.configure()
