@@ -68,7 +68,8 @@ private:
 
 } // namespace __etl
 
-// The constructors from a string are defined by <string>, which a program including it has for its argument
+// The constructors from a string are defined by the runtime: a program may call them with a string which it only
+// has a reference to, without including <string>
 class logic_error : public exception {
 public:
     explicit logic_error(const string &what_arg);

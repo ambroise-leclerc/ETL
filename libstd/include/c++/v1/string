@@ -857,17 +857,6 @@ using u16string = basic_string<char16_t>;
 using u32string = basic_string<char32_t>;
 using wstring = basic_string<wchar_t>;
 
-// The constructors of <stdexcept> from a string, which copy its characters
-inline logic_error::logic_error(const string &what_arg) : logic_error(what_arg.c_str()) {}
-inline domain_error::domain_error(const string &what_arg) : domain_error(what_arg.c_str()) {}
-inline invalid_argument::invalid_argument(const string &what_arg) : invalid_argument(what_arg.c_str()) {}
-inline length_error::length_error(const string &what_arg) : length_error(what_arg.c_str()) {}
-inline out_of_range::out_of_range(const string &what_arg) : out_of_range(what_arg.c_str()) {}
-inline runtime_error::runtime_error(const string &what_arg) : runtime_error(what_arg.c_str()) {}
-inline range_error::range_error(const string &what_arg) : range_error(what_arg.c_str()) {}
-inline overflow_error::overflow_error(const string &what_arg) : overflow_error(what_arg.c_str()) {}
-inline underflow_error::underflow_error(const string &what_arg) : underflow_error(what_arg.c_str()) {}
-
 // [basic.string.hash]: the hash of a string is the hash of its view
 namespace __etl {
 template <typename CharT, typename A> struct string_hash {

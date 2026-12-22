@@ -32588,7 +32588,7 @@
         "test/libstd/stdexcept.cpp",
         "test/libstd/exception.cpp"
       ],
-      "notes": "ETL extension beyond the N4950 freestanding subset. Follows [std.exceptions]: explicit constructors from a string and from characters, whose message is copied into memory of operator new and shared by the copies of the exception, which cannot throw. The constructor from a string is defined by <string>. Tested on the host and run on simulated ATmega328P in both profiles. Without exceptions (minimal profile) the classes exist and are not thrown. No feature-test macro: N4950 defines no dedicated macro for this entry.",
+      "notes": "ETL extension beyond the N4950 freestanding subset. Follows [std.exceptions]: explicit constructors from a string and from characters, whose message is copied into memory of operator new and shared by the copies of the exception, which cannot throw. The constructor from a string is defined by the runtime. Tested on the host and run on simulated ATmega328P in both profiles. Without exceptions (minimal profile) the classes exist and are not thrown. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "ETL extension",
         "section": "stdexcept.syn",
@@ -32611,7 +32611,7 @@
         "test/libstd/stdexcept.cpp",
         "test/libstd/exception.cpp"
       ],
-      "notes": "ETL extension beyond the N4950 freestanding subset. Follows [std.exceptions]: explicit constructors from a string and from characters, whose message is copied into memory of operator new and shared by the copies of the exception, which cannot throw. The constructor from a string is defined by <string>. Tested on the host and run on simulated ATmega328P in both profiles. Without exceptions (minimal profile) the classes exist and are not thrown. No feature-test macro: N4950 defines no dedicated macro for this entry.",
+      "notes": "ETL extension beyond the N4950 freestanding subset. Follows [std.exceptions]: explicit constructors from a string and from characters, whose message is copied into memory of operator new and shared by the copies of the exception, which cannot throw. The constructor from a string is defined by the runtime. Tested on the host and run on simulated ATmega328P in both profiles. Without exceptions (minimal profile) the classes exist and are not thrown. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "ETL extension",
         "section": "stdexcept.syn",
@@ -33596,7 +33596,7 @@
         "test/libstd/stdexcept.cpp",
         "test/libstd/exception.cpp"
       ],
-      "notes": "ETL extension beyond the N4950 freestanding subset. Follows [std.exceptions]: explicit constructors from a string and from characters, whose message is copied into memory of operator new and shared by the copies of the exception, which cannot throw. The constructor from a string is defined by <string>. Tested on the host and run on simulated ATmega328P in both profiles. Without exceptions (minimal profile) the classes exist and are not thrown. No feature-test macro: N4950 defines no dedicated macro for this entry.",
+      "notes": "ETL extension beyond the N4950 freestanding subset. Follows [std.exceptions]: explicit constructors from a string and from characters, whose message is copied into memory of operator new and shared by the copies of the exception, which cannot throw. The constructor from a string is defined by the runtime. Tested on the host and run on simulated ATmega328P in both profiles. Without exceptions (minimal profile) the classes exist and are not thrown. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "ETL extension",
         "section": "std.exceptions",
@@ -33619,7 +33619,7 @@
         "test/libstd/stdexcept.cpp",
         "test/libstd/exception.cpp"
       ],
-      "notes": "ETL extension beyond the N4950 freestanding subset. Follows [std.exceptions]: explicit constructors from a string and from characters, whose message is copied into memory of operator new and shared by the copies of the exception, which cannot throw. The constructor from a string is defined by <string>. Tested on the host and run on simulated ATmega328P in both profiles. Without exceptions (minimal profile) the classes exist and are not thrown. No feature-test macro: N4950 defines no dedicated macro for this entry.",
+      "notes": "ETL extension beyond the N4950 freestanding subset. Follows [std.exceptions]: explicit constructors from a string and from characters, whose message is copied into memory of operator new and shared by the copies of the exception, which cannot throw. The constructor from a string is defined by the runtime. Tested on the host and run on simulated ATmega328P in both profiles. Without exceptions (minimal profile) the classes exist and are not thrown. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "ETL extension",
         "section": "std.exceptions",
@@ -33642,7 +33642,7 @@
         "test/libstd/stdexcept.cpp",
         "test/libstd/exception.cpp"
       ],
-      "notes": "ETL extension beyond the N4950 freestanding subset. Follows [std.exceptions]: explicit constructors from a string and from characters, whose message is copied into memory of operator new and shared by the copies of the exception, which cannot throw. The constructor from a string is defined by <string>. Tested on the host and run on simulated ATmega328P in both profiles. Without exceptions (minimal profile) the classes exist and are not thrown. No feature-test macro: N4950 defines no dedicated macro for this entry.",
+      "notes": "ETL extension beyond the N4950 freestanding subset. Follows [std.exceptions]: explicit constructors from a string and from characters, whose message is copied into memory of operator new and shared by the copies of the exception, which cannot throw. The constructor from a string is defined by the runtime. Tested on the host and run on simulated ATmega328P in both profiles. Without exceptions (minimal profile) the classes exist and are not thrown. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "ETL extension",
         "section": "std.exceptions",
@@ -33665,7 +33665,7 @@
         "test/libstd/stdexcept.cpp",
         "test/libstd/exception.cpp"
       ],
-      "notes": "ETL extension beyond the N4950 freestanding subset. Follows [std.exceptions]: explicit constructors from a string and from characters, whose message is copied into memory of operator new and shared by the copies of the exception, which cannot throw. The constructor from a string is defined by <string>. Tested on the host and run on simulated ATmega328P in both profiles. Without exceptions (minimal profile) the classes exist and are not thrown. No feature-test macro: N4950 defines no dedicated macro for this entry.",
+      "notes": "ETL extension beyond the N4950 freestanding subset. Follows [std.exceptions]: explicit constructors from a string and from characters, whose message is copied into memory of operator new and shared by the copies of the exception, which cannot throw. The constructor from a string is defined by the runtime. Tested on the host and run on simulated ATmega328P in both profiles. Without exceptions (minimal profile) the classes exist and are not thrown. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "ETL extension",
         "section": "std.exceptions",
@@ -33688,7 +33688,7 @@
         "test/libstd/stdexcept.cpp",
         "test/libstd/exception.cpp"
       ],
-      "notes": "ETL extension beyond the N4950 freestanding subset. Follows [std.exceptions]: explicit constructors from a string and from characters, whose message is copied into memory of operator new and shared by the copies of the exception, which cannot throw. The constructor from a string is defined by <string>. Tested on the host and run on simulated ATmega328P in both profiles. Without exceptions (minimal profile) the classes exist and are not thrown. No feature-test macro: N4950 defines no dedicated macro for this entry.",
+      "notes": "ETL extension beyond the N4950 freestanding subset. Follows [std.exceptions]: explicit constructors from a string and from characters, whose message is copied into memory of operator new and shared by the copies of the exception, which cannot throw. The constructor from a string is defined by the runtime. Tested on the host and run on simulated ATmega328P in both profiles. Without exceptions (minimal profile) the classes exist and are not thrown. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "ETL extension",
         "section": "std.exceptions",
@@ -33711,7 +33711,7 @@
         "test/libstd/stdexcept.cpp",
         "test/libstd/exception.cpp"
       ],
-      "notes": "ETL extension beyond the N4950 freestanding subset. Follows [std.exceptions]: explicit constructors from a string and from characters, whose message is copied into memory of operator new and shared by the copies of the exception, which cannot throw. The constructor from a string is defined by <string>. Tested on the host and run on simulated ATmega328P in both profiles. Without exceptions (minimal profile) the classes exist and are not thrown. No feature-test macro: N4950 defines no dedicated macro for this entry.",
+      "notes": "ETL extension beyond the N4950 freestanding subset. Follows [std.exceptions]: explicit constructors from a string and from characters, whose message is copied into memory of operator new and shared by the copies of the exception, which cannot throw. The constructor from a string is defined by the runtime. Tested on the host and run on simulated ATmega328P in both profiles. Without exceptions (minimal profile) the classes exist and are not thrown. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "ETL extension",
         "section": "std.exceptions",
@@ -33734,7 +33734,7 @@
         "test/libstd/stdexcept.cpp",
         "test/libstd/exception.cpp"
       ],
-      "notes": "ETL extension beyond the N4950 freestanding subset. Follows [std.exceptions]: explicit constructors from a string and from characters, whose message is copied into memory of operator new and shared by the copies of the exception, which cannot throw. The constructor from a string is defined by <string>. Tested on the host and run on simulated ATmega328P in both profiles. Without exceptions (minimal profile) the classes exist and are not thrown. No feature-test macro: N4950 defines no dedicated macro for this entry.",
+      "notes": "ETL extension beyond the N4950 freestanding subset. Follows [std.exceptions]: explicit constructors from a string and from characters, whose message is copied into memory of operator new and shared by the copies of the exception, which cannot throw. The constructor from a string is defined by the runtime. Tested on the host and run on simulated ATmega328P in both profiles. Without exceptions (minimal profile) the classes exist and are not thrown. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "ETL extension",
         "section": "std.exceptions",

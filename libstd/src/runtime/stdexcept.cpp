@@ -35,6 +35,7 @@
 #include <atomic>
 #include <new>
 #include <stddef.h>
+#include <string>
 #include <string.h>
 
 namespace {
@@ -89,6 +90,17 @@ namespace __etl {
 }
 
 } // namespace __etl
+
+// The constructors from a string copy its characters
+[[gnu::weak]] logic_error::logic_error(const string& what_arg) : logic_error(what_arg.c_str()) {}
+[[gnu::weak]] domain_error::domain_error(const string& what_arg) : domain_error(what_arg.c_str()) {}
+[[gnu::weak]] invalid_argument::invalid_argument(const string& what_arg) : invalid_argument(what_arg.c_str()) {}
+[[gnu::weak]] length_error::length_error(const string& what_arg) : length_error(what_arg.c_str()) {}
+[[gnu::weak]] out_of_range::out_of_range(const string& what_arg) : out_of_range(what_arg.c_str()) {}
+[[gnu::weak]] runtime_error::runtime_error(const string& what_arg) : runtime_error(what_arg.c_str()) {}
+[[gnu::weak]] range_error::range_error(const string& what_arg) : range_error(what_arg.c_str()) {}
+[[gnu::weak]] overflow_error::overflow_error(const string& what_arg) : overflow_error(what_arg.c_str()) {}
+[[gnu::weak]] underflow_error::underflow_error(const string& what_arg) : underflow_error(what_arg.c_str()) {}
 
 [[gnu::weak]] logic_error::~logic_error() noexcept = default;
 [[gnu::weak]] const char* logic_error::what() const noexcept { return message_.text(); }
