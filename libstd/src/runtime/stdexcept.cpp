@@ -57,7 +57,7 @@ namespace __etl {
         text = "";
     }
     const size_t length = strlen(text);
-    auto* const shared = ::new (::operator new(offsetof(SharedMessage, text) + length + 1)) SharedMessage;
+    auto* const shared = ::new (::operator new(sizeof(SharedMessage) + length)) SharedMessage; // text[1] holds the terminator
     shared->count.store(1, std::memory_order_relaxed);
     memcpy(shared->text, text, length + 1);
     shared_ = shared;
