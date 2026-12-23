@@ -34,6 +34,7 @@
 
 #include <stdint.h>
 #include <avr/io.h>
+#include "gpio_ATmega168P.h"
 
 namespace etl {
 
@@ -89,6 +90,15 @@ struct SpiSpsr {
   static uint8_t Get()               { return SPSR; }
   static bool TestBits(uint8_t mask) { return SPSR & mask; }
   void operator=(uint8_t value)      { SPSR = value; }
+};
+
+/// Pins of the SPI peripheral. In master mode the hardware keeps MISO an input; the other three are
+/// configured by SpiMaster::start().
+struct SpiPins {
+    using Ss = PinB2;
+    using Mosi = PinB3;
+    using Miso = PinB4;
+    using Sck = PinB5;
 };
 
 } // namespace etl

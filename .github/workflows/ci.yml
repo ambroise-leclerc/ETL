@@ -273,6 +273,11 @@ jobs:
       - name: Check ETLStd package and profile boundaries
         run: ctest --test-dir build-avr -R 'etlstd-(profile|runtime|platform|abi|freestore)' --output-on-failure
 
+      # Flash and static SRAM budgets of test/avr/size_budgets.json, and no allocation function linked
+      - name: Check the size and the absence of heap of the network example
+        if: matrix.target.mcu == 'atmega328p'
+        run: ctest --test-dir build-avr -R '^avr-smoke-' --output-on-failure --no-tests=error
+
       - name: Check the programming and production-image targets
         run: python3 tools/test_avr_programming.py
 
@@ -285,6 +290,7 @@ jobs:
           test -f build-avr/etl_avr_multi_tu_smoke.hex
           test -f build-avr/etl_avr_custom_new_smoke.hex
           test -f build-avr/etl_avr_interrupt_smoke.hex
+          test -f build-avr/etl_avr_enc28j60_echo.hex
 
       - name: Check interrupt handlers
         run: |
@@ -305,6 +311,11 @@ jobs:
             echo "::group::${mcu}"
             avr-g++ -std=c++${{ matrix.std }} -mmcu=${mcu} -DF_CPU=${f_cpu} -Os -Wall -Werror -Wno-literal-suffix \
               -isystem libstd/include/c++/v1 -I. -Iinclude examples/avr/device_smoke.cpp -o device_smoke_${mcu}.elf
+            # SPI master and ENC28J60 driver, on the devices with an SPI peripheral (an empty program on the other ones)
+            avr-g++ -std=c++${{ matrix.std }} -mmcu=${mcu} -DF_CPU=${f_cpu} -Os -Wall -Wextra -Werror -Wno-literal-suffix \
+              -fno-exceptions -fno-rtti -ffunction-sections -fdata-sections -Wl,--gc-sections \
+              -isystem libstd/include/c++/v1 -I. -Iinclude examples/avr/enc28j60_echo.cpp -o enc28j60_echo_${mcu}.elf
+            python3 tools/check_avr_symbols.py --no-heap enc28j60_echo_${mcu}.elf
             # Each peripheral header compiles on its own
             for header in test/headers/*.cpp; do
               avr-g++ -std=c++${{ matrix.std }} -mmcu=${mcu} -DF_CPU=${f_cpu} -Os -Wall -Werror -Wno-literal-suffix \

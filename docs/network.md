@@ -3,15 +3,18 @@
 Scoping (phase 0) of [#153](https://github.com/ambroise-leclerc/ETL/issues/153): an ENC28J60 driver,
 a minimal IPv6 stack and an AVR profile of [stdnet](https://github.com/ambroise-leclerc/stdnet).
 
-**Status: specification.** No part of it is implemented. Names and capacities are proposals. Memory
-figures are **hypotheses** unless the text says they were measured.
+**Status: specification, phase 1 implemented.** The SPI master and the ENC28J60 driver exist
+([section 10](#10-phase-1-spi-master-and-enc28j60-driver)) and are tested on the host against a model
+of the controller; they have not run on a controller. Nothing else is implemented. Names and capacities
+are proposals. Memory figures are **hypotheses** unless the text says they were measured.
 
 ## 1. Starting point
 
 State of this repository when the document was written (2026-12-04):
 
 * No usable network support on AVR. `include/etl/wifi.h` is an uncompiled ESP8266 prototype.
-* No SPI driver: `include/etl/spi.h` only models registers (`SpiSpcr`, `SpiSpdr`, ...).
+* No SPI driver: `include/etl/spi.h` only models registers (`SpiSpcr`, `SpiSpdr`, ...). Phase 1 added
+  `etl::SpiMaster`.
 * No time source: no ETL device counts time, so `std::chrono::steady_clock` is declared only when the
   program provides the clock hooks ([platform.md](../libstd/platform.md)).
 * `include/etl/interrupts.h` does not compile for AVR with the bundled `libstd`: it includes `<map>`
@@ -149,13 +152,13 @@ Working split on the ATmega328P:
 
 | Item | SRAM | Flash |
 |---|---|---|
-| SPI and ENC28J60 driver | 8 B | 2 KB |
+| SPI and ENC28J60 driver | 11 B (measured) | 1.7 KB (measured: frame echo program, below) |
 | Ethernet, IPv6, ICMPv6, ND (4 neighbors of about 24 B), addresses, router | 150 B | 3.5 KB |
 | UDP | 24 B | 0.7 KB |
 | TCP, one connection | 48 B | 3 KB |
 | `io_context`, timers, clock | 50 B | 0.8 KB |
 | Operation states and sender instantiations | 200 B | 2 KB |
-| **Total** | **480 B** | **12 KB** |
+| **Total** | **483 B** | **11.7 KB** |
 
 The SRAM budget is the tight one: the spike's 305 B for two connections, with TCP inside the W5500,
 would leave about 200 B for the whole IPv6 stack. Each further pipeline also costs flash and SRAM.
@@ -174,8 +177,30 @@ would leave about 200 B for the whole IPv6 stack. Each further pipeline also cos
 * **CI**: extend `test/avr/size_budgets.json` and `tools/check_avr_sizes.py`, which today gate flash
   only, with SRAM budgets; run on the three CI toolchains.
 
-Measured so far (avr-g++ 14.3.0, `-mmcu=atmega328p -Os`): an empty `main` is 138 B of flash and no
-static SRAM. Nothing of the network stack is measured.
+Measured so far (`-Os`): an empty `main` is 138 B of flash and no static SRAM on an ATmega328P
+(avr-g++ 14.3.0). `examples/avr/enc28j60_echo.cpp`, which starts the SPI master and the driver and sends
+every received frame back through 16 bytes of stack, is the reference program of phase 1 (C++23,
+`-Os -fno-exceptions -fno-rtti`, section garbage collection):
+
+| Device | GCC 14.2 | GCC 15.2 | GCC 16.1 | Static SRAM | Flash budget in CI |
+|---|---|---|---|---|---|
+| ATmega328P | 1850 B | 1878 B | 1824 B | 11 B | 2032 B |
+| ATmega644P | 1870 B | 1898 B | 1844 B | 11 B | 2048 B |
+| ATmega32U4 | 1918 B | 1946 B | 1892 B | 11 B | 2112 B |
+
+* The flash figures are whole programs: vectors, start-up code, the SPI master, the parts of the driver
+  which the program calls, its `INT0` handler and the echo loop. About 1.7 KB of the ATmega328P figure
+  is above an empty `main`. The program does not call the scratch area, `transmitWriteAt`, `linkUp` or
+  the PHY write of an application: unused functions of the driver cost nothing.
+* In C++26 the three programs are the same size with GCC 14.2 and 15.2, and 18 B larger with GCC 16.1.
+* The static SRAM is the state of the driver: selected bank, flags, two ring pointers, two lengths and
+  the interrupt flag. The 8 B hypothesis did not count the lengths of the frames being read and written.
+* The programs link no allocation function (`tools/check_avr_symbols.py --no-heap`).
+* The `avr-smoke-size` and `avr-smoke-no-heap` tests of the AVR smoke build gate the flash, the static
+  SRAM (11 B) and the absence of heap. CI runs them for the ATmega328P with the three toolchains, and
+  compiles the program for every supported device. The stack is not measured yet.
+
+Nothing of the protocol stack is measured.
 
 ## 6. Compiler matrix
 
@@ -228,7 +253,7 @@ figures.
 
 | Phase | Content | Exit criterion | Depends on |
 |---|---|---|---|
-| 1 | `etl::SPIMaster` (328P, 644P, 32U4) and mock; ENC28J60 driver with timeouts, `PROGMEM` tables, in-place frame access, receive filters; `Enc28j60Simu`; `INT` with polling fallback | frames sent and received on the model; first measured flash and SRAM | none |
+| 1 (done, section 10) | `etl::SpiMaster` (328P, 644P, 32U4) and mock; ENC28J60 driver with timeouts, `PROGMEM` tables, in-place frame access, receive filters; `Enc28j60Simu`; `INT` with polling fallback | frames sent and received on the model; first measured flash and SRAM | none |
 | 2 | `<span>`, error types, sender kernel spike | go / no-go on senders (section 3.3) with measured state size | none |
 | 3a | Addresses, Ethernet, IPv6, ICMPv6, ND, DAD | reference frames pass; ping on a physical board | 1 |
 | 3b | UDP, then Router Advertisement | UDP echo; budgets re-evaluated before TCP | 3a |
@@ -250,8 +275,9 @@ Risks:
 * **Multicast listener discovery.** Switches with MLD snooping may stop forwarding solicited-node
   multicast to a node which sends no MLD report. MLD is not in scope; to test on real equipment, and to
   add a minimal report if needed.
-* **ENC28J60 errata** (SPI clock constraints, receive filters, checksum engine, transmit logic): read
-  the errata sheet before phase 1; wiring needs 3.3 V level care.
+* **ENC28J60 errata** (SPI clock constraints, receive filters, checksum engine, transmit logic): the
+  driver applies the workarounds listed in section 10, written without the errata sheet at hand. Read
+  it again before the first test on a board; wiring needs 3.3 V level care.
 * **Controller model fidelity**: simavr does not emulate the ENC28J60, and a model written from the
   datasheet does not prove behaviour on a chip. At least one physical board is needed from phase 3a.
 * **Timer contention**: the tick source takes a timer the application may want.
@@ -273,3 +299,70 @@ Open questions:
 7. Does stdnet's `EMBEDDED.md` adopt the deviations of section 2?
 
 ESP8266 and the modern AVR families ([modern-avr.md](modern-avr.md), #146) are not covered.
+
+## 10. Phase 1: SPI master and ENC28J60 driver
+
+**Nothing of this phase has run on a controller.** The host tests prove that the driver is consistent
+with a model of the controller written from the same data sheet by the same author; the AVR builds
+prove that it compiles for the three toolchains and give its size.
+
+| Part | Files |
+|---|---|
+| `etl::SpiMaster<ClockDivider, Mode, BitOrder>`, `etl::SpiPins` | `include/etl/spi.h`, `include/etl/architecture/spi_*.h` |
+| `etl::MockSpi` (bytes sent, injected responses, device model hook) | `include/etl/architecture/spi_Mock.h` |
+| `etl::Enc28j60<ChipSelect, Spi, Mac, Filter>` | `include/etl/drivers/enc28j60.h` |
+| `Enc28j60Simu`, the model of the controller | `test/Enc28j60Simu.h` |
+| Scenarios | `test/SpiTest.cpp`, `test/Enc28j60Test.cpp` |
+| Reference program and its gates | `examples/avr/enc28j60_echo.cpp`, `test/avr/size_budgets.json`, `tools/check_avr_sizes.py`, `tools/check_avr_symbols.py` |
+
+What the next phases build on:
+
+* **Reception**: `nextFrame()` makes the oldest pending frame the current one; `frameLength()`,
+  `receive(offset, length, destination)` and `peek(offset)` read any part of it from the controller;
+  `releaseFrame()` frees it. Headers are read on demand, a frame is never copied whole.
+* **Transmission**: `transmitBegin()`, `transmitWrite(data, length)` as many times as needed,
+  `transmitWriteAt(offset, data, length)` for a length or a checksum known after the payload,
+  `transmitEnd()`, then `transmitStatus()` (non-blocking) or `transmitWait()` (bounded).
+* **Scratch area**: 512 B of controller memory for the application (`scratchWrite`, `scratchRead`,
+  `scratchPeek`), for instance a segment kept for retransmission.
+* **Events**: `enableInterrupt<Vector>()` and `interruptPending()`, or polling with `pendingFrames()`.
+  The interrupt handler only sets a flag, as section 3.1 requires.
+* **Failures** are return values: `start()`, `readPhy()`, `writePhy()` and the `transmit` functions
+  report a time-out or a refusal; `fault()` reports a receive ring which must be restarted. Every wait
+  is bounded: 2 ms then 5 ms for the oscillator, 1.1 ms for a PHY access, 500 ms for a transmission.
+
+Decisions taken in this phase:
+
+* **Receive filter.** Unicast to the station, plus the pattern match filter on `33:33` (destination) and
+  `0x86DD` (ethertype), with the CRC check. The multicast filter would also let every broadcast and IPv4
+  multicast frame through, each costing a header read over SPI. The hash table filter could select the
+  all-nodes and solicited-node groups only, but with one false positive in 64, so that the destination
+  must be checked in software anyway, and its bit numbering could not be verified without a controller.
+  Phase 3a therefore drops the groups it has not joined after reading the destination address.
+  `Enc28j60Filter::AllMulticast` is kept as a fallback if the pattern match filter does not behave on
+  silicon as the data sheet describes.
+* **Half duplex**, forced in the MAC and in the PHY: the controller does not auto-negotiate.
+* **Controller memory**: receive ring `0x0000` to `0x17FF` (6 KiB, four full-size frames), scratch area
+  `0x1800` to `0x19FF`, transmit buffer from `0x1A00`. The ring starts at 0 and the read pointer is
+  always odd, as the errata sheet requires.
+* **MAC address**: a template argument (`etl::MacAddress`), written to the controller from the flash
+  table. Open question 5 (EEPROM) stays open.
+* **`interrupts.h`** is not used: the driver needs `etl::Interrupt` (`interrupt.h`) only.
+* The ATtiny84 is left out, as decided: `<etl/spi.h>` defines `ETL_NO_SPI_MASTER` there.
+
+Left for later, and known limits:
+
+* The frame echo copies through the microcontroller in 16 B pieces. The DMA engine of the controller
+  could copy inside its memory (ICMPv6 echo), and compute checksums; it is not used, and the errata
+  sheet restricts it: to study in phase 3a.
+* A frame lost to a late collision is reported as aborted and is not sent again, although the errata
+  sheet advises it for some link partners.
+* The link state is polled (`linkUp()`); the PHY interrupt is not routed to `INT`.
+* The stack use is not measured (section 5).
+* Three points of the driver are marked as to be checked with the documents at hand, in the header of
+  `enc28j60.h`: the byte order of the pattern match checksum register, the silicon revisions which need
+  an SPI clock of 8 MHz or more, and `MACON2`.
+* CI runs the whole AVR smoke build, hence the size gate, for the ATmega328P only (its other device,
+  the ATtiny84, has no SPI). The gate also passes locally for the ATmega32U4. For the ATmega644P the
+  smoke build stops on `examples/avr/interrupt_smoke.cpp` (no `PinChangeIRQ0` on that device, which
+  does not depend on this phase): its figures come from the same compiler command, run outside CMake.

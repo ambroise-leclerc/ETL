@@ -71,15 +71,18 @@ list(APPEND LIBSTD_HEADERS ${LIBSTD_IMPL_HEADERS} ${LIBSTD_COMPAT_HEADERS})
 # BDD scenarios of TestsETL, on the Mock architecture (test/libstd_harness/bdd.h, no external test framework).
 # The libstd suites are separate executables, registered with etl_add_libstd_isolated_test below.
 set(ETL_TESTS test/SetClearTest.cpp test/InterruptsTest.cpp test/InterruptVectorTest.cpp test/AdcTest.cpp
-              test/DisplayTest.cpp test/AvrxtGpioTest.cpp test/libstd_harness/main.cpp)
+              test/DisplayTest.cpp test/AvrxtGpioTest.cpp test/SpiTest.cpp test/Enc28j60Test.cpp
+              test/libstd_harness/main.cpp)
 set(ETL_ARCHITECTURE include/etl/architecture/MockCore.h include/etl/architecture/adc_Mock.h
-                     include/etl/architecture/gpio_Mock.h include/etl/architecture/gpio_AVRxt.h)
-set(ETL_DRIVERS include/etl/drivers/hd44780.h include/etl/drivers/tm1638.h include/etl/drivers/gfx/win32gdi.hpp
+                     include/etl/architecture/gpio_Mock.h include/etl/architecture/gpio_AVRxt.h
+                     include/etl/architecture/spi_Mock.h)
+set(ETL_DRIVERS include/etl/drivers/enc28j60.h include/etl/drivers/hd44780.h include/etl/drivers/tm1638.h
+                include/etl/drivers/gfx/win32gdi.hpp
                 include/etl/drivers/gfx/bitmap.hpp include/etl/drivers/gfx/display.hpp
                 include/etl/drivers/gfx/font5x7.hpp include/etl/drivers/gfx/text_sink.hpp)
 
 set(HEADERS ${ETL_HEADERS} ${ETL_ARCHITECTURE} ${LIBSTD_HEADERS} ${ETL_DRIVERS} test/MockDevice.h
-            test/avrxt/mock_registers.h)
+            test/avrxt/mock_registers.h test/Enc28j60Simu.h)
 
 add_library(etl INTERFACE)
 target_include_directories(etl
@@ -640,6 +643,23 @@ if (ETL_BUILD_AVR_SMOKE)
         # Must fail to build (checked by CI): two handlers attached to the same vector
         etl_add_avr_smoke_target(etl_avr_interrupt_conflict examples/avr/interrupt_conflict.cpp)
         set_target_properties(etl_avr_interrupt_conflict PROPERTIES EXCLUDE_FROM_ALL ON)
+
+        # Reference program of the network size budgets (docs/network.md): SPI master and ENC28J60 driver
+        etl_add_avr_smoke_target(etl_avr_enc28j60_echo examples/avr/enc28j60_echo.cpp)
+        target_compile_options(etl_avr_enc28j60_echo PRIVATE -fno-exceptions -fno-rtti -Wall -Wextra -Werror)
+        # Its flash and static SRAM are bounded on the devices with a budget, and it must not link the heap
+        if (BUILD_TESTING AND ETL_AVR_MCU MATCHES "^(atmega328p|atmega644p|atmega32u4)$")
+            find_package(Python3 REQUIRED COMPONENTS Interpreter)
+            find_program(ETL_AVR_SIZE NAMES avr-size REQUIRED)
+            find_program(ETL_AVR_NM NAMES avr-nm REQUIRED)
+            add_test(NAME avr-smoke-size
+                COMMAND ${Python3_EXECUTABLE} ${PROJECT_SOURCE_DIR}/tools/check_avr_sizes.py --size ${ETL_AVR_SIZE}
+                    --budgets ${PROJECT_SOURCE_DIR}/test/avr/size_budgets.json --mcu ${ETL_AVR_MCU}
+                    $<TARGET_FILE:etl_avr_enc28j60_echo>)
+            add_test(NAME avr-smoke-no-heap
+                COMMAND ${Python3_EXECUTABLE} ${PROJECT_SOURCE_DIR}/tools/check_avr_symbols.py --nm ${ETL_AVR_NM} --no-heap
+                    $<TARGET_FILE:etl_avr_enc28j60_echo>)
+        endif()
     endif ()
 
     # Must fail to build (checked by CI): a user ISR on a vector already taken by a started Uart0
