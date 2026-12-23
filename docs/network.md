@@ -55,8 +55,8 @@ Consequences:
   `std` namespace would claim a conformance it does not have. Phase 5 must check that
   `tools/check_libstd_conformance.py` and the header lists accept the new header.
 * Deviations from stdnet's `EMBEDDED.md`, to report there:
-  * it builds on the toolchain's freestanding libstdc++. Only the modern-avr 14.2 toolchain ships it;
-    the 15.2 and 16.1 toolchains of the CI do not. `etl::net` therefore uses only ETL's `libstd` and
+  * it builds on the toolchain's freestanding libstdc++, which the toolchain of the CI does not ship.
+    `etl::net` therefore uses only ETL's `libstd` and
     avr-libc;
   * its backends are W5500, lwIP and SDK sockets. `etl::net` adds a software IPv6 stack over an
     Ethernet controller (ENC28J60);
@@ -175,12 +175,13 @@ would leave about 200 B for the whole IPv6 stack. Each further pipeline also cos
   estimate (`-fcallgraph-info=su`) is only a cross-check.
 * **No allocation**: the reference programs must not link `malloc`, `operator new` or `FreeStore`.
 * **CI**: extend `test/avr/size_budgets.json` and `tools/check_avr_sizes.py`, which today gate flash
-  only, with SRAM budgets; run on the three CI toolchains.
+  only, with SRAM budgets; run on the CI toolchain.
 
 Measured so far (`-Os`): an empty `main` is 138 B of flash and no static SRAM on an ATmega328P
 (avr-g++ 14.3.0). `examples/avr/enc28j60_echo.cpp`, which starts the SPI master and the driver and sends
 every received frame back through 16 bytes of stack, is the reference program of phase 1 (C++23,
-`-Os -fno-exceptions -fno-rtti`, section garbage collection):
+`-Os -fno-exceptions -fno-rtti`, section garbage collection). The GCC 14.2 and 15.2 columns were measured
+before the floor was raised to 16.1 (#216), and are not measured any more:
 
 | Device | GCC 14.2 | GCC 15.2 | GCC 16.1 | Static SRAM | Flash budget in CI |
 |---|---|---|---|---|---|
@@ -197,7 +198,7 @@ every received frame back through 16 bytes of stack, is the reference program of
   the interrupt flag. The 8 B hypothesis did not count the lengths of the frames being read and written.
 * The programs link no allocation function (`tools/check_avr_symbols.py --no-heap`).
 * The `avr-smoke-size` and `avr-smoke-no-heap` tests of the AVR smoke build gate the flash, the static
-  SRAM (11 B) and the absence of heap. CI runs them for the ATmega328P with the three toolchains, and
+  SRAM (11 B) and the absence of heap. CI runs them for the ATmega328P, and
   compiles the program for every supported device. The stack is not measured yet.
 
 Nothing of the protocol stack is measured.
@@ -206,7 +207,7 @@ Nothing of the protocol stack is measured.
 
 | Use | Compilers | Standard |
 |---|---|---|
-| AVR profile | GCC 14.2 (modern-avr, the floor), 15.2, 16.1 | C++23; no C++26 feature |
+| AVR profile | GCC 16.1 (ZakKemble, the floor) | C++23; no C++26 feature |
 | AVR C++26 CI legs | same | must compile unchanged with `-DETL_CXX_STANDARD=26` |
 | Mock host tests | GCC 13+, Clang 18+ | C++23, and the C++26 legs |
 
@@ -215,11 +216,12 @@ Nothing of the protocol stack is measured.
   feature-test macro.
 * C++26 features (pack indexing `__cpp_pack_indexing`, `= delete("reason")` `__cpp_deleted_function`,
   contracts `__cpp_contracts`) are reserved to the host profile, each behind its macro, with an
-  equivalent C++23 path. Measured: avr-g++ 14.3.0 defines none of the three, even with `-std=c++26`.
+  equivalent C++23 path. Measured: avr-g++ 16.1.0 defines the three with `-std=c++26` and none with
+  `-std=c++23`, so they stay out of the AVR profile, which is C++23.
 * Never hard-code `-std=`: use `ETL_CXX_STANDARD`.
-* The 14.2 floor is checked by the CI's modern-avr jobs, which must build the network examples. A local
-  14.3.0 is not a substitute.
-* The modern-avr toolchain ships libstdc++: build with `-nostdinc++` so that no header leaks in from it.
+* The 16.1 floor is checked by the AVR jobs of the CI, which must build the network examples.
+* A toolchain may ship libstdc++: build with `-nostdinc++` so that no header leaks in from it. The CI toolchain
+  ships none, so CI does not check this.
 
 ## 7. Consistency with `libstd`
 
@@ -248,7 +250,7 @@ incomplete facility, host test and AVR build.
 
 ## 8. Plan
 
-Each phase ends with host tests on the Mock, an AVR build on the three toolchains and updated size
+Each phase ends with host tests on the Mock, an AVR build with the CI toolchain and updated size
 figures.
 
 | Phase | Content | Exit criterion | Depends on |
@@ -304,7 +306,7 @@ ESP8266 and the modern AVR families ([modern-avr.md](modern-avr.md), #146) are n
 
 **Nothing of this phase has run on a controller.** The host tests prove that the driver is consistent
 with a model of the controller written from the same data sheet by the same author; the AVR builds
-prove that it compiles for the three toolchains and give its size.
+prove that it compiles and give its size.
 
 | Part | Files |
 |---|---|

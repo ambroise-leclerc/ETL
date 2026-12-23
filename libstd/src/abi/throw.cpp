@@ -30,14 +30,12 @@ void cleanup(_Unwind_Reason_Code, _Unwind_Exception *unwind) {
 } // namespace
 
 void raise(ExceptionHeader &header) {
-    if constexpr (unwinder_usable) {
-        __builtin_memcpy(&header.unwind.exception_class, "ETLCxx\0\0", sizeof(header.unwind.exception_class));
-        header.unwind.exception_cleanup = cleanup;
-        ++globals.uncaught;
-        _Unwind_SjLj_RaiseException(&header.unwind);
-        // No handler: the exception counts as caught in the terminate handler
-        __cxxabiv1::__cxa_begin_catch(&header.unwind);
-    }
+    __builtin_memcpy(&header.unwind.exception_class, "ETLCxx\0\0", sizeof(header.unwind.exception_class));
+    header.unwind.exception_cleanup = cleanup;
+    ++globals.uncaught;
+    _Unwind_SjLj_RaiseException(&header.unwind);
+    // No handler: the exception counts as caught in the terminate handler
+    __cxxabiv1::__cxa_begin_catch(&header.unwind);
     std::terminate();
 }
 

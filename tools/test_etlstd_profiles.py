@@ -196,8 +196,7 @@ find_package(ETLStd CONFIG REQUIRED)
                   success=False, diagnostic="ETLStd has no runtime for MCU")
         incomplete = temp / "incomplete-build-tree"
         incomplete.mkdir()
-        for name in ("ETLStdConfig.cmake", "ETLStdConfigVersion.cmake", "ETLStdTargets.cmake", "ETLStdValidate.cmake",
-                     "ETLStdExceptions.cmake"):
+        for name in ("ETLStdConfig.cmake", "ETLStdConfigVersion.cmake", "ETLStdTargets.cmake", "ETLStdValidate.cmake"):
             shutil.copyfile(args.build / name, incomplete / name)
         targets = incomplete / "ETLStdTargets.cmake"
         rewritten, count = re.subn(r'(IMPORTED_LOCATION_\w+ ")[^"]*libetlstd_minimal\.a(")',

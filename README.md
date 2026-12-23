@@ -95,8 +95,8 @@ ETL targets a single **C++23** baseline across the repository, and is validated 
 
 - public headers require a C++23-capable compiler; `-DETL_CXX_STANDARD=26` builds ETL's own tests and AVR targets in C++26
 - host tests build with **GCC 13+** or **Clang 18+** and are validated in CI with GCC 13, 14, 15, 16 and Clang 18, 23 in C++23, and with GCC 16 and Clang 23 in C++26
-- AVR smoke builds target **avr-gcc 14.2+** and are validated in CI, in C++23 and C++26, with GCC 14.2 (modern-avr), 15.2 and 16.1 (ZakKemble)
-- the AVR smoke targets build without libstdc++, relying only on avr-libc and the bundled `libstd`; the 15.2 and 16.1 CI jobs check this, as their toolchains ship no libstdc++
+- AVR builds need **avr-gcc 16.1+** and are validated in CI, in C++23 and C++26, with GCC 16.1 (ZakKemble)
+- the AVR smoke targets build without libstdc++, relying only on avr-libc and the bundled `libstd`; the CI jobs check this, as their toolchain ships no libstdc++
 - the default build system baseline is **CMake 3.25+**; building in C++26 (`-DETL_CXX_STANDARD=26`) needs **CMake 3.30+**, the first release that knows GCC's C++26 option, and GCC 14+ or Clang 17+
 
 The bundled `libstd` directory remains a focused compatibility layer for the subset of standard-library facilities ETL uses on embedded targets; it is not a full reimplementation of the entire C++23 standard library. In particular, `<string>` now means a small owning string subset with `string_view` interop, append/resize/reserve support, and explicit non-goals around full hosted `std::string` parity.
@@ -201,10 +201,7 @@ Recommended tools:
 
 - host GCC 13+ (or Clang 18+) for local host builds and tests
 - CMake 3.25+
-- `avr-g++` 14.2+ for AVR validation, for example:
-  - [ZakKemble/avr-gcc-build](https://github.com/ZakKemble/avr-gcc-build/releases) (GCC 15.2 or 16.1, no libstdc++)
-  - [modern-avr/toolchain](https://github.com/modern-avr/toolchain/releases) (GCC 14.2, ships libstdc++)
-  - [Microchip AVR 8-bit Toolchain](https://www.microchip.com/en-us/tools-resources/develop/microchip-studio/gcc-compilers) 4.x (GCC 15.1)
+- `avr-g++` 16.1+ for AVR builds, for example [ZakKemble/avr-gcc-build](https://github.com/ZakKemble/avr-gcc-build/releases) (GCC 16.1, no libstdc++). An older AVR GCC is rejected at configuration: 14 cannot unwind exceptions ([why](docs/avr-exceptions.md)) and 15 lacks the builtin of `std::is_implicit_lifetime`
 - `avrdude` for flashing
 
 This repository includes an AVR smoke target that validates the headers with a real `avr-g++` build:
@@ -219,7 +216,7 @@ cmake -S . -B build-avr \
 cmake --build build-avr
 ```
 
-The repository CI builds that path with three pinned toolchains (archives verified by SHA-256): `modern-avr/toolchain` `v14.2.0` and ZakKemble `avr-gcc` `15.2.0` and `16.1.0`. Each job reports the `avr-size` of the smoke binaries in its summary.
+The repository CI builds that path with one pinned toolchain (archive verified by SHA-256): ZakKemble `avr-gcc` `16.1.0`. Each job reports the `avr-size` of the smoke binaries in its summary.
 
 That produces:
 
@@ -236,7 +233,7 @@ That produces:
 - `build-avr/etl_avr_isr_equivalence_etl.elf` / `etl_avr_isr_equivalence_libc.elf` (same handlers with `etl::Interrupt` and avr-libc `ISR()`, compared by CI)
 - `build-avr/etl_avr_enc28j60_echo.elf` / `.hex` (SPI master and [ENC28J60 driver](#ethernet-controller-enc28j60))
 
-On ATmega328P, ATmega644P and ATmega32U4, `ctest --test-dir build-avr -R '^avr-smoke-'` bounds the flash and the static SRAM (`.data + .bss`) of `etl_avr_enc28j60_echo` with `test/avr/size_budgets.json`, and checks with `avr-nm` that it links no allocation function (`tools/check_avr_symbols.py --no-heap`). CI runs it for the ATmega328P with the three toolchains.
+On ATmega328P, ATmega644P and ATmega32U4, `ctest --test-dir build-avr -R '^avr-smoke-'` bounds the flash and the static SRAM (`.data + .bss`) of `etl_avr_enc28j60_echo` with `test/avr/size_budgets.json`, and checks with `avr-nm` that it links no allocation function (`tools/check_avr_symbols.py --no-heap`). CI runs it for the ATmega328P.
 
 You can override `ETL_AVR_MCU` to validate another supported MCU such as `attiny84`.
 
@@ -259,16 +256,14 @@ ctest --test-dir build-sim --output-on-failure
   `CircularBuffer`, Timer0 interrupts, USART0 transmission (ATmega328P) and some `libstd` suites.
 - `etlstd-sim-<scenario>-<profile>` run the programs of `test/avr/std` against `ETL::StdMinimal` and
   `ETL::StdFull`: atomic critical sections, `steady_clock` / `sleep_for`, termination, allocation,
-  `vector` / shared ownership. The full profile of allocation and `vector` does not run on ATtiny84. With
-  AVR GCC 14, that of allocation skips the exhaustion checks, and the exceptions and RTTI program is built
-  on ATmega328P but disabled ([why](docs/avr-exceptions.md)). A link map mentioning libstdc++ fails the
-  test. CI pins simavr 1.6+dfsg-3build2 and selects these tests with `ctest -R '^(avr|etlstd)-sim'`.
+  `vector` / shared ownership. The full profile of allocation and `vector` does not run on ATtiny84.
+  A link map mentioning libstdc++ fails the test. CI pins simavr 1.6+dfsg-3build2 and selects these tests with `ctest -R '^(avr|etlstd)-sim'`.
 - `etlstd-sim-abi_*` run `test/libstd/abi_*.cpp` on ATmega328P against the C++ ABI of
   [`libstd/src/abi`](libstd/src/abi). The host runs the same programs against its own, which checks their
-  expectations. The exception ones, with `uncaught` and `noexcept_violation`, need AVR GCC 15 or newer.
+  expectations.
 - `avr-sim-codegen` checks that single-bit pin operations compile to `sbi` / `cbi`.
 - `avr-sim-size` fails when a program exceeds its flash budget in `test/avr/size_budgets.json`
-  (about 10 % above the largest of the CI toolchains). Raise a budget only for an intended growth.
+  (about 10 % above the size measured when it was set). Raise a budget only for an intended growth.
   A budget written `{"flash": bytes, "sram": bytes}` also bounds the static SRAM (`.data + .bss`).
 
 simavr 1.6 does not reproduce every device behavior: `sbi` on a `PINx` register toggles every
@@ -314,7 +309,7 @@ freestanding compilation and the canonical headers, and exclude the
 compiler's C++ headers and libstdc++. Minimal disables exceptions and RTTI; full enables their
 compiler options, applied only to C++ sources in mixed C/C++ targets.
 `StdFull` also supplies the C++ runtime of exceptions and RTTI: no `libsupc++` is linked.
-**Exceptions need AVR GCC 15 or newer** ([why](docs/avr-exceptions.md)). The target names follow the
+[docs/avr-exceptions.md](docs/avr-exceptions.md) gives the limits of exceptions on AVR. The target names follow the
 package contract in #129/#130. These profiles do not expand the component support described in
 [the libstd support matrix](libstd/readme.md).
 The generated internal configuration rejects incompatible flags; linking translation units from
@@ -334,9 +329,8 @@ A separate object-only target, `etl_avr_std_full_options_smoke`, compiles `try`/
 toolchain. Its objects are never linked into the executable, so this checks compiler selection
 on devices too small for the exception runtime.
 The check targets reject missing artifacts and maps containing `libstdc++`, `libsupc++`, `GLIBCXX`, or
-the opposite profile archive. Both `avr-smoke` and `avr-profiles` use the pinned toolchains from
-`tools/avr_toolchains.json`. CI builds all 26 combinations on **each** of modern-avr GCC 14.2,
-ZakKemble GCC 15.2 and 16.1 (78 combinations in total), retaining all three artifacts for each.
+the opposite profile archive. Both `avr-smoke` and `avr-profiles` use the toolchain pinned in
+`tools/avr_toolchains.json`, ZakKemble GCC 16.1. CI builds every combination, retaining all three artifacts for each.
 Profile jobs share the toolchain cache and run at most six concurrently. Both AVR jobs install
 that toolchain through [the shared setup action](.github/actions/setup-avr/action.yml).
 Uploaded profile artifacts are retained for 14 days.
@@ -345,7 +339,7 @@ Uploaded profile artifacts are retained for 14 days.
 consumption with mixed C/C++ sources, flash/SRAM equivalence to unprofiled binaries,
 multilib/archive diagnostics, 0.x version compatibility, subdirectory integration without
 activating CTest, incompatible flags and mixed-profile link failures. In CI, `etlstd-profile`
-runs only in `avr-smoke`: ATmega328P and ATtiny84 on all three toolchains. The remaining eleven
+runs only in `avr-smoke`: ATmega328P and ATtiny84. The remaining eleven
 devices receive compile/link/artifact checks in `avr-profiles`, including the object-only full
 options probe; package installation/relocation tests are not repeated for each device.
 [Matrix checks](tools/check_avr_matrix.py) validate documentation and modeled devices and emit
@@ -367,9 +361,8 @@ handler, and the exception classes. A program links only what it references.
   return `nullptr` and use the heap directly, not a replaced `operator new`.
 - Full: a failing `operator new` throws `std::bad_alloc`. The profile adds the C++ ABI of exceptions and RTTI
   ([requirements](libstd/toolchain.md)). A program using the exception support does not fit in 4 KiB of flash.
-- **Exceptions need AVR GCC 15 or newer.** With GCC 14, a `throw` calls `std::terminate`, including that of an
-  exhausted `new` of the full profile. The cause is in GCC: [docs/avr-exceptions.md](docs/avr-exceptions.md).
-  Do not throw from an interrupt handler.
+- Do not throw from an interrupt handler. [docs/avr-exceptions.md](docs/avr-exceptions.md) gives the other
+  limits of exceptions on AVR.
 
 **One heap per program.** `etl::FreeStore` manages the same memory as the C library heap, without
 knowing about it. A profile program uses either `new` / `malloc`, or the `etl::FreeStore` functions,
@@ -399,7 +392,7 @@ avr-g++ -std=c++23 -mmcu=$MCU -Os $PROFILE_FLAGS \
   -o app.elf
 ```
 
-With AVR GCC 15 or newer, a full-profile program also needs, after `-Wl,-T,$P/lib/ETLStd/profile.ld`, the
+A full-profile program also needs, after `-Wl,-T,$P/lib/ETLStd/profile.ld`, the
 options `-Wl,--undefined=__etl_exception_heap_margin` and `-Wl,-T,$P/lib/ETLStd/<multilib>/exceptions.ld`, where
 `<multilib>` is that of the `-L` option ([why](docs/avr-exceptions.md#what-the-full-profile-does)).
 Add `-isystem $P/include/ETLStd/vendor` to use ETL's own headers (`<etl.h>`). The runtime archive must
@@ -503,7 +496,7 @@ with `PORTx` / `VPORTx` registers. Their support level is deliberately stated na
   `etl::delayMicroseconds`, and the `PortX` / `PinXn` classes of the pins of the package, with the
   members of the classic devices. `etl::Interrupt` attaches a handler to a vector number
   (`etl::InterruptVector<PORTA_PORT_vect_num>`).
-- **Checked:** every header compiles and both ETLStd profiles link, with the three toolchains of the
+- **Checked:** every header compiles and both ETLStd profiles link, with the toolchain of the
   CI; the pin and port operations are tested on the host against a model of the registers written
   from the data sheets; the instructions of the GPIO operations are checked in the object code
   (`sbi` / `cbi` for one pin, one `sts` for several bits of a port).

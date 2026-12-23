@@ -1,15 +1,15 @@
 # C++ exceptions on AVR
 
-With **AVR GCC 15 or newer**, `ETL::StdFull` supports exceptions. With AVR GCC 14, they cannot work: a `throw`
-calls `std::terminate`. The reason is a defect of GCC, not of ETL ([#188](https://github.com/ambroise-leclerc/ETL/issues/188)).
+`ETL::StdFull` supports exceptions with every supported AVR GCC, that is 16.1 or newer. With AVR GCC 14 they
+cannot work, which is one reason why ETL does not support it. The cause is a defect of GCC, not of ETL
+([#188](https://github.com/ambroise-leclerc/ETL/issues/188)), [described below](#why-avr-gcc-14-cannot-work).
 
 Everything here was observed on a simulated ATmega328P (simavr 1.6), not on hardware.
 
 ## What the full profile does
 
 The C++ runtime is that of ETL ([`libstd/src/abi`](../libstd/src/abi)), with the unwinder of `libgcc`: no
-`libsupc++` is linked. Linking `ETL::StdFull` with a compiler whose exceptions work also sets two things which the
-toolchain defaults get wrong.
+`libsupc++` is linked. Linking `ETL::StdFull` also sets two things which the toolchain defaults get wrong.
 
 - **The exception tables.** The default linker script leaves `.gcc_except_table` in flash, while the personality
   routine reads it from data memory. The target links with a copy of the default script which places the tables in
@@ -67,7 +67,7 @@ GCC 15 fixed it ([PR 117681](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=117681
 warning); the `releases/gcc-14` branch, up to 14.4.0, does not have the fix. The truncation is compiled into every
 landing pad, in user code as well: ETL does not work around it.
 
-To tell whether a compiler is affected, as the configuration of ETLStd does:
+To tell whether a compiler is affected, as the runtime of ETLStd asserts:
 
 ```cpp
 #include <unwind.h>
@@ -77,5 +77,4 @@ static_assert(sizeof(_Unwind_Word) >= sizeof(void *), "SjLj exceptions truncate 
 Passing it does not show that exceptions work: it only looks at the compiler. `libgcc` must have been built with the
 same width, which the simulator tests exercise.
 
-With such a compiler, use the minimal profile, where a failed check calls `std::terminate`; in the full profile,
-anything which needs a `throw` ends there too: an exhausted `new`, `at()`, `std::rethrow_exception`.
+The configuration of ETLStd rejects such a compiler, as any AVR GCC older than 16.1.

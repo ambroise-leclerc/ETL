@@ -85,17 +85,11 @@ add_test(NAME avr-sim-size
         --budgets ${sim}/size_budgets.json --mcu ${ETL_AVR_MCU} ${sim_elfs})
 
 # simavr only loads .text followed by .data, so a flash section of its own for the exception tables would make it load
-# the latter at the wrong address. ETL::StdFull places them in .data when the toolchain supports exceptions; the full
-# profile programs of the other toolchains are linked with the same script.
-get_property(exceptions_usable GLOBAL PROPERTY ETLSTD_EXCEPTIONS_USABLE)
-if (TARGET ETL::StdFull AND NOT exceptions_usable)
-    set(ETL_SIM_LINKER_SCRIPT ${CMAKE_CURRENT_BINARY_DIR}/etl_sim.ld)
-    etlstd_write_exception_linker_script(${ETL_SIM_LINKER_SCRIPT})
-endif()
+# the latter at the wrong address: ETL::StdFull places them in .data.
 
 # ETLStd scenarios (test/avr/std), linked to one profile only: etlstd-sim-<scenario>-<profile>
 set(per_profile_outputs new_failure support_exception support_typeinfo)
-# Scenarios with checks which throw, and only run where exceptions work: std_<scenario>_exceptions.txt there
+# Scenarios with checks which throw, and only run in the full profile: std_<scenario>_exceptions.txt there
 set(exception_outputs ownership)
 function(etl_add_etlstd_sim_test scenario profile)
     if (profile STREQUAL "minimal")
@@ -122,17 +116,8 @@ function(etl_add_etlstd_sim_test scenario profile)
     if (scenario IN_LIST per_profile_outputs)
         set(expected std_${scenario}_${profile}) # the profiles do not run the same checks
     endif()
-    if (profile STREQUAL "full" AND exceptions_usable)
-        target_compile_definitions(${target} PRIVATE ETL_SIM_EXCEPTIONS)
-        if (scenario IN_LIST exception_outputs)
-            set(expected std_${scenario}_exceptions)
-        endif()
-    elseif (profile STREQUAL "full")
-        # As a library, to follow the inherited -T profile.ld: ld rejects the reverse order
-        target_link_libraries(${target} PRIVATE "-Wl,-T,${ETL_SIM_LINKER_SCRIPT}")
-        if (scenario STREQUAL "allocation")
-            set(expected std_allocation_full) # no exhaustion checks, see test/avr/std/allocation.cpp
-        endif()
+    if (profile STREQUAL "full" AND scenario IN_LIST exception_outputs)
+        set(expected std_${scenario}_exceptions)
     endif()
     set_target_properties(${target} PROPERTIES SUFFIX .elf)
     add_test(NAME etlstd-sim-${scenario}-${profile}
@@ -162,7 +147,7 @@ foreach(profile minimal full)
     etl_add_etlstd_sim_test(quick_exit_handlers ${profile})
     etl_add_etlstd_sim_test(memory_lifetime ${profile} ${harness_main})
     # The suites of the language support headers, shared with the host. In the full profile they throw.
-    if (profile STREQUAL "minimal" OR (ETL_AVR_MCU STREQUAL "atmega328p" AND exceptions_usable))
+    if (profile STREQUAL "minimal" OR ETL_AVR_MCU STREQUAL "atmega328p")
         etl_add_etlstd_sim_test(new_failure ${profile})
         foreach (scenario support_exception support_new support_typeinfo)
             etl_add_etlstd_sim_test(${scenario} ${profile} ${harness_main})
@@ -178,27 +163,14 @@ foreach(profile minimal full)
         etl_add_etlstd_sim_test(ownership ${profile} ${harness_main})
     endif()
 endforeach()
-# The C++ ABI suites of test/libstd, against the expectations of their host run. The exception ones need a toolchain
-# whose exceptions work.
+# The C++ ABI suites of test/libstd, against the expectations of their host run
 if (ETL_AVR_MCU STREQUAL "atmega328p")
-    foreach (scenario abi_access abi_dynamic_cast abi_typeid)
+    # basic_string (test/libstd/string_target*.cpp): what throws nothing, then its failures
+    foreach (scenario abi_access abi_dynamic_cast abi_typeid abi_catch abi_catch_member abi_catch_pointer
+             abi_exception_ptr string_target string_target_failures exception_rtti)
         etl_add_etlstd_sim_test(${scenario} full ${harness_main})
     endforeach()
-    # basic_string (test/libstd/string_target*.cpp): what throws nothing, then, with exceptions, its failures
-    etl_add_etlstd_sim_test(string_target full ${harness_main})
-    if (exceptions_usable)
-        foreach (scenario abi_catch abi_catch_member abi_catch_pointer abi_exception_ptr string_target_failures)
-            etl_add_etlstd_sim_test(${scenario} full ${harness_main})
-        endforeach()
-        etl_add_etlstd_sim_test(uncaught full)
-        etl_add_etlstd_sim_test(noexcept_violation full)
-        etl_add_etlstd_sim_test(terminate_cases full)
-    endif()
-endif()
-if (ETL_AVR_MCU STREQUAL "atmega328p")
-    etl_add_etlstd_sim_test(exception_rtti full ${harness_main})
-    # Built and linked, not run, with a toolchain whose exceptions do not work (#188)
-    if (TEST etlstd-sim-exception_rtti-full AND NOT exceptions_usable)
-        set_tests_properties(etlstd-sim-exception_rtti-full PROPERTIES DISABLED TRUE)
-    endif()
+    etl_add_etlstd_sim_test(uncaught full)
+    etl_add_etlstd_sim_test(noexcept_violation full)
+    etl_add_etlstd_sim_test(terminate_cases full)
 endif()

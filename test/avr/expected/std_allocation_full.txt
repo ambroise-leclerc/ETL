@@ -1,3 +1,0 @@
-[ok] allocation, exhaustion and reuse
-1 test cases, 3 checks, 0 failed
-PASS

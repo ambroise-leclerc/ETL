@@ -42,9 +42,8 @@ struct Globals {
 };
 extern Globals globals;
 
-/// GCC 14 and earlier unwind with an _Unwind_Word too narrow for a pointer (docs/avr-exceptions.md): a throw
-/// terminates there, instead of running into undefined behavior.
-constexpr bool unwinder_usable = sizeof(_Unwind_Word) >= sizeof(void *);
+// GCC 14 and earlier unwind with an _Unwind_Word too narrow for a pointer (docs/avr-exceptions.md)
+static_assert(sizeof(_Unwind_Word) >= sizeof(void *), "the unwinder of this compiler truncates pointers");
 
 /// Throws the exception of a filled header; terminates when no handler takes it.
 [[noreturn]] void raise(ExceptionHeader &header);

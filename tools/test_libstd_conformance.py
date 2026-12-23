@@ -78,32 +78,32 @@ class ConformanceTests(unittest.TestCase):
 
     def test_a_compiler_above_the_floor_blocks_the_release_only(self):
         data = self.fixture('verified')
-        data['mandatory'][0]['minimum_avr_gcc'] = '16'
+        data['mandatory'][0]['minimum_avr_gcc'] = '17'
         self.assertEqual(checker.validate(data, FIXTURES), [])
         result = self.invoke(data)
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertIn('mandatory verified: 1/1 (100.0%)', result.stdout)
         result = self.invoke(data, release=True)
         self.assertEqual(result.returncode, 1)
-        self.assertIn(f'needs AVR GCC 16, the supported floor is {checker.AVR_GCC_FLOOR}', result.stderr)
+        self.assertIn(f'needs AVR GCC 17, the supported floor is {checker.AVR_GCC_FLOOR}', result.stderr)
         # An extension never takes part in the release gate
         data = self.fixture('verified')
-        data['extensions'][0]['minimum_avr_gcc'] = '15.2'
+        data['extensions'][0]['minimum_avr_gcc'] = '17.1'
         self.assertEqual(self.invoke(data, release=True).returncode, 0)
 
     def test_minimum_compiler_must_be_a_version_above_the_floor(self):
-        for value in (16, '', 'sixteen', '16.x', '16.1.0', '014', checker.AVR_GCC_FLOOR, '14', '13.4', None):
+        for value in (17, '', 'seventeen', '17.x', '17.1.0', '017', checker.AVR_GCC_FLOOR, '16', '15.2', None):
             data = self.fixture('verified')
             data['mandatory'][0]['minimum_avr_gcc'] = value
             self.assertIn('minimum_avr_gcc must be', '\n'.join(checker.validate(data, FIXTURES)), repr(value))
-        for value in ('14.3', '15', '15.2', '16.1'):
+        for value in ('16.2', '17', '17.1', '18.2'):
             data = self.fixture('verified')
             data['mandatory'][0]['minimum_avr_gcc'] = value
             self.assertEqual(checker.validate(data, FIXTURES), [], value)
 
     def test_the_floor_is_the_oldest_pinned_toolchain(self):
         toolchains = json.loads((ROOT / 'tools' / 'avr_toolchains.json').read_text(encoding='utf-8'))
-        # '14.2' from a name such as modern-avr-14.2.0
+        # '16.1' from a name such as avr-gcc-16.1.0
         versions = ['.'.join(toolchain['name'].rsplit('-', 1)[1].split('.')[:2]) for toolchain in toolchains]
         self.assertEqual(checker.AVR_GCC_FLOOR, min(versions, key=checker.version))
 
