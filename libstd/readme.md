@@ -140,6 +140,7 @@ The baseline is WG21 N4950 and P1642R11, with the C++23 defect reports accepted 
 | `source_paths`, `test_paths` | Repository-relative files. Both must be non-empty for `verified`. |
 | `notes` | Free text, never empty. |
 | `api_matrix` | Optional: status of each group of members of a class. A `verified` record needs every group `verified`. |
+| `minimum_avr_gcc` | Optional: the oldest AVR GCC with which the entity meets its contract, such as `"16"`, when the oldest supported one (14.2) does not. Such a record blocks the release gate. |
 | `normative_reference` | Document, section and URL. |
 
 ```sh
@@ -150,7 +151,7 @@ cmake --build build --target check-libstd-conformance
 ctest --test-dir build -R libstd-conformance
 ```
 
-CI runs the first two: incomplete records are allowed, a `verified` record without its source or test files is not. **1.0 release rule:** no 1.0 release until `--release-1.0` succeeds, that is every mandatory record, in every profile, is `verified`. It fails today and lists the blockers.
+CI runs the first two: incomplete records are allowed, a `verified` record without its source or test files is not. **1.0 release rule:** no 1.0 release until `--release-1.0` succeeds, that is every mandatory record, in every profile, is `verified` with the oldest supported AVR GCC. A record which is complete only with a newer compiler (`minimum_avr_gcc`, see [toolchain.md](toolchain.md)) blocks the release until the floor is raised to that compiler. It fails today and lists the blockers.
 
 The checker validates declared evidence, not C++ semantics: set `verified` only after checking the whole contract of the entry. Changing the mandatory inventory (identifiers, entities, profiles or macros) also requires updating the guards in `tools/test_libstd_conformance.py`.
 

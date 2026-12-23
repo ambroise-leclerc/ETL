@@ -6202,7 +6202,8 @@
         "document": "N4950",
         "section": "new.syn; new.delete",
         "url": "https://raw.githubusercontent.com/cplusplus/draft/n4950/source/support.tex"
-      }
+      },
+      "minimum_avr_gcc": "15"
     },
     {
       "id": "fs.new.operator-new-array",
@@ -6235,7 +6236,8 @@
         "document": "N4950",
         "section": "new.syn; new.delete",
         "url": "https://raw.githubusercontent.com/cplusplus/draft/n4950/source/support.tex"
-      }
+      },
+      "minimum_avr_gcc": "15"
     },
     {
       "id": "fs.new.operator-delete",
@@ -6454,7 +6456,8 @@
         "document": "N4950",
         "section": "exception.syn; propagation; except.nested",
         "url": "https://raw.githubusercontent.com/cplusplus/draft/n4950/source/support.tex"
-      }
+      },
+      "minimum_avr_gcc": "15"
     },
     {
       "id": "fs.exception.terminate-handler",
@@ -6581,7 +6584,8 @@
         "document": "N4950",
         "section": "exception.syn; propagation; except.nested",
         "url": "https://raw.githubusercontent.com/cplusplus/draft/n4950/source/support.tex"
-      }
+      },
+      "minimum_avr_gcc": "15"
     },
     {
       "id": "fs.exception.exception-ptr",
@@ -6607,7 +6611,8 @@
         "document": "N4950",
         "section": "exception.syn; propagation; except.nested",
         "url": "https://raw.githubusercontent.com/cplusplus/draft/n4950/source/support.tex"
-      }
+      },
+      "minimum_avr_gcc": "15"
     },
     {
       "id": "fs.exception.current-exception",
@@ -6634,7 +6639,8 @@
         "document": "N4950",
         "section": "exception.syn; propagation; except.nested",
         "url": "https://raw.githubusercontent.com/cplusplus/draft/n4950/source/support.tex"
-      }
+      },
+      "minimum_avr_gcc": "15"
     },
     {
       "id": "fs.exception.rethrow-exception",
@@ -6660,7 +6666,8 @@
         "document": "N4950",
         "section": "exception.syn; propagation; except.nested",
         "url": "https://raw.githubusercontent.com/cplusplus/draft/n4950/source/support.tex"
-      }
+      },
+      "minimum_avr_gcc": "15"
     },
     {
       "id": "fs.exception.make-exception-ptr",
@@ -6685,7 +6692,8 @@
         "document": "N4950",
         "section": "exception.syn; propagation; except.nested",
         "url": "https://raw.githubusercontent.com/cplusplus/draft/n4950/source/support.tex"
-      }
+      },
+      "minimum_avr_gcc": "15"
     },
     {
       "id": "fs.exception.throw-with-nested",
@@ -6710,7 +6718,8 @@
         "document": "N4950",
         "section": "exception.syn; propagation; except.nested",
         "url": "https://raw.githubusercontent.com/cplusplus/draft/n4950/source/support.tex"
-      }
+      },
+      "minimum_avr_gcc": "15"
     },
     {
       "id": "fs.exception.rethrow-if-nested",
@@ -6735,7 +6744,8 @@
         "document": "N4950",
         "section": "exception.syn; propagation; except.nested",
         "url": "https://raw.githubusercontent.com/cplusplus/draft/n4950/source/support.tex"
-      }
+      },
+      "minimum_avr_gcc": "15"
     },
     {
       "id": "fs.initializer-list.initializer-list",
@@ -11994,7 +12004,7 @@
       "id": "fs.type-traits.is-implicit-lifetime",
       "header": "<type_traits>",
       "entity": "is_implicit_lifetime",
-      "status": "partial",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_is_implicit_lifetime",
@@ -12006,18 +12016,19 @@
       "test_paths": [
         "test/libstd/traits_categories.cpp"
       ],
-      "notes": "Declared only where __builtin_is_implicit_lifetime exists (GCC 16, Clang 20): GCC 13 to 15, including the AVR baseline, cannot express it.",
+      "notes": "Complete where the compiler has __builtin_is_implicit_lifetime, the only way to answer for a class: GCC 16 and Clang 20, hence AVR GCC 16.1 among the supported toolchains. Tested on the host (GCC 16, Clang) and compiled for the 13 AVR devices in both profiles with AVR GCC 16.1. Not declared, with its feature-test macro undefined, by GCC 13 to 15, including AVR GCC 14.2 and 15.2: a requirement on the compiler recorded in libstd/toolchain.md.",
       "normative_reference": {
         "document": "N4950",
         "section": "meta.type.synop",
         "url": "https://raw.githubusercontent.com/cplusplus/draft/n4950/source/meta.tex"
-      }
+      },
+      "minimum_avr_gcc": "16"
     },
     {
       "id": "fs.type-traits.is-implicit-lifetime-v",
       "header": "<type_traits>",
       "entity": "is_implicit_lifetime_v",
-      "status": "partial",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_type_trait_variable_templates",
@@ -12029,12 +12040,13 @@
       "test_paths": [
         "test/libstd/traits_categories.cpp"
       ],
-      "notes": "Declared only where __builtin_is_implicit_lifetime exists (GCC 16, Clang 20): GCC 13 to 15, including the AVR baseline, cannot express it.",
+      "notes": "Complete where the compiler has __builtin_is_implicit_lifetime, the only way to answer for a class: GCC 16 and Clang 20, hence AVR GCC 16.1 among the supported toolchains. Tested on the host (GCC 16, Clang) and compiled for the 13 AVR devices in both profiles with AVR GCC 16.1. Not declared by GCC 13 to 15, including AVR GCC 14.2 and 15.2: a requirement on the compiler recorded in libstd/toolchain.md.",
       "normative_reference": {
         "document": "N4950",
         "section": "meta.type.synop",
         "url": "https://raw.githubusercontent.com/cplusplus/draft/n4950/source/meta.tex"
-      }
+      },
+      "minimum_avr_gcc": "16"
     },
     {
       "id": "fs.type-traits.has-virtual-destructor",
@@ -15951,7 +15963,7 @@
       "id": "fs.memory.start-lifetime-as",
       "header": "<memory>",
       "entity": "start_lifetime_as",
-      "status": "implemented",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_start_lifetime_as",
@@ -15962,20 +15974,22 @@
         "libstd/include/c++/v1/__etl/pointer.h"
       ],
       "test_paths": [
-        "test/libstd/memory_facilities.cpp"
+        "test/libstd/memory_facilities.cpp",
+        "test/libstd/memory_lifetime.cpp"
       ],
-      "notes": "Complete N4950 contract, tested. No compiler offers a primitive that starts a lifetime: the storage goes through an opaque asm barrier with a memory clobber, an assumption about the optimizer which the abstract machine does not guarantee.",
+      "notes": "Complete N4950 contract, tested on the host and run on simulated ATmega328P and ATtiny84 in both profiles (AVR GCC 14.2, 15.2 and 16.1). No compiler offers a primitive which starts a lifetime: the storage goes through an empty inline assembler statement, which the optimizer must take for a write of any object. libstdc++ 16 implements these functions the same way. The mandate that T is an implicit-lifetime type is exact where the compiler has __builtin_is_implicit_lifetime (GCC 16, Clang 20); an older compiler accepts every implicit-lifetime type, and some classes which are not (libstd/toolchain.md).",
       "normative_reference": {
         "document": "N4950",
         "section": "memory.syn",
         "url": "https://raw.githubusercontent.com/cplusplus/draft/n4950/source/memory.tex"
-      }
+      },
+      "minimum_avr_gcc": "16"
     },
     {
       "id": "fs.memory.start-lifetime-as-array",
       "header": "<memory>",
       "entity": "start_lifetime_as_array",
-      "status": "implemented",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_start_lifetime_as",
@@ -15986,9 +16000,10 @@
         "libstd/include/c++/v1/__etl/pointer.h"
       ],
       "test_paths": [
-        "test/libstd/memory_facilities.cpp"
+        "test/libstd/memory_facilities.cpp",
+        "test/libstd/memory_lifetime.cpp"
       ],
-      "notes": "Complete N4950 contract, tested. No compiler offers a primitive that starts a lifetime: the storage goes through an opaque asm barrier with a memory clobber, an assumption about the optimizer which the abstract machine does not guarantee.",
+      "notes": "Complete N4950 contract, tested on the host and run on simulated ATmega328P and ATtiny84 in both profiles (AVR GCC 14.2, 15.2 and 16.1). No compiler offers a primitive which starts a lifetime: the storage goes through an empty inline assembler statement, which the optimizer must take for a write of any object. libstdc++ 16 implements these functions the same way.",
       "normative_reference": {
         "document": "N4950",
         "section": "memory.syn",
@@ -31828,7 +31843,8 @@
         "document": "N4950",
         "section": "propagation; nullablepointer.requirements",
         "url": "https://raw.githubusercontent.com/cplusplus/draft/n4950/source/support.tex"
-      }
+      },
+      "minimum_avr_gcc": "15"
     },
     {
       "id": "fs.exception.swap-exception-ptr",
@@ -31854,7 +31870,8 @@
         "document": "N4950",
         "section": "propagation; nullablepointer.requirements",
         "url": "https://raw.githubusercontent.com/cplusplus/draft/n4950/source/support.tex"
-      }
+      },
+      "minimum_avr_gcc": "15"
     },
     {
       "id": "fs.atomic.atomic-of-floating-point-end",

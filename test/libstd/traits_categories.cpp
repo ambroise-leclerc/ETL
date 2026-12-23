@@ -161,9 +161,45 @@ TRAIT(has_unique_object_representations, false, padded);
 #endif
 
 #if defined(__cpp_lib_is_implicit_lifetime)
-TRAIT(is_implicit_lifetime, true, aggregate);
+static_assert(__cpp_lib_is_implicit_lifetime == 202302L);
+// [basic.types.general]: scalar types, arrays, and the classes of [class.prop]
+struct destroyed_by_the_user {
+    int value;
+    ~destroyed_by_the_user() {}
+};
+struct holds_a_destroyed_member { // an aggregate: its own destructor is not user-provided
+    destroyed_by_the_user member;
+};
+struct trivially_copied { // no aggregate, but its copy constructor is trivial, as its destructor
+    explicit trivially_copied(int v) : value(v) {}
+    int value;
+};
+struct never_trivial {
+    never_trivial() : value(1) {}
+    never_trivial(const never_trivial &other) : value(other.value) {}
+    int value;
+};
+CATEGORY(is_implicit_lifetime, int, true);
+CATEGORY(is_implicit_lifetime, int *, true);
+CATEGORY(is_implicit_lifetime, decltype(nullptr), true);
+CATEGORY(is_implicit_lifetime, scoped, true);
+CATEGORY(is_implicit_lifetime, int aggregate::*, true);
+CATEGORY(is_implicit_lifetime, int[2], true);
+CATEGORY(is_implicit_lifetime, aggregate, true);
+CATEGORY(is_implicit_lifetime, a_union, true);
+CATEGORY(is_implicit_lifetime, holds_a_destroyed_member, true);
+CATEGORY(is_implicit_lifetime, trivially_copied, true);
+CATEGORY(is_implicit_lifetime, never_trivial[2], true); // an array, whatever its elements
+CATEGORY(is_implicit_lifetime, destroyed_by_the_user, false);
+CATEGORY(is_implicit_lifetime, never_trivial, false);
+CATEGORY(is_implicit_lifetime, virtual_destructor, false);
+CATEGORY(is_implicit_lifetime, void, false);
 TRAIT(is_implicit_lifetime, true, int[]);
 TRAIT(is_implicit_lifetime, false, int &);
+TRAIT(is_implicit_lifetime, false, int &&);
+TRAIT(is_implicit_lifetime, false, int());
+static_assert(std::is_base_of_v<std::true_type, std::is_implicit_lifetime<int>>);
+static_assert(std::is_base_of_v<std::false_type, std::is_implicit_lifetime<void>>);
 #endif
 #if defined(__cpp_lib_reference_from_temporary)
 TRAIT(reference_constructs_from_temporary, true, const long &, int);

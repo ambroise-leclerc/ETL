@@ -3,7 +3,9 @@
 
 This checks declared evidence, not C++ semantics. No dependencies, downloads or
 implicit compilation. --release-1.0 requires every mandatory record, in every
-profile, to be verified. Extensions never contribute to mandatory coverage.
+profile, to be verified with the oldest supported AVR GCC: a record which needs a
+newer compiler (minimum_avr_gcc) blocks the release. Extensions never contribute to
+mandatory coverage.
 """
 import argparse
 from collections import Counter
@@ -21,6 +23,13 @@ FIELDS = {'id', 'header', 'entity', 'status', 'profile', 'feature_test_macro',
           'source_paths', 'test_paths', 'notes', 'normative_reference'}
 BASELINE_URL = 'https://raw.githubusercontent.com/cplusplus/draft/n4950/source/lib-intro.tex'
 PAPER_URL = 'https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2022/p1642r11.html'
+# The oldest AVR GCC of tools/avr_toolchains.json: the compiler a release is measured against
+AVR_GCC_FLOOR = '14.2'
+
+
+def version(text):
+    """'16' or '16.1' as a comparable tuple."""
+    return tuple(int(part) for part in text.split('.')) + (0,) * (2 - len(text.split('.')))
 
 
 def unique_object(pairs):
@@ -100,8 +109,9 @@ def validate(data, root):
             label = f'{collection}[{index}]'
             if isinstance(item, dict) and nonempty(item.get('id')):
                 label = item['id']
-            # api_matrix is optional: the status of each group of members of a class
-            optional = {'api_matrix'} if isinstance(item, dict) and 'api_matrix' in item else set()
+            # Optional: api_matrix, the status of each group of members of a class, and minimum_avr_gcc, the oldest
+            # AVR GCC with which the entity meets its contract when the supported floor does not
+            optional = {name for name in ('api_matrix', 'minimum_avr_gcc') if isinstance(item, dict) and name in item}
             if not keys(item, FIELDS | optional, label):
                 continue
             records.append(item)
@@ -124,7 +134,13 @@ def validate(data, root):
                 previous.update(covered)
             status = item.get('status')
             check(isinstance(status, str) and status in STATUSES, label, f'status must be one of {STATUSES}')
-            if optional:
+            if 'minimum_avr_gcc' in optional:
+                minimum = item['minimum_avr_gcc']
+                if check(isinstance(minimum, str) and re.fullmatch(r'[1-9][0-9]*(?:\.[0-9]+)?', minimum) is not None,
+                         label, 'minimum_avr_gcc must be a version such as "16" or "16.1"'):
+                    check(version(minimum) > version(AVR_GCC_FLOOR), label,
+                          f'minimum_avr_gcc must be above the supported floor {AVR_GCC_FLOOR}: omit it otherwise')
+            if 'api_matrix' in optional:
                 matrix = item['api_matrix']
                 if check(isinstance(matrix, dict) and bool(matrix) and all(nonempty(k) for k in matrix)
                          and all(isinstance(v, str) and v in STATUSES for v in matrix.values()),
@@ -256,11 +272,14 @@ def main(argv=None):
         return 1
     print(summarize(data))
     if args.release:
-        blockers = sorted((item for item in data['mandatory'] if item['status'] != 'verified'), key=lambda item: item['id'])
+        blockers = sorted((item for item in data['mandatory'] if item['status'] != 'verified' or 'minimum_avr_gcc' in item),
+                          key=lambda item: item['id'])
         for item in blockers:
-            print(f'release-1.0 blocked: {item["id"]} {item["header"]} {item["entity"]} [{item["profile"]}]: {item["status"]}', file=sys.stderr)
+            reason = (item['status'] if item['status'] != 'verified' else
+                      f'needs AVR GCC {item["minimum_avr_gcc"]}, the supported floor is {AVR_GCC_FLOOR}')
+            print(f'release-1.0 blocked: {item["id"]} {item["header"]} {item["entity"]} [{item["profile"]}]: {reason}', file=sys.stderr)
         if blockers:
-            print(f'release-1.0: {len(blockers)} mandatory obligations remain unverified', file=sys.stderr)
+            print(f'release-1.0: {len(blockers)} mandatory obligations are not verified with AVR GCC {AVR_GCC_FLOOR}', file=sys.stderr)
             return 1
     return 0
 

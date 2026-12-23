@@ -155,6 +155,7 @@ foreach(profile minimal full)
         set_target_properties(etlstd_sim_static_unregistered_${profile} PROPERTIES ETL_STD_NO_CXA_ATEXIT ON)
     endif()
     etl_add_etlstd_sim_test(quick_exit_handlers ${profile})
+    etl_add_etlstd_sim_test(memory_lifetime ${profile} ${harness_main})
     # The suites of the language support headers, shared with the host. In the full profile they throw.
     if (profile STREQUAL "minimal" OR (ETL_AVR_MCU STREQUAL "atmega328p" AND exceptions_usable))
         etl_add_etlstd_sim_test(new_failure ${profile})
