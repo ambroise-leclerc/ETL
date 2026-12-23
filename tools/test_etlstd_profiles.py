@@ -93,7 +93,7 @@ def main():
             exception_options = ([f"-Wl,-T,{exception_scripts[0]}", "-Wl,--undefined=__etl_exception_heap_margin"]
                                  if profile == "full" and exceptions else [])
             run(args.compiler, standard, f"-mmcu={args.mcu}", "-Os", "-ffreestanding", *flags, "-nostdinc++",
-                "-isystem", include / profile, "-isystem", include / "c++/v1", "-include", "__etl/config",
+                "-fuse-cxa-atexit", "-isystem", include / profile, "-isystem", include / "c++/v1", "-include", "__etl/config",
                 ROOT / "test/package_consumer/main.cpp", helper, "-nostdlib++", f"-Wl,-T,{profile_script}",
                 *exception_options, f"-L{library_dir}", f"-letlstd_{profile}", "-letlstd_platform_avr", "-letlstd_abort", "-o", temp / f"direct-{profile}.elf")
 

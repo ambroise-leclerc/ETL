@@ -10,10 +10,7 @@
 #include "cstddef"
 #include "exception"
 
-// Not on AVR: GCC does not fold there the comparison of two distinct type_info objects
-#if !defined(__AVR__)
 #define __cpp_lib_constexpr_typeinfo 202106L
-#endif
 
 namespace std {
 
@@ -28,7 +25,10 @@ public:
     // A name starting with '*' is local to its translation unit: GCC compares it by address only
     constexpr bool operator==(const type_info &other) const noexcept {
         if consteval {
-            return this == &other;
+            // One type has one type_info object in a translation unit. GCC does not fold the comparison of the
+            // addresses of two distinct objects on AVR, nor with -fsanitize=undefined: it is then not a constant,
+            // which only happens for two types.
+            return __builtin_constant_p(this == &other) && this == &other;
         }
         return __name == other.__name || (__name[0] != '*' && __builtin_strcmp(__name, other.__name) == 0);
     }

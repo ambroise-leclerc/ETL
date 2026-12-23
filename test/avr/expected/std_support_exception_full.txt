@@ -1,0 +1,9 @@
+[ok] exception classes explain themselves
+[ok] the terminate handler is exchanged
+[ok] a null exception_ptr
+[ok] rethrow_if_nested ignores what holds no exception
+[ok] exception_ptr shares the ownership of the exception
+[ok] uncaught_exceptions counts the exceptions in flight
+[ok] nested exceptions keep their cause
+7 test cases, 25 checks, 0 failed
+PASS

@@ -134,7 +134,10 @@ foreach(ETL_PROFILE IN LISTS ETLSTD_PROFILES)
         $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}/ETLStd/${ETL_PROFILE}>)
     target_compile_options(etlstd_${ETL_PROFILE} PUBLIC
         "$<$<COMPILE_LANGUAGE:CXX>:${ETLSTD_CXX_STANDARD_OPTION};-ffreestanding;${profile_flags};-nostdinc++>"
-        "$<$<COMPILE_LANGUAGE:CXX>:SHELL:-include __etl/config>")
+        "$<$<COMPILE_LANGUAGE:CXX>:SHELL:-include __etl/config>"
+        # The static objects register their destructors on the list of atexit (libstd/src/runtime/atexit.cpp),
+        # unless the target sets ETL_STD_NO_CXA_ATEXIT: an option of its own could not follow this one
+        "$<$<AND:$<COMPILE_LANGUAGE:CXX>,$<NOT:$<BOOL:$<TARGET_PROPERTY:ETL_STD_NO_CXA_ATEXIT>>>>:-fuse-cxa-atexit>")
     target_link_options(etlstd_${ETL_PROFILE} INTERFACE -nostdlib++
         "$<BUILD_INTERFACE:LINKER:-T,${CMAKE_CURRENT_LIST_DIR}/etlstd/profile.ld>"
         "$<INSTALL_INTERFACE:LINKER:-T,$<INSTALL_PREFIX>/${CMAKE_INSTALL_LIBDIR}/ETLStd/profile.ld>")
