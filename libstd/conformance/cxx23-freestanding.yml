@@ -1452,6 +1452,26 @@
           "fs.ranges.ranges-repeat-view",
           "fs.ranges.ranges-views-repeat"
         ]
+      },
+      {
+        "id": "LWG3777",
+        "adopted": "2026-03-28",
+        "url": "https://cplusplus.github.io/LWG/issue3777",
+        "effect": "Post-baseline adopted correction: an iterator compares equal to itself when it is its own sentinel type, which makes the end() of an empty common cartesian_product_view equal to its begin() although both are built separately from the begin() of the first range.",
+        "affected_ids": [
+          "fs.ranges.ranges-cartesian-product-view",
+          "fs.iterator.sentinel-for"
+        ]
+      },
+      {
+        "id": "LWG4249",
+        "adopted": "2026-06-13",
+        "url": "https://cplusplus.github.io/LWG/issue4249",
+        "effect": "Post-baseline adopted correction: over a single pass base, the increment of lazy_split_view::outer-iterator also sets trailing_empty_ after a delimiter which more elements follow, so that reading the next group, which may exhaust the base, does not end the iteration.",
+        "affected_ids": [
+          "fs.ranges.ranges-lazy-split-view",
+          "fs.ranges.ranges-lazy-split-view-hidden-friend-operator-equal"
+        ]
       }
     ],
     "excluded_changes": "C++26 additions P2013R5, P2198R7, P2338R4, P2407R5, P2833R2 and P2976R1 are not C++23 requirements. LWG 4126/4286 mark C++26 feature macros and are not imported wholesale into the N4950 boundary. Feature macro values are N4950 values, not current-draft values."
@@ -24917,7 +24937,7 @@
       "id": "fs.ranges.ranges-lazy-split-view",
       "header": "<ranges>",
       "entity": "ranges::lazy_split_view",
-      "status": "implemented",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_ranges",
@@ -24931,7 +24951,7 @@
         "test/libstd/ranges_adaptors.cpp",
         "test/libstd/ranges_protocols.cpp"
       ],
-      "notes": "The outer iterator of a single pass base deviates from N4950 on purpose: it equals default_sentinel only after the increment past the last group.",
+      "notes": "Follows N4950 with the resolution of LWG 4249: over a single pass base, a delimiter which more elements follow also sets the flag of the trailing empty group. Tested on the host with the case of the issue (lazy_split followed by stride) and the two consequences of the wording, and compiled for AVR in both profiles.",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -25631,7 +25651,7 @@
       "id": "fs.ranges.ranges-cartesian-product-view",
       "header": "<ranges>",
       "entity": "ranges::cartesian_product_view",
-      "status": "implemented",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_ranges_cartesian_product",
@@ -25645,7 +25665,7 @@
         "test/libstd/ranges_combinations.cpp",
         "test/libstd/ranges_protocols.cpp"
       ],
-      "notes": "Deviates from N4950 on purpose: begin() of a product with an empty tail over a single pass first range returns the end.",
+      "notes": "Follows N4950 and LWG 3777, with one difference which no program can observe on a range whose begin() can be called again: over a single pass first range, the begin() and end() of an empty common product are built from the end() of that range, where the wording builds both from its begin(), calling it twice. The difference type is long long: there is no integer-class type. Tested on the host, with single pass common first ranges, and compiled for AVR in both profiles.",
       "normative_reference": {
         "document": "N4950",
         "section": "ranges.syn",
@@ -27266,7 +27286,7 @@
       "id": "fs.ranges.ranges-lazy-split-view-hidden-friend-operator-equal",
       "header": "<ranges>",
       "entity": "ranges::lazy_split_view hidden friend operator==",
-      "status": "implemented",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_ranges",
@@ -27280,7 +27300,7 @@
         "test/libstd/ranges_adaptors.cpp",
         "test/libstd/ranges_protocols.cpp"
       ],
-      "notes": "The outer iterator of a single pass base deviates from N4950 on purpose: it equals default_sentinel only after the increment past the last group.",
+      "notes": "Follows N4950 with the resolution of LWG 4249: the outer iterator equals default_sentinel when its base is exhausted and the flag of the trailing empty group is clear, for a single pass base as for a forward one.",
       "normative_reference": {
         "document": "N4950",
         "section": "freestanding.item; ranges.syn; range.lazy.split",
@@ -29351,7 +29371,7 @@
       "id": "fs.atomic.atomic-ref",
       "header": "<atomic>",
       "entity": "atomic_ref",
-      "status": "implemented",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_atomic_ref",
@@ -29362,9 +29382,11 @@
         "libstd/include/c++/v1/__etl/atomic_core.h"
       ],
       "test_paths": [
-        "test/libstd/atomic_ref.cpp"
+        "test/libstd/atomic_ref.cpp",
+        "test/avr/std/atomic.cpp",
+        "test/libstd/atomic_types.cpp"
       ],
-      "notes": "Complete with GCC. Not verified: Clang has no __builtin_clear_padding, so there compare-exchange and wait compare the padding bits of class types (only the x87 long double padding is cleared). A cv-qualified value type is rejected.",
+      "notes": "Checked against N4950: host tests (GCC and Clang), and run on simulated ATmega328P and ATtiny84 in both profiles with AVR GCC 14.2, 15.2 and 16.1. Padding bits take no part in the comparisons: GCC clears them with __builtin_clear_padding, on AVR as on the host. A host Clang without that builtin, such as Clang 18, compares the padding bits of class types (apart from those of the x87 long double): a limit of that test compiler, which does not target AVR. A cv-qualified value type is rejected.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -29399,7 +29421,7 @@
       "id": "fs.atomic.atomic",
       "header": "<atomic>",
       "entity": "atomic",
-      "status": "implemented",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
       "source_paths": [
@@ -29407,9 +29429,11 @@
         "libstd/include/c++/v1/__etl/atomic_core.h"
       ],
       "test_paths": [
-        "test/libstd/atomic_types.cpp"
+        "test/libstd/atomic_types.cpp",
+        "test/avr/std/atomic.cpp",
+        "test/libstd/atomic_ref.cpp"
       ],
-      "notes": "Complete with GCC. Not verified: Clang has no __builtin_clear_padding, so there compare-exchange and wait compare the padding bits of class types (only the x87 long double padding is cleared). No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "notes": "Checked against N4950: host tests (GCC and Clang), and run on simulated ATmega328P and ATtiny84 in both profiles with AVR GCC 14.2, 15.2 and 16.1. Padding bits take no part in the comparisons: GCC clears them with __builtin_clear_padding, on AVR as on the host. A host Clang without that builtin, such as Clang 18, compares the padding bits of class types (apart from those of the x87 long double): a limit of that test compiler, which does not target AVR. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -29903,7 +29927,7 @@
       "id": "fs.atomic.atomic-compare-exchange-weak",
       "header": "<atomic>",
       "entity": "atomic_compare_exchange_weak",
-      "status": "implemented",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
       "source_paths": [
@@ -29911,9 +29935,12 @@
         "libstd/include/c++/v1/__etl/atomic_core.h"
       ],
       "test_paths": [
-        "test/libstd/atomic_integral.cpp"
+        "test/libstd/atomic_integral.cpp",
+        "test/avr/std/atomic.cpp",
+        "test/libstd/atomic_types.cpp",
+        "test/libstd/atomic_ref.cpp"
       ],
-      "notes": "Complete with GCC. Not verified: Clang has no __builtin_clear_padding, so there compare-exchange and wait compare the padding bits of class types (only the x87 long double padding is cleared). No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "notes": "Checked against N4950: host tests (GCC and Clang), and run on simulated ATmega328P and ATtiny84 in both profiles with AVR GCC 14.2, 15.2 and 16.1. Padding bits take no part in the comparisons: GCC clears them with __builtin_clear_padding, on AVR as on the host. A host Clang without that builtin, such as Clang 18, compares the padding bits of class types (apart from those of the x87 long double): a limit of that test compiler, which does not target AVR. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -29924,7 +29951,7 @@
       "id": "fs.atomic.atomic-compare-exchange-strong",
       "header": "<atomic>",
       "entity": "atomic_compare_exchange_strong",
-      "status": "implemented",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
       "source_paths": [
@@ -29932,9 +29959,12 @@
         "libstd/include/c++/v1/__etl/atomic_core.h"
       ],
       "test_paths": [
-        "test/libstd/atomic_integral.cpp"
+        "test/libstd/atomic_integral.cpp",
+        "test/avr/std/atomic.cpp",
+        "test/libstd/atomic_types.cpp",
+        "test/libstd/atomic_ref.cpp"
       ],
-      "notes": "Complete with GCC. Not verified: Clang has no __builtin_clear_padding, so there compare-exchange and wait compare the padding bits of class types (only the x87 long double padding is cleared). No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "notes": "Checked against N4950: host tests (GCC and Clang), and run on simulated ATmega328P and ATtiny84 in both profiles with AVR GCC 14.2, 15.2 and 16.1. Padding bits take no part in the comparisons: GCC clears them with __builtin_clear_padding, on AVR as on the host. A host Clang without that builtin, such as Clang 18, compares the padding bits of class types (apart from those of the x87 long double): a limit of that test compiler, which does not target AVR. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -29945,7 +29975,7 @@
       "id": "fs.atomic.atomic-compare-exchange-weak-explicit",
       "header": "<atomic>",
       "entity": "atomic_compare_exchange_weak_explicit",
-      "status": "implemented",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
       "source_paths": [
@@ -29953,9 +29983,12 @@
         "libstd/include/c++/v1/__etl/atomic_core.h"
       ],
       "test_paths": [
-        "test/libstd/atomic_integral.cpp"
+        "test/libstd/atomic_integral.cpp",
+        "test/avr/std/atomic.cpp",
+        "test/libstd/atomic_types.cpp",
+        "test/libstd/atomic_ref.cpp"
       ],
-      "notes": "Complete with GCC. Not verified: Clang has no __builtin_clear_padding, so there compare-exchange and wait compare the padding bits of class types (only the x87 long double padding is cleared). No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "notes": "Checked against N4950: host tests (GCC and Clang), and run on simulated ATmega328P and ATtiny84 in both profiles with AVR GCC 14.2, 15.2 and 16.1. Padding bits take no part in the comparisons: GCC clears them with __builtin_clear_padding, on AVR as on the host. A host Clang without that builtin, such as Clang 18, compares the padding bits of class types (apart from those of the x87 long double): a limit of that test compiler, which does not target AVR. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -29966,7 +29999,7 @@
       "id": "fs.atomic.atomic-compare-exchange-strong-explicit",
       "header": "<atomic>",
       "entity": "atomic_compare_exchange_strong_explicit",
-      "status": "implemented",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
       "source_paths": [
@@ -29974,9 +30007,12 @@
         "libstd/include/c++/v1/__etl/atomic_core.h"
       ],
       "test_paths": [
-        "test/libstd/atomic_integral.cpp"
+        "test/libstd/atomic_integral.cpp",
+        "test/avr/std/atomic.cpp",
+        "test/libstd/atomic_types.cpp",
+        "test/libstd/atomic_ref.cpp"
       ],
-      "notes": "Complete with GCC. Not verified: Clang has no __builtin_clear_padding, so there compare-exchange and wait compare the padding bits of class types (only the x87 long double padding is cleared). No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "notes": "Checked against N4950: host tests (GCC and Clang), and run on simulated ATmega328P and ATtiny84 in both profiles with AVR GCC 14.2, 15.2 and 16.1. Padding bits take no part in the comparisons: GCC clears them with __builtin_clear_padding, on AVR as on the host. A host Clang without that builtin, such as Clang 18, compares the padding bits of class types (apart from those of the x87 long double): a limit of that test compiler, which does not target AVR. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -30197,7 +30233,7 @@
       "id": "fs.atomic.atomic-wait",
       "header": "<atomic>",
       "entity": "atomic_wait",
-      "status": "implemented",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_atomic_wait",
@@ -30208,9 +30244,12 @@
         "libstd/include/c++/v1/__etl/atomic_core.h"
       ],
       "test_paths": [
-        "test/libstd/atomic_integral.cpp"
+        "test/libstd/atomic_integral.cpp",
+        "test/avr/std/atomic.cpp",
+        "test/libstd/atomic_types.cpp",
+        "test/libstd/atomic_ref.cpp"
       ],
-      "notes": "Complete with GCC. Not verified: Clang has no __builtin_clear_padding, so there compare-exchange and wait compare the padding bits of class types (only the x87 long double padding is cleared). Checked against N4950: host tests (GCC 13, 15 and 16, Clang 20 and 21, C++23 and C++26) and avr-g++ 14.3 compile for atmega328p and attiny84. The AVR code is checked by compilation and disassembly, not executed on a target or simulator. wait polls the value and notify does nothing; without threads, on AVR only an interrupt handler can end a wait.",
+      "notes": "Checked against N4950: host tests (GCC and Clang), and run on simulated ATmega328P and ATtiny84 in both profiles with AVR GCC 14.2, 15.2 and 16.1. Padding bits take no part in the comparisons: GCC clears them with __builtin_clear_padding, on AVR as on the host. A host Clang without that builtin, such as Clang 18, compares the padding bits of class types (apart from those of the x87 long double): a limit of that test compiler, which does not target AVR. wait polls the value and notify does nothing: there is no scheduler, and on AVR only an interrupt handler can end a wait, as the target test does.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -30221,7 +30260,7 @@
       "id": "fs.atomic.atomic-wait-explicit",
       "header": "<atomic>",
       "entity": "atomic_wait_explicit",
-      "status": "implemented",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": {
         "name": "__cpp_lib_atomic_wait",
@@ -30232,9 +30271,12 @@
         "libstd/include/c++/v1/__etl/atomic_core.h"
       ],
       "test_paths": [
-        "test/libstd/atomic_integral.cpp"
+        "test/libstd/atomic_integral.cpp",
+        "test/avr/std/atomic.cpp",
+        "test/libstd/atomic_types.cpp",
+        "test/libstd/atomic_ref.cpp"
       ],
-      "notes": "Complete with GCC. Not verified: Clang has no __builtin_clear_padding, so there compare-exchange and wait compare the padding bits of class types (only the x87 long double padding is cleared). Checked against N4950: host tests (GCC 13, 15 and 16, Clang 20 and 21, C++23 and C++26) and avr-g++ 14.3 compile for atmega328p and attiny84. The AVR code is checked by compilation and disassembly, not executed on a target or simulator. wait polls the value and notify does nothing; without threads, on AVR only an interrupt handler can end a wait.",
+      "notes": "Checked against N4950: host tests (GCC and Clang), and run on simulated ATmega328P and ATtiny84 in both profiles with AVR GCC 14.2, 15.2 and 16.1. Padding bits take no part in the comparisons: GCC clears them with __builtin_clear_padding, on AVR as on the host. A host Clang without that builtin, such as Clang 18, compares the padding bits of class types (apart from those of the x87 long double): a limit of that test compiler, which does not target AVR. wait polls the value and notify does nothing: there is no scheduler, and on AVR only an interrupt handler can end a wait, as the target test does.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",

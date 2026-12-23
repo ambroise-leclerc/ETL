@@ -1,4 +1,7 @@
 [ok] the interrupt state is restored
 [ok] updates shared with an interrupt
-2 test cases, 11 checks, 0 failed
+[ok] a wait ends when an interrupt changes the value
+[ok] compare-exchange through atomic_ref and the non-member functions
+[ok] padding bits take no part in compare-exchange
+5 test cases, 27 checks, 0 failed
 PASS

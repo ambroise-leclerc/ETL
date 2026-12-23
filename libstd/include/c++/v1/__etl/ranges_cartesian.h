@@ -271,10 +271,12 @@ class cartesian_product_view : public view_interface<cartesian_product_view<Firs
         return __etl::with_indices<count - 1>(
             [&](auto... i) { return (ranges::empty(std::get<decltype(i)::value + 1>(self.bases_)) || ...); });
     }
+    // An empty common product ends where it begins. [range.cartesian.view] builds both from the begin() of the first
+    // range, whose iterator compares equal to itself (LWG 3777). Over a single pass first range that would call its
+    // begin() twice, which such a range need not allow: there both are built from its end() instead, as the first
+    // proposed resolution of LWG 3777 had it. Nothing tells the two apart when begin() can be called again.
     template <typename Self> static constexpr auto end_of(Self &self) {
         constexpr bool Const = is_const_v<Self>;
-        // The begin() of a single pass range cannot be called to compare equal to itself: an empty product then
-        // begins and ends at the end of the first range
         const bool empty = forward_range<__etl::maybe_const<Const, First>> && empty_tail(self);
         return __etl::with_indices<count - 1>([&](auto... i) {
             auto &first = std::get<0>(self.bases_);

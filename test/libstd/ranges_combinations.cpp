@@ -195,8 +195,8 @@ static_assert(!sized_sentinel_for<r::iterator_t<unsized_product>, r::iterator_t<
 using sized_product = decltype(v::cartesian_product(declval<int (&)[2]>(), declval<int (&)[2]>()));
 static_assert(sized_sentinel_for<r::iterator_t<sized_product>, r::iterator_t<sized_product>>);
 
-// A common view whose begin() consumes an element at each call
-struct consuming_view : r::view_interface<consuming_view> {
+// A common single pass view, and how often its begin() is called
+struct single_pass_view : r::view_interface<single_pass_view> {
     struct iterator {
         using value_type = int;
         using difference_type = ptrdiff_t;
@@ -209,18 +209,60 @@ struct consuming_view : r::view_interface<consuming_view> {
         constexpr void operator++(int) { ++p; }
         friend constexpr bool operator==(const iterator &, const iterator &) = default;
     };
+    int *first = nullptr;
+    int *last = nullptr;
+    int *begins = nullptr;
+    constexpr single_pass_view(int *f, int *l, int *count) : first(f), last(l), begins(count) {}
+    constexpr iterator begin() {
+        ++*begins;
+        return {first};
+    }
+    constexpr iterator end() { return {last}; }
+};
+static_assert(r::input_range<single_pass_view> && !r::forward_range<single_pass_view> && r::common_range<single_pass_view>);
+
+// An empty common product begins at its end. Over a single pass first range, the begin() of that range is not
+// called for it: [range.cartesian.view] would call it twice (see the comment of cartesian_product_view).
+constexpr bool empty_product_of_single_pass() {
+    int a[3] = {1, 2, 3};
+    int begins = 0;
+    auto p = v::cartesian_product(single_pass_view{a, a + 3, &begins}, v::empty<int>);
+    static_assert(r::common_range<decltype(p)>);
+    auto first = p.begin();
+    if (first != p.end() || first != default_sentinel || begins != 0)
+        return false;
+    // Over a forward first range, both are made of its begin(), as the wording has it
+    auto forward = v::cartesian_product(r::subrange(a, a + 3), v::empty<int>);
+    if (forward.begin() != forward.end() || forward.begin() != default_sentinel)
+        return false;
+    // Not empty: the end is that of the first range
+    int b[2] = {7, 8};
+    begins = 0;
+    auto q = v::cartesian_product(single_pass_view{a, a + 3, &begins}, b);
+    int count = 0, sum = 0;
+    for (auto [x, y] : q) {
+        ++count;
+        sum += x * y;
+    }
+    return count == 6 && sum == (1 + 2 + 3) * (7 + 8) && begins == 1;
+}
+static_assert(empty_product_of_single_pass());
+
+// A common view whose begin() consumes an element at each call: its empty product is a valid, empty range
+struct consuming_view : r::view_interface<consuming_view> {
+    using iterator = single_pass_view::iterator;
     int *next = nullptr;
     int *last = nullptr;
     constexpr consuming_view(int *f, int *l) : next(f), last(l) {}
     constexpr iterator begin() { return {next++}; }
     constexpr iterator end() { return {last}; }
 };
-constexpr bool empty_product_of_single_pass() {
+constexpr bool empty_product_of_consuming_view() {
     int a[3] = {1, 2, 3};
     auto p = v::cartesian_product(consuming_view{a, a + 3}, v::empty<int>);
     static_assert(r::common_range<decltype(p)>);
     auto first = p.begin();
     return first == p.end();
 }
-static_assert(empty_product_of_single_pass());
+static_assert(empty_product_of_consuming_view());
 } // namespace

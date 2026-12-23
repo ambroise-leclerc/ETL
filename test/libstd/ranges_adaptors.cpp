@@ -145,7 +145,8 @@ constexpr bool lazy_split_inner_operations() {
 }
 static_assert(lazy_split_inner_operations());
 
-// Over a single pass base, the end is not reached before the increment which closes the last group
+// Over a single pass base, reading a group which follows a delimiter exhausts the base while that group is still the
+// current one: the end is not reached before the increment which closes it (LWG 4249)
 constexpr bool lazy_split_single_pass_end() {
     int a[5] = {1, 0, 2, 0, 3};
     auto s = r::subrange(fixtures::input{a}, fixtures::end_at{a + 5}) | v::lazy_split(0);
@@ -157,6 +158,34 @@ constexpr bool lazy_split_single_pass_end() {
             return false;
         ++groups;
     }
+    // The case of the issue: stride increments the outer iterator twice after each group it gives
+    auto strided = r::subrange(fixtures::input{a}, fixtures::end_at{a + 5}) | v::lazy_split(0) | v::stride(2);
+    int strided_sum = 0, strided_groups = 0;
+    for (auto group : strided) {
+        for (int e : group)
+            strided_sum = strided_sum * 10 + e;
+        ++strided_groups;
+    }
+    if (strided_groups != 2 || strided_sum != 13)
+        return false;
+    // The resolution reuses the flag of the trailing empty group. It has two consequences, which are those of the
+    // wording: the only group of a base without delimiter, once read, compares equal to the end; and a group which
+    // is skipped without being read leaves the flag set, which gives one empty group more.
+    int c[2] = {4, 5};
+    auto single = r::subrange(fixtures::input{c}, fixtures::end_at{c + 2}) | v::lazy_split(0);
+    auto only = single.begin();
+    int read = 0;
+    for (int e : *only)
+        read = read * 10 + e;
+    if (read != 45 || only != default_sentinel)
+        return false;
+    int d[3] = {1, 0, 2};
+    auto skipped = r::subrange(fixtures::input{d}, fixtures::end_at{d + 3}) | v::lazy_split(0);
+    int skipped_groups = 0;
+    for (auto o = skipped.begin(); o != default_sentinel; ++o)
+        ++skipped_groups;
+    if (skipped_groups != 3)
+        return false;
     int b[2] = {1, 0};
     auto t = r::subrange(fixtures::input{b}, fixtures::end_at{b + 2}) | v::lazy_split(0);
     int trailing = 0;
