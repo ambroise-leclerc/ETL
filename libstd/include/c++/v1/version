@@ -73,6 +73,7 @@
 #define __cpp_lib_starts_ends_with 201711L
 #define __cpp_lib_string_contains 202011L
 #define __cpp_lib_string_resize_and_overwrite 202110L
+#define __cpp_lib_string_udls 201304L
 #define __cpp_lib_string_view 201803L
 #define __cpp_lib_to_array 201907L
 #define __cpp_lib_constexpr_typeinfo 202106L

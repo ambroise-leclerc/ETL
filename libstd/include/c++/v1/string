@@ -50,6 +50,7 @@
 
 #define __cpp_lib_constexpr_string 201907L
 #define __cpp_lib_string_resize_and_overwrite 202110L
+#define __cpp_lib_string_udls 201304L
 
 namespace std {
 
@@ -126,13 +127,19 @@ public:
         assign(as_view(t));
     }
     constexpr basic_string(const CharT *s, size_type n, const Allocator &a = Allocator()) : basic_string(a) { assign(s, n); }
-    // Constrained so that class template argument deduction does not take a count for an allocator
-    template <__etl::allocator_like A = Allocator>
+    // Constrained so that class template argument deduction does not take a count for an allocator. The constraint
+    // is a default template argument, not a requires-clause: a compiler which does not check the constraints before
+    // it substitutes into the function type (before CWG 2369: Clang 18) would instantiate the class with that
+    // count as its allocator, and stop on it.
+    template <typename A = Allocator, enable_if_t<__etl::allocator_like<A>, int> = 0>
     constexpr basic_string(const CharT *s, const Allocator &a = Allocator()) : basic_string(a) {
         assign(s);
     }
     basic_string(nullptr_t) = delete;
-    constexpr basic_string(size_type n, CharT c, const Allocator &a = Allocator()) : basic_string(a) { assign(n, c); }
+    template <typename A = Allocator, enable_if_t<__etl::allocator_like<A>, int> = 0>
+    constexpr basic_string(size_type n, CharT c, const Allocator &a = Allocator()) : basic_string(a) {
+        assign(n, c);
+    }
     template <__etl::legacy_input_iterator InputIt>
     constexpr basic_string(InputIt first, InputIt last, const Allocator &a = Allocator()) : basic_string(a) {
         append_elements(std::move(first), std::move(last));
@@ -238,6 +245,8 @@ public:
         reserve(n);
         auto *p = raw();
         auto count = n;
+        static_assert(__etl::integer_like<decltype(std::move(op)(p, count))>,
+                      "the operation of resize_and_overwrite must return an integer");
         const auto result = std::move(op)(p, count);
         set_size(static_cast<size_type>(result));
     }

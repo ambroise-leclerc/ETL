@@ -32,6 +32,9 @@ etl_add_libstd_avr_compile_test(integer_sequence test/libstd/integer_sequence.cp
 etl_add_libstd_avr_compile_test(logical_traits test/libstd/logical_traits.cpp)
 etl_add_libstd_avr_compile_test(size_data test/libstd/size_data.cpp)
 etl_add_libstd_avr_compile_test(containers test/libstd_headers/containers.cpp)
+# The synopsis of <string> and the constant evaluation of each of its overloads, with the 16-bit size_t
+etl_add_libstd_avr_compile_test(string_synopsis test/libstd/string_synopsis.cpp)
+etl_add_libstd_avr_compile_test(string_overloads test/libstd/string_overloads.cpp)
 etl_add_libstd_avr_compile_test(time_random test/libstd_headers/time_random.cpp)
 foreach(header chrono queue string vector)
     etl_add_libstd_avr_compile_test(${header}_availability test/libstd_headers/${header}_availability.cpp)

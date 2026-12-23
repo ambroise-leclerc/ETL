@@ -1,0 +1,6 @@
+[ok] string positions out of range
+[ok] string lengths above max_size
+[ok] string allocation failure
+[ok] string larger than the memory of the target
+4 test cases, 43 checks, 0 failed
+PASS
