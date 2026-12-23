@@ -5,8 +5,8 @@ include(CheckCXXCompilerFlag)
 if (NOT CMAKE_SYSTEM_PROCESSOR STREQUAL "avr" OR NOT CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
     message(FATAL_ERROR "ETLStd requires AVR GCC; configure with cmake/avr-gcc-toolchain.cmake.")
 endif()
-if (CMAKE_CXX_COMPILER_VERSION VERSION_LESS 14.2)
-    message(FATAL_ERROR "ETLStd requires AVR GCC 14.2 or newer for C++23 and -nostdlib++.")
+if (CMAKE_CXX_COMPILER_VERSION VERSION_LESS 16.1)
+    message(FATAL_ERROR "ETLStd requires AVR GCC 16.1 or newer, found ${CMAKE_CXX_COMPILER_VERSION}.")
 endif()
 if (NOT DEFINED ETL_AVR_MCU OR ETL_AVR_MCU STREQUAL "")
     message(FATAL_ERROR "ETLStd requires a nonempty ETL_AVR_MCU.")
@@ -44,20 +44,12 @@ if (ETL_STD_FULL)
 endif()
 set_property(GLOBAL PROPERTY ETLSTD_PROFILES "${ETLSTD_PROFILES}")
 include(${CMAKE_CURRENT_LIST_DIR}/ETLStdExceptions.cmake)
-set(ETLSTD_EXCEPTIONS_USABLE FALSE)
 if (ETL_STD_FULL)
-    etlstd_check_exceptions(ETLSTD_EXCEPTIONS_USABLE)
-    if (ETLSTD_EXCEPTIONS_USABLE)
-        set(exception_script "${PROJECT_BINARY_DIR}/etlstd/exceptions.ld")
-        etlstd_write_exception_linker_script("${exception_script}")
-        install(FILES "${exception_script}" DESTINATION ${CMAKE_INSTALL_LIBDIR}/ETLStd/${ETLSTD_MULTILIB}
-            COMPONENT ETLStd)
-    else()
-        message(STATUS "ETLStd: with ${CMAKE_CXX_COMPILER}, a throw terminates the program: exceptions need AVR GCC 15 "
-                       "or newer (docs/avr-exceptions.md).")
-    endif()
+    set(exception_script "${PROJECT_BINARY_DIR}/etlstd/exceptions.ld")
+    etlstd_write_exception_linker_script("${exception_script}")
+    install(FILES "${exception_script}" DESTINATION ${CMAKE_INSTALL_LIBDIR}/ETLStd/${ETLSTD_MULTILIB}
+        COMPONENT ETLStd)
 endif()
-set_property(GLOBAL PROPERTY ETLSTD_EXCEPTIONS_USABLE "${ETLSTD_EXCEPTIONS_USABLE}")
 
 add_library(etlstd_headers INTERFACE)
 set_target_properties(etlstd_headers PROPERTIES EXPORT_NAME StdHeaders)
@@ -144,7 +136,7 @@ foreach(ETL_PROFILE IN LISTS ETLSTD_PROFILES)
     set_property(TARGET etlstd_${ETL_PROFILE} APPEND PROPERTY INTERFACE_LINK_DEPENDS
         "$<BUILD_INTERFACE:${CMAKE_CURRENT_LIST_DIR}/etlstd/profile.ld>"
         "$<INSTALL_INTERFACE:$<INSTALL_PREFIX>/${CMAKE_INSTALL_LIBDIR}/ETLStd/profile.ld>")
-    if (ETL_PROFILE STREQUAL "full" AND ETLSTD_EXCEPTIONS_USABLE)
+    if (ETL_PROFILE STREQUAL "full")
         target_sources(etlstd_full PRIVATE ${PROJECT_SOURCE_DIR}/libstd/src/abi/exception_heap_margin.cpp)
         # The script replaces the default one: a program with its own sets ETL_STD_CUSTOM_LINKER_SCRIPT, and places
         # .gcc_except_table in .data itself. It must follow profile.ld: ld rejects the reverse order.
@@ -169,9 +161,7 @@ install(DIRECTORY ${PROJECT_SOURCE_DIR}/include/
 include(${CMAKE_CURRENT_LIST_DIR}/ETLStdValidate.cmake)
 configure_file(${CMAKE_CURRENT_LIST_DIR}/ETLStdValidate.cmake
     ${PROJECT_BINARY_DIR}/ETLStdValidate.cmake COPYONLY)
-configure_file(${CMAKE_CURRENT_LIST_DIR}/ETLStdExceptions.cmake
-    ${PROJECT_BINARY_DIR}/ETLStdExceptions.cmake COPYONLY)
-install(FILES ${PROJECT_BINARY_DIR}/ETLStdValidate.cmake ${PROJECT_BINARY_DIR}/ETLStdExceptions.cmake
+install(FILES ${PROJECT_BINARY_DIR}/ETLStdValidate.cmake
     DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/ETLStd COMPONENT ETLStd)
 set(ETLSTD_HAS_FULL FALSE)
 if ("full" IN_LIST ETLSTD_PROFILES)

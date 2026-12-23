@@ -30,11 +30,11 @@ jobs:
       - name: Check the generated tinyAVR and AVR Dx device headers
         run: python3 tools/generate_avrxt_headers.py --check
 
-      # Development mode: incomplete records are allowed, false "verified" claims are not
+      # The release gate: every mandatory record is verified with the oldest supported AVR GCC
       - name: Check the C++23 freestanding conformance ledger
         run: |
           python3 tools/check_libstd_conformance.py --self-test
-          python3 tools/check_libstd_conformance.py
+          python3 tools/check_libstd_conformance.py --release-1.0
 
       - name: Check ETLSTD and repository-qualified standard includes
         run: python3 tools/check_libstd_namespace.py
@@ -394,11 +394,6 @@ jobs:
           -DETL_BUILD_HOST_TESTS=OFF
           -DETL_BUILD_AVR_SIM=ON
           -DETL_AVR_MCU=${{ matrix.mcu }}
-
-      # The exception tests depend on a detection: they must not disappear silently
-      - name: Check that the exception tests are registered
-        if: matrix.mcu == 'atmega328p' && matrix.toolchain.exceptions
-        run: ctest --test-dir build-sim -N | grep -q etlstd-sim-abi_catch-full
 
       - name: Build target tests
         run: cmake --build build-sim

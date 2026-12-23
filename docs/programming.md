@@ -133,7 +133,7 @@ FUSES = {                        // ATtiny1616
 LOCKBITS = LB_NOLOCK_gc;         // 0xC5; any other value locks the device
 ```
 
-What the headers of the three pinned toolchains and the data sheets (DS40002204A, DS40002183B) say:
+What the headers of the toolchains pinned at the time (AVR GCC 14.2, 15.2 and 16.1) and the data sheets (DS40002204A, DS40002183B) say:
 
 - **Start from the `FUSE_<name>_DEFAULT` values** of the device header and change the fields you
   need. The two families disagree on the reserved bits of a fuse write: `1` on the ATtiny1616, `0` on

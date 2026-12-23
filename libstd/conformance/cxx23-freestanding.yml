@@ -2029,7 +2029,7 @@
         "test/avr/std/terminate_cases.cpp",
         "test/avr/std/static_registration_failure.cpp"
       ],
-      "notes": "Declared with its N4950 signature. On AVR, the runtime replaces the atexit of avr-libc and defines __cxa_atexit, and the profiles compile with -fuse-cxa-atexit: exit destroys the static objects and calls the atexit functions in the reverse order of the end of their construction and of their registration, also for a registration made during the dynamic initialization. Run on simulated ATmega328P and ATtiny84, in both profiles, with AVR GCC 14.2, 15.2 and 16.1. A static object whose registration finds no memory calls std::terminate. A function which exits by an exception calls std::terminate (full profile, AVR GCC 15.2 and 16.1). A translation unit compiled with -fno-use-cxa-atexit keeps the order of avr-libc for its static objects of namespace scope. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "notes": "Declared with its N4950 signature. On AVR, the runtime replaces the atexit of avr-libc and defines __cxa_atexit, and the profiles compile with -fuse-cxa-atexit: exit destroys the static objects and calls the atexit functions in the reverse order of the end of their construction and of their registration, also for a registration made during the dynamic initialization. Run on simulated ATmega328P and ATtiny84, in both profiles, with AVR GCC 16.1. A static object whose registration finds no memory calls std::terminate. A function which exits by an exception calls std::terminate (full profile, AVR GCC 16.1). A translation unit compiled with -fno-use-cxa-atexit keeps the order of avr-libc for its static objects of namespace scope. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstdlib.syn",
@@ -2081,7 +2081,7 @@
         "test/avr/std/quick_exit_handlers.cpp",
         "test/avr/std/terminate_cases.cpp"
       ],
-      "notes": "Run on simulated AVR (ATmega328P and ATtiny84): the at_quick_exit functions run in reverse order, then _Exit, without atexit functions or static destructors. A function which exits by an exception calls std::terminate (full profile, AVR GCC 15.2 and 16.1). On the host, the C library of the system provides it. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "notes": "Run on simulated AVR (ATmega328P and ATtiny84): the at_quick_exit functions run in reverse order, then _Exit, without atexit functions or static destructors. A function which exits by an exception calls std::terminate (full profile, AVR GCC 16.1). On the host, the C library of the system provides it. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "cstdlib.syn",
@@ -6217,13 +6217,12 @@
         "test/avr/std/new_failure.cpp",
         "test/avr/std/allocation.cpp"
       ],
-      "notes": "Checked against N4950. Host tests of the runtime (allocation forms, new-handler, failure, replacement by the program), and on simulated AVR: ATmega328P and ATtiny84 in the minimal profile with AVR GCC 14.2, 15.2 and 16.1, ATmega328P in the full profile with AVR GCC 15.2 and 16.1. A failing throwing form calls the new-handler until there is none, then throws bad_alloc; the nothrow forms return a null pointer. Minimal profile (-fno-exceptions): a failing throwing form calls std::terminate instead of throwing bad_alloc. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "notes": "Checked against N4950. Host tests of the runtime (allocation forms, new-handler, failure, replacement by the program), and on simulated AVR: ATmega328P and ATtiny84 in the minimal profile with AVR GCC 16.1, ATmega328P in the full profile with AVR GCC 16.1. A failing throwing form calls the new-handler until there is none, then throws bad_alloc; the nothrow forms return a null pointer. Minimal profile (-fno-exceptions): a failing throwing form calls std::terminate instead of throwing bad_alloc. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "new.syn; new.delete",
         "url": "https://raw.githubusercontent.com/cplusplus/draft/n4950/source/support.tex"
-      },
-      "minimum_avr_gcc": "15"
+      }
     },
     {
       "id": "fs.new.operator-new-array",
@@ -6251,13 +6250,12 @@
         "test/avr/std/new_failure.cpp",
         "test/avr/std/allocation.cpp"
       ],
-      "notes": "Checked against N4950. Host tests of the runtime (allocation forms, new-handler, failure, replacement by the program), and on simulated AVR: ATmega328P and ATtiny84 in the minimal profile with AVR GCC 14.2, 15.2 and 16.1, ATmega328P in the full profile with AVR GCC 15.2 and 16.1. A failing throwing form throws bad_alloc; the nothrow forms return a null pointer. Minimal profile (-fno-exceptions): a failing throwing form calls std::terminate instead of throwing bad_alloc. The length checks of a new-expression are those of the compiler (docs/avr-exceptions.md). No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "notes": "Checked against N4950. Host tests of the runtime (allocation forms, new-handler, failure, replacement by the program), and on simulated AVR: ATmega328P and ATtiny84 in the minimal profile with AVR GCC 16.1, ATmega328P in the full profile with AVR GCC 16.1. A failing throwing form throws bad_alloc; the nothrow forms return a null pointer. Minimal profile (-fno-exceptions): a failing throwing form calls std::terminate instead of throwing bad_alloc. The length checks of a new-expression are those of the compiler (docs/avr-exceptions.md). No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "new.syn; new.delete",
         "url": "https://raw.githubusercontent.com/cplusplus/draft/n4950/source/support.tex"
-      },
-      "minimum_avr_gcc": "15"
+      }
     },
     {
       "id": "fs.new.operator-delete",
@@ -6331,7 +6329,7 @@
         "test/libstd_headers/core/typeinfo.cpp",
         "test/libstd/abi_typeid.cpp"
       ],
-      "notes": "Checked against N4950. Host tests, and on simulated ATmega328P in the full profile against the RTTI of ETLStd (libstd/src/abi) with AVR GCC 14.2, 15.2 and 16.1. operator== is a constant expression on every target: where GCC does not fold the comparison of the addresses of two distinct objects (AVR, -fsanitize=undefined), the types are known to differ. typeid needs RTTI, which the minimal profile disables: the class is declared, and no object of it exists. No feature-test macro: the record covers the whole class; __cpp_lib_constexpr_typeinfo (202106), which is defined, only certifies its constexpr comparison.",
+      "notes": "Checked against N4950. Host tests, and on simulated ATmega328P in the full profile against the RTTI of ETLStd (libstd/src/abi) with AVR GCC 16.1. operator== is a constant expression on every target: where GCC does not fold the comparison of the addresses of two distinct objects (AVR, -fsanitize=undefined), the types are known to differ. typeid needs RTTI, which the minimal profile disables: the class is declared, and no object of it exists. No feature-test macro: the record covers the whole class; __cpp_lib_constexpr_typeinfo (202106), which is defined, only certifies its constexpr comparison.",
       "normative_reference": {
         "document": "N4950",
         "section": "typeinfo.syn",
@@ -6471,13 +6469,12 @@
         "test/libstd/abi_exception_ptr.cpp",
         "test/avr/std/terminate_cases.cpp"
       ],
-      "notes": "Checked against N4950. Host tests against the C++ runtime of the host, and on simulated ATmega328P in the full profile against the exception runtime of ETLStd (libstd/src/abi) with AVR GCC 15.2 and 16.1; the minimal profile is run on simulated ATmega328P and ATtiny84 with AVR GCC 14.2, 15.2 and 16.1. With AVR GCC 14, whose unwinder cannot work (docs/avr-exceptions.md), a throw calls std::terminate. Minimal profile (-fno-exceptions): never holds an exception, and rethrow_nested calls std::terminate. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "notes": "Checked against N4950. Host tests against the C++ runtime of the host, and on simulated ATmega328P in the full profile against the exception runtime of ETLStd (libstd/src/abi) with AVR GCC 16.1; the minimal profile is run on simulated ATmega328P and ATtiny84 with AVR GCC 16.1. Minimal profile (-fno-exceptions): never holds an exception, and rethrow_nested calls std::terminate. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "exception.syn; propagation; except.nested",
         "url": "https://raw.githubusercontent.com/cplusplus/draft/n4950/source/support.tex"
-      },
-      "minimum_avr_gcc": "15"
+      }
     },
     {
       "id": "fs.exception.terminate-handler",
@@ -6569,7 +6566,7 @@
         "test/avr/std/uncaught.cpp",
         "test/avr/std/noexcept_violation.cpp"
       ],
-      "notes": "Checked against N4950. Calls the current handler, and the panic hook of the platform if the handler returns or is null. Explicit calls are tested on the host and on simulated ATmega328P and ATtiny84 in both profiles (AVR GCC 14.2, 15.2 and 16.1). The calls made by exception handling are run on simulated ATmega328P in the full profile with AVR GCC 15.2 and 16.1: an exception without handler, a noexcept violation, a throw without exception to rethrow, an exception leaving a destructor during unwinding, rethrow_nested without nested exception, and an exception leaving an atexit or at_quick_exit function. AVR GCC does not enforce noexcept in a function without handler nor cleanup of its own (docs/avr-exceptions.md): a limit of the compiler, not of this function. With AVR GCC 14, whose unwinder cannot work, a throw calls std::terminate. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "notes": "Checked against N4950. Calls the current handler, and the panic hook of the platform if the handler returns or is null. Explicit calls are tested on the host and on simulated ATmega328P and ATtiny84 in both profiles (AVR GCC 16.1). The calls made by exception handling are run on simulated ATmega328P in the full profile with AVR GCC 16.1: an exception without handler, a noexcept violation, a throw without exception to rethrow, an exception leaving a destructor during unwinding, rethrow_nested without nested exception, and an exception leaving an atexit or at_quick_exit function. AVR GCC does not enforce noexcept in a function without handler nor cleanup of its own (docs/avr-exceptions.md): a limit of the compiler, not of this function. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "exception.syn; propagation; except.nested",
@@ -6599,13 +6596,12 @@
         "test/libstd/abi_exception_ptr.cpp",
         "test/avr/std/uncaught.cpp"
       ],
-      "notes": "Checked against N4950. Host tests against the C++ runtime of the host, and on simulated ATmega328P in the full profile against the exception runtime of ETLStd (libstd/src/abi) with AVR GCC 15.2 and 16.1; the minimal profile is run on simulated ATmega328P and ATtiny84 with AVR GCC 14.2, 15.2 and 16.1. With AVR GCC 14, whose unwinder cannot work (docs/avr-exceptions.md), a throw calls std::terminate. Minimal profile: no exception is ever in flight, and the result is 0.",
+      "notes": "Checked against N4950. Host tests against the C++ runtime of the host, and on simulated ATmega328P in the full profile against the exception runtime of ETLStd (libstd/src/abi) with AVR GCC 16.1; the minimal profile is run on simulated ATmega328P and ATtiny84 with AVR GCC 16.1. Minimal profile: no exception is ever in flight, and the result is 0.",
       "normative_reference": {
         "document": "N4950",
         "section": "exception.syn; propagation; except.nested",
         "url": "https://raw.githubusercontent.com/cplusplus/draft/n4950/source/support.tex"
-      },
-      "minimum_avr_gcc": "15"
+      }
     },
     {
       "id": "fs.exception.exception-ptr",
@@ -6626,13 +6622,12 @@
         "test/libstd_headers/core/exception.cpp",
         "test/libstd/abi_exception_ptr.cpp"
       ],
-      "notes": "Checked against N4950. Host tests against the C++ runtime of the host, and on simulated ATmega328P in the full profile against the exception runtime of ETLStd (libstd/src/abi) with AVR GCC 15.2 and 16.1; the minimal profile is run on simulated ATmega328P and ATtiny84 with AVR GCC 14.2, 15.2 and 16.1. With AVR GCC 14, whose unwinder cannot work (docs/avr-exceptions.md), a throw calls std::terminate. Minimal profile: no exception is ever in flight, so every exception_ptr is null. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "notes": "Checked against N4950. Host tests against the C++ runtime of the host, and on simulated ATmega328P in the full profile against the exception runtime of ETLStd (libstd/src/abi) with AVR GCC 16.1; the minimal profile is run on simulated ATmega328P and ATtiny84 with AVR GCC 16.1. Minimal profile: no exception is ever in flight, so every exception_ptr is null. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "exception.syn; propagation; except.nested",
         "url": "https://raw.githubusercontent.com/cplusplus/draft/n4950/source/support.tex"
-      },
-      "minimum_avr_gcc": "15"
+      }
     },
     {
       "id": "fs.exception.current-exception",
@@ -6654,13 +6649,12 @@
         "test/libstd/abi_exception_ptr.cpp",
         "test/avr/std/uncaught.cpp"
       ],
-      "notes": "Checked against N4950. Host tests against the C++ runtime of the host, and on simulated ATmega328P in the full profile against the exception runtime of ETLStd (libstd/src/abi) with AVR GCC 15.2 and 16.1; the minimal profile is run on simulated ATmega328P and ATtiny84 with AVR GCC 14.2, 15.2 and 16.1. With AVR GCC 14, whose unwinder cannot work (docs/avr-exceptions.md), a throw calls std::terminate. Minimal profile: no exception is ever in flight, so every exception_ptr is null. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "notes": "Checked against N4950. Host tests against the C++ runtime of the host, and on simulated ATmega328P in the full profile against the exception runtime of ETLStd (libstd/src/abi) with AVR GCC 16.1; the minimal profile is run on simulated ATmega328P and ATtiny84 with AVR GCC 16.1. Minimal profile: no exception is ever in flight, so every exception_ptr is null. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "exception.syn; propagation; except.nested",
         "url": "https://raw.githubusercontent.com/cplusplus/draft/n4950/source/support.tex"
-      },
-      "minimum_avr_gcc": "15"
+      }
     },
     {
       "id": "fs.exception.rethrow-exception",
@@ -6681,13 +6675,12 @@
         "test/libstd_headers/core/exception.cpp",
         "test/libstd/abi_exception_ptr.cpp"
       ],
-      "notes": "Checked against N4950. Host tests against the C++ runtime of the host, and on simulated ATmega328P in the full profile against the exception runtime of ETLStd (libstd/src/abi) with AVR GCC 15.2 and 16.1; the minimal profile is run on simulated ATmega328P and ATtiny84 with AVR GCC 14.2, 15.2 and 16.1. With AVR GCC 14, whose unwinder cannot work (docs/avr-exceptions.md), a throw calls std::terminate. Minimal profile: no exception is ever in flight, so every exception_ptr is null. The exception object is not copied; the unwinding state which a rethrow needs is allocated, and std::terminate is called when that fails. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "notes": "Checked against N4950. Host tests against the C++ runtime of the host, and on simulated ATmega328P in the full profile against the exception runtime of ETLStd (libstd/src/abi) with AVR GCC 16.1; the minimal profile is run on simulated ATmega328P and ATtiny84 with AVR GCC 16.1. Minimal profile: no exception is ever in flight, so every exception_ptr is null. The exception object is not copied; the unwinding state which a rethrow needs is allocated, and std::terminate is called when that fails. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "exception.syn; propagation; except.nested",
         "url": "https://raw.githubusercontent.com/cplusplus/draft/n4950/source/support.tex"
-      },
-      "minimum_avr_gcc": "15"
+      }
     },
     {
       "id": "fs.exception.make-exception-ptr",
@@ -6707,13 +6700,12 @@
         "test/libstd_headers/core/exception.cpp",
         "test/libstd/abi_exception_ptr.cpp"
       ],
-      "notes": "Checked against N4950. Host tests against the C++ runtime of the host, and on simulated ATmega328P in the full profile against the exception runtime of ETLStd (libstd/src/abi) with AVR GCC 15.2 and 16.1; the minimal profile is run on simulated ATmega328P and ATtiny84 with AVR GCC 14.2, 15.2 and 16.1. With AVR GCC 14, whose unwinder cannot work (docs/avr-exceptions.md), a throw calls std::terminate. Minimal profile (-fno-exceptions): returns a null exception_ptr, as the object cannot be copied into one. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "notes": "Checked against N4950. Host tests against the C++ runtime of the host, and on simulated ATmega328P in the full profile against the exception runtime of ETLStd (libstd/src/abi) with AVR GCC 16.1; the minimal profile is run on simulated ATmega328P and ATtiny84 with AVR GCC 16.1. Minimal profile (-fno-exceptions): returns a null exception_ptr, as the object cannot be copied into one. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "exception.syn; propagation; except.nested",
         "url": "https://raw.githubusercontent.com/cplusplus/draft/n4950/source/support.tex"
-      },
-      "minimum_avr_gcc": "15"
+      }
     },
     {
       "id": "fs.exception.throw-with-nested",
@@ -6733,13 +6725,12 @@
         "test/libstd_headers/core/exception.cpp",
         "test/libstd/abi_exception_ptr.cpp"
       ],
-      "notes": "Checked against N4950. Host tests against the C++ runtime of the host, and on simulated ATmega328P in the full profile against the exception runtime of ETLStd (libstd/src/abi) with AVR GCC 15.2 and 16.1; the minimal profile is run on simulated ATmega328P and ATtiny84 with AVR GCC 14.2, 15.2 and 16.1. With AVR GCC 14, whose unwinder cannot work (docs/avr-exceptions.md), a throw calls std::terminate. Minimal profile (-fno-exceptions): calls std::terminate. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "notes": "Checked against N4950. Host tests against the C++ runtime of the host, and on simulated ATmega328P in the full profile against the exception runtime of ETLStd (libstd/src/abi) with AVR GCC 16.1; the minimal profile is run on simulated ATmega328P and ATtiny84 with AVR GCC 16.1. Minimal profile (-fno-exceptions): calls std::terminate. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "exception.syn; propagation; except.nested",
         "url": "https://raw.githubusercontent.com/cplusplus/draft/n4950/source/support.tex"
-      },
-      "minimum_avr_gcc": "15"
+      }
     },
     {
       "id": "fs.exception.rethrow-if-nested",
@@ -6759,13 +6750,12 @@
         "test/libstd_headers/core/exception.cpp",
         "test/libstd/abi_exception_ptr.cpp"
       ],
-      "notes": "Checked against N4950. Host tests against the C++ runtime of the host, and on simulated ATmega328P in the full profile against the exception runtime of ETLStd (libstd/src/abi) with AVR GCC 15.2 and 16.1; the minimal profile is run on simulated ATmega328P and ATtiny84 with AVR GCC 14.2, 15.2 and 16.1. With AVR GCC 14, whose unwinder cannot work (docs/avr-exceptions.md), a throw calls std::terminate. Minimal profile (-fno-exceptions, -fno-rtti): only a nested_exception which is a base of the static type is seen, and it holds nothing to rethrow. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "notes": "Checked against N4950. Host tests against the C++ runtime of the host, and on simulated ATmega328P in the full profile against the exception runtime of ETLStd (libstd/src/abi) with AVR GCC 16.1; the minimal profile is run on simulated ATmega328P and ATtiny84 with AVR GCC 16.1. Minimal profile (-fno-exceptions, -fno-rtti): only a nested_exception which is a base of the static type is seen, and it holds nothing to rethrow. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "exception.syn; propagation; except.nested",
         "url": "https://raw.githubusercontent.com/cplusplus/draft/n4950/source/support.tex"
-      },
-      "minimum_avr_gcc": "15"
+      }
     },
     {
       "id": "fs.initializer-list.initializer-list",
@@ -12036,13 +12026,12 @@
       "test_paths": [
         "test/libstd/traits_categories.cpp"
       ],
-      "notes": "Complete where the compiler has __builtin_is_implicit_lifetime, the only way to answer for a class: GCC 16 and Clang 20, hence AVR GCC 16.1 among the supported toolchains. Tested on the host (GCC 16, Clang) and compiled for the 13 AVR devices in both profiles with AVR GCC 16.1. Not declared, with its feature-test macro undefined, by GCC 13 to 15, including AVR GCC 14.2 and 15.2: a requirement on the compiler recorded in libstd/toolchain.md.",
+      "notes": "Complete where the compiler has __builtin_is_implicit_lifetime, the only way to answer for a class: GCC 16 and Clang 20, hence every supported AVR GCC. Tested on the host (GCC 16, Clang) and compiled for the 13 AVR devices in both profiles with AVR GCC 16.1. Not declared, with its feature-test macro undefined, by the host GCC 13 to 15.",
       "normative_reference": {
         "document": "N4950",
         "section": "meta.type.synop",
         "url": "https://raw.githubusercontent.com/cplusplus/draft/n4950/source/meta.tex"
-      },
-      "minimum_avr_gcc": "16"
+      }
     },
     {
       "id": "fs.type-traits.is-implicit-lifetime-v",
@@ -12060,13 +12049,12 @@
       "test_paths": [
         "test/libstd/traits_categories.cpp"
       ],
-      "notes": "Complete where the compiler has __builtin_is_implicit_lifetime, the only way to answer for a class: GCC 16 and Clang 20, hence AVR GCC 16.1 among the supported toolchains. Tested on the host (GCC 16, Clang) and compiled for the 13 AVR devices in both profiles with AVR GCC 16.1. Not declared by GCC 13 to 15, including AVR GCC 14.2 and 15.2: a requirement on the compiler recorded in libstd/toolchain.md.",
+      "notes": "Complete where the compiler has __builtin_is_implicit_lifetime, the only way to answer for a class: GCC 16 and Clang 20, hence every supported AVR GCC. Tested on the host (GCC 16, Clang) and compiled for the 13 AVR devices in both profiles with AVR GCC 16.1. Not declared by the host GCC 13 to 15.",
       "normative_reference": {
         "document": "N4950",
         "section": "meta.type.synop",
         "url": "https://raw.githubusercontent.com/cplusplus/draft/n4950/source/meta.tex"
-      },
-      "minimum_avr_gcc": "16"
+      }
     },
     {
       "id": "fs.type-traits.has-virtual-destructor",
@@ -15997,13 +15985,12 @@
         "test/libstd/memory_facilities.cpp",
         "test/libstd/memory_lifetime.cpp"
       ],
-      "notes": "Complete N4950 contract, tested on the host and run on simulated ATmega328P and ATtiny84 in both profiles (AVR GCC 14.2, 15.2 and 16.1). No compiler offers a primitive which starts a lifetime: the storage goes through an empty inline assembler statement, which the optimizer must take for a write of any object. libstdc++ 16 implements these functions the same way. The mandate that T is an implicit-lifetime type is exact where the compiler has __builtin_is_implicit_lifetime (GCC 16, Clang 20); an older compiler accepts every implicit-lifetime type, and some classes which are not (libstd/toolchain.md).",
+      "notes": "Complete N4950 contract, tested on the host and run on simulated ATmega328P and ATtiny84 in both profiles (AVR GCC 16.1). No compiler offers a primitive which starts a lifetime: the storage goes through an empty inline assembler statement, which the optimizer must take for a write of any object. libstdc++ 16 implements these functions the same way. The mandate that T is an implicit-lifetime type is exact where the compiler has __builtin_is_implicit_lifetime (GCC 16, Clang 20); an older host compiler accepts every implicit-lifetime type, and some classes which are not.",
       "normative_reference": {
         "document": "N4950",
         "section": "memory.syn",
         "url": "https://raw.githubusercontent.com/cplusplus/draft/n4950/source/memory.tex"
-      },
-      "minimum_avr_gcc": "16"
+      }
     },
     {
       "id": "fs.memory.start-lifetime-as-array",
@@ -16023,7 +16010,7 @@
         "test/libstd/memory_facilities.cpp",
         "test/libstd/memory_lifetime.cpp"
       ],
-      "notes": "Complete N4950 contract, tested on the host and run on simulated ATmega328P and ATtiny84 in both profiles (AVR GCC 14.2, 15.2 and 16.1). No compiler offers a primitive which starts a lifetime: the storage goes through an empty inline assembler statement, which the optimizer must take for a write of any object. libstdc++ 16 implements these functions the same way.",
+      "notes": "Complete N4950 contract, tested on the host and run on simulated ATmega328P and ATtiny84 in both profiles (AVR GCC 16.1). No compiler offers a primitive which starts a lifetime: the storage goes through an empty inline assembler statement, which the optimizer must take for a write of any object. libstdc++ 16 implements these functions the same way.",
       "normative_reference": {
         "document": "N4950",
         "section": "memory.syn",
@@ -29386,7 +29373,7 @@
         "test/avr/std/atomic.cpp",
         "test/libstd/atomic_types.cpp"
       ],
-      "notes": "Checked against N4950: host tests (GCC and Clang), and run on simulated ATmega328P and ATtiny84 in both profiles with AVR GCC 14.2, 15.2 and 16.1. Padding bits take no part in the comparisons: GCC clears them with __builtin_clear_padding, on AVR as on the host. A host Clang without that builtin, such as Clang 18, compares the padding bits of class types (apart from those of the x87 long double): a limit of that test compiler, which does not target AVR. A cv-qualified value type is rejected.",
+      "notes": "Checked against N4950: host tests (GCC and Clang), and run on simulated ATmega328P and ATtiny84 in both profiles with AVR GCC 16.1. Padding bits take no part in the comparisons: GCC clears them with __builtin_clear_padding, on AVR as on the host. A host Clang without that builtin, such as Clang 18, compares the padding bits of class types (apart from those of the x87 long double): a limit of that test compiler, which does not target AVR. A cv-qualified value type is rejected.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -29433,7 +29420,7 @@
         "test/avr/std/atomic.cpp",
         "test/libstd/atomic_ref.cpp"
       ],
-      "notes": "Checked against N4950: host tests (GCC and Clang), and run on simulated ATmega328P and ATtiny84 in both profiles with AVR GCC 14.2, 15.2 and 16.1. Padding bits take no part in the comparisons: GCC clears them with __builtin_clear_padding, on AVR as on the host. A host Clang without that builtin, such as Clang 18, compares the padding bits of class types (apart from those of the x87 long double): a limit of that test compiler, which does not target AVR. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "notes": "Checked against N4950: host tests (GCC and Clang), and run on simulated ATmega328P and ATtiny84 in both profiles with AVR GCC 16.1. Padding bits take no part in the comparisons: GCC clears them with __builtin_clear_padding, on AVR as on the host. A host Clang without that builtin, such as Clang 18, compares the padding bits of class types (apart from those of the x87 long double): a limit of that test compiler, which does not target AVR. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -29940,7 +29927,7 @@
         "test/libstd/atomic_types.cpp",
         "test/libstd/atomic_ref.cpp"
       ],
-      "notes": "Checked against N4950: host tests (GCC and Clang), and run on simulated ATmega328P and ATtiny84 in both profiles with AVR GCC 14.2, 15.2 and 16.1. Padding bits take no part in the comparisons: GCC clears them with __builtin_clear_padding, on AVR as on the host. A host Clang without that builtin, such as Clang 18, compares the padding bits of class types (apart from those of the x87 long double): a limit of that test compiler, which does not target AVR. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "notes": "Checked against N4950: host tests (GCC and Clang), and run on simulated ATmega328P and ATtiny84 in both profiles with AVR GCC 16.1. Padding bits take no part in the comparisons: GCC clears them with __builtin_clear_padding, on AVR as on the host. A host Clang without that builtin, such as Clang 18, compares the padding bits of class types (apart from those of the x87 long double): a limit of that test compiler, which does not target AVR. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -29964,7 +29951,7 @@
         "test/libstd/atomic_types.cpp",
         "test/libstd/atomic_ref.cpp"
       ],
-      "notes": "Checked against N4950: host tests (GCC and Clang), and run on simulated ATmega328P and ATtiny84 in both profiles with AVR GCC 14.2, 15.2 and 16.1. Padding bits take no part in the comparisons: GCC clears them with __builtin_clear_padding, on AVR as on the host. A host Clang without that builtin, such as Clang 18, compares the padding bits of class types (apart from those of the x87 long double): a limit of that test compiler, which does not target AVR. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "notes": "Checked against N4950: host tests (GCC and Clang), and run on simulated ATmega328P and ATtiny84 in both profiles with AVR GCC 16.1. Padding bits take no part in the comparisons: GCC clears them with __builtin_clear_padding, on AVR as on the host. A host Clang without that builtin, such as Clang 18, compares the padding bits of class types (apart from those of the x87 long double): a limit of that test compiler, which does not target AVR. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -29988,7 +29975,7 @@
         "test/libstd/atomic_types.cpp",
         "test/libstd/atomic_ref.cpp"
       ],
-      "notes": "Checked against N4950: host tests (GCC and Clang), and run on simulated ATmega328P and ATtiny84 in both profiles with AVR GCC 14.2, 15.2 and 16.1. Padding bits take no part in the comparisons: GCC clears them with __builtin_clear_padding, on AVR as on the host. A host Clang without that builtin, such as Clang 18, compares the padding bits of class types (apart from those of the x87 long double): a limit of that test compiler, which does not target AVR. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "notes": "Checked against N4950: host tests (GCC and Clang), and run on simulated ATmega328P and ATtiny84 in both profiles with AVR GCC 16.1. Padding bits take no part in the comparisons: GCC clears them with __builtin_clear_padding, on AVR as on the host. A host Clang without that builtin, such as Clang 18, compares the padding bits of class types (apart from those of the x87 long double): a limit of that test compiler, which does not target AVR. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -30012,7 +29999,7 @@
         "test/libstd/atomic_types.cpp",
         "test/libstd/atomic_ref.cpp"
       ],
-      "notes": "Checked against N4950: host tests (GCC and Clang), and run on simulated ATmega328P and ATtiny84 in both profiles with AVR GCC 14.2, 15.2 and 16.1. Padding bits take no part in the comparisons: GCC clears them with __builtin_clear_padding, on AVR as on the host. A host Clang without that builtin, such as Clang 18, compares the padding bits of class types (apart from those of the x87 long double): a limit of that test compiler, which does not target AVR. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "notes": "Checked against N4950: host tests (GCC and Clang), and run on simulated ATmega328P and ATtiny84 in both profiles with AVR GCC 16.1. Padding bits take no part in the comparisons: GCC clears them with __builtin_clear_padding, on AVR as on the host. A host Clang without that builtin, such as Clang 18, compares the padding bits of class types (apart from those of the x87 long double): a limit of that test compiler, which does not target AVR. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -30249,7 +30236,7 @@
         "test/libstd/atomic_types.cpp",
         "test/libstd/atomic_ref.cpp"
       ],
-      "notes": "Checked against N4950: host tests (GCC and Clang), and run on simulated ATmega328P and ATtiny84 in both profiles with AVR GCC 14.2, 15.2 and 16.1. Padding bits take no part in the comparisons: GCC clears them with __builtin_clear_padding, on AVR as on the host. A host Clang without that builtin, such as Clang 18, compares the padding bits of class types (apart from those of the x87 long double): a limit of that test compiler, which does not target AVR. wait polls the value and notify does nothing: there is no scheduler, and on AVR only an interrupt handler can end a wait, as the target test does.",
+      "notes": "Checked against N4950: host tests (GCC and Clang), and run on simulated ATmega328P and ATtiny84 in both profiles with AVR GCC 16.1. Padding bits take no part in the comparisons: GCC clears them with __builtin_clear_padding, on AVR as on the host. A host Clang without that builtin, such as Clang 18, compares the padding bits of class types (apart from those of the x87 long double): a limit of that test compiler, which does not target AVR. wait polls the value and notify does nothing: there is no scheduler, and on AVR only an interrupt handler can end a wait, as the target test does.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -30276,7 +30263,7 @@
         "test/libstd/atomic_types.cpp",
         "test/libstd/atomic_ref.cpp"
       ],
-      "notes": "Checked against N4950: host tests (GCC and Clang), and run on simulated ATmega328P and ATtiny84 in both profiles with AVR GCC 14.2, 15.2 and 16.1. Padding bits take no part in the comparisons: GCC clears them with __builtin_clear_padding, on AVR as on the host. A host Clang without that builtin, such as Clang 18, compares the padding bits of class types (apart from those of the x87 long double): a limit of that test compiler, which does not target AVR. wait polls the value and notify does nothing: there is no scheduler, and on AVR only an interrupt handler can end a wait, as the target test does.",
+      "notes": "Checked against N4950: host tests (GCC and Clang), and run on simulated ATmega328P and ATtiny84 in both profiles with AVR GCC 16.1. Padding bits take no part in the comparisons: GCC clears them with __builtin_clear_padding, on AVR as on the host. A host Clang without that builtin, such as Clang 18, compares the padding bits of class types (apart from those of the x87 long double): a limit of that test compiler, which does not target AVR. wait polls the value and notify does nothing: there is no scheduler, and on AVR only an interrupt handler can end a wait, as the target test does.",
       "normative_reference": {
         "document": "N4950",
         "section": "atomics.syn",
@@ -31880,13 +31867,12 @@
         "test/libstd_headers/core/exception.cpp",
         "test/libstd/abi_exception_ptr.cpp"
       ],
-      "notes": "Checked against N4950. Host tests against the C++ runtime of the host, and on simulated ATmega328P in the full profile against the exception runtime of ETLStd (libstd/src/abi) with AVR GCC 15.2 and 16.1; the minimal profile is run on simulated ATmega328P and ATtiny84 with AVR GCC 14.2, 15.2 and 16.1. With AVR GCC 14, whose unwinder cannot work (docs/avr-exceptions.md), a throw calls std::terminate. Minimal profile: no exception is ever in flight, so every exception_ptr is null. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "notes": "Checked against N4950. Host tests against the C++ runtime of the host, and on simulated ATmega328P in the full profile against the exception runtime of ETLStd (libstd/src/abi) with AVR GCC 16.1; the minimal profile is run on simulated ATmega328P and ATtiny84 with AVR GCC 16.1. Minimal profile: no exception is ever in flight, so every exception_ptr is null. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "propagation; nullablepointer.requirements",
         "url": "https://raw.githubusercontent.com/cplusplus/draft/n4950/source/support.tex"
-      },
-      "minimum_avr_gcc": "15"
+      }
     },
     {
       "id": "fs.exception.swap-exception-ptr",
@@ -31907,13 +31893,12 @@
         "test/libstd_headers/core/exception.cpp",
         "test/libstd/abi_exception_ptr.cpp"
       ],
-      "notes": "Checked against N4950. Host tests against the C++ runtime of the host, and on simulated ATmega328P in the full profile against the exception runtime of ETLStd (libstd/src/abi) with AVR GCC 15.2 and 16.1; the minimal profile is run on simulated ATmega328P and ATtiny84 with AVR GCC 14.2, 15.2 and 16.1. With AVR GCC 14, whose unwinder cannot work (docs/avr-exceptions.md), a throw calls std::terminate. Minimal profile: no exception is ever in flight, so every exception_ptr is null. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
+      "notes": "Checked against N4950. Host tests against the C++ runtime of the host, and on simulated ATmega328P in the full profile against the exception runtime of ETLStd (libstd/src/abi) with AVR GCC 16.1; the minimal profile is run on simulated ATmega328P and ATtiny84 with AVR GCC 16.1. Minimal profile: no exception is ever in flight, so every exception_ptr is null. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract.",
       "normative_reference": {
         "document": "N4950",
         "section": "propagation; nullablepointer.requirements",
         "url": "https://raw.githubusercontent.com/cplusplus/draft/n4950/source/support.tex"
-      },
-      "minimum_avr_gcc": "15"
+      }
     },
     {
       "id": "fs.atomic.atomic-of-floating-point-end",
@@ -32119,7 +32104,7 @@
         "test/libstd/memory.cpp",
         "test/avr/std/ownership.cpp"
       ],
-      "notes": "ETL extension beyond the N4950 freestanding subset. Checked against N4950, tested on the host; compiled for AVR, and run on simulated ATmega328P and ATtiny84 (failures and rollbacks: full profile, ATmega328P, AVR GCC 15.2 and 16.1). Both forms, constexpr, and the deleted bounded array form.",
+      "notes": "ETL extension beyond the N4950 freestanding subset. Checked against N4950, tested on the host; compiled for AVR, and run on simulated ATmega328P and ATtiny84 (failures and rollbacks: full profile, ATmega328P, AVR GCC 16.1). Both forms, constexpr, and the deleted bounded array form.",
       "normative_reference": {
         "document": "ETL extension",
         "section": "unique.ptr.create",
@@ -32499,7 +32484,7 @@
         "test/libstd_headers/vector_availability.cpp",
         "test/avr/std/ownership.cpp"
       ],
-      "notes": "ETL extension beyond the N4950 freestanding subset. Checked against N4950, tested on the host; compiled for AVR, and run on simulated ATmega328P and ATtiny84 (failures and rollbacks: full profile, ATmega328P, AVR GCC 15.2 and 16.1). Class, comparisons, swap, erase, erase_if and deduction guides. max_size() keeps sizes in bytes within difference_type. The vector<bool> specialization is declared and not defined (rejected); std::pmr is absent.",
+      "notes": "ETL extension beyond the N4950 freestanding subset. Checked against N4950, tested on the host; compiled for AVR, and run on simulated ATmega328P and ATtiny84 (failures and rollbacks: full profile, ATmega328P, AVR GCC 16.1). Class, comparisons, swap, erase, erase_if and deduction guides. max_size() keeps sizes in bytes within difference_type. The vector<bool> specialization is declared and not defined (rejected); std::pmr is absent.",
       "normative_reference": {
         "document": "ETL extension",
         "section": "vector.syn",
@@ -32539,7 +32524,7 @@
         "test/libstd/string_target.cpp",
         "test/libstd/string_target_failures.cpp"
       ],
-      "notes": "ETL extension beyond the N4950 freestanding subset. Full profile (allocates). Every member and non-member overload of [basic.string], [string.nonmembers], [string.erasure], the literals and the hash is tested: its type and noexcept in a synopsis suite, its behavior in constant evaluation for the five character types (also by avr-g++, with a 16-bit size_t) and at run time on the host, with out_of_range, length_error, an allocation which fails at each step, every combination of the propagation traits, and an allocator with a class-type pointer. Representative paths, and the failures with AVR GCC 15.2 and 16.1, run on simulated ATmega328P. No small-string optimization. Stream operators, getline and pmr::basic_string are recorded apart as deliberately absent. No feature-test macro: N4950 defines no dedicated macro for this entry.",
+      "notes": "ETL extension beyond the N4950 freestanding subset. Full profile (allocates). Every member and non-member overload of [basic.string], [string.nonmembers], [string.erasure], the literals and the hash is tested: its type and noexcept in a synopsis suite, its behavior in constant evaluation for the five character types (also by avr-g++, with a 16-bit size_t) and at run time on the host, with out_of_range, length_error, an allocation which fails at each step, every combination of the propagation traits, and an allocator with a class-type pointer. Representative paths, and the failures with AVR GCC 16.1, run on simulated ATmega328P. No small-string optimization. Stream operators, getline and pmr::basic_string are recorded apart as deliberately absent. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "ETL extension",
         "section": "string.syn",
@@ -32878,7 +32863,7 @@
         "test/libstd/allocator_propagation.cpp",
         "test/avr/std/ownership.cpp"
       ],
-      "notes": "ETL extension beyond the N4950 freestanding subset. Checked against N4950, tested on the host; compiled for AVR, and run on simulated ATmega328P and ATtiny84 (failures and rollbacks: full profile, ATmega328P, AVR GCC 15.2 and 16.1). Class and deduction guides. Counts use __atomic builtins, on AVR an SREG/cli critical section; an overflow calls std::terminate; no lock freedom is claimed. atomic<shared_ptr>, the deprecated atomic access functions and the stream inserter (no <ostream>) are not provided.",
+      "notes": "ETL extension beyond the N4950 freestanding subset. Checked against N4950, tested on the host; compiled for AVR, and run on simulated ATmega328P and ATtiny84 (failures and rollbacks: full profile, ATmega328P, AVR GCC 16.1). Class and deduction guides. Counts use __atomic builtins, on AVR an SREG/cli critical section; an overflow calls std::terminate; no lock freedom is claimed. atomic<shared_ptr>, the deprecated atomic access functions and the stream inserter (no <ostream>) are not provided.",
       "normative_reference": {
         "document": "ETL extension",
         "section": "util.smartptr.shared",
@@ -32915,7 +32900,7 @@
         "test/libstd/shared_ptr_threads.cpp",
         "test/avr/std/ownership.cpp"
       ],
-      "notes": "ETL extension beyond the N4950 freestanding subset. Checked against N4950, tested on the host; compiled for AVR, and run on simulated ATmega328P and ATtiny84 (failures and rollbacks: full profile, ATmega328P, AVR GCC 15.2 and 16.1). Class, deduction guide and swap.",
+      "notes": "ETL extension beyond the N4950 freestanding subset. Checked against N4950, tested on the host; compiled for AVR, and run on simulated ATmega328P and ATtiny84 (failures and rollbacks: full profile, ATmega328P, AVR GCC 16.1). Class, deduction guide and swap.",
       "normative_reference": {
         "document": "ETL extension",
         "section": "util.smartptr.weak",
@@ -32941,7 +32926,7 @@
         "test/libstd_headers/vector_availability.cpp",
         "test/avr/std/ownership.cpp"
       ],
-      "notes": "ETL extension beyond the N4950 freestanding subset. Checked against N4950, tested on the host; compiled for AVR, and run on simulated ATmega328P and ATtiny84 (failures and rollbacks: full profile, ATmega328P, AVR GCC 15.2 and 16.1). Initialized only when no live owner exists; ambiguous and inaccessible bases are ignored.",
+      "notes": "ETL extension beyond the N4950 freestanding subset. Checked against N4950, tested on the host; compiled for AVR, and run on simulated ATmega328P and ATtiny84 (failures and rollbacks: full profile, ATmega328P, AVR GCC 16.1). Initialized only when no live owner exists; ambiguous and inaccessible bases are ignored.",
       "normative_reference": {
         "document": "ETL extension",
         "section": "util.smartptr.enab",
@@ -32963,7 +32948,7 @@
         "test/libstd/weak_ptr.cpp",
         "test/avr/std/ownership.cpp"
       ],
-      "notes": "ETL extension beyond the N4950 freestanding subset. Checked against N4950, tested on the host; compiled for AVR, and run on simulated ATmega328P and ATtiny84 (failures and rollbacks: full profile, ATmega328P, AVR GCC 15.2 and 16.1). Complete N4950 overload set of this entry. No feature-test macro: N4950 defines none for this entry.",
+      "notes": "ETL extension beyond the N4950 freestanding subset. Checked against N4950, tested on the host; compiled for AVR, and run on simulated ATmega328P and ATtiny84 (failures and rollbacks: full profile, ATmega328P, AVR GCC 16.1). Complete N4950 overload set of this entry. No feature-test macro: N4950 defines none for this entry.",
       "normative_reference": {
         "document": "ETL extension",
         "section": "util.smartptr.weak.bad",
@@ -33012,7 +32997,7 @@
         "test/libstd_headers/vector_availability.cpp",
         "test/avr/std/ownership.cpp"
       ],
-      "notes": "ETL extension beyond the N4950 freestanding subset. Checked against N4950, tested on the host; compiled for AVR, and run on simulated ATmega328P and ATtiny84 (failures and rollbacks: full profile, ATmega328P, AVR GCC 15.2 and 16.1). Complete N4950 overload set of this entry.",
+      "notes": "ETL extension beyond the N4950 freestanding subset. Checked against N4950, tested on the host; compiled for AVR, and run on simulated ATmega328P and ATtiny84 (failures and rollbacks: full profile, ATmega328P, AVR GCC 16.1). Complete N4950 overload set of this entry.",
       "normative_reference": {
         "document": "ETL extension",
         "section": "util.smartptr.shared.create",
@@ -33151,7 +33136,7 @@
         "test/libstd/shared_ptr.cpp",
         "test/avr/std/ownership.cpp"
       ],
-      "notes": "ETL extension beyond the N4950 freestanding subset. Checked against N4950, tested on the host; compiled for AVR, and run on simulated ATmega328P and ATtiny84 (failures and rollbacks: full profile, ATmega328P, AVR GCC 15.2 and 16.1). Complete N4950 overload set of this entry. No feature-test macro: N4950 defines none for this entry.",
+      "notes": "ETL extension beyond the N4950 freestanding subset. Checked against N4950, tested on the host; compiled for AVR, and run on simulated ATmega328P and ATtiny84 (failures and rollbacks: full profile, ATmega328P, AVR GCC 16.1). Complete N4950 overload set of this entry. No feature-test macro: N4950 defines none for this entry.",
       "normative_reference": {
         "document": "ETL extension",
         "section": "util.smartptr.shared.cast",

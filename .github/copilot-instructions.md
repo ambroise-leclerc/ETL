@@ -14,7 +14,7 @@
 - AVR smoke builds use the dedicated toolchain file:
   - `cmake -S . -B build-avr -DCMAKE_TOOLCHAIN_FILE=cmake/avr-gcc-toolchain.cmake -DETL_BUILD_HOST_TESTS=OFF -DETL_BUILD_AVR_SMOKE=ON -DETL_AVR_MCU=atmega328p -DETL_AVR_F_CPU=16000000UL`
   - `cmake --build build-avr`
-- The repository targets **C++23 everywhere** and is also validated in **C++26** (`-DETL_CXX_STANDARD=26`). Current documented floors are **CMake 3.25+**, **host GCC 13+ / Clang 18+**, and **AVR GCC 14.2+** for the AVR smoke path.
+- The repository targets **C++23 everywhere** and is also validated in **C++26** (`-DETL_CXX_STANDARD=26`). Current documented floors are **CMake 3.25+**, **host GCC 13+ / Clang 18+**, and **AVR GCC 16.1+** for the AVR builds.
 - CI is GitHub Actions in `.github/workflows/ci.yml`: host matrix, sanitizers, clang-tidy, coverage and AVR builds.
 - `CMakePresets.json` provides `host`, `host-cxx26`, `host-sanitize`, `host-coverage`, `avr` and `avr-cxx26`.
 - Static analysis is `clang-tidy` with `.clang-tidy` (gated in CI). Formatting is controlled by `.clang-format`.

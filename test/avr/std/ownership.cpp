@@ -126,7 +126,7 @@ TEST_CASE("the forms of shared ownership") {
 }
 
 // The failures, where the program can throw: the containers and the control blocks are left as they were
-#if defined(ETL_SIM_EXCEPTIONS) || (defined(__cpp_exceptions) && !defined(__AVR__))
+#if defined(__cpp_exceptions)
 #include <new>
 #include <stdexcept>
 

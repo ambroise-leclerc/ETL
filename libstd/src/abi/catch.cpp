@@ -41,7 +41,7 @@ extern "C" void __cxa_end_catch() {
 
 extern "C" void __cxa_rethrow() {
     ExceptionHeader *const header = globals.caught;
-    if (header != nullptr && __etl::abi::unwinder_usable) {
+    if (header != nullptr) {
         header->handlers = -header->handlers;
         ++globals.uncaught;
         _Unwind_SjLj_Resume_or_Rethrow(&header->unwind);

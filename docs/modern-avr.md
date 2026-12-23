@@ -5,7 +5,9 @@ was done since. Pilot devices: **ATtiny1616** (tinyAVR 1-series) and **AVR128DA4
 
 **Status (2026-12-22): phases 0 to 2 of the [plan](#phased-plan) are implemented.** ETL describes both
 pilots and provides their GPIO and fixed delays; both ETLStd profiles build and link for them with the
-three pinned toolchains; the instructions of the pin and port operations are checked in CI. No
+three toolchains pinned at that date (AVR GCC 14.2, 15.2 and 16.1); the instructions of the pin and port
+operations are checked in CI. Since #216 the supported floor is AVR GCC 16.1 and CI uses that toolchain only: what
+this study checked with the two older ones is not checked any more. No
 program for these devices was ever run, on hardware or on a simulator: see
 [What is verified](#what-is-verified). Nothing else is implemented: no port interrupt handling, UART,
 timer, ADC, SPI, `PORTMUX`, `EVSYS` or `CCL`.

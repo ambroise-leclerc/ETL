@@ -24,11 +24,11 @@ FIELDS = {'id', 'header', 'entity', 'status', 'profile', 'feature_test_macro',
 BASELINE_URL = 'https://raw.githubusercontent.com/cplusplus/draft/n4950/source/lib-intro.tex'
 PAPER_URL = 'https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2022/p1642r11.html'
 # The oldest AVR GCC of tools/avr_toolchains.json: the compiler a release is measured against
-AVR_GCC_FLOOR = '14.2'
+AVR_GCC_FLOOR = '16.1'
 
 
 def version(text):
-    """'16' or '16.1' as a comparable tuple."""
+    """'17' or '17.1' as a comparable tuple."""
     return tuple(int(part) for part in text.split('.')) + (0,) * (2 - len(text.split('.')))
 
 
@@ -137,7 +137,7 @@ def validate(data, root):
             if 'minimum_avr_gcc' in optional:
                 minimum = item['minimum_avr_gcc']
                 if check(isinstance(minimum, str) and re.fullmatch(r'[1-9][0-9]*(?:\.[0-9]+)?', minimum) is not None,
-                         label, 'minimum_avr_gcc must be a version such as "16" or "16.1"'):
+                         label, 'minimum_avr_gcc must be a version such as "17" or "17.1"'):
                     check(version(minimum) > version(AVR_GCC_FLOOR), label,
                           f'minimum_avr_gcc must be above the supported floor {AVR_GCC_FLOOR}: omit it otherwise')
             if 'api_matrix' in optional:
