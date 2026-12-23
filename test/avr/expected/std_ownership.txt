@@ -1,4 +1,6 @@
 [ok] vector
 [ok] shared ownership
-2 test cases, 11 checks, 0 failed
+[ok] a vector which grows keeps its elements
+[ok] the forms of shared ownership
+4 test cases, 36 checks, 0 failed
 PASS

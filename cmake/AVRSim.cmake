@@ -95,6 +95,8 @@ endif()
 
 # ETLStd scenarios (test/avr/std), linked to one profile only: etlstd-sim-<scenario>-<profile>
 set(per_profile_outputs new_failure support_exception support_typeinfo)
+# Scenarios with checks which throw, and only run where exceptions work: std_<scenario>_exceptions.txt there
+set(exception_outputs ownership)
 function(etl_add_etlstd_sim_test scenario profile)
     if (profile STREQUAL "minimal")
         set(library ETL::StdMinimal)
@@ -122,6 +124,9 @@ function(etl_add_etlstd_sim_test scenario profile)
     endif()
     if (profile STREQUAL "full" AND exceptions_usable)
         target_compile_definitions(${target} PRIVATE ETL_SIM_EXCEPTIONS)
+        if (scenario IN_LIST exception_outputs)
+            set(expected std_${scenario}_exceptions)
+        endif()
     elseif (profile STREQUAL "full")
         # As a library, to follow the inherited -T profile.ld: ld rejects the reverse order
         target_link_libraries(${target} PRIVATE "-Wl,-T,${ETL_SIM_LINKER_SCRIPT}")
