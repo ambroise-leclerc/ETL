@@ -10,25 +10,55 @@ from pathlib import Path
 
 from check_avr_matrix import PROFILES, ROOT, check_artifacts, devices
 
+MANIFESTS = ('tools/avr_matrix.json', 'tools/avrxt_devices.json', 'include/etl/ioports.h', 'README.md')
+
 
 class MatrixChecks(unittest.TestCase):
     def test_supported_devices_and_both_profiles(self):
         """The emitted CI entries cover the complete documented device/profile product."""
         rows = devices()
-        self.assertEqual(len(rows), 13)
+        self.assertEqual(len(rows), 15)
         expected = {(row['mcu'], row['f_cpu'], profile) for row in rows for profile in PROFILES}
         result = subprocess.run([sys.executable, str(ROOT / 'tools/check_avr_matrix.py'), '--github'],
                                 check=True, capture_output=True, text=True)
         matrix = json.loads(result.stdout)['include']
         actual = {(row['mcu'], row['f_cpu'], row['profile']) for row in matrix}
-        self.assertEqual(len(matrix), 26)
+        self.assertEqual(len(matrix), 30)
         self.assertEqual(actual, expected)
+        families = {row['mcu']: row['family'] for row in matrix}
+        self.assertEqual({mcu for mcu, family in families.items() if family == 'avrxt'}, {'attiny1616', 'avr128da48'})
+        self.assertEqual(families['atmega328p'], 'classic')
+
+    def test_regression_targets_are_classic(self):
+        """The Timer0 / USART regression programs are never selected for a device with PORT / VPORT registers."""
+        result = subprocess.run([sys.executable, str(ROOT / 'tools/check_avr_matrix.py'), '--github-regression'],
+                                check=True, capture_output=True, text=True)
+        self.assertEqual([row['mcu'] for row in json.loads(result.stdout)], ['atmega328p', 'attiny84'])
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            for name in MANIFESTS:
+                destination = root / name
+                destination.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(ROOT / name, destination)
+            path = root / 'tools/avr_matrix.json'
+            rows = json.loads(path.read_text())
+            devices(root)
+            for change in (dict(timer0_vectors='3 4'), dict(family='xmega'), dict(family='classic')):
+                path.write_text(json.dumps([dict(row, **change) if row['mcu'] == 'attiny1616' else row for row in rows]))
+                with self.assertRaises(ValueError):
+                    devices(root)
+            # A device with PORT / VPORT registers needs its description, with the same clock
+            for bad in ([{key: value for key, value in row.items() if key != 'family'} for row in rows],
+                        [dict(row, f_cpu='20000000UL') if row['mcu'] == 'avr128da48' else row for row in rows]):
+                path.write_text(json.dumps(bad))
+                with self.assertRaisesRegex(ValueError, 'avrxt_devices.json|README'):
+                    devices(root)
 
     def test_drift(self):
         """Missing/duplicate devices, clock drift and documentation drift must fail."""
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
-            for name in ('tools/avr_matrix.json', 'include/etl/ioports.h', 'README.md'):
+            for name in MANIFESTS:
                 destination = root / name
                 destination.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(ROOT / name, destination)
@@ -42,6 +72,11 @@ class MatrixChecks(unittest.TestCase):
             path.write_text(original)
             readme = root / 'README.md'
             readme.write_text(readme.read_text().replace('| `attiny84`', '| `attiny85`'))
+            with self.assertRaisesRegex(ValueError, 'README'):
+                devices(root)
+            # The support level of a row is part of the table
+            readme.write_text((ROOT / 'README.md').read_text().replace(
+                '| `avr128da48` | `4000000UL` | GPIO and delays only', '| `avr128da48` | `4000000UL` | classic AVR'))
             with self.assertRaisesRegex(ValueError, 'README'):
                 devices(root)
 

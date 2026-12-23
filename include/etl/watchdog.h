@@ -36,6 +36,10 @@
 
 #include <avr/wdt.h>  // Watchdog timer handling
 
+// The timeouts below are those of the WDTCSR prescaler. The watchdog of the tinyAVR 0/1/2 and AVR Dx/Ex has other
+// periods, and wdt_enable() other arguments: ETL provides nothing for them yet.
+#if !defined(__AVR_XMEGA__)
+
 namespace etl {
 
 template<uint16_t TIMEOUT_MS>
@@ -60,5 +64,6 @@ class Watchdog {
   
 } // namespace etl  
 
+#endif // !defined(__AVR_XMEGA__)
 
 #endif // ETL_WATCHDOG_H_

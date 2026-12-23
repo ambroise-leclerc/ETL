@@ -7,6 +7,11 @@
 #include <avr/interrupt.h>
 #include <charconv>
 
+// The AVR Dx headers name the general purpose register GPR_GPR0
+#if !defined(GPIOR0) && defined(GPR_GPR0)
+#define GPIOR0 GPR_GPR0
+#endif
+
 namespace {
 
 constexpr bool conversions() {

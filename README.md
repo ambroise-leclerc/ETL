@@ -444,8 +444,10 @@ Supported AVR devices
 The CI profile matrix is generated from `tools/avr_matrix.json`. Both profiles compile and link
 for every device below; `python3 tools/check_avr_matrix.py` checks this table against the matrix
 and ETL's device dispatcher. These are compile/link checks, without simulator execution.
+The last column gives the support level: the two devices which are not classic AVR are described
+[below](#tinyavr-and-avr-dx-gpio-only).
 
-`ETL_BUILD_AVR_SMOKE=ON` accepts only the 13 modeled devices in this table; selecting an unlisted
+`ETL_BUILD_AVR_SMOKE=ON` accepts only the 15 modeled devices in this table; selecting an unlisted
 MCU (for example `atmega2560`) now fails at configuration time, even with an explicit clock.
 The matrix's default `F_CPU` is recomputed on every configure and is not cached. An explicit
 `-DETL_AVR_F_CPU=...` remains a persistent user override.
@@ -457,8 +459,11 @@ Migration notes for existing build and install directories:
   including after changing MCU. Its origin cannot be distinguished from an intentional user
   setting. Run `cmake -S . -B <build> -UETL_AVR_F_CPU` to resume MCU-derived defaults, or pass
   `-DETL_AVR_F_CPU=...` to select the intended clock explicitly.
-- **Supported devices:** smoke configurations now reject MCUs outside the 13 modeled devices,
+- **Supported devices:** smoke configurations now reject MCUs outside the 15 modeled devices,
   including with an explicit clock. This is a configuration-time compatibility break.
+- **Unknown AVR devices:** `<etl/ioports.h>` and `<etl/gpio.h>` used to select the Mock implementation
+  for an AVR device which ETL does not describe. They now stop with an `#error`. Host builds still get
+  the Mock.
 - **Install prefixes:** use a separate ETLStd prefix for each GCC multilib; installing a second
   multilib into the same prefix replaces its exported package selection.
 
@@ -466,21 +471,78 @@ Artifact checks (`--artifacts DIR [--profile minimal|full]`) inspect outputs wit
 manifest, README or device dispatcher. Matrix/documentation drift is checked separately by CI
 and CTest. Artifact checking and matrix-output options are mutually exclusive.
 
-| Device | F_CPU |
-| --- | --- |
-| `atmega32u4` | `8000000UL` |
-| `atmega48a` | `8000000UL` |
-| `atmega48pa` | `8000000UL` |
-| `atmega88a` | `8000000UL` |
-| `atmega88pa` | `8000000UL` |
-| `atmega168a` | `8000000UL` |
-| `atmega168p` | `8000000UL` |
-| `atmega168pa` | `8000000UL` |
-| `atmega328` | `8000000UL` |
-| `atmega328p` | `16000000UL` |
-| `atmega644a` | `8000000UL` |
-| `atmega644p` | `8000000UL` |
-| `attiny84` | `8000000UL` |
+| Device | F_CPU | Support |
+| --- | --- | --- |
+| `atmega32u4` | `8000000UL` | classic AVR |
+| `atmega48a` | `8000000UL` | classic AVR |
+| `atmega48pa` | `8000000UL` | classic AVR |
+| `atmega88a` | `8000000UL` | classic AVR |
+| `atmega88pa` | `8000000UL` | classic AVR |
+| `atmega168a` | `8000000UL` | classic AVR |
+| `atmega168p` | `8000000UL` | classic AVR |
+| `atmega168pa` | `8000000UL` | classic AVR |
+| `atmega328` | `8000000UL` | classic AVR |
+| `atmega328p` | `16000000UL` | classic AVR |
+| `atmega644a` | `8000000UL` | classic AVR |
+| `atmega644p` | `8000000UL` | classic AVR |
+| `attiny84` | `8000000UL` | classic AVR |
+| `attiny1616` | `3333333UL` | GPIO and delays only, compiled but never run |
+| `avr128da48` | `4000000UL` | GPIO and delays only, compiled but never run |
+
+tinyAVR and AVR Dx: GPIO only
+-----------------------------
+
+The ATtiny1616 (tinyAVR 1-series) and the AVR128DA48 (AVR DA) are the first two devices of the families
+with `PORTx` / `VPORTx` registers. Their support level is deliberately stated narrowly:
+
+- **Provided:** `etl::Device` (memory sizes, `McuFrequency`, `delayTicks`, `enableInterrupts`),
+  `etl::delayMicroseconds`, and the `PortX` / `PinXn` classes of the pins of the package, with the
+  members of the classic devices. `etl::Interrupt` attaches a handler to a vector number
+  (`etl::InterruptVector<PORTA_PORT_vect_num>`).
+- **Checked:** every header compiles and both ETLStd profiles link, with the three toolchains of the
+  CI; the pin and port operations are tested on the host against a model of the registers written
+  from the data sheets; the instructions of the GPIO operations are checked in the object code
+  (`sbi` / `cbi` for one pin, one `sts` for several bits of a port).
+- **Not done: no program for these devices was run, on a simulator or on hardware.** The CI simulator
+  does not know them.
+- **Not provided:** UART, timers, ADC, SPI, pin change and port interrupt handling, watchdog,
+  `PORTMUX`, event system, custom logic. Their headers compile and declare nothing for these devices.
+
+`F_CPU` must be the frequency the program runs at: ETL does not configure the clock controller. The
+values of the table are those of the data sheets for a device after reset (20 MHz divided by 6, and
+4 MHz).
+
+```cpp
+#include <etl.h>
+#include <etl/delay.h>
+
+using Led = etl::PinB0;
+using Button = etl::PinA1;
+
+int main() {
+    Led::setOutput();                       // sbi
+    Button::enablePullUp();                 // PINnCTRL: not the output value, as on a classic AVR
+    etl::PortC::setBits(0b0101);            // one write to OUTSET, nothing read
+    for (;;) {
+        Led::set(!Button::test());
+        etl::delayMicroseconds<1000>();
+    }
+}
+```
+
+Differences with the classic devices, in the same API:
+
+- `PortX::setBits`, `clearBits`, `toggleBits`, `setOutput(mask)` and `setInput(mask)` are single writes
+  to a set, clear or toggle register. `changeBits(mask, value)` reads the output once and toggles the
+  bits which differ; the bits of `value` outside `mask` are ignored.
+- Pull-up, inversion and input sense are members of the pin (`enablePullUp`, `enableInversion`,
+  `setInputSense(etl::InputSense::FallingEdge)`...), which read and write its `PINnCTRL` register.
+- A pin which is an input only (PF6 of the AVR128DA48) has no `set`, `clear`, `toggle` or `setOutput`.
+- The device headers are generated: `tools/avrxt_devices.json` is the hand-written description,
+  `python3 tools/generate_avrxt_headers.py` writes `ETLDevice_*.h`, `gpio_*.h` and `ioports_*.h`, and a
+  test fails when they are out of date.
+
+[docs/modern-avr.md](docs/modern-avr.md) holds the study, what was verified and how, and what remains.
 
 Using ETL in your own AVR project
 =================================
@@ -499,10 +561,10 @@ Peripheral headers
 | Header | Content |
 | --- | --- |
 | `<etl/gpio.h>` | `PortN` and `PinXn` classes |
-| `<etl/timers.h>` | `TimerN` classes and their interrupt vectors (AVR) |
-| `<etl/spi.h>` | `SpiSpcr`, `SpiSpdr`, `SpiSpsr` (AVR, except the ATtiny84) |
+| `<etl/timers.h>` | `TimerN` classes and their interrupt vectors (classic AVR) |
+| `<etl/spi.h>` | `SpiSpcr`, `SpiSpdr`, `SpiSpsr` (classic AVR, except the ATtiny84) |
 | `<etl/pin_change.h>` | `PinChangeControlRegister`, and `PinChangeIRQn` on the devices where ETL provides them |
-| `<etl/uart.h>` | `FrameFormat`, UART pin traits (AVR and Mock), `Uart0` / `Uart1` on the devices where ETL provides them |
+| `<etl/uart.h>` | `FrameFormat`, UART pin traits (classic AVR and Mock), `Uart0` / `Uart1` on the devices where ETL provides them |
 
 A header is empty on a target where ETL provides nothing for its function. Interrupt handlers are attached with `<etl/interrupt.h>`.
 
@@ -661,8 +723,8 @@ avrdude -c <programmer> -p <mcu> -U flash:w:build-avr/etl_avr_smoke.hex:i
 fuses and lock bits kept in the ELF, traceability, debugging, and the `flash` / `verify` / `production`
 CMake targets of [cmake/AVRProgramming.cmake](cmake/AVRProgramming.cmake).
 
-Modern AVR devices (tinyAVR 0/1/2, AVR Dx/Ex) are not supported yet:
-[docs/modern-avr.md](docs/modern-avr.md) studies how they could be.
+Modern AVR devices (tinyAVR 0/1/2, AVR Dx/Ex): two pilots have [GPIO only](#tinyavr-and-avr-dx-gpio-only);
+[docs/modern-avr.md](docs/modern-avr.md) holds the study and the remaining work.
 
 There is no network support yet: [docs/network.md](docs/network.md) scopes an ENC28J60 driver, a minimal
 IPv6 stack and an AVR profile of stdnet ([#153](https://github.com/ambroise-leclerc/ETL/issues/153)).
