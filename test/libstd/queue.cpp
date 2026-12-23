@@ -187,10 +187,15 @@ struct Box {
     constexpr Box() = default;
     explicit Box(const Tag &) : tagged(true) {}
     Box(const Box &other, const Tag &) : Box(other) { tagged = true; }
+    Box(Box &&other, const Tag &) : Box(other) {
+        tagged = true;
+        other.count = 0; // moved from
+    }
     template <typename It> Box(It first, It last) {
         for (; first != last; ++first)
             push_back(*first);
     }
+    template <typename It> Box(It first, It last, const Tag &) : Box(first, last) { tagged = true; }
     bool empty() const { return count == 0; }
     size_type size() const { return count; }
     int &front() { return items[0]; }
@@ -246,4 +251,55 @@ const auto queue_construction_and_comparison_scenario =
         bdd::require(copied.front() == 5 && moved.empty());
         const Fifo tagged(copied, conformance::Tag{});
         bdd::require(tagged == copied);
+    });
+
+// [queue.cons.alloc]: each constructor gives the allocator to the container
+namespace conformance {
+struct Exposed : std::queue<int, Box> {
+    using std::queue<int, Box>::queue;
+    const Box &container() const { return c; }
+};
+} // namespace conformance
+
+const auto queue_allocator_extended_constructors_scenario =
+    bdd::scenario("Queue allocator-extended constructors", "[libstd][queue]", [] {
+        using conformance::Box;
+        using conformance::Exposed;
+        using conformance::Tag;
+        const int values[] = {4, 5, 6};
+        const Tag tag;
+        Box box(values, values + 3);
+
+        bdd::when("from the allocator alone", [&] {
+            const Exposed q(tag);
+            bdd::require(q.container().tagged && q.empty());
+        });
+        // The moved-from state is what these two cases check; Box has no move constructor of its own
+        // NOLINTBEGIN(performance-move-const-arg,bugprone-use-after-move)
+        bdd::when("from a container and the allocator", [&] {
+            const Exposed copied(box, tag);
+            bdd::require(copied.container().tagged && copied.size() == 3 && box.count == 3);
+            const Exposed moved(std::move(box), tag);
+            bdd::require(moved.container().tagged && moved.size() == 3 && moved.back() == 6 && box.count == 0);
+        });
+        bdd::when("from a queue and the allocator", [&] {
+            Exposed source(box);
+            bdd::require(!source.container().tagged);
+            const Exposed copied(source, tag);
+            bdd::require(copied.container().tagged && copied.size() == 3 && source.size() == 3);
+            const Exposed moved(std::move(source), tag);
+            bdd::require(moved.container().tagged && moved.front() == 4 && source.empty());
+        });
+        // NOLINTEND(performance-move-const-arg,bugprone-use-after-move)
+        bdd::when("from iterators or a range, and the allocator", [&] {
+            const Exposed iterated(values, values + 3, tag);
+            bdd::require(iterated.container().tagged && iterated.size() == 3 && iterated.front() == 4);
+            const Exposed ranged(std::from_range, values, tag);
+            bdd::require(ranged.container().tagged && ranged.size() == 3 && ranged.back() == 6);
+        });
+        // A container which takes no allocator has none of these constructors
+        using Embedded = std::queue<uint8_t, etl::CircularBuffer<uint8_t, 4>>;
+        static_assert(!std::is_constructible_v<Embedded, const Embedded &, std::allocator<uint8_t>>);
+        static_assert(!std::is_constructible_v<Embedded, Embedded, std::allocator<uint8_t>>);
+        static_assert(!std::uses_allocator_v<Embedded, std::allocator<uint8_t>>);
     });

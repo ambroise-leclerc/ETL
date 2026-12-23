@@ -35,19 +35,20 @@
 #include "../compare"
 #include "../cstddef"
 #include "../cstdint"
+#include "fpos.h"
 
 namespace std {
 
-// Only the specializations required by [char.traits.specializations] are defined.
-// off_type and pos_type are plain integers: there is no hosted fpos nor mbstate_t, and no state_type.
+// Only the specializations required by [char.traits.specializations] are defined
 template <typename CharT> struct char_traits;
 
 namespace __etl {
 template <typename CharT, typename IntType, typename Unsigned> struct char_traits_base {
     using char_type = CharT;
     using int_type = IntType;
-    using off_type = long long;
-    using pos_type = long long;
+    using off_type = streamoff;
+    using pos_type = fpos<mbstate_t>; // streampos, wstreampos, u8streampos, u16streampos and u32streampos
+    using state_type = mbstate_t;
     using comparison_category = strong_ordering;
 
     static constexpr void assign(char_type &r, const char_type &a) noexcept { r = a; }
@@ -117,6 +118,8 @@ template <typename CharT, typename IntType, typename Unsigned> struct char_trait
 template <> struct char_traits<char> : __etl::char_traits_base<char, int, unsigned char> {};
 template <> struct char_traits<wchar_t> : __etl::char_traits_base<wchar_t, __WINT_TYPE__, wchar_t> {};
 template <> struct char_traits<char8_t> : __etl::char_traits_base<char8_t, unsigned int, char8_t> {};
+// Every value of int_type is a code unit: eof() is 0xFFFF, the code unit of a noncharacter, which no valid UTF-16
+// text holds. to_int_type() keeps it, so that to_char_type() gives every code unit back.
 template <> struct char_traits<char16_t> : __etl::char_traits_base<char16_t, uint_least16_t, char16_t> {};
 template <> struct char_traits<char32_t> : __etl::char_traits_base<char32_t, uint_least32_t, char32_t> {};
 

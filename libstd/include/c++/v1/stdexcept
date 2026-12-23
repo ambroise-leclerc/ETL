@@ -36,80 +36,121 @@
 
 namespace std {
 
-/// The message is not copied: it must outlive the exception and its copies (typically a string literal).
+template <typename CharT> struct char_traits;
+template <typename T> class allocator;
+template <typename CharT, typename Traits, typename Allocator> class basic_string;
+using string = basic_string<char, char_traits<char>, allocator<char>>;
+
+namespace __etl {
+
+/// A string which outlives the exception and its copies, typically a string literal: it is not copied. The library
+/// throws with one, so that its own exceptions allocate nothing.
+struct literal_message {
+    const char *text;
+};
+
+/// The message of a logic_error or runtime_error. The exception keeps a copy of the string it is given, which its
+/// own copies share: copying an exception must not throw.
+class exception_message {
+public:
+    explicit exception_message(const char *text);
+    explicit exception_message(literal_message literal) noexcept : text_(literal.text) {}
+    exception_message(const exception_message &other) noexcept;
+    exception_message &operator=(const exception_message &other) noexcept;
+    ~exception_message();
+
+    const char *text() const noexcept { return text_; }
+
+private:
+    const char *text_;
+    void *shared_ = nullptr; ///< the counted copy which holds the text, null for a literal_message
+};
+
+} // namespace __etl
+
+// The constructors from a string are defined by the runtime: a program may call them with a string which it only
+// has a reference to, without including <string>
 class logic_error : public exception {
 public:
-    logic_error() noexcept = default;
-    explicit logic_error(const char *what_arg) noexcept : message_(what_arg != nullptr ? what_arg : "") {}
+    explicit logic_error(const string &what_arg);
+    explicit logic_error(const char *what_arg) : message_(what_arg) {}
+    explicit logic_error(__etl::literal_message literal) noexcept : message_(literal) {}
     logic_error(const logic_error &) noexcept = default;
     logic_error &operator=(const logic_error &) noexcept = default;
     ~logic_error() noexcept override;
     const char *what() const noexcept override;
 
 private:
-    const char *message_ = "";
+    __etl::exception_message message_;
 };
 
 class domain_error : public logic_error {
 public:
-    domain_error() noexcept = default;
-    explicit domain_error(const char *what_arg) noexcept : logic_error(what_arg) {}
+    explicit domain_error(const string &what_arg);
+    explicit domain_error(const char *what_arg) : logic_error(what_arg) {}
+    explicit domain_error(__etl::literal_message literal) noexcept : logic_error(literal) {}
     ~domain_error() noexcept override;
 };
 
 class invalid_argument : public logic_error {
 public:
-    invalid_argument() noexcept = default;
-    explicit invalid_argument(const char *what_arg) noexcept : logic_error(what_arg) {}
+    explicit invalid_argument(const string &what_arg);
+    explicit invalid_argument(const char *what_arg) : logic_error(what_arg) {}
+    explicit invalid_argument(__etl::literal_message literal) noexcept : logic_error(literal) {}
     ~invalid_argument() noexcept override;
 };
 
 class length_error : public logic_error {
 public:
-    length_error() noexcept = default;
-    explicit length_error(const char *what_arg) noexcept : logic_error(what_arg) {}
+    explicit length_error(const string &what_arg);
+    explicit length_error(const char *what_arg) : logic_error(what_arg) {}
+    explicit length_error(__etl::literal_message literal) noexcept : logic_error(literal) {}
     ~length_error() noexcept override;
 };
 
 class out_of_range : public logic_error {
 public:
-    out_of_range() noexcept = default;
-    explicit out_of_range(const char *what_arg) noexcept : logic_error(what_arg) {}
+    explicit out_of_range(const string &what_arg);
+    explicit out_of_range(const char *what_arg) : logic_error(what_arg) {}
+    explicit out_of_range(__etl::literal_message literal) noexcept : logic_error(literal) {}
     ~out_of_range() noexcept override;
 };
 
-/// The message is not copied: it must outlive the exception and its copies (typically a string literal).
 class runtime_error : public exception {
 public:
-    runtime_error() noexcept = default;
-    explicit runtime_error(const char *what_arg) noexcept : message_(what_arg != nullptr ? what_arg : "") {}
+    explicit runtime_error(const string &what_arg);
+    explicit runtime_error(const char *what_arg) : message_(what_arg) {}
+    explicit runtime_error(__etl::literal_message literal) noexcept : message_(literal) {}
     runtime_error(const runtime_error &) noexcept = default;
     runtime_error &operator=(const runtime_error &) noexcept = default;
     ~runtime_error() noexcept override;
     const char *what() const noexcept override;
 
 private:
-    const char *message_ = "";
+    __etl::exception_message message_;
 };
 
 class range_error : public runtime_error {
 public:
-    range_error() noexcept = default;
-    explicit range_error(const char *what_arg) noexcept : runtime_error(what_arg) {}
+    explicit range_error(const string &what_arg);
+    explicit range_error(const char *what_arg) : runtime_error(what_arg) {}
+    explicit range_error(__etl::literal_message literal) noexcept : runtime_error(literal) {}
     ~range_error() noexcept override;
 };
 
 class overflow_error : public runtime_error {
 public:
-    overflow_error() noexcept = default;
-    explicit overflow_error(const char *what_arg) noexcept : runtime_error(what_arg) {}
+    explicit overflow_error(const string &what_arg);
+    explicit overflow_error(const char *what_arg) : runtime_error(what_arg) {}
+    explicit overflow_error(__etl::literal_message literal) noexcept : runtime_error(literal) {}
     ~overflow_error() noexcept override;
 };
 
 class underflow_error : public runtime_error {
 public:
-    underflow_error() noexcept = default;
-    explicit underflow_error(const char *what_arg) noexcept : runtime_error(what_arg) {}
+    explicit underflow_error(const string &what_arg);
+    explicit underflow_error(const char *what_arg) : runtime_error(what_arg) {}
+    explicit underflow_error(__etl::literal_message literal) noexcept : runtime_error(literal) {}
     ~underflow_error() noexcept override;
 };
 

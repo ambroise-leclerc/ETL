@@ -1,0 +1,6 @@
+[ok] each class reports the message it was given
+[ok] the message is a copy, which outlives its source
+[ok] the copies of an exception share its message
+[ok] the exceptions of the library allocate nothing
+4 test cases, 22 checks, 0 failed
+PASS

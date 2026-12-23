@@ -10,7 +10,7 @@
 #include "../stdexcept"
 
 #if defined(__cpp_exceptions)
-#define __ETL_THROW(TYPE, MESSAGE) throw ::std::TYPE(MESSAGE)
+#define __ETL_THROW(TYPE, MESSAGE) throw ::std::TYPE(::std::__etl::literal_message{MESSAGE})
 #else
 #define __ETL_THROW(TYPE, MESSAGE) ((void)(MESSAGE), ::std::terminate())
 #endif

@@ -32432,7 +32432,7 @@
       "id": "ext.queue.queue",
       "header": "<queue>",
       "entity": "queue",
-      "status": "implemented",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
       "source_paths": [
@@ -32443,18 +32443,16 @@
         "test/CircularBuffer.cpp",
         "test/libstd_headers/queue_availability.cpp"
       ],
-      "notes": "ETL extension beyond the N4950 freestanding subset. Not conforming as a whole: <deque> is not provided, so Container has no default and the deduction guides from iterators and ranges are absent. The other members follow [queue]; the allocator-extended constructors are only partly tested, and there is no formatter. No feature-test macro: N4950 defines no dedicated macro for this entry.",
+      "notes": "ETL extension beyond the N4950 freestanding subset. The class with an explicit Container follows [queue]: constructors, allocator-extended constructors, element access, modifiers, comparisons, swap, uses_allocator and the deduction guides from a container. The default Container and the guides which need <deque> are recorded apart (ext.queue.default-container). There is no formatter: <format> is not provided. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "ETL extension",
         "section": "queue.syn",
         "url": "https://github.com/ambroise-leclerc/ETL/tree/master/libstd"
       },
       "api_matrix": {
-        "default Container": "missing",
         "deduction guides from a container": "verified",
-        "deduction guides needing deque": "missing",
         "constructors": "verified",
-        "allocator-extended constructors": "implemented",
+        "allocator-extended constructors": "verified",
         "element access and modifiers": "verified",
         "comparisons and swap": "verified",
         "uses_allocator": "verified"
@@ -32578,14 +32576,19 @@
       "id": "ext.stdexcept.logic-error",
       "header": "<stdexcept>",
       "entity": "logic_error",
-      "status": "partial",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
       "source_paths": [
-        "libstd/include/c++/v1/stdexcept"
+        "libstd/include/c++/v1/stdexcept",
+        "libstd/src/runtime/stdexcept.cpp",
+        "libstd/include/c++/v1/string"
       ],
-      "test_paths": [],
-      "notes": "ETL extension beyond the N4950 freestanding subset; current support classification is not a conformance claim. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract. Existing subset requires full contract and feature-macro audit.",
+      "test_paths": [
+        "test/libstd/stdexcept.cpp",
+        "test/libstd/exception.cpp"
+      ],
+      "notes": "ETL extension beyond the N4950 freestanding subset. Follows [std.exceptions]: explicit constructors from a string and from characters, whose message is copied into memory of operator new and shared by the copies of the exception, which cannot throw. The constructor from a string is defined by the runtime. Tested on the host and run on simulated ATmega328P in both profiles. Without exceptions (minimal profile) the classes exist and are not thrown. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "ETL extension",
         "section": "stdexcept.syn",
@@ -32596,14 +32599,19 @@
       "id": "ext.stdexcept.runtime-error",
       "header": "<stdexcept>",
       "entity": "runtime_error",
-      "status": "partial",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
       "source_paths": [
-        "libstd/include/c++/v1/stdexcept"
+        "libstd/include/c++/v1/stdexcept",
+        "libstd/src/runtime/stdexcept.cpp",
+        "libstd/include/c++/v1/string"
       ],
-      "test_paths": [],
-      "notes": "ETL extension beyond the N4950 freestanding subset; current support classification is not a conformance claim. No feature-test macro: N4950 defines no dedicated macro for this entry; aggregate feature macros do not certify its complete contract. Existing subset requires full contract and feature-macro audit.",
+      "test_paths": [
+        "test/libstd/stdexcept.cpp",
+        "test/libstd/exception.cpp"
+      ],
+      "notes": "ETL extension beyond the N4950 freestanding subset. Follows [std.exceptions]: explicit constructors from a string and from characters, whose message is copied into memory of operator new and shared by the copies of the exception, which cannot throw. The constructor from a string is defined by the runtime. Tested on the host and run on simulated ATmega328P in both profiles. Without exceptions (minimal profile) the classes exist and are not thrown. No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "ETL extension",
         "section": "stdexcept.syn",
@@ -32823,16 +32831,17 @@
       "id": "ext.string-view.char-traits",
       "header": "<string_view>",
       "entity": "char_traits",
-      "status": "partial",
+      "status": "verified",
       "profile": "both",
       "feature_test_macro": null,
       "source_paths": [
-        "libstd/include/c++/v1/__etl/char_traits.h"
+        "libstd/include/c++/v1/__etl/char_traits.h",
+        "libstd/include/c++/v1/__etl/fpos.h"
       ],
       "test_paths": [
         "test/libstd/string_view.cpp"
       ],
-      "notes": "The five required specializations, constexpr. off_type and pos_type are long long instead of streamoff and fpos, and state_type is absent (no hosted I/O); the primary template is not defined. No feature-test macro: N4950 defines no dedicated macro for this entry.",
+      "notes": "The five required specializations, constexpr, with the member types of [char.traits.specializations]: off_type is streamoff, pos_type fpos<mbstate_t> and state_type mbstate_t. The primary template is declared and not defined, as the standard requires no more. eof() of char16_t is the code unit 0xFFFF, a noncharacter: every value of its int_type is a code unit. A wchar_t of 16 bits, as on AVR, has no value left for eof(). No feature-test macro: N4950 defines no dedicated macro for this entry.",
       "normative_reference": {
         "document": "ETL extension",
         "section": "char.traits",
@@ -33568,6 +33577,207 @@
       "normative_reference": {
         "document": "ETL extension",
         "section": "optional.hash",
+        "url": "https://github.com/ambroise-leclerc/ETL/tree/master/libstd"
+      }
+    },
+    {
+      "id": "ext.stdexcept.domain-error",
+      "header": "<stdexcept>",
+      "entity": "domain_error",
+      "status": "verified",
+      "profile": "both",
+      "feature_test_macro": null,
+      "source_paths": [
+        "libstd/include/c++/v1/stdexcept",
+        "libstd/src/runtime/stdexcept.cpp",
+        "libstd/include/c++/v1/string"
+      ],
+      "test_paths": [
+        "test/libstd/stdexcept.cpp",
+        "test/libstd/exception.cpp"
+      ],
+      "notes": "ETL extension beyond the N4950 freestanding subset. Follows [std.exceptions]: explicit constructors from a string and from characters, whose message is copied into memory of operator new and shared by the copies of the exception, which cannot throw. The constructor from a string is defined by the runtime. Tested on the host and run on simulated ATmega328P in both profiles. Without exceptions (minimal profile) the classes exist and are not thrown. No feature-test macro: N4950 defines no dedicated macro for this entry.",
+      "normative_reference": {
+        "document": "ETL extension",
+        "section": "std.exceptions",
+        "url": "https://github.com/ambroise-leclerc/ETL/tree/master/libstd"
+      }
+    },
+    {
+      "id": "ext.stdexcept.invalid-argument",
+      "header": "<stdexcept>",
+      "entity": "invalid_argument",
+      "status": "verified",
+      "profile": "both",
+      "feature_test_macro": null,
+      "source_paths": [
+        "libstd/include/c++/v1/stdexcept",
+        "libstd/src/runtime/stdexcept.cpp",
+        "libstd/include/c++/v1/string"
+      ],
+      "test_paths": [
+        "test/libstd/stdexcept.cpp",
+        "test/libstd/exception.cpp"
+      ],
+      "notes": "ETL extension beyond the N4950 freestanding subset. Follows [std.exceptions]: explicit constructors from a string and from characters, whose message is copied into memory of operator new and shared by the copies of the exception, which cannot throw. The constructor from a string is defined by the runtime. Tested on the host and run on simulated ATmega328P in both profiles. Without exceptions (minimal profile) the classes exist and are not thrown. No feature-test macro: N4950 defines no dedicated macro for this entry.",
+      "normative_reference": {
+        "document": "ETL extension",
+        "section": "std.exceptions",
+        "url": "https://github.com/ambroise-leclerc/ETL/tree/master/libstd"
+      }
+    },
+    {
+      "id": "ext.stdexcept.length-error",
+      "header": "<stdexcept>",
+      "entity": "length_error",
+      "status": "verified",
+      "profile": "both",
+      "feature_test_macro": null,
+      "source_paths": [
+        "libstd/include/c++/v1/stdexcept",
+        "libstd/src/runtime/stdexcept.cpp",
+        "libstd/include/c++/v1/string"
+      ],
+      "test_paths": [
+        "test/libstd/stdexcept.cpp",
+        "test/libstd/exception.cpp"
+      ],
+      "notes": "ETL extension beyond the N4950 freestanding subset. Follows [std.exceptions]: explicit constructors from a string and from characters, whose message is copied into memory of operator new and shared by the copies of the exception, which cannot throw. The constructor from a string is defined by the runtime. Tested on the host and run on simulated ATmega328P in both profiles. Without exceptions (minimal profile) the classes exist and are not thrown. No feature-test macro: N4950 defines no dedicated macro for this entry.",
+      "normative_reference": {
+        "document": "ETL extension",
+        "section": "std.exceptions",
+        "url": "https://github.com/ambroise-leclerc/ETL/tree/master/libstd"
+      }
+    },
+    {
+      "id": "ext.stdexcept.out-of-range",
+      "header": "<stdexcept>",
+      "entity": "out_of_range",
+      "status": "verified",
+      "profile": "both",
+      "feature_test_macro": null,
+      "source_paths": [
+        "libstd/include/c++/v1/stdexcept",
+        "libstd/src/runtime/stdexcept.cpp",
+        "libstd/include/c++/v1/string"
+      ],
+      "test_paths": [
+        "test/libstd/stdexcept.cpp",
+        "test/libstd/exception.cpp"
+      ],
+      "notes": "ETL extension beyond the N4950 freestanding subset. Follows [std.exceptions]: explicit constructors from a string and from characters, whose message is copied into memory of operator new and shared by the copies of the exception, which cannot throw. The constructor from a string is defined by the runtime. Tested on the host and run on simulated ATmega328P in both profiles. Without exceptions (minimal profile) the classes exist and are not thrown. No feature-test macro: N4950 defines no dedicated macro for this entry.",
+      "normative_reference": {
+        "document": "ETL extension",
+        "section": "std.exceptions",
+        "url": "https://github.com/ambroise-leclerc/ETL/tree/master/libstd"
+      }
+    },
+    {
+      "id": "ext.stdexcept.range-error",
+      "header": "<stdexcept>",
+      "entity": "range_error",
+      "status": "verified",
+      "profile": "both",
+      "feature_test_macro": null,
+      "source_paths": [
+        "libstd/include/c++/v1/stdexcept",
+        "libstd/src/runtime/stdexcept.cpp",
+        "libstd/include/c++/v1/string"
+      ],
+      "test_paths": [
+        "test/libstd/stdexcept.cpp",
+        "test/libstd/exception.cpp"
+      ],
+      "notes": "ETL extension beyond the N4950 freestanding subset. Follows [std.exceptions]: explicit constructors from a string and from characters, whose message is copied into memory of operator new and shared by the copies of the exception, which cannot throw. The constructor from a string is defined by the runtime. Tested on the host and run on simulated ATmega328P in both profiles. Without exceptions (minimal profile) the classes exist and are not thrown. No feature-test macro: N4950 defines no dedicated macro for this entry.",
+      "normative_reference": {
+        "document": "ETL extension",
+        "section": "std.exceptions",
+        "url": "https://github.com/ambroise-leclerc/ETL/tree/master/libstd"
+      }
+    },
+    {
+      "id": "ext.stdexcept.overflow-error",
+      "header": "<stdexcept>",
+      "entity": "overflow_error",
+      "status": "verified",
+      "profile": "both",
+      "feature_test_macro": null,
+      "source_paths": [
+        "libstd/include/c++/v1/stdexcept",
+        "libstd/src/runtime/stdexcept.cpp",
+        "libstd/include/c++/v1/string"
+      ],
+      "test_paths": [
+        "test/libstd/stdexcept.cpp",
+        "test/libstd/exception.cpp"
+      ],
+      "notes": "ETL extension beyond the N4950 freestanding subset. Follows [std.exceptions]: explicit constructors from a string and from characters, whose message is copied into memory of operator new and shared by the copies of the exception, which cannot throw. The constructor from a string is defined by the runtime. Tested on the host and run on simulated ATmega328P in both profiles. Without exceptions (minimal profile) the classes exist and are not thrown. No feature-test macro: N4950 defines no dedicated macro for this entry.",
+      "normative_reference": {
+        "document": "ETL extension",
+        "section": "std.exceptions",
+        "url": "https://github.com/ambroise-leclerc/ETL/tree/master/libstd"
+      }
+    },
+    {
+      "id": "ext.stdexcept.underflow-error",
+      "header": "<stdexcept>",
+      "entity": "underflow_error",
+      "status": "verified",
+      "profile": "both",
+      "feature_test_macro": null,
+      "source_paths": [
+        "libstd/include/c++/v1/stdexcept",
+        "libstd/src/runtime/stdexcept.cpp",
+        "libstd/include/c++/v1/string"
+      ],
+      "test_paths": [
+        "test/libstd/stdexcept.cpp",
+        "test/libstd/exception.cpp"
+      ],
+      "notes": "ETL extension beyond the N4950 freestanding subset. Follows [std.exceptions]: explicit constructors from a string and from characters, whose message is copied into memory of operator new and shared by the copies of the exception, which cannot throw. The constructor from a string is defined by the runtime. Tested on the host and run on simulated ATmega328P in both profiles. Without exceptions (minimal profile) the classes exist and are not thrown. No feature-test macro: N4950 defines no dedicated macro for this entry.",
+      "normative_reference": {
+        "document": "ETL extension",
+        "section": "std.exceptions",
+        "url": "https://github.com/ambroise-leclerc/ETL/tree/master/libstd"
+      }
+    },
+    {
+      "id": "ext.queue.default-container",
+      "header": "<queue>",
+      "entity": "queue default Container and the deduction guides which need it",
+      "status": "missing",
+      "profile": "both",
+      "feature_test_macro": null,
+      "source_paths": [
+        "libstd/include/c++/v1/queue"
+      ],
+      "test_paths": [
+        "test/libstd_headers/queue_availability.cpp"
+      ],
+      "notes": "ETL extension beyond the N4950 freestanding subset. Deliberately absent: there is no <deque>, so the Container parameter of queue has no default, and the deduction guides from iterators and from a range, which deduce a deque, are not declared. The availability test checks that deque is not declared. No feature-test macro: N4950 defines no dedicated macro for this entry.",
+      "normative_reference": {
+        "document": "ETL extension",
+        "section": "queue.defn",
+        "url": "https://github.com/ambroise-leclerc/ETL/tree/master/libstd"
+      }
+    },
+    {
+      "id": "ext.string-view.fpos",
+      "header": "<string_view>",
+      "entity": "streamoff, fpos, streampos and mbstate_t",
+      "status": "verified",
+      "profile": "both",
+      "feature_test_macro": null,
+      "source_paths": [
+        "libstd/include/c++/v1/__etl/fpos.h"
+      ],
+      "test_paths": [
+        "test/libstd/string_view.cpp"
+      ],
+      "notes": "ETL extension beyond the N4950 freestanding subset. The types which the members of char_traits name, declared with <string_view> and <string>: <ios>, <iosfwd> and <cwchar> are not provided. fpos meets [fpos.operations]; its arithmetic takes any integer type, so that an offset is an exact match. mbstate_t is that of the C library where it has one, and an empty state on AVR, whose C library has no multibyte conversion. No feature-test macro: N4950 defines no dedicated macro for this entry.",
+      "normative_reference": {
+        "document": "ETL extension",
+        "section": "fpos; stream.types",
         "url": "https://github.com/ambroise-leclerc/ETL/tree/master/libstd"
       }
     }
